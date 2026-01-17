@@ -1,0 +1,181 @@
+import React, { useEffect, useMemo, useState } from 'react';
+
+import { CourseCard, FilterBar, SearchBar } from '../components/Features';
+import { FilterState as FilterBarState } from '../components/Features/FilterBar';
+import { fetchCategories } from '../services/categoryService';
+import { useCourseStore } from '../store';
+import { Category, CourseLevel } from '../types';
+
+const Courses: React.FC = () => {
+  const [categories, setCategories] = useState<Category[]>([]);
+  const { 
+    courses, 
+    isLoading, 
+    loadCourses, 
+    searchQuery, 
+    setSearchQuery,
+    filters,
+    setFilters
+  } = useCourseStore();
+
+  const [currentSort, setCurrentSort] = useState('popular');
+
+  useEffect(() => {
+    loadCourses();
+    const getCategories = async () => {
+      const data = await fetchCategories();
+      setCategories(data);
+    };
+    getCategories();
+  }, [loadCourses]);
+
+  // Sync store with URL params if needed, or just use local state for now
+  // For simplicity, we'll use the store state which is already managed
+
+  const activeFilters: FilterBarState = useMemo(() => ({
+    categories: filters.categoryId ? [filters.categoryId] : [],
+    levels: filters.level ? [filters.level] : [],
+    prices: filters.priceRange ? (filters.priceRange[1] === 0 ? ['free'] : ['paid']) : [],
+    ratings: filters.rating,
+  }), [filters]);
+
+  const filteredCourses = useMemo(() => {
+    let result = [...courses];
+
+    // Search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(
+        (c) => c.title.toLowerCase().includes(query) || c.description.toLowerCase().includes(query)
+      );
+    }
+
+    // Category filter
+    if (filters.categoryId) {
+      result = result.filter((c) => c.categoryId === filters.categoryId);
+    }
+
+    // Level filter
+    if (filters.level) {
+      result = result.filter((c) => c.level === filters.level);
+    }
+
+    // Rating filter
+    if (filters.rating) {
+      result = result.filter((c) => c.rating >= (filters.rating || 0));
+    }
+
+    // Sort
+    switch (currentSort) {
+      case 'popular':
+        result.sort((a, b) => b.enrollmentCount - a.enrollmentCount);
+        break;
+      case 'newest':
+        result.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        break;
+      case 'rating':
+        result.sort((a, b) => b.rating - a.rating);
+        break;
+      case 'price-asc':
+        result.sort((a, b) => a.price - b.price);
+        break;
+      case 'price-desc':
+        result.sort((a, b) => b.price - a.price);
+        break;
+    }
+
+    return result;
+  }, [courses, searchQuery, filters, currentSort]);
+
+  const handleFilterChange = (newFilters: FilterBarState) => {
+    setFilters({
+      categoryId: newFilters.categories[0] || null,
+      level: (newFilters.levels[0] as CourseLevel) || null,
+      rating: newFilters.ratings,
+      // Price range is a bit more complex in the store, keeping it simple for now
+    });
+  };
+
+  const handleClearFilters = () => {
+    setFilters({
+      categoryId: null,
+      level: null,
+      rating: null,
+      priceRange: null,
+    });
+    setSearchQuery('');
+  };
+
+  return (
+    <div className="bg-gray-50 min-h-screen py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <h1 className="text-3xl font-extrabold text-gray-900 mb-2">Explore Courses</h1>
+          <p className="text-gray-600">Discover your next favorite course from our extensive library.</p>
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Sidebar / Filters */}
+          <div className="w-full lg:w-64 shrink-0">
+            <div className="sticky top-24">
+              <SearchBar 
+                onSearch={setSearchQuery} 
+                className="mb-6"
+                placeholder="Search by title or description..."
+              />
+              <FilterBar
+                categories={categories}
+                activeFilters={activeFilters}
+                currentSort={currentSort}
+                onFilterChange={handleFilterChange}
+                onSortChange={setCurrentSort}
+                onClearFilters={handleClearFilters}
+              />
+            </div>
+          </div>
+
+          {/* Course Grid */}
+          <div className="flex-1">
+            <div className="flex items-center justify-between mb-6">
+              <p className="text-sm text-gray-500">
+                Showing <span className="font-bold text-gray-900">{filteredCourses.length}</span> courses
+              </p>
+            </div>
+
+            {isLoading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="h-80 bg-white rounded-xl border border-gray-200 animate-pulse" />
+                ))}
+              </div>
+            ) : filteredCourses.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                {filteredCourses.map((course) => (
+                  <CourseCard key={course.id} course={course} />
+                ))}
+              </div>
+            ) : (
+              <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
+                <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 9.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">No courses found</h3>
+                <p className="text-gray-500 mb-6">We couldn&apos;t find any courses matching your current filters.</p>
+                <button
+                  onClick={handleClearFilters}
+                  className="text-primary font-bold hover:underline"
+                >
+                  Clear all filters
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Courses;

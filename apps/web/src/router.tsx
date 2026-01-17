@@ -1,0 +1,77 @@
+import React from 'react';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+
+import Landing from './pages/Landing';
+
+// Placeholder components for routes that don't have pages yet
+const Placeholder = ({ title }: { title: string }) => (
+  <div className="p-8 text-center">
+    <h1 className="text-4xl font-bold">{title} Page</h1>
+    <p className="mt-4">This page is under construction.</p>
+  </div>
+);
+
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Landing />,
+  },
+  {
+    path: '/courses',
+    element: <Placeholder title="Courses" />,
+  },
+  {
+    path: '/courses/:id',
+    element: <Placeholder title="Course Detail" />,
+  },
+  {
+    path: '/courses/:id/learn',
+    element: <Placeholder title="Learning" />,
+  },
+  {
+    path: '/categories',
+    element: <Placeholder title="Categories" />,
+  },
+  {
+    path: '/categories/:slug',
+    element: <Placeholder title="Category Detail" />,
+  },
+  {
+    path: '/my-courses',
+    element: <Placeholder title="My Courses" />,
+  },
+  {
+    path: '/cart',
+    element: <Placeholder title="Cart" />,
+  },
+  {
+    path: '/profile',
+    element: <Placeholder title="Profile" />,
+  },
+  {
+    path: '/dashboard',
+    element: <Placeholder title="Dashboard" />,
+  },
+  {
+    path: '/admin',
+    element: <Placeholder title="Admin" />,
+  },
+  {
+    path: '/about',
+    element: <Placeholder title="About" />,
+  },
+  {
+    path: '/contact',
+    element: <Placeholder title="Contact" />,
+  },
+  {
+    path: '/404',
+    element: <Placeholder title="404 Not Found" />,
+  },
+  {
+    path: '*',
+    element: <Navigate to="/404" replace />,
+  },
+], {
+  basename: import.meta.env.BASE_URL,
+});

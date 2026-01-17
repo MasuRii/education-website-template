@@ -28,4 +28,36 @@ api.interceptors.response.use(
   }
 );
 
+/**
+ * Cache for storing in-flight and completed requests to avoid redundant network calls.
+ * Stores promises to handle concurrent requests for the same resource gracefully.
+ */
+const requestCache = new Map<string, Promise<unknown>>();
+
+/**
+ * Fetches data from a given URL with internal request caching.
+ * If a request for the same URL is already in progress, it returns the existing promise.
+ * If the request has already completed, it returns the cached data.
+ * 
+ * @param url - The relative URL to fetch.
+ * @returns A promise that resolves to the response data.
+ */
+export const fetchWithCache = async <T>(url: string): Promise<T> => {
+  const cachedPromise = requestCache.get(url);
+  
+  if (cachedPromise) {
+    return cachedPromise as Promise<T>;
+  }
+
+  const promise = api.get<T>(url).then((response) => response.data);
+  requestCache.set(url, promise);
+  
+  // Clear from cache on failure to allow subsequent retries
+  promise.catch(() => {
+    requestCache.delete(url);
+  });
+  
+  return promise;
+};
+
 export default api;

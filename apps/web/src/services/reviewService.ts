@@ -1,22 +1,11 @@
 import { Review } from '../types';
-import api from './api';
-
-/**
- * Cache for review data.
- */
-const cache: Record<string, Review[]> = {};
+import { fetchWithCache } from './api';
 
 /**
  * Fetches all reviews from the static dataset.
  */
 export const fetchReviews = async (): Promise<Review[]> => {
-  if (cache['reviews.json']) {
-    return cache['reviews.json'];
-  }
-
-  const response = await api.get<Review[]>('reviews.json');
-  cache['reviews.json'] = response.data;
-  return response.data;
+  return fetchWithCache<Review[]>('reviews.json');
 };
 
 /**

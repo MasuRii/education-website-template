@@ -1,22 +1,11 @@
 import { Lesson } from '../types';
-import api from './api';
-
-/**
- * Cache for lesson data.
- */
-const cache: Record<string, Lesson[]> = {};
+import { fetchWithCache } from './api';
 
 /**
  * Fetches all lessons from the static dataset.
  */
 export const fetchLessons = async (): Promise<Lesson[]> => {
-  if (cache['lessons.json']) {
-    return cache['lessons.json'];
-  }
-
-  const response = await api.get<Lesson[]>('lessons.json');
-  cache['lessons.json'] = response.data;
-  return response.data;
+  return fetchWithCache<Lesson[]>('lessons.json');
 };
 
 /**

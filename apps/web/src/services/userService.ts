@@ -1,25 +1,11 @@
 import { Instructor, User } from '../types';
-import api from './api';
-
-/**
- * Cache for user and instructor data.
- */
-const cache: {
-  users?: User[];
-  instructors?: Instructor[];
-} = {};
+import { fetchWithCache } from './api';
 
 /**
  * Fetches all users from the static dataset.
  */
 export const fetchUsers = async (): Promise<User[]> => {
-  if (cache.users) {
-    return cache.users;
-  }
-
-  const response = await api.get<User[]>('users.json');
-  cache.users = response.data;
-  return response.data;
+  return fetchWithCache<User[]>('users.json');
 };
 
 /**
@@ -35,13 +21,7 @@ export const fetchUserById = async (id: string): Promise<User | null> => {
  * Fetches all instructors from the static dataset.
  */
 export const fetchInstructors = async (): Promise<Instructor[]> => {
-  if (cache.instructors) {
-    return cache.instructors;
-  }
-
-  const response = await api.get<Instructor[]>('instructors.json');
-  cache.instructors = response.data;
-  return response.data;
+  return fetchWithCache<Instructor[]>('instructors.json');
 };
 
 /**

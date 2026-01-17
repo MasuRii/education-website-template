@@ -1,10 +1,5 @@
 import { Category, Course, Instructor, Lesson, Review, Testimonial, User } from '../types';
-import api from './api';
-
-/**
- * Cache for storing fetched data to avoid redundant requests.
- */
-const cache: Record<string, unknown> = {};
+import { fetchWithCache } from './api';
 
 /**
  * Generic function to fetch data from a JSON file.
@@ -12,13 +7,7 @@ const cache: Record<string, unknown> = {};
  * @returns A promise that resolves to the parsed JSON data.
  */
 const fetchData = async <T>(filename: string): Promise<T> => {
-  if (cache[filename]) {
-    return cache[filename] as T;
-  }
-
-  const response = await api.get<T>(filename);
-  cache[filename] = response.data;
-  return response.data;
+  return fetchWithCache<T>(filename);
 };
 
 /**

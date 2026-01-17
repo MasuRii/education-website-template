@@ -1,22 +1,11 @@
 import { Category } from '../types';
-import api from './api';
-
-/**
- * Cache for category data.
- */
-const cache: Record<string, Category[]> = {};
+import { fetchWithCache } from './api';
 
 /**
  * Fetches all categories from the static dataset.
  */
 export const fetchCategories = async (): Promise<Category[]> => {
-  if (cache['categories.json']) {
-    return cache['categories.json'];
-  }
-
-  const response = await api.get<Category[]>('categories.json');
-  cache['categories.json'] = response.data;
-  return response.data;
+  return fetchWithCache<Category[]>('categories.json');
 };
 
 /**

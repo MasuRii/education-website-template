@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { CoursesPreview, Features, Hero } from '../components/Landing';
+import { CoursesPreview, Features, Hero, Testimonials } from '../components/Landing';
 
 const Landing: React.FC = () => {
   return (
@@ -8,6 +8,7 @@ const Landing: React.FC = () => {
       <Hero />
       <Features />
       <CoursesPreview />
+      <Testimonials />
 
       {/* Other sections will be implemented in subsequent tasks */}
     </div>

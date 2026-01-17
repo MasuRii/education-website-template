@@ -1,3 +1,4 @@
+export { default as CartItem } from './CartItem';
 export { default as CategoryCard } from './CategoryCard';
 export { default as CourseCard } from './CourseCard';
 export { default as CurriculumList } from './CurriculumList';

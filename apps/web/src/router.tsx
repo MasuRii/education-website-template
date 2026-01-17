@@ -1,7 +1,4 @@
-import React from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
-
-import Landing from './pages/Landing';
 
 // Placeholder components for routes that don't have pages yet
 const Placeholder = ({ title }: { title: string }) => (
@@ -14,7 +11,7 @@ const Placeholder = ({ title }: { title: string }) => (
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <Landing />,
+    lazy: () => import('./pages/Landing').then((m) => ({ Component: m.default })),
   },
   {
     path: '/courses',
@@ -75,3 +72,4 @@ export const router = createBrowserRouter([
 ], {
   basename: import.meta.env.BASE_URL,
 });
+

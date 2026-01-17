@@ -1,11 +1,18 @@
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vite';
+import { compression } from 'vite-plugin-compression2';
 
 // https://vitejs.dev/config/
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [
+    react(),
+    compression({
+      algorithms: ['gzip', 'brotliCompress'],
+      exclude: [/\.(br)$/, /\.(gz)$/],
+    }),
+  ],
   envPrefix: 'VITE_',
   resolve: {
     alias: {

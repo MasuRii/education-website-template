@@ -11,7 +11,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate,useParams } from 'react-router-dom';
 
-import { CurriculumList, InstructorCard, ReviewList } from '../components/Features';
+import { CurriculumList, InstructorCard, RelatedCourses, ReviewList } from '../components/Features';
 import { Badge, Button, Card, Skeleton } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
@@ -264,7 +264,16 @@ const CourseDetail: React.FC = () => {
               </div>
               <ReviewList reviews={reviews} />
             </section>
+
+            {/* Related Courses */}
+            <section className="pt-12 border-t border-gray-200">
+              <RelatedCourses 
+                currentCourseId={course.id} 
+                categoryId={course.categoryId} 
+              />
+            </section>
           </div>
+
 
           {/* Sticky Purchase Card (Desktop) */}
           <div className="hidden lg:block">

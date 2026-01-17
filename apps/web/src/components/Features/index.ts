@@ -6,6 +6,7 @@ export type { FilterState } from './FilterBar';
 export { default as FilterBar } from './FilterBar';
 export { default as InstructorCard } from './InstructorCard';
 export { default as ProgressBar } from './ProgressBar';
+export { default as RelatedCourses } from './RelatedCourses';
 export { default as ReviewList } from './ReviewList';
 export { default as SearchBar } from './SearchBar';
 export { default as TestimonialCard } from './TestimonialCard';

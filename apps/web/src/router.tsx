@@ -1,5 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 
+import MainLayout from './components/Layout/MainLayout';
+
 // Placeholder components for routes that don't have pages yet
 const Placeholder = ({ title }: { title: string }) => (
   <div className="p-8 text-center">
@@ -11,59 +13,65 @@ const Placeholder = ({ title }: { title: string }) => (
 export const router = createBrowserRouter([
   {
     path: '/',
-    lazy: () => import('./pages/Landing').then((m) => ({ Component: m.default })),
-  },
-  {
-    path: '/courses',
-    element: <Placeholder title="Courses" />,
-  },
-  {
-    path: '/courses/:id',
-    element: <Placeholder title="Course Detail" />,
-  },
-  {
-    path: '/courses/:id/learn',
-    element: <Placeholder title="Learning" />,
-  },
-  {
-    path: '/categories',
-    element: <Placeholder title="Categories" />,
-  },
-  {
-    path: '/categories/:slug',
-    element: <Placeholder title="Category Detail" />,
-  },
-  {
-    path: '/my-courses',
-    element: <Placeholder title="My Courses" />,
-  },
-  {
-    path: '/cart',
-    element: <Placeholder title="Cart" />,
-  },
-  {
-    path: '/profile',
-    element: <Placeholder title="Profile" />,
-  },
-  {
-    path: '/dashboard',
-    element: <Placeholder title="Dashboard" />,
-  },
-  {
-    path: '/admin',
-    element: <Placeholder title="Admin" />,
-  },
-  {
-    path: '/about',
-    element: <Placeholder title="About" />,
-  },
-  {
-    path: '/contact',
-    element: <Placeholder title="Contact" />,
-  },
-  {
-    path: '/404',
-    element: <Placeholder title="404 Not Found" />,
+    element: <MainLayout />,
+    children: [
+      {
+        index: true,
+        lazy: () => import('./pages/Landing').then((m) => ({ Component: m.default })),
+      },
+      {
+        path: 'courses',
+        element: <Placeholder title="Courses" />,
+      },
+      {
+        path: 'courses/:id',
+        element: <Placeholder title="Course Detail" />,
+      },
+      {
+        path: 'courses/:id/learn',
+        element: <Placeholder title="Learning" />,
+      },
+      {
+        path: 'categories',
+        element: <Placeholder title="Categories" />,
+      },
+      {
+        path: 'categories/:slug',
+        element: <Placeholder title="Category Detail" />,
+      },
+      {
+        path: 'my-courses',
+        element: <Placeholder title="My Courses" />,
+      },
+      {
+        path: 'cart',
+        element: <Placeholder title="Cart" />,
+      },
+      {
+        path: 'profile',
+        element: <Placeholder title="Profile" />,
+      },
+      {
+        path: 'dashboard',
+        element: <Placeholder title="Dashboard" />,
+      },
+      {
+        path: 'admin',
+        element: <Placeholder title="Admin" />,
+      },
+      {
+        path: 'about',
+        element: <Placeholder title="About" />,
+      },
+      {
+        path: 'contact',
+        element: <Placeholder title="Contact" />,
+      },
+      {
+        path: '404',
+        element: <Placeholder title="404 Not Found" />,
+      },
+    ],
   },
   {
     path: '*',

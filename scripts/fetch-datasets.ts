@@ -40,17 +40,31 @@ const SOURCES: DatasetSource[] = [
   },
 ];
 
-async function downloadFile(url: string, outputPath: string): Promise<void> {
-  const response = await axios({
-    method: 'get',
-    url: url,
-    responseType: 'stream',
-    timeout: 30000,
-  });
+async function downloadFile(url: string, outputPath: string, retries = 3, backoff = 1000): Promise<void> {
+  try {
+    const response = await axios({
+      method: 'get',
+      url: url,
+      responseType: 'stream',
+      timeout: 30000,
+    });
 
-  const writer = createWriteStream(outputPath);
-  response.data.pipe(writer);
-  await finished(writer);
+    const writer = createWriteStream(outputPath);
+    response.data.pipe(writer);
+    await finished(writer);
+  } catch (error) {
+    if (retries > 0) {
+      const isRetryable = axios.isAxiosError(error) && 
+        (error.response?.status === 429 || error.response?.status === 503 || !error.response);
+      
+      if (isRetryable) {
+        console.warn(`⚠️ Retrying download for ${url} (${retries} attempts left) after ${backoff}ms...`);
+        await new Promise(resolve => setTimeout(resolve, backoff));
+        return downloadFile(url, outputPath, retries - 1, backoff * 2);
+      }
+    }
+    throw error;
+  }
 }
 
 /**

@@ -6,3 +6,4 @@ export { default as ErrorBoundary } from './ErrorBoundary';
 export type { InputProps } from './Input';
 export { default as Input } from './Input';
 export * from './Modal';
+export { default as Spinner } from './Spinner';

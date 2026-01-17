@@ -28,14 +28,14 @@ interface DatasetSource {
 const SOURCES: DatasetSource[] = [
   {
     id: 'udemy-courses',
-    name: 'Udemy Courses (Top 15k)',
-    url: 'https://raw.githubusercontent.com/MasuRii/education-website-template/main/docs/research/placeholders/udemy.csv', // Placeholder until direct link identified
+    name: 'Udemy Courses',
+    url: 'https://raw.githubusercontent.com/ikram713/Courses-recommender/master/udemy_courses.csv',
     type: 'csv',
   },
   {
-    id: 'mooc-lectures',
-    name: 'MOOC Lecture Dataset',
-    url: 'https://raw.githubusercontent.com/MasuRii/education-website-template/main/docs/research/placeholders/mooc.csv',
+    id: 'coursera-courses',
+    name: 'Coursera Courses',
+    url: 'https://raw.githubusercontent.com/Saket046/course-recommender/main/Coursera.csv',
     type: 'csv',
   },
 ];

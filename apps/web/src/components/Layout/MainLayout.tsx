@@ -4,6 +4,7 @@ import { Outlet, ScrollRestoration } from 'react-router-dom';
 import Footer from './Footer';
 import Header from './Header';
 import Sidebar from './Sidebar';
+import TopLoadingBar from './TopLoadingBar';
 
 const MainLayout: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -11,6 +12,7 @@ const MainLayout: React.FC = () => {
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollRestoration />
+      <TopLoadingBar />
       <Header onMenuClick={() => setIsSidebarOpen(true)} />
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 

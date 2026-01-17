@@ -2,5 +2,6 @@ export { default as CourseDetail } from './CourseDetail';
 export { default as Courses } from './Courses';
 export { default as Landing } from './Landing';
 export { default as Learning } from './Learning';
+export { default as MyCourses } from './MyCourses';
 
 

@@ -41,8 +41,9 @@ export const router = createBrowserRouter([
       },
       {
         path: 'my-courses',
-        element: <Placeholder title="My Courses" />,
+        lazy: () => import('./pages/MyCourses').then((m) => ({ Component: m.default })),
       },
+
       {
         path: 'cart',
         element: <Placeholder title="Cart" />,

@@ -7,14 +7,16 @@ import { cn } from '../../utils/cn';
 import Badge from '../UI/Badge';
 import { Card, CardContent, CardFooter } from '../UI/Card';
 import Rating from '../UI/Rating';
+import ProgressBar from './ProgressBar';
 
 interface CourseCardProps {
   course: Course;
   className?: string;
   horizontal?: boolean;
+  progress?: number;
 }
 
-const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal = false }) => {
+const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal = false, progress }) => {
   const formatDuration = (minutes: number) => {
     const hours = Math.floor(minutes / 60);
     const mins = minutes % 60;
@@ -128,19 +130,33 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
           <span className="text-xs text-gray-400">({course.reviewCount.toLocaleString()})</span>
         </div>
         <div className="flex items-center justify-between mt-auto pt-2">
-          <div className="flex items-center gap-3 text-xs text-gray-500">
-            <div className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
-              <span>{formatDuration(course.duration)}</span>
+          {progress !== undefined ? (
+            <div className="w-full">
+              <ProgressBar value={progress} size="sm" showValue className="mb-2" />
+              <Link 
+                to={`/courses/${course.id}/learn`}
+                className="block w-full text-center py-2 text-sm font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-colors"
+              >
+                Continue Learning
+              </Link>
             </div>
-            <div className="flex items-center gap-1">
-              <Users className="w-3.5 h-3.5" />
-              <span>{course.enrollmentCount.toLocaleString()}</span>
-            </div>
-          </div>
-          <div className="text-lg font-bold text-gray-900">
-            {course.price === 0 ? 'Free' : formatPrice(course.price)}
-          </div>
+          ) : (
+            <>
+              <div className="flex items-center gap-3 text-xs text-gray-500">
+                <div className="flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>{formatDuration(course.duration)}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Users className="w-3.5 h-3.5" />
+                  <span>{course.enrollmentCount.toLocaleString()}</span>
+                </div>
+              </div>
+              <div className="text-lg font-bold text-gray-900">
+                {course.price === 0 ? 'Free' : formatPrice(course.price)}
+              </div>
+            </>
+          )}
         </div>
       </CardContent>
     </Card>

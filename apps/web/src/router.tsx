@@ -33,8 +33,9 @@ export const router = createBrowserRouter([
       },
       {
         path: 'categories',
-        element: <Placeholder title="Categories" />,
+        lazy: () => import('./pages/Categories').then((m) => ({ Component: m.default })),
       },
+
       {
         path: 'categories/:slug',
         element: <Placeholder title="Category Detail" />,

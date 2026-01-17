@@ -74,7 +74,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ category, className }) => {
   const colorClasses = colorMap[category.color] || colorMap.blue;
 
   return (
-    <Link to={`/categories/${category.slug}`} className="block h-full">
+    <Link to={`/courses?categoryId=${category.id}`} className="block h-full">
       <Card className={cn(
         'group hover:shadow-lg transition-all duration-300 border-transparent hover:border-primary/10 overflow-hidden h-full',
         className

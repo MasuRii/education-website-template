@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { CourseCard, FilterBar, SearchBar } from '../components/Features';
 import { FilterState as FilterBarState } from '../components/Features/FilterBar';
@@ -11,6 +12,8 @@ import { Category, CourseLevel } from '../types';
 const ITEMS_PER_PAGE = 9;
 
 const Courses: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const categoryIdParam = searchParams.get('categoryId');
   const [categories, setCategories] = useState<Category[]>([]);
   const { 
     courses, 
@@ -33,8 +36,31 @@ const Courses: React.FC = () => {
     getCategories();
   }, [loadCourses]);
 
-  // Sync store with URL params if needed, or just use local state for now
-  // For simplicity, we'll use the store state which is already managed
+  // Sync categoryId from URL to store
+  useEffect(() => {
+    if (categoryIdParam && categoryIdParam !== filters.categoryId) {
+      setFilters({ categoryId: categoryIdParam });
+    }
+  }, [categoryIdParam, filters.categoryId, setFilters]);
+
+  // Sync store categoryId back to URL
+  useEffect(() => {
+    if (filters.categoryId) {
+      if (searchParams.get('categoryId') !== filters.categoryId) {
+        setSearchParams(prev => {
+          const next = new URLSearchParams(prev);
+          next.set('categoryId', filters.categoryId!);
+          return next;
+        }, { replace: true });
+      }
+    } else if (searchParams.has('categoryId')) {
+      setSearchParams(prev => {
+        const next = new URLSearchParams(prev);
+        next.delete('categoryId');
+        return next;
+      }, { replace: true });
+    }
+  }, [filters.categoryId, searchParams, setSearchParams]);
 
   const activeFilters: FilterBarState = useMemo(() => ({
     categories: filters.categoryId ? [filters.categoryId] : [],

@@ -6,5 +6,4 @@ lockfile = true
 # the default test runner command
 root = "."
 
-[telemetry]
-enabled = false
+telemetry = false

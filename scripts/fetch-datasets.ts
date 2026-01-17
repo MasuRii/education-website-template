@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { createWriteStream } from 'fs';
+import { parse } from 'csv-parse/sync';
+import { createWriteStream, readFileSync } from 'fs';
 import { mkdir, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { finished } from 'stream/promises';
@@ -7,12 +8,13 @@ import { finished } from 'stream/promises';
 /**
  * scripts/fetch-datasets.ts
  * 
- * This script handles fetching raw datasets from identified sources.
+ * This script handles fetching raw datasets from identified sources and parsing them.
  * Due to authentication requirements for some platforms (like Kaggle),
  * this script focuses on direct URLs and providing a structure for manual data placement.
  * 
- * Refs: 2.3.1, 2.3.3, 2.3.5, 2.3.6
+ * Refs: 2.3.1, 2.3.3, 2.3.4, 2.3.5, 2.3.6
  */
+
 
 const RAW_DATA_DIR = join(process.cwd(), 'scripts', 'data', 'raw');
 
@@ -51,7 +53,26 @@ async function downloadFile(url: string, outputPath: string): Promise<void> {
   await finished(writer);
 }
 
+/**
+ * Parses a dataset file based on its type.
+ */
+function parseDataset(filePath: string, type: 'csv' | 'json'): any[] {
+  const content = readFileSync(filePath, 'utf-8');
+  
+  if (type === 'json') {
+    return JSON.parse(content);
+  }
+  
+  // CSV parsing with headers
+  return parse(content, {
+    columns: true,
+    skip_empty_lines: true,
+    cast: true,
+  });
+}
+
 async function main() {
+
   console.log('🚀 Starting dataset fetch process...');
 
   try {
@@ -69,11 +90,19 @@ async function main() {
         // For this template, we'll try to download if URL is likely valid,
         // otherwise we create a placeholder.
         if (source.url.includes('placeholders')) {
-          await writeFile(outputPath, `placeholder data for ${source.id}`);
+          // Create valid placeholder data for parsing test
+          const placeholderData = source.type === 'csv' 
+            ? 'id,name\n1,Placeholder 1\n2,Placeholder 2' 
+            : '[{"id":1,"name":"Placeholder 1"}]';
+          await writeFile(outputPath, placeholderData);
         } else {
           await downloadFile(source.url, outputPath);
         }
         console.log(`✅ Saved to ${fileName}`);
+
+        // Demonstrate parsing
+        const records = parseDataset(outputPath, source.type);
+        console.log(`📊 Parsed ${records.length} records from ${fileName}`);
 
       } catch (error) {
         console.error(`❌ Failed to fetch ${source.name}:`, (error as Error).message);

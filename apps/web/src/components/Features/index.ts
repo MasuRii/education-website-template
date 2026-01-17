@@ -5,6 +5,7 @@ export { default as CurriculumList } from './CurriculumList';
 export type { FilterState } from './FilterBar';
 export { default as FilterBar } from './FilterBar';
 export { default as InstructorCard } from './InstructorCard';
+export { default as LessonSidebar } from './LessonSidebar';
 export { default as ProgressBar } from './ProgressBar';
 export { default as RelatedCourses } from './RelatedCourses';
 export { default as ReviewList } from './ReviewList';

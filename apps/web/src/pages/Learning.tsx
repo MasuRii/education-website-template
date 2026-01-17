@@ -1,8 +1,8 @@
-import { CheckCircle, ChevronLeft, ChevronRight, Circle, FileText, HelpCircle,Menu, PlayCircle, X } from 'lucide-react';
+import { CheckCircle, ChevronLeft, ChevronRight, Circle, Menu, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
-import VideoPlayer from '../components/Features/VideoPlayer';
+import { LessonSidebar, VideoPlayer } from '../components/Features';
 import { Spinner } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
@@ -18,7 +18,7 @@ const Learning: React.FC = () => {
   const { course, loading: courseLoading } = useCourse(id);
   const { lessons, loading: lessonsLoading } = useLessons(id);
 
-  const { markLessonComplete, isLessonCompleted, setLastAccessedLesson, lastAccessedLesson, getCourseProgress } = useProgressStore();
+  const { markLessonComplete, isLessonCompleted, setLastAccessedLesson, lastAccessedLesson } = useProgressStore();
   
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
@@ -89,15 +89,6 @@ const Learning: React.FC = () => {
   const handleToggleComplete = () => {
     if (id && currentLesson) {
         markLessonComplete(id, currentLesson.id, lessons.length);
-    }
-  };
-
-  const getLessonIcon = (type: string) => {
-    switch (type) {
-      case 'video': return <PlayCircle size={18} />;
-      case 'text': return <FileText size={18} />;
-      case 'quiz': return <HelpCircle size={18} />;
-      default: return <Circle size={18} />;
     }
   };
 
@@ -199,56 +190,16 @@ const Learning: React.FC = () => {
         )}
 
         {/* Sidebar */}
-        <div className={cn(
-          'fixed inset-y-0 right-0 z-20 w-80 bg-white border-l transform transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 lg:z-0',
-          isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
-        )}>
-          <div className="flex flex-col h-full">
-            <div className="p-4 border-b">
-              <h3 className="font-bold">Course Content</h3>
-              <div className="mt-2 text-xs text-gray-500">
-                  {id && `${getCourseProgress(id)}% Complete`}
-              </div>
-            </div>
-            <div className="flex-1 overflow-y-auto">
-              {lessons.map((lesson, index) => (
-                <button
-                  key={lesson.id}
-                  onClick={() => {
-                      setSearchParams({ lesson: lesson.id });
-                      if (window.innerWidth < 1024) setIsSidebarOpen(false);
-                  }}
-                  className={cn(
-                    'w-full flex items-start gap-3 p-4 text-left border-b transition-colors hover:bg-gray-50',
-                    currentLesson?.id === lesson.id ? 'bg-blue-50/50 border-l-4 border-l-primary' : 'border-l-4 border-l-transparent'
-                  )}
-                >
-                  <div className="mt-1 shrink-0">
-                    {id && isLessonCompleted(id, lesson.id) ? (
-                      <CheckCircle size={18} className="text-green-500" />
-                    ) : (
-                      <div className="text-gray-400">
-                        {getLessonIcon(lesson.type)}
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className={cn(
-                        'text-sm font-medium leading-tight',
-                        currentLesson?.id === lesson.id ? 'text-primary' : 'text-gray-900'
-                    )}>
-                      {index + 1}. {lesson.title}
-                    </p>
-                    <div className="flex items-center gap-2 mt-1">
-                        <span className="text-xs text-gray-500">{lesson.duration}m</span>
-                        <span className="text-xs text-gray-500 uppercase">{lesson.type}</span>
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+        <LessonSidebar
+          courseId={id || ''}
+          lessons={lessons}
+          currentLessonId={currentLesson?.id}
+          isOpen={isSidebarOpen}
+          onSelectLesson={(lessonId) => {
+            setSearchParams({ lesson: lessonId });
+            if (window.innerWidth < 1024) setIsSidebarOpen(false);
+          }}
+        />
       </div>
     </div>
   );

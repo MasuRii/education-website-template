@@ -5,6 +5,7 @@ import { join } from 'path';
 
 import { Course, CourseLevel } from '../apps/web/src/types/course';
 import { Lesson } from '../apps/web/src/types/lesson';
+import { Instructor } from '../apps/web/src/types/user';
 
 /**
  * scripts/seed-data.ts
@@ -45,6 +46,28 @@ const LESSON_TOPICS = [
   'Final Project and Summary',
   'Bonus Content: Tips and Tricks',
   'Q&A Session and Conclusion',
+];
+
+const INSTRUCTOR_NAMES = [
+  'Dr. Sarah Chen', 'Prof. Michael Roberts', 'Elena Rodriguez', 'David Kim', 'Amina Yusuf',
+  'James Wilson', 'Dr. Maria Garcia', 'Thomas Anderson', 'Lisa Zhang', 'Robert Miller',
+  'Sophie Martin', 'Alexander Brown', 'Yuki Tanaka', 'Carlos Mendez', 'Fatima Al-Sayed',
+  'Erik Lindholm', 'Priya Sharma', 'John Doe', 'Jane Smith', 'William Turner',
+  'Elizabeth Bennet', 'Fitzwilliam Darcy', 'Sherlock Holmes', 'John Watson', 'Hercule Poirot',
+  'Jane Marple', 'Atticus Finch', 'Scout Finch', 'Jay Gatsby', 'Daisy Buchanan'
+];
+
+const INSTRUCTOR_BIOS = [
+  'Expert in computer science with over 15 years of industry experience.',
+  'Dedicated educator focused on making complex topics accessible to everyone.',
+  'Software architect specializing in scalable web applications and cloud infrastructure.',
+  'Data scientist and researcher with a passion for machine learning and AI ethics.',
+  'Award-winning designer with a track record of creating intuitive user experiences.',
+  'Experienced project manager and business consultant for Fortune 500 companies.',
+  'Full-stack developer who loves teaching the latest web technologies.',
+  'Cybersecurity expert with a focus on ethical hacking and network defense.',
+  'Mobile app developer with millions of downloads across iOS and Android.',
+  'Digital marketing strategist with expertise in SEO, SEM, and social media.',
 ];
 
 function getRandomThumbnail(): string {
@@ -96,10 +119,38 @@ function mapCourseraLevel(level: string): CourseLevel {
   return 'beginner';
 }
 
-async function seedCourses() {
+async function seedInstructors() {
+  console.log('🌱 Seeding instructors...');
+  const instructors: Instructor[] = [];
+
+  for (let i = 0; i < INSTRUCTOR_NAMES.length; i++) {
+    const id = `inst-${i + 1}`;
+    instructors.push({
+      id,
+      name: INSTRUCTOR_NAMES[i]!,
+      avatar: `https://i.pravatar.cc/150?u=${id}`,
+      bio: INSTRUCTOR_BIOS[i % INSTRUCTOR_BIOS.length]!,
+      expertise: ['Software Development', 'Education', 'Technology'].slice(0, Math.floor(Math.random() * 3) + 1),
+      socialLinks: {
+        linkedin: `https://linkedin.com/in/${id}`,
+        twitter: `https://twitter.com/${id}`,
+        youtube: `https://youtube.com/c/${id}`,
+      },
+      courseCount: 0, // Will be updated
+      studentCount: Math.floor(Math.random() * 10000) + 500,
+      rating: 4 + Math.random(),
+      joinedAt: new Date(Date.now() - Math.random() * 1000 * 60 * 60 * 24 * 365 * 3).toISOString(), // Up to 3 years ago
+    });
+  }
+
+  return instructors;
+}
+
+async function seedCourses(instructors: Instructor[]) {
   console.log('🌱 Seeding courses...');
 
   const courses: Course[] = [];
+  const instructorIds = instructors.map(inst => inst.id);
 
   // Process Udemy
   try {
@@ -108,7 +159,7 @@ async function seedCourses() {
 
     for (const record of udemyRecords) {
       const categoryId = record.subject.toLowerCase().replace(/\s+/g, '-');
-      const instructorId = `inst-${Math.floor(Math.random() * 25) + 1}`; // Temporary mock instructor
+      const instructorId = instructorIds[Math.floor(Math.random() * instructorIds.length)]!;
 
       courses.push({
         id: crypto.randomUUID(),
@@ -141,7 +192,7 @@ async function seedCourses() {
 
     for (const record of courseraRecords) {
       const categoryId = 'academic'; // Coursera data doesn't have a clear subject in this CSV header
-      const instructorId = record.University.toLowerCase().replace(/\s+/g, '-');
+      const instructorId = instructorIds[Math.floor(Math.random() * instructorIds.length)]!;
 
       courses.push({
         id: crypto.randomUUID(),
@@ -171,10 +222,20 @@ async function seedCourses() {
   // We already have thousands potentially.
   
   await mkdir(OUTPUT_DATA_DIR, { recursive: true });
-  await writeFile(join(OUTPUT_DATA_DIR, 'courses.json'), JSON.stringify(courses.slice(0, 200), null, 2));
-  console.log(`✨ Generated courses.json with ${Math.min(courses.length, 200)} courses`);
+  const selectedCourses = courses.slice(0, 200);
+  
+  // Update instructor course counts based on selected courses
+  for (const instructor of instructors) {
+    instructor.courseCount = selectedCourses.filter(c => c.instructorId === instructor.id).length;
+  }
 
-  return courses.slice(0, 200);
+  await writeFile(join(OUTPUT_DATA_DIR, 'courses.json'), JSON.stringify(selectedCourses, null, 2));
+  await writeFile(join(OUTPUT_DATA_DIR, 'instructors.json'), JSON.stringify(instructors, null, 2));
+  
+  console.log(`✨ Generated courses.json with ${selectedCourses.length} courses`);
+  console.log(`✨ Generated instructors.json with ${instructors.length} instructors`);
+
+  return selectedCourses;
 }
 
 async function seedLessons(courses: Course[]) {
@@ -208,7 +269,8 @@ async function seedLessons(courses: Course[]) {
 
 async function main() {
   try {
-    const courses = await seedCourses();
+    const instructors = await seedInstructors();
+    const courses = await seedCourses(instructors);
     await seedLessons(courses);
   } catch (error) {
     console.error('💥 Seeding failed:', error);

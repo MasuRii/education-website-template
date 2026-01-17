@@ -1,0 +1,140 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+import { User } from '../types/user';
+
+interface UserState {
+  // State
+  user: User | null;
+  isAuthenticated: boolean;
+  enrolledCourses: string[];
+  completedCourses: string[];
+  isLoading: boolean;
+  error: string | null;
+
+  // Actions
+  login: (email: string, password?: string) => Promise<void>;
+  register: (name: string, email: string, password?: string) => Promise<void>;
+  logout: () => void;
+  enrollInCourse: (courseId: string) => void;
+  completeCourse: (courseId: string) => void;
+  setLoading: (loading: boolean) => void;
+  setError: (error: string | null) => void;
+}
+
+/**
+ * Store for managing user-related state, including authentication,
+ * enrollment, and profile information.
+ */
+export const useUserStore = create<UserState>()(
+  persist(
+    (set, get) => ({
+      // Initial State
+      user: null,
+      isAuthenticated: false,
+      enrolledCourses: [],
+      completedCourses: [],
+      isLoading: false,
+      error: null,
+
+      // Actions
+      login: async (email, _password) => {
+        set({ isLoading: true, error: null });
+        try {
+          // Mock login: simulates a successful login
+          // In a real application, this would call an API
+          const mockUser: User = {
+            id: 'mock-user-1',
+            email,
+            name: email.split('@')[0] ?? 'User',
+            avatar: `https://ui-avatars.com/api/?name=${email.split('@')[0] ?? 'User'}&background=random`,
+            role: 'student',
+            enrolledCourses: get().enrolledCourses,
+            completedCourses: get().completedCourses,
+            createdAt: new Date().toISOString(),
+          };
+
+          set({
+            user: mockUser,
+            isAuthenticated: true,
+            isLoading: false,
+          });
+        } catch (error) {
+          set({
+            error: error instanceof Error ? error.message : 'Login failed',
+            isLoading: false,
+          });
+        }
+      },
+
+      register: async (name, email, _password) => {
+        set({ isLoading: true, error: null });
+        try {
+          // Mock registration: simulates a successful registration
+          const mockUser: User = {
+            id: `user-${Math.random().toString(36).substring(2, 11)}`,
+            email,
+            name,
+            avatar: `https://ui-avatars.com/api/?name=${name}&background=random`,
+            role: 'student',
+            enrolledCourses: [],
+            completedCourses: [],
+            createdAt: new Date().toISOString(),
+          };
+
+          set({
+            user: mockUser,
+            isAuthenticated: true,
+            isLoading: false,
+            enrolledCourses: [],
+            completedCourses: [],
+          });
+        } catch (error) {
+          set({
+            error: error instanceof Error ? error.message : 'Registration failed',
+            isLoading: false,
+          });
+        }
+      },
+
+      logout: () => {
+        set({
+          user: null,
+          isAuthenticated: false,
+          enrolledCourses: [],
+          completedCourses: [],
+        });
+      },
+
+      enrollInCourse: (courseId) => {
+        set((state) => {
+          if (state.enrolledCourses.includes(courseId)) return state;
+          const newEnrolled = [...state.enrolledCourses, courseId];
+          return {
+            enrolledCourses: newEnrolled,
+            user: state.user ? { ...state.user, enrolledCourses: newEnrolled } : null,
+          };
+        });
+      },
+
+      completeCourse: (courseId) => {
+        set((state) => {
+          if (state.completedCourses.includes(courseId)) return state;
+          const newCompleted = [...state.completedCourses, courseId];
+          return {
+            completedCourses: newCompleted,
+            user: state.user ? { ...state.user, completedCourses: newCompleted } : null,
+          };
+        });
+      },
+
+      setLoading: (loading) => set({ isLoading: loading }),
+      setError: (error) => set({ error }),
+    }),
+    {
+      name: 'education-website-user-storage',
+    }
+  )
+);
+
+export default useUserStore;

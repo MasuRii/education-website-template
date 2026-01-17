@@ -1,29 +1,13 @@
 import React from 'react';
 import { Outlet, ScrollRestoration } from 'react-router-dom';
 
+import Header from './Header';
+
 const MainLayout: React.FC = () => {
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollRestoration />
-      {/* Header Placeholder */}
-      <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <div className="flex items-center gap-2">
-            <span className="text-xl font-bold text-primary">EduPlatform</span>
-          </div>
-          <nav className="hidden md:flex items-center gap-6">
-            <a href="/" className="text-sm font-medium hover:text-primary">Home</a>
-            <a href="/courses" className="text-sm font-medium hover:text-primary">Courses</a>
-            <a href="/categories" className="text-sm font-medium hover:text-primary">Categories</a>
-          </nav>
-          <div className="flex items-center gap-4">
-            <button className="text-sm font-medium hover:text-primary">Log in</button>
-            <button className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90">
-              Sign up
-            </button>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       {/* Main Content */}
       <main className="flex-1">

@@ -2,9 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 import { CourseCard, FilterBar, SearchBar } from '../components/Features';
 import { FilterState as FilterBarState } from '../components/Features/FilterBar';
+import { Pagination } from '../components/UI';
+import { usePagination } from '../hooks';
 import { fetchCategories } from '../services/categoryService';
 import { useCourseStore } from '../store';
 import { Category, CourseLevel } from '../types';
+
+const ITEMS_PER_PAGE = 9;
 
 const Courses: React.FC = () => {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -87,6 +91,21 @@ const Courses: React.FC = () => {
     return result;
   }, [courses, searchQuery, filters, currentSort]);
 
+  const {
+    currentPage,
+    totalPages,
+    setPage,
+    startIndex,
+    endIndex,
+  } = usePagination({
+    totalItems: filteredCourses.length,
+    itemsPerPage: ITEMS_PER_PAGE,
+  });
+
+  const paginatedCourses = useMemo(() => {
+    return filteredCourses.slice(startIndex, endIndex);
+  }, [filteredCourses, startIndex, endIndex]);
+
   const handleFilterChange = (newFilters: FilterBarState) => {
     setFilters({
       categoryId: newFilters.categories[0] || null,
@@ -94,6 +113,7 @@ const Courses: React.FC = () => {
       rating: newFilters.ratings,
       // Price range is a bit more complex in the store, keeping it simple for now
     });
+    setPage(1); // Reset to first page on filter change
   };
 
   const handleClearFilters = () => {
@@ -104,6 +124,17 @@ const Courses: React.FC = () => {
       priceRange: null,
     });
     setSearchQuery('');
+    setPage(1);
+  };
+
+  const handleSortChange = (sort: string) => {
+    setCurrentSort(sort);
+    setPage(1);
+  };
+
+  const handleSearchChange = (query: string) => {
+    setSearchQuery(query);
+    setPage(1);
   };
 
   return (
@@ -119,7 +150,7 @@ const Courses: React.FC = () => {
           <div className="w-full lg:w-64 shrink-0">
             <div className="sticky top-24">
               <SearchBar 
-                onSearch={setSearchQuery} 
+                onSearch={handleSearchChange} 
                 className="mb-6"
                 placeholder="Search by title or description..."
               />
@@ -128,7 +159,7 @@ const Courses: React.FC = () => {
                 activeFilters={activeFilters}
                 currentSort={currentSort}
                 onFilterChange={handleFilterChange}
-                onSortChange={setCurrentSort}
+                onSortChange={handleSortChange}
                 onClearFilters={handleClearFilters}
               />
             </div>
@@ -138,7 +169,7 @@ const Courses: React.FC = () => {
           <div className="flex-1">
             <div className="flex items-center justify-between mb-6">
               <p className="text-sm text-gray-500">
-                Showing <span className="font-bold text-gray-900">{filteredCourses.length}</span> courses
+                Showing <span className="font-bold text-gray-900">{startIndex + 1}-{endIndex}</span> of <span className="font-bold text-gray-900">{filteredCourses.length}</span> courses
               </p>
             </div>
 
@@ -149,11 +180,20 @@ const Courses: React.FC = () => {
                 ))}
               </div>
             ) : filteredCourses.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filteredCourses.map((course) => (
-                  <CourseCard key={course.id} course={course} />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-12">
+                  {paginatedCourses.map((course) => (
+                    <CourseCard key={course.id} course={course} />
+                  ))}
+                </div>
+                
+                <Pagination
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={setPage}
+                  className="mt-8"
+                />
+              </>
             ) : (
               <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
                 <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -179,3 +219,4 @@ const Courses: React.FC = () => {
 };
 
 export default Courses;
+

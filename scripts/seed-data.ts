@@ -5,6 +5,7 @@ import { join } from 'path';
 
 import { Course, CourseLevel } from '../apps/web/src/types/course';
 import { Lesson } from '../apps/web/src/types/lesson';
+import { Testimonial } from '../apps/web/src/types/testimonial';
 import { Instructor } from '../apps/web/src/types/user';
 
 /**
@@ -68,6 +69,32 @@ const INSTRUCTOR_BIOS = [
   'Cybersecurity expert with a focus on ethical hacking and network defense.',
   'Mobile app developer with millions of downloads across iOS and Android.',
   'Digital marketing strategist with expertise in SEO, SEM, and social media.',
+];
+
+const TESTIMONIAL_QUOTES = [
+  'This course completely changed my career path. The instructors are top-notch and the community is so supportive.',
+  "I've taken many online courses, but this platform stands out for its high-quality content and practical approach.",
+  'The lessons are well-structured and easy to follow. I was able to apply what I learned to my job immediately.',
+  'Highly recommend this to anyone looking to level up their skills. Great value for money!',
+  "The best investment I've made in myself this year. The platform is intuitive and the content is very engaging.",
+  'A game-changer for my professional development. I feel much more confident in my role now.',
+  'Excellent platform with a wide range of courses. There is something for everyone here.',
+  'The instructors really know their stuff. I learned so much more than I expected.',
+  'I love the flexibility of learning at my own pace. The mobile app is also great for learning on the go.',
+  "Great community and awesome content. I've already recommended this to all my colleagues.",
+];
+
+const STUDENT_NAMES = [
+  'Alice Johnson', 'Bob Smith', 'Charlie Brown', 'Diana Prince', 'Edward Norton',
+  'Fiona Gallagher', 'George Costanza', 'Hannah Abbott', 'Ian McKellen', 'Julia Roberts',
+  'Kevin Hart', 'Luna Lovegood', 'Michael Scott', 'Nora Jones', 'Oscar Wilde',
+  'Peter Parker', 'Quentin Tarantino', 'Rachel Green', 'Steve Rogers', 'Tina Fey',
+  'Ursula Corbero', 'Victor Hugo', 'Wendy Darling', 'Xavier Woods', 'Yara Shahidi',
+  'Zoe Kravitz', 'Arthur Morgan', 'Bill Gates', 'Catherine Zeta-Jones', 'Donald Glover',
+  'Emma Watson', 'Franklin Roosevelt', 'Grace Hopper', 'Harry Potter', 'Isaac Newton',
+  'Jack Sparrow', 'Katherine Johnson', 'Leonardo DiCaprio', 'Marie Curie', 'Nelson Mandela',
+  'Oprah Winfrey', 'Pablo Picasso', 'Queen Elizabeth', 'Rosa Parks', 'Stephen Hawking',
+  'Thomas Edison', 'Uma Thurman', 'Vincent van Gogh', 'Walt Disney', 'Xavi Hernandez'
 ];
 
 function getRandomThumbnail(): string {
@@ -267,11 +294,38 @@ async function seedLessons(courses: Course[]) {
   console.log(`✨ Generated lessons.json with ${lessons.length} lessons`);
 }
 
+async function seedTestimonials(courses: Course[]) {
+  console.log('🌱 Seeding testimonials...');
+  const testimonials: Testimonial[] = [];
+
+  for (let i = 0; i < 55; i++) {
+    const name = STUDENT_NAMES[i % STUDENT_NAMES.length]!;
+    const userId = `user-${i + 1}`;
+    const course = courses[Math.floor(Math.random() * courses.length)];
+
+    testimonials.push({
+      id: crypto.randomUUID(),
+      userId,
+      courseId: course?.id,
+      name,
+      avatar: `https://i.pravatar.cc/150?u=${userId}`,
+      role: Math.random() > 0.5 ? 'Student' : 'Professional',
+      quote: TESTIMONIAL_QUOTES[Math.floor(Math.random() * TESTIMONIAL_QUOTES.length)]!,
+      rating: Math.floor(Math.random() * 2) + 4, // 4 or 5
+      date: new Date(Date.now() - Math.random() * 1000 * 60 * 60 * 24 * 30 * 6).toISOString(), // Up to 6 months ago
+    });
+  }
+
+  await writeFile(join(OUTPUT_DATA_DIR, 'testimonials.json'), JSON.stringify(testimonials, null, 2));
+  console.log(`✨ Generated testimonials.json with ${testimonials.length} testimonials`);
+}
+
 async function main() {
   try {
     const instructors = await seedInstructors();
     const courses = await seedCourses(instructors);
     await seedLessons(courses);
+    await seedTestimonials(courses);
   } catch (error) {
     console.error('💥 Seeding failed:', error);
     process.exit(1);

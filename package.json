@@ -1,0 +1,29 @@
+{
+  "name": "education-website-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Education Website Template with React, Vite, and TailwindCSS",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun --filter web run dev",
+    "build": "bun --filter web run build",
+    "test": "bun test",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "education",
+    "template",
+    "react",
+    "vite",
+    "tailwind"
+  ],
+  "author": "MasuRii",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

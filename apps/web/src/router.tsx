@@ -29,7 +29,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'courses/:id/learn',
-        element: <Placeholder title="Learning" />,
+        lazy: () => import('./pages/Learning').then((m) => ({ Component: m.default })),
       },
       {
         path: 'categories',

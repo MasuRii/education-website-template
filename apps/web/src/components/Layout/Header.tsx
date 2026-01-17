@@ -1,6 +1,8 @@
 import { GraduationCap, Menu, Search, ShoppingCart } from 'lucide-react';
 import React from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+
+import Navbar from './Navbar';
 
 const Header: React.FC = () => {
   return (
@@ -15,38 +17,9 @@ const Header: React.FC = () => {
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6">
-            <NavLink
-              to="/courses"
-              className={({ isActive }) =>
-                `text-sm font-medium transition-colors hover:text-primary ${
-                  isActive ? 'text-primary' : 'text-gray-600'
-                }`
-              }
-            >
-              Courses
-            </NavLink>
-            <NavLink
-              to="/categories"
-              className={({ isActive }) =>
-                `text-sm font-medium transition-colors hover:text-primary ${
-                  isActive ? 'text-primary' : 'text-gray-600'
-                }`
-              }
-            >
-              Categories
-            </NavLink>
-            <NavLink
-              to="/about"
-              className={({ isActive }) =>
-                `text-sm font-medium transition-colors hover:text-primary ${
-                  isActive ? 'text-primary' : 'text-gray-600'
-                }`
-              }
-            >
-              About
-            </NavLink>
-          </nav>
+          <div className="hidden lg:block">
+            <Navbar />
+          </div>
         </div>
 
         {/* Search Bar */}

@@ -1,5 +1,7 @@
 import axios from 'axios';
 
+import { handleApiError } from '../utils/errors';
+
 const BASE_URL = import.meta.env.BASE_URL || '/';
 const DATA_URL = `${BASE_URL.endsWith('/') ? BASE_URL : BASE_URL + '/'}data/`;
 
@@ -20,12 +22,9 @@ const api = axios.create({
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const message = axios.isAxiosError(error)
-      ? error.response?.data?.message || error.message
-      : 'An unexpected error occurred';
-    
-    console.error('API Error:', message);
-    return Promise.reject(new Error(message));
+    const apiError = handleApiError(error);
+    console.error(`API Error [${apiError.status || 'unknown'}]:`, apiError.message);
+    return Promise.reject(apiError);
   }
 );
 

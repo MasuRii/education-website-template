@@ -1,4 +1,2 @@
 # Ralph - AI agent loop files
-.ralph-state.json
-.ralph-lock
-.ralph-done
+.ralph*

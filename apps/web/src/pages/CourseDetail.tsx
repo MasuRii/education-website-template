@@ -11,8 +11,8 @@ import {
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate,useParams } from 'react-router-dom';
 
-import { CurriculumList, InstructorCard, RelatedCourses, ReviewList } from '../components/Features';
-import { Badge, Button, Card, Skeleton } from '../components/UI';
+import { CurriculumList, InstructorCard, RelatedCourses, ReviewList, VideoPlayer } from '../components/Features';
+import { Badge, Button, Card, Modal, ModalContent, ModalHeader, ModalTitle, Skeleton } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { fetchReviewsByCourse } from '../services/reviewService';
@@ -27,10 +27,12 @@ const CourseDetail: React.FC = () => {
   const { course, loading: courseLoading, error: courseError } = useCourse(id);
   const { lessons } = useLessons(id);
 
+  const previewLesson = lessons[0];
   
   const [instructor, setInstructor] = useState<Instructor | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [instructorLoading, setInstructorLoading] = useState(true);
+  const [showPreview, setShowPreview] = useState(false);
 
   const { addToCart, isInCart } = useCartStore();
   const { enrolledCourses, enrollInCourse, isAuthenticated } = useUserStore();
@@ -159,11 +161,19 @@ const CourseDetail: React.FC = () => {
             {/* Sticky Purchase Card (Mobile) */}
             <div className="lg:hidden">
               <Card className="p-6">
-                <img 
-                  src={course.thumbnail} 
-                  alt={course.title} 
-                  className="w-full aspect-video object-cover rounded-lg mb-6" 
-                />
+                <div 
+                  className="relative group cursor-pointer mb-6" 
+                  onClick={() => setShowPreview(true)}
+                >
+                  <img 
+                    src={course.thumbnail} 
+                    alt={course.title} 
+                    className="w-full aspect-video object-cover rounded-lg" 
+                  />
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                    <PlayCircle className="w-12 h-12 text-white" />
+                  </div>
+                </div>
                 <div className="text-3xl font-bold text-gray-900 mb-6">
                   {course.price === 0 ? 'Free' : `$${course.price.toFixed(2)}`}
                 </div>
@@ -279,7 +289,7 @@ const CourseDetail: React.FC = () => {
           <div className="hidden lg:block">
             <div className="sticky top-24">
               <Card className="overflow-hidden shadow-xl border-gray-200">
-                <div className="relative group cursor-pointer" onClick={() => navigate(`/courses/${course.id}/learn`)}>
+                <div className="relative group cursor-pointer" onClick={() => setShowPreview(true)}>
                   <img 
                     src={course.thumbnail} 
                     alt={course.title} 
@@ -362,6 +372,29 @@ const CourseDetail: React.FC = () => {
           </div>
         </div>
       </div>
+      <Modal 
+        isOpen={showPreview} 
+        onClose={() => setShowPreview(false)}
+        size="xl"
+        className="p-0 border-none bg-black overflow-hidden"
+      >
+        <ModalHeader onClose={() => setShowPreview(false)} className="bg-gray-900 border-gray-800 py-3">
+          <ModalTitle className="text-white text-base">Course Preview: {course.title}</ModalTitle>
+        </ModalHeader>
+        <ModalContent className="p-0 bg-black">
+          {previewLesson?.videoUrl ? (
+            <VideoPlayer 
+              url={previewLesson.videoUrl} 
+              title={`${course.title} Preview`}
+              className="rounded-none shadow-none border-none"
+            />
+          ) : (
+            <div className="aspect-video flex items-center justify-center text-gray-400 bg-gray-900">
+              <p>Preview video not available for this course.</p>
+            </div>
+          )}
+        </ModalContent>
+      </Modal>
     </div>
   );
 };

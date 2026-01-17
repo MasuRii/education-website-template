@@ -7,7 +7,7 @@ import { Course, CourseLevel } from '../apps/web/src/types/course';
 import { Lesson } from '../apps/web/src/types/lesson';
 import { Review } from '../apps/web/src/types/review';
 import { Testimonial } from '../apps/web/src/types/testimonial';
-import { Instructor } from '../apps/web/src/types/user';
+import { Instructor, User } from '../apps/web/src/types/user';
 
 /**
  * scripts/seed-data.ts
@@ -363,6 +363,39 @@ async function seedReviews(courses: Course[]) {
   console.log(`✨ Generated reviews.json with ${reviews.length} reviews`);
 }
 
+async function seedUsers(courses: Course[]) {
+  console.log('🌱 Seeding users...');
+  const users: User[] = [];
+
+  for (let i = 0; i < 60; i++) {
+    const id = `user-${i + 1}`;
+    const name = STUDENT_NAMES[i % STUDENT_NAMES.length]!;
+    const email = `${name.toLowerCase().replace(/\s+/g, '.')}@example.com`;
+    
+    // Randomly enroll in 0-5 courses
+    const enrolledCourses = Array.from({ length: Math.floor(Math.random() * 6) }, () => 
+      courses[Math.floor(Math.random() * courses.length)]!.id
+    ).filter((v, i, a) => a.indexOf(v) === i); // Unique IDs
+
+    // Complete some of the enrolled courses
+    const completedCourses = enrolledCourses.filter(() => Math.random() > 0.6);
+
+    users.push({
+      id,
+      email,
+      name,
+      avatar: `https://i.pravatar.cc/150?u=${id}`,
+      role: i === 0 ? 'admin' : (i < 10 ? 'instructor' : 'student'),
+      enrolledCourses,
+      completedCourses,
+      createdAt: new Date(Date.now() - Math.random() * 1000 * 60 * 60 * 24 * 365).toISOString(),
+    });
+  }
+
+  await writeFile(join(OUTPUT_DATA_DIR, 'users.json'), JSON.stringify(users, null, 2));
+  console.log(`✨ Generated users.json with ${users.length} users`);
+}
+
 async function main() {
   try {
     const instructors = await seedInstructors();
@@ -370,6 +403,7 @@ async function main() {
     await seedLessons(courses);
     await seedTestimonials(courses);
     await seedReviews(courses);
+    await seedUsers(courses);
   } catch (error) {
     console.error('💥 Seeding failed:', error);
     process.exit(1);

@@ -4,13 +4,14 @@ import { mkdir, writeFile } from 'fs/promises';
 import { join } from 'path';
 
 import { Course, CourseLevel } from '../apps/web/src/types/course';
+import { Lesson } from '../apps/web/src/types/lesson';
 
 /**
  * scripts/seed-data.ts
  * 
  * Transforms raw datasets into the structured JSON data used by the frontend.
  * 
- * Refs: 2.4.2, 2.4.3, 2.4.4, 2.4.5
+ * Refs: 2.4.2, 2.4.3, 2.4.4, 2.4.5, 2.5.1, 2.5.2
  */
 
 const RAW_DATA_DIR = join(process.cwd(), 'scripts', 'data', 'raw');
@@ -25,9 +26,35 @@ const PLACEHOLDER_THUMBNAILS = [
   'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=60',
 ];
 
+const SAMPLE_VIDEO_URLS = [
+  'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  'https://www.youtube.com/embed/9bZkp7q19f0',
+  'https://www.youtube.com/embed/fHI8X4OXW-Q',
+  'https://www.youtube.com/embed/M25zXP_Jp4A',
+  'https://www.youtube.com/embed/PkZNo7MFNFg',
+];
+
+const LESSON_TOPICS = [
+  'Introduction and Course Overview',
+  'Setting Up Your Environment',
+  'Core Concepts and Fundamentals',
+  'Advanced Techniques and Best Practices',
+  'Real-world Case Studies',
+  'Interactive Project Implementation',
+  'Performance Optimization Strategies',
+  'Final Project and Summary',
+  'Bonus Content: Tips and Tricks',
+  'Q&A Session and Conclusion',
+];
+
 function getRandomThumbnail(): string {
   const thumbnail = PLACEHOLDER_THUMBNAILS[Math.floor(Math.random() * PLACEHOLDER_THUMBNAILS.length)];
   return thumbnail ?? PLACEHOLDER_THUMBNAILS[0]!;
+}
+
+function getRandomVideoUrl(): string {
+  const videoUrl = SAMPLE_VIDEO_URLS[Math.floor(Math.random() * SAMPLE_VIDEO_URLS.length)];
+  return videoUrl ?? SAMPLE_VIDEO_URLS[0]!;
 }
 
 interface UdemyRecord {
@@ -146,11 +173,43 @@ async function seedCourses() {
   await mkdir(OUTPUT_DATA_DIR, { recursive: true });
   await writeFile(join(OUTPUT_DATA_DIR, 'courses.json'), JSON.stringify(courses.slice(0, 200), null, 2));
   console.log(`✨ Generated courses.json with ${Math.min(courses.length, 200)} courses`);
+
+  return courses.slice(0, 200);
+}
+
+async function seedLessons(courses: Course[]) {
+  console.log('🌱 Seeding lessons...');
+
+  const lessons: Lesson[] = [];
+
+  for (const course of courses) {
+    const lessonCount = Math.floor(Math.random() * 8) + 3; // 3 to 10 lessons per course
+
+    for (let i = 0; i < lessonCount; i++) {
+      const type = Math.random() > 0.2 ? 'video' : (Math.random() > 0.5 ? 'text' : 'quiz');
+      
+      lessons.push({
+        id: crypto.randomUUID(),
+        courseId: course.id,
+        title: LESSON_TOPICS[i % LESSON_TOPICS.length] || `Lesson ${i + 1}`,
+        content: `<h3>${LESSON_TOPICS[i % LESSON_TOPICS.length]}</h3><p>This is a detailed lesson content for ${course.title}. In this section, we will cover key concepts and practical applications related to the subject.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>`,
+        videoUrl: getRandomVideoUrl(),
+        duration: Math.floor(Math.random() * 20) + 5, // 5 to 25 minutes
+        order: i + 1,
+        type,
+        resources: i === 0 ? ['https://example.com/course-syllabus.pdf', 'https://example.com/source-code.zip'] : undefined,
+      });
+    }
+  }
+
+  await writeFile(join(OUTPUT_DATA_DIR, 'lessons.json'), JSON.stringify(lessons, null, 2));
+  console.log(`✨ Generated lessons.json with ${lessons.length} lessons`);
 }
 
 async function main() {
   try {
-    await seedCourses();
+    const courses = await seedCourses();
+    await seedLessons(courses);
   } catch (error) {
     console.error('💥 Seeding failed:', error);
     process.exit(1);

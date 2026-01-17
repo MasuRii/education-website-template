@@ -70,7 +70,7 @@ async function downloadFile(url: string, outputPath: string, retries = 3, backof
 /**
  * Parses a dataset file based on its type.
  */
-function parseDataset(filePath: string, type: 'csv' | 'json'): any[] {
+function parseDataset(filePath: string, type: 'csv' | 'json'): unknown[] {
   const content = readFileSync(filePath, 'utf-8');
   
   if (type === 'json') {

@@ -2,7 +2,7 @@ import { CheckCircle, ChevronLeft, ChevronRight, Circle, Menu, X } from 'lucide-
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
-import { LessonSidebar, VideoPlayer } from '../components/Features';
+import { LessonSidebar, Notes, VideoPlayer } from '../components/Features';
 import { Spinner } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
@@ -158,6 +158,11 @@ const Learning: React.FC = () => {
                 dangerouslySetInnerHTML={{ __html: currentLesson?.content || '' }}
               />
             </div>
+
+            {/* Notes Section */}
+            {id && currentLesson && (
+              <Notes courseId={id} lessonId={currentLesson.id} />
+            )}
 
             {/* Navigation Buttons */}
             <div className="flex items-center justify-between mt-8">

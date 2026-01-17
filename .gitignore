@@ -38,6 +38,9 @@ coverage/
 .DS_Store
 Thumbs.db
 
+# TypeScript
+*.tsbuildinfo
+
 # Environment
 .env
 .env.local

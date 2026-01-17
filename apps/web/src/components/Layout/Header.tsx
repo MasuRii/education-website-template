@@ -1,7 +1,8 @@
-import { GraduationCap, Menu, Search, ShoppingCart } from 'lucide-react';
+import { GraduationCap, Menu, ShoppingCart } from 'lucide-react';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+import { SearchBar } from '../Features';
 import Navbar from './Navbar';
 
 interface HeaderProps {
@@ -28,14 +29,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
 
         {/* Search Bar */}
         <div className="flex flex-1 items-center justify-center px-4 md:justify-end">
-          <div className="relative w-full max-w-sm hidden md:block">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
-            <input
-              type="search"
-              placeholder="Search courses..."
-              className="w-full rounded-md border border-gray-200 bg-gray-50 py-2 pl-9 pr-4 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-            />
-          </div>
+          <SearchBar className="max-w-sm hidden md:flex" />
         </div>
 
         {/* Actions */}

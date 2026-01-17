@@ -1,16 +1,5 @@
-import axios from 'axios';
-
 import { Category, Course, Instructor, Lesson, Review, Testimonial, User } from '../types';
-
-const BASE_URL = import.meta.env.BASE_URL || '/';
-const DATA_URL = `${BASE_URL.endsWith('/') ? BASE_URL : BASE_URL + '/'}data/`;
-
-const api = axios.create({
-  baseURL: DATA_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+import api from './api';
 
 /**
  * Cache for storing fetched data to avoid redundant requests.
@@ -27,17 +16,9 @@ const fetchData = async <T>(filename: string): Promise<T> => {
     return cache[filename] as T;
   }
 
-  try {
-    const response = await api.get<T>(filename);
-    cache[filename] = response.data;
-    return response.data;
-  } catch (error) {
-    console.error(`Error fetching ${filename}:`, error);
-    if (axios.isAxiosError(error)) {
-      throw new Error(`Failed to fetch ${filename}: ${error.message}`);
-    }
-    throw error;
-  }
+  const response = await api.get<T>(filename);
+  cache[filename] = response.data;
+  return response.data;
 };
 
 /**

@@ -4,7 +4,11 @@ import { Link } from 'react-router-dom';
 
 import Navbar from './Navbar';
 
-const Header: React.FC = () => {
+interface HeaderProps {
+  onMenuClick: () => void;
+}
+
+const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -61,7 +65,10 @@ const Header: React.FC = () => {
             </Link>
           </div>
 
-          <button className="p-2 text-gray-600 hover:text-primary lg:hidden">
+          <button
+            onClick={onMenuClick}
+            className="p-2 text-gray-600 hover:text-primary lg:hidden"
+          >
             <Menu className="h-6 w-6" />
           </button>
         </div>

@@ -5,6 +5,7 @@ import { join } from 'path';
 
 import { Course, CourseLevel } from '../apps/web/src/types/course';
 import { Lesson } from '../apps/web/src/types/lesson';
+import { Review } from '../apps/web/src/types/review';
 import { Testimonial } from '../apps/web/src/types/testimonial';
 import { Instructor } from '../apps/web/src/types/user';
 
@@ -82,6 +83,24 @@ const TESTIMONIAL_QUOTES = [
   'The instructors really know their stuff. I learned so much more than I expected.',
   'I love the flexibility of learning at my own pace. The mobile app is also great for learning on the go.',
   "Great community and awesome content. I've already recommended this to all my colleagues.",
+];
+
+const REVIEW_COMMENTS = [
+  'Absolutely fantastic course! Clear explanations and great examples.',
+  'Very helpful for beginners. I learned a lot in a short time.',
+  'The content is good, but I wish there were more hands-on exercises.',
+  'One of the best courses I have ever taken. Highly recommended!',
+  'The instructor is very knowledgeable and explains things very well.',
+  'Practical and easy to follow. Great for building a solid foundation.',
+  'Loved the project at the end. It helped me put everything together.',
+  'A bit too fast-paced for me, but still very informative.',
+  'Excellent production quality and very clear audio/video.',
+  'Highly relevant to current industry standards. Well worth the price.',
+  'Great course, but some of the tools used are a bit outdated.',
+  'Perfect for anyone looking to switch careers. Very comprehensive.',
+  'The quizzes were a bit challenging, which is good for learning.',
+  'I wish there was more depth in the advanced sections.',
+  'Superb teaching style! I understood concepts that were confusing before.',
 ];
 
 const STUDENT_NAMES = [
@@ -320,12 +339,37 @@ async function seedTestimonials(courses: Course[]) {
   console.log(`✨ Generated testimonials.json with ${testimonials.length} testimonials`);
 }
 
+async function seedReviews(courses: Course[]) {
+  console.log('🌱 Seeding reviews...');
+  const reviews: Review[] = [];
+
+  // Generate around 250 reviews
+  for (let i = 0; i < 250; i++) {
+    const course = courses[Math.floor(Math.random() * courses.length)]!;
+    const userId = `user-${Math.floor(Math.random() * 50) + 1}`; // user-1 to user-50
+    
+    reviews.push({
+      id: crypto.randomUUID(),
+      userId,
+      courseId: course.id,
+      rating: Math.floor(Math.random() * 2) + 4, // 4-5 stars mostly
+      comment: REVIEW_COMMENTS[Math.floor(Math.random() * REVIEW_COMMENTS.length)]!,
+      helpful: Math.floor(Math.random() * 50),
+      createdAt: new Date(Date.now() - Math.random() * 1000 * 60 * 60 * 24 * 90).toISOString(), // Last 90 days
+    });
+  }
+
+  await writeFile(join(OUTPUT_DATA_DIR, 'reviews.json'), JSON.stringify(reviews, null, 2));
+  console.log(`✨ Generated reviews.json with ${reviews.length} reviews`);
+}
+
 async function main() {
   try {
     const instructors = await seedInstructors();
     const courses = await seedCourses(instructors);
     await seedLessons(courses);
     await seedTestimonials(courses);
+    await seedReviews(courses);
   } catch (error) {
     console.error('💥 Seeding failed:', error);
     process.exit(1);

@@ -1,0 +1,49 @@
+import React from 'react';
+
+const companies = [
+  { 
+    name: 'Google', 
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg' 
+  },
+  { 
+    name: 'Microsoft', 
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg' 
+  },
+  { 
+    name: 'Amazon', 
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg' 
+  },
+  { 
+    name: 'Netflix', 
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg' 
+  },
+  { 
+    name: 'Meta', 
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg' 
+  },
+];
+
+const TrustedBy: React.FC = () => {
+  return (
+    <section className="py-12 bg-white border-b border-gray-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p className="text-center text-sm font-semibold text-gray-500 uppercase tracking-wider mb-8">
+          Trusted by leading companies worldwide
+        </p>
+        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-300">
+          {companies.map((company) => (
+            <img
+              key={company.name}
+              src={company.logo}
+              alt={company.name}
+              className="h-6 md:h-8 w-auto object-contain"
+              loading="lazy"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default TrustedBy;

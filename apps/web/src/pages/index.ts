@@ -1,3 +1,4 @@
+export { default as Cart } from './Cart';
 export { default as Categories } from './Categories';
 export { default as CourseDetail } from './CourseDetail';
 export { default as Courses } from './Courses';

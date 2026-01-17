@@ -47,7 +47,7 @@ export const router = createBrowserRouter([
 
       {
         path: 'cart',
-        element: <Placeholder title="Cart" />,
+        lazy: () => import('./pages/Cart').then((m) => ({ Component: m.default })),
       },
       {
         path: 'profile',

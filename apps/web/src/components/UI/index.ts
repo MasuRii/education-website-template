@@ -4,3 +4,4 @@ export * from './Card';
 export { default as ErrorBoundary } from './ErrorBoundary';
 export type { InputProps } from './Input';
 export { default as Input } from './Input';
+export * from './Modal';

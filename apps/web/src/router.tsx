@@ -21,11 +21,11 @@ export const router = createBrowserRouter([
       },
       {
         path: 'courses',
-        element: <Placeholder title="Courses" />,
+        lazy: () => import('./pages/Courses').then((m) => ({ Component: m.default })),
       },
       {
         path: 'courses/:id',
-        element: <Placeholder title="Course Detail" />,
+        lazy: () => import('./pages/CourseDetail').then((m) => ({ Component: m.default })),
       },
       {
         path: 'courses/:id/learn',

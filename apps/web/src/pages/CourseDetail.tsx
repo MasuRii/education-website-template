@@ -1,0 +1,360 @@
+import { 
+  BadgeCheck, 
+  Clock, 
+  Globe, 
+  Languages, 
+  Layout, 
+  PlayCircle, 
+  Star, 
+  Users 
+} from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate,useParams } from 'react-router-dom';
+
+import { CurriculumList, InstructorCard, ReviewList } from '../components/Features';
+import { Badge, Button, Card, Skeleton } from '../components/UI';
+import { useCourse } from '../hooks/useCourse';
+import { useLessons } from '../hooks/useLessons';
+import { fetchReviewsByCourse } from '../services/reviewService';
+import { fetchInstructorById } from '../services/userService';
+import { useCartStore, useUserStore } from '../store';
+import { Instructor, Review } from '../types';
+import { formatDuration } from '../utils/formatters';
+
+const CourseDetail: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const { course, loading: courseLoading, error: courseError } = useCourse(id);
+  const { lessons } = useLessons(id);
+
+  
+  const [instructor, setInstructor] = useState<Instructor | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [instructorLoading, setInstructorLoading] = useState(true);
+
+  const { addToCart, isInCart } = useCartStore();
+  const { enrolledCourses, enrollInCourse, isAuthenticated } = useUserStore();
+
+  const isEnrolled = enrolledCourses.includes(id || '');
+  const inCart = isInCart(id || '');
+
+  useEffect(() => {
+    if (course?.instructorId) {
+      const getInstructor = async () => {
+        try {
+          const data = await fetchInstructorById(course.instructorId);
+          setInstructor(data);
+        } catch (err) {
+          console.error('Failed to fetch instructor:', err);
+        } finally {
+          setInstructorLoading(false);
+        }
+      };
+      getInstructor();
+    }
+
+    if (id) {
+      const getReviews = async () => {
+        try {
+          const data = await fetchReviewsByCourse(id);
+          setReviews(data);
+        } catch (err) {
+          console.error('Failed to fetch reviews:', err);
+        }
+      };
+      getReviews();
+    }
+  }, [course?.instructorId, id]);
+
+  const handleEnroll = () => {
+    if (!id) return;
+    if (!isAuthenticated) {
+      navigate('/login');
+      return;
+    }
+    enrollInCourse(id);
+    navigate(`/courses/${id}/learn`);
+  };
+
+  if (courseLoading) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 space-y-6">
+            <Skeleton className="h-10 w-3/4" />
+            <Skeleton className="h-6 w-1/2" />
+            <Skeleton className="h-40 w-full" />
+            <Skeleton className="h-64 w-full" />
+          </div>
+          <div className="lg:col-span-1">
+            <Skeleton className="h-96 w-full" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (courseError || !course) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-24 text-center">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">Course not found</h2>
+        <p className="text-gray-600 mb-8">The course you are looking for does not exist or has been removed.</p>
+        <Link to="/courses">
+          <Button variant="primary">Back to Courses</Button>
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-white">
+      {/* Hero Section */}
+      <div className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div className="lg:col-span-2 space-y-6">
+              <div className="flex flex-wrap gap-2 mb-4">
+                <Badge variant="primary" className="bg-primary-600">
+                  {course.level}
+                </Badge>
+                <Badge variant="secondary" className="bg-gray-700 text-white border-none">
+                  New
+                </Badge>
+              </div>
+              <h1 className="text-3xl md:text-4xl font-extrabold leading-tight">
+                {course.title}
+              </h1>
+              <p className="text-lg text-gray-300 max-w-2xl">
+                {course.description}
+              </p>
+              
+              <div className="flex flex-wrap items-center gap-6 text-sm">
+                <div className="flex items-center gap-1 text-yellow-400">
+                  <Star className="w-5 h-5 fill-current" />
+                  <span className="font-bold text-white text-base">{course.rating}</span>
+                  <span className="text-gray-400">({course.reviewCount.toLocaleString()} reviews)</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Users className="w-5 h-5 text-gray-400" />
+                  <span>{course.enrollmentCount.toLocaleString()} students enrolled</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-6 text-sm text-gray-300">
+                <div className="flex items-center gap-2">
+                  <BadgeCheck className="w-5 h-5 text-primary-400" />
+                  <span>Created by <span className="text-primary-400 font-medium">{instructor?.name || 'Loading...'}</span></span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-5 h-5" />
+                  <span>Last updated {new Date(course.createdAt).toLocaleDateString()}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Globe className="w-5 h-5" />
+                  <span>English</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Sticky Purchase Card (Mobile) */}
+            <div className="lg:hidden">
+              <Card className="p-6">
+                <img 
+                  src={course.thumbnail} 
+                  alt={course.title} 
+                  className="w-full aspect-video object-cover rounded-lg mb-6" 
+                />
+                <div className="text-3xl font-bold text-gray-900 mb-6">
+                  {course.price === 0 ? 'Free' : `$${course.price.toFixed(2)}`}
+                </div>
+                <div className="space-y-3">
+                  {isEnrolled ? (
+                    <Link to={`/courses/${course.id}/learn`} className="block w-full">
+                      <Button variant="primary" className="w-full py-4">Go to Course</Button>
+                    </Link>
+                  ) : (
+                    <>
+                      <Button 
+                        variant="primary" 
+                        className="w-full py-4"
+                        onClick={() => !inCart && addToCart(course)}
+                      >
+                        {inCart ? 'Go to Cart' : 'Add to Cart'}
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        className="w-full py-4"
+                        onClick={handleEnroll}
+                      >
+                        Enroll Now
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          {/* Main Content */}
+          <div className="lg:col-span-2 space-y-12">
+            {/* What you'll learn */}
+            <section className="p-6 border border-gray-200 rounded-xl">
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">What you&apos;ll learn</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {course.tags.map((skill, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <BadgeCheck className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                    <span className="text-gray-700">{skill}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Curriculum */}
+            <section>
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-gray-900">Course content</h2>
+                <div className="text-sm text-gray-500">
+                  {lessons.length} lessons • {formatDuration(course.duration)}
+                </div>
+              </div>
+              <div className="border border-gray-200 rounded-xl overflow-hidden">
+                <div className="p-4 bg-gray-50 border-b border-gray-200 flex items-center justify-between text-sm font-medium">
+                  <span className="text-gray-700">All Lessons</span>
+                  <button className="text-primary-600 hover:text-primary-700">Expand all sections</button>
+                </div>
+                <div className="p-4">
+                  <CurriculumList 
+                    lessons={lessons} 
+                    isLocked={!isEnrolled}
+                    onLessonClick={(lesson) => {
+                      if (isEnrolled) {
+                        navigate(`/courses/${course.id}/learn?lesson=${lesson.id}`);
+                      }
+                    }}
+                  />
+                </div>
+              </div>
+            </section>
+
+            {/* Instructor */}
+            <section>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">Instructor</h2>
+              {instructorLoading ? (
+                <Skeleton className="h-48 w-full" />
+              ) : instructor ? (
+                <InstructorCard instructor={instructor} />
+              ) : (
+                <p className="text-gray-500">Instructor information unavailable.</p>
+              )}
+            </section>
+
+            {/* Reviews */}
+            <section>
+              <div className="flex items-center gap-4 mb-8">
+                <h2 className="text-2xl font-bold text-gray-900">Student feedback</h2>
+                <div className="flex items-center gap-2 bg-yellow-50 text-yellow-700 px-3 py-1 rounded-full text-sm font-bold border border-yellow-100">
+                  <Star className="w-4 h-4 fill-current" />
+                  {course.rating} Course Rating
+                </div>
+              </div>
+              <ReviewList reviews={reviews} />
+            </section>
+          </div>
+
+          {/* Sticky Purchase Card (Desktop) */}
+          <div className="hidden lg:block">
+            <div className="sticky top-24">
+              <Card className="overflow-hidden shadow-xl border-gray-200">
+                <div className="relative group cursor-pointer" onClick={() => navigate(`/courses/${course.id}/learn`)}>
+                  <img 
+                    src={course.thumbnail} 
+                    alt={course.title} 
+                    className="w-full aspect-video object-cover" 
+                  />
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <PlayCircle className="w-16 h-16 text-white" />
+                  </div>
+                  <div className="absolute bottom-4 left-0 right-0 text-center text-white font-bold drop-shadow-lg">
+                    Preview this course
+                  </div>
+                </div>
+                
+                <div className="p-6">
+                  <div className="text-3xl font-bold text-gray-900 mb-6">
+                    {course.price === 0 ? 'Free' : `$${course.price.toFixed(2)}`}
+                  </div>
+                  
+                  <div className="space-y-4 mb-8">
+                    {isEnrolled ? (
+                      <Link to={`/courses/${course.id}/learn`} className="block w-full">
+                        <Button variant="primary" className="w-full py-6 text-lg">Continue Learning</Button>
+                      </Link>
+                    ) : (
+                      <>
+                        <Button 
+                          variant="primary" 
+                          className="w-full py-6 text-lg"
+                          onClick={() => {
+                            if (inCart) {
+                              navigate('/cart');
+                            } else {
+                              addToCart(course);
+                            }
+                          }}
+                        >
+                          {inCart ? 'Go to Cart' : 'Add to Cart'}
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          className="w-full py-4 font-bold"
+                          onClick={handleEnroll}
+                        >
+                          Enroll Now
+                        </Button>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-bold text-gray-900 text-sm uppercase tracking-wider">This course includes:</h4>
+                    <ul className="space-y-3 text-sm text-gray-600">
+                      <li className="flex items-center gap-3">
+                        <PlayCircle className="w-5 h-5 text-gray-400" />
+                        <span>{formatDuration(course.duration)} on-demand video</span>
+                      </li>
+                      <li className="flex items-center gap-3">
+                        <Layout className="w-5 h-5 text-gray-400" />
+                        <span>{lessons.length} downloadable resources</span>
+                      </li>
+                      <li className="flex items-center gap-3">
+                        <Languages className="w-5 h-5 text-gray-400" />
+                        <span>Full lifetime access</span>
+                      </li>
+                      <li className="flex items-center gap-3">
+                        <BadgeCheck className="w-5 h-5 text-gray-400" />
+                        <span>Certificate of completion</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="mt-8 pt-8 border-t border-gray-100 flex items-center justify-between">
+                    <button className="text-sm font-bold text-gray-900 hover:text-primary-600 transition-colors">Share</button>
+                    <button className="text-sm font-bold text-gray-900 hover:text-primary-600 transition-colors">Gift this course</button>
+                    <button className="text-sm font-bold text-gray-900 hover:text-primary-600 transition-colors">Apply Coupon</button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CourseDetail;

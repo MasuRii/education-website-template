@@ -6,3 +6,5 @@ export * from './courseService';
 export { default as dataService } from './dataService';
 export { default as lessonService } from './lessonService';
 export * from './lessonService';
+export { default as userService } from './userService';
+export * from './userService';

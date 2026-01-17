@@ -1,0 +1,51 @@
+# Education Website Template
+
+[![CI](https://github.com/MasuRii/education-website-template/actions/workflows/ci.yml/badge.svg)](https://github.com/MasuRii/education-website-template/actions/workflows/ci.yml)
+[![Deploy to GitHub Pages](https://github.com/MasuRii/education-website-template/actions/workflows/deploy.yml/badge.svg)](https://github.com/MasuRii/education-website-template/actions/workflows/deploy.yml)
+
+A comprehensive Education Website Template built with **React**, **Vite**, and **TailwindCSS**. This project is a UI demonstration platform that uses static JSON data to simulate a full education platform experience on GitHub Pages.
+
+## 🚀 Quick Start
+
+### Prerequisites
+- [Bun](https://bun.sh/) v1.1 or higher
+
+### Installation
+```bash
+bun install
+```
+
+### Development
+```bash
+bun run dev
+```
+
+### Build
+```bash
+bun run build
+```
+
+## 🛠️ Tech Stack
+- **Frontend Framework:** [React 18+](https://react.dev/)
+- **Build Tool:** [Vite](https://vitejs.dev/)
+- **Runtime:** [Bun](https://bun.sh/)
+- **Language:** [TypeScript](https://www.typescriptlang.org/) (Strict Mode)
+- **Styling:** [TailwindCSS](https://tailwindcss.com/)
+- **State Management:** [Zustand](https://github.com/pmndrs/zustand)
+- **Deployment:** [GitHub Pages](https://pages.github.com/) via GitHub Actions
+
+## 🏗️ Project Structure
+- `apps/web/`: Main React application
+- `packages/config/`: Shared configuration (TypeScript, ESLint, etc.)
+- `scripts/`: Data generation and validation scripts
+- `public/data/`: Static JSON datasets
+
+## 📖 Architecture Decisions
+
+- **ADR-001: Frontend-Only Mock Implementation**: Uses client-side fetching from static JSON files and `localStorage` for session-like persistence.
+- **ADR-002: Bun Runtime Selection**: Leverages Bun for fast package management, builds, and testing.
+- **ADR-003: React + Vite**: Standard modern stack for high-performance frontend development.
+- **ADR-004: GitHub Pages Strategy**: Optimized for SPA routing on GitHub Pages using `actions/deploy-pages@v4`.
+
+## 📜 License
+MIT

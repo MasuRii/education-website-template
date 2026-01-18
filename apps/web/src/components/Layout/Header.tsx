@@ -1,7 +1,8 @@
-import { GraduationCap, Menu, ShoppingCart } from 'lucide-react';
+import { GraduationCap, Menu, ShoppingCart, User } from 'lucide-react';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+import { useCartStore, useUserStore } from '../../store';
 import { SearchBar } from '../Features';
 import Navbar from './Navbar';
 
@@ -10,6 +11,11 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
+  const cartCount = useCartStore((state) => state.items.length);
+  const user = useUserStore((state) => state.user);
+  const isAuthenticated = useUserStore((state) => state.isAuthenticated);
+  const logout = useUserStore((state) => state.logout);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -37,26 +43,49 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           <Link
             to="/cart"
             className="relative p-2 text-gray-600 hover:text-primary transition-colors"
+            data-testid="cart-link"
           >
             <ShoppingCart className="h-5 w-5" />
-            <span className="absolute right-0 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
-              0
-            </span>
+            {cartCount > 0 && (
+              <span className="absolute right-0 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                {cartCount}
+              </span>
+            )}
           </Link>
 
           <div className="hidden sm:flex items-center gap-2">
-            <Link
-              to="/login"
-              className="rounded-md px-4 py-2 text-sm font-medium text-gray-600 hover:text-primary transition-colors"
-            >
-              Log in
-            </Link>
-            <Link
-              to="/register"
-              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 transition-colors shadow-sm"
-            >
-              Sign up
-            </Link>
+            {isAuthenticated ? (
+              <div className="flex items-center gap-4">
+                <Link
+                  to="/profile"
+                  className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-primary transition-colors"
+                >
+                  <User className="h-4 w-4" />
+                  <span>{user?.name}</span>
+                </Link>
+                <button
+                  onClick={logout}
+                  className="text-sm font-medium text-gray-600 hover:text-primary transition-colors"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="rounded-md px-4 py-2 text-sm font-medium text-gray-600 hover:text-primary transition-colors"
+                >
+                  Log in
+                </Link>
+                <Link
+                  to="/register"
+                  className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 transition-colors shadow-sm"
+                >
+                  Sign up
+                </Link>
+              </>
+            )}
           </div>
 
           <button

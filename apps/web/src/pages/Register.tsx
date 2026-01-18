@@ -83,57 +83,49 @@ const Register: React.FC = () => {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700 block ml-1">Full Name</label>
-              <Input
-                type="text"
-                placeholder="John Doe"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                error={formErrors.name}
-                leftIcon={<UserIcon size={18} className="text-gray-400" />}
-                className="bg-white"
-              />
-            </div>
+            <Input
+              label="Full Name"
+              type="text"
+              placeholder="John Doe"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              error={formErrors.name}
+              leftIcon={<UserIcon size={18} className="text-gray-400" />}
+              className="bg-white"
+            />
 
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700 block ml-1">Email Address</label>
-              <Input
-                type="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                error={formErrors.email}
-                leftIcon={<Mail size={18} className="text-gray-400" />}
-                className="bg-white"
-              />
-            </div>
+            <Input
+              label="Email Address"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              error={formErrors.email}
+              leftIcon={<Mail size={18} className="text-gray-400" />}
+              className="bg-white"
+            />
 
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700 block ml-1">Password</label>
-              <Input
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                error={formErrors.password}
-                leftIcon={<Lock size={18} className="text-gray-400" />}
-                className="bg-white"
-              />
-            </div>
+            <Input
+              label="Password"
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              error={formErrors.password}
+              leftIcon={<Lock size={18} className="text-gray-400" />}
+              className="bg-white"
+            />
 
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700 block ml-1">Confirm Password</label>
-              <Input
-                type="password"
-                placeholder="••••••••"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                error={formErrors.confirmPassword}
-                leftIcon={<Lock size={18} className="text-gray-400" />}
-                className="bg-white"
-              />
-            </div>
+            <Input
+              label="Confirm Password"
+              type="password"
+              placeholder="••••••••"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              error={formErrors.confirmPassword}
+              leftIcon={<Lock size={18} className="text-gray-400" />}
+              className="bg-white"
+            />
 
             <Button
               type="submit"

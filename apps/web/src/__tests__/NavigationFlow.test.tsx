@@ -71,7 +71,7 @@ describe('Navigation Flow', () => {
     await waitFor(() => expect(screen.getByTestId('contact-page')).toBeInTheDocument());
 
     // Navigate to Cart
-    const cartLink = within(header).getByRole('link', { name: /0/i });
+    const cartLink = screen.getByTestId('cart-link');
     await user.click(cartLink);
     await waitFor(() => expect(screen.getByTestId('cart-page')).toBeInTheDocument());
 

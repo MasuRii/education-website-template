@@ -46,9 +46,7 @@ const Cart: React.FC = () => {
 
   const handleCheckout = () => {
     if (!user) {
-      // In a real app, we'd redirect to login
-      // For this mock, we'll just show an alert or assume guest checkout is not allowed
-      alert('Please log in to complete your purchase.');
+      navigate('/login', { state: { from: { pathname: '/cart' } } });
       return;
     }
 

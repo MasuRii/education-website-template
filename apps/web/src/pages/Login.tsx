@@ -68,8 +68,8 @@ const Login: React.FC = () => {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700 block ml-1">Email Address</label>
               <Input
+                label="Email Address"
                 type="email"
                 placeholder="you@example.com"
                 value={email}
@@ -82,12 +82,12 @@ const Login: React.FC = () => {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between ml-1">
-                <label className="text-sm font-semibold text-gray-700">Password</label>
-                <Link to="/forgot-password" title="Forgot Password" className="text-xs font-medium text-primary-600 hover:text-primary-700 transition-colors">
+                <Link to="/forgot-password" title="Forgot Password" className="text-xs font-medium text-primary-600 hover:text-primary-700 transition-colors ml-auto">
                   Forgot password?
                 </Link>
               </div>
               <Input
+                label="Password"
                 type="password"
                 placeholder="••••••••"
                 value={password}

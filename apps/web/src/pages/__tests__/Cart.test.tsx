@@ -221,12 +221,10 @@ describe('Cart Page', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/my-courses', expect.any(Object));
   });
 
-  it('shows alert when checking out while not logged in', () => {
+  it('redirects to login when checking out while not logged in', () => {
     mockCartStore.items = mockCourses;
     mockCartStore.getCartTotal.mockReturnValue(150);
     mockUserStore.user = null;
-
-    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
 
     render(
       <MemoryRouter>
@@ -237,10 +235,8 @@ describe('Cart Page', () => {
     const checkoutButton = screen.getByRole('button', { name: /Proceed to Checkout/i });
     fireEvent.click(checkoutButton);
 
-    expect(alertSpy).toHaveBeenCalledWith('Please log in to complete your purchase.');
+    expect(mockNavigate).toHaveBeenCalledWith('/login', { state: { from: { pathname: '/cart' } } });
     expect(mockUserStore.enrollInCourse).not.toHaveBeenCalled();
     expect(mockCartStore.clearCart).not.toHaveBeenCalled();
-    
-    alertSpy.mockRestore();
   });
 });

@@ -73,7 +73,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'about',
-        element: <Placeholder title="About" />,
+        lazy: () => import('./pages/About').then((m) => ({ Component: m.default })),
       },
       {
         path: 'contact',

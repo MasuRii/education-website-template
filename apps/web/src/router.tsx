@@ -72,8 +72,9 @@ export const router = createBrowserRouter([
       },
       {
         path: '404',
-        element: <Placeholder title="404 Not Found" />,
+        lazy: () => import('./pages/NotFound').then((m) => ({ Component: m.default })),
       },
+
     ],
   },
   {

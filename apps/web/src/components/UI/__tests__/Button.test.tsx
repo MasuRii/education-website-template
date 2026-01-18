@@ -13,19 +13,19 @@ describe('Button', () => {
   it('applies default classes', () => {
     render(<Button>Button</Button>);
     const button = screen.getByRole('button');
-    expect(button).toHaveClass('bg-primary');
+    expect(button).toHaveClass('bg-brand-500');
     expect(button).toHaveClass('h-10');
   });
 
   it('applies variant classes correctly', () => {
     const { rerender } = render(<Button variant="danger">Danger</Button>);
-    expect(screen.getByRole('button')).toHaveClass('bg-red-600');
+    expect(screen.getByRole('button')).toHaveClass('bg-error');
 
     rerender(<Button variant="success">Success</Button>);
-    expect(screen.getByRole('button')).toHaveClass('bg-green-600');
+    expect(screen.getByRole('button')).toHaveClass('bg-success');
 
     rerender(<Button variant="outline">Outline</Button>);
-    expect(screen.getByRole('button')).toHaveClass('border-gray-200');
+    expect(screen.getByRole('button')).toHaveClass('border-neutral-200');
   });
 
   it('applies size classes correctly', () => {

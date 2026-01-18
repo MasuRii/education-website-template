@@ -1,7 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Dropdown, DropdownDivider, DropdownItem } from '../Dropdown';
+import { Dropdown, DropdownCheckboxItem, DropdownDivider, DropdownItem } from '../Dropdown';
 
 describe('Dropdown Component', () => {
   it('renders trigger and opens menu on click', () => {
@@ -20,7 +20,7 @@ describe('Dropdown Component', () => {
     expect(screen.getByText('Item 2')).toBeInTheDocument();
   });
 
-  it('closes menu when an item is clicked', () => {
+  it('closes menu when an item is clicked', async () => {
     render(
       <Dropdown trigger={<button>Open</button>}>
         <DropdownItem>Item 1</DropdownItem>
@@ -31,10 +31,12 @@ describe('Dropdown Component', () => {
     expect(screen.getByText('Item 1')).toBeInTheDocument();
 
     fireEvent.click(screen.getByText('Item 1'));
-    expect(screen.queryByText('Item 1')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText('Item 1')).not.toBeInTheDocument();
+    });
   });
 
-  it('closes menu when clicking outside', () => {
+  it('closes menu when clicking outside', async () => {
     render(
       <div>
         <div data-testid="outside">Outside</div>
@@ -48,10 +50,12 @@ describe('Dropdown Component', () => {
     expect(screen.getByText('Item 1')).toBeInTheDocument();
 
     fireEvent.mouseDown(screen.getByTestId('outside'));
-    expect(screen.queryByText('Item 1')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText('Item 1')).not.toBeInTheDocument();
+    });
   });
 
-  it('closes menu on Escape key press', () => {
+  it('closes menu on Escape key press', async () => {
     render(
       <Dropdown trigger={<button>Open</button>}>
         <DropdownItem>Item 1</DropdownItem>
@@ -61,8 +65,10 @@ describe('Dropdown Component', () => {
     fireEvent.click(screen.getByText('Open'));
     expect(screen.getByText('Item 1')).toBeInTheDocument();
 
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(screen.queryByText('Item 1')).not.toBeInTheDocument();
+    fireEvent.keyDown(screen.getByText('Open').parentElement!, { key: 'Escape' });
+    await waitFor(() => {
+      expect(screen.queryByText('Item 1')).not.toBeInTheDocument();
+    });
   });
 
   it('respects the align prop', () => {
@@ -72,14 +78,14 @@ describe('Dropdown Component', () => {
       </Dropdown>
     );
     fireEvent.click(screen.getByText('Open'));
-    expect(screen.getByText('Item 1').parentElement?.parentElement).toHaveClass('left-0');
+    expect(screen.getByRole('menu')).toHaveClass('left-0');
 
     rerender(
       <Dropdown trigger={<button>Open</button>} align="right">
         <DropdownItem>Item 1</DropdownItem>
       </Dropdown>
     );
-    expect(screen.getByText('Item 1').parentElement?.parentElement).toHaveClass('right-0');
+    expect(screen.getByRole('menu')).toHaveClass('right-0');
   });
 
   it('works as a controlled component', () => {
@@ -111,9 +117,7 @@ describe('Dropdown Component', () => {
       </Dropdown>
     );
 
-    // Divider is a div with my-1 h-px bg-gray-100
-    const divider = document.querySelector('.h-px');
-    expect(divider).toBeInTheDocument();
+    expect(screen.getByRole('separator')).toBeInTheDocument();
   });
 
   it('disables items when disabled prop is true', () => {
@@ -132,5 +136,61 @@ describe('Dropdown Component', () => {
 
     fireEvent.click(item);
     expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('renders CheckboxItem and toggles checked state', () => {
+    const onCheckedChange = vi.fn();
+    render(
+      <Dropdown trigger={<button>Open</button>} open={true}>
+        <DropdownCheckboxItem checked={false} onCheckedChange={onCheckedChange}>
+          Checkable Item
+        </DropdownCheckboxItem>
+      </Dropdown>
+    );
+
+    fireEvent.click(screen.getByText('Checkable Item'));
+    expect(onCheckedChange).toHaveBeenCalledWith(true);
+  });
+
+  it('renders item with icon', () => {
+    render(
+      <Dropdown trigger={<button>Open</button>} open={true}>
+        <DropdownItem icon={<span data-testid="test-icon" />}>
+          Item with Icon
+        </DropdownItem>
+      </Dropdown>
+    );
+
+    expect(screen.getByTestId('test-icon')).toBeInTheDocument();
+  });
+
+  it('navigates with keyboard', async () => {
+    render(
+      <Dropdown trigger={<button data-testid="trigger">Open</button>}>
+        <DropdownItem>Item 1</DropdownItem>
+        <DropdownItem>Item 2</DropdownItem>
+      </Dropdown>
+    );
+
+    const trigger = screen.getByTestId('trigger');
+    const container = trigger.parentElement!;
+    
+    // Open with ArrowDown
+    fireEvent.keyDown(container, { key: 'ArrowDown' });
+    expect(screen.getByText('Item 1')).toBeInTheDocument();
+
+    // Item 1 should be active (bg-gray-100)
+    expect(screen.getByText('Item 1')).toHaveClass('bg-gray-100');
+
+    // Move to next item
+    fireEvent.keyDown(container, { key: 'ArrowDown' });
+    expect(screen.getByText('Item 2')).toHaveClass('bg-gray-100');
+    expect(screen.getByText('Item 1')).not.toHaveClass('bg-gray-100');
+
+    // Select with Enter
+    fireEvent.keyDown(container, { key: 'Enter' });
+    await waitFor(() => {
+      expect(screen.queryByText('Item 1')).not.toBeInTheDocument();
+    });
   });
 });

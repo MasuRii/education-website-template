@@ -1,0 +1,21 @@
+# CODEOWNERS file for education-website-template
+# This file defines who owns which parts of the repository.
+
+# Default owners for all files
+* @MasuRii
+
+# UI Components and Styling
+apps/web/src/components/UI/ @MasuRii
+apps/web/src/index.css @MasuRii
+
+# Core Logic and State
+apps/web/src/store/ @MasuRii
+apps/web/src/hooks/ @MasuRii
+apps/web/src/services/ @MasuRii
+
+# Data Generation and Validation
+scripts/ @MasuRii
+public/data/ @MasuRii
+
+# GitHub Workflows
+.github/workflows/ @MasuRii

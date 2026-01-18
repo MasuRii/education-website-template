@@ -5,6 +5,7 @@ export * from './Button';
 export * from './Card';
 export * from './CircularProgress';
 export * from './Dropdown';
+export * from './EmptyState';
 export { default as ErrorBoundary } from './ErrorBoundary';
 export * from './Input';
 export * from './Modal';

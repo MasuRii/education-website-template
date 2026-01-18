@@ -17,6 +17,7 @@
     "data:seed": "bun scripts/seed-data.ts",
     "data:validate": "bun scripts/validate-data.ts",
     "data:all": "bun run data:fetch && bun run data:seed && bun run data:validate",
+    "lighthouse": "lhci autorun",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -34,6 +35,7 @@
   "author": "MasuRii",
   "license": "MIT",
   "devDependencies": {
+    "@lhci/cli": "^0.15.1",
     "@types/axios": "^0.14.4",
     "@typescript-eslint/eslint-plugin": "^8.53.0",
     "@typescript-eslint/parser": "^8.53.0",

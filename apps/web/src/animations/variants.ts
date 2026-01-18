@@ -98,6 +98,25 @@ export const rotateIn: Variants = {
 };
 
 /**
+ * Press animations for interactive elements
+ */
+export const press: Variants = {
+  tap: {
+    scale: 0.95,
+    transition: { duration: 0.1 },
+  },
+};
+
+/**
+ * Reduced motion press animations (no scale)
+ */
+export const reducedPress: Variants = {
+  tap: {
+    scale: 1,
+  },
+};
+
+/**
  * Stagger container for orchestrating multiple children animations
  */
 export const staggerContainer: Variants = {

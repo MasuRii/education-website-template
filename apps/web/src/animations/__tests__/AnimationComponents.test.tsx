@@ -2,9 +2,10 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { FadeIn, PresenceChild, SlideIn, StaggerContainer } from '../index';
+import { FadeIn, PresenceChild, PressAnimation, SlideIn, StaggerContainer } from '../index';
 
 describe('Animation Components', () => {
+
   describe('FadeIn', () => {
     it('renders children correctly', () => {
       render(<FadeIn>Fade me in</FadeIn>);
@@ -67,4 +68,17 @@ describe('Animation Components', () => {
       expect(screen.getByText('List')).toBeInTheDocument();
     });
   });
+
+  describe('PressAnimation', () => {
+    it('renders children correctly', () => {
+      render(<PressAnimation>Press me</PressAnimation>);
+      expect(screen.getByText('Press me')).toBeInTheDocument();
+    });
+
+    it('applies custom className', () => {
+      const { container } = render(<PressAnimation className="custom-press">Content</PressAnimation>);
+      expect(container.firstChild).toHaveClass('custom-press');
+    });
+  });
 });
+

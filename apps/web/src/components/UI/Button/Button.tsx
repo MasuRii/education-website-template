@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { HTMLMotionProps, motion } from 'framer-motion';
+import { HTMLMotionProps, motion, useReducedMotion } from 'framer-motion';
 import React from 'react';
 
 import { cn } from '../../../utils/cn';
@@ -43,9 +43,11 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, isLoading, leftIcon, rightIcon, children, ...props }, ref) => {
+    const shouldReduceMotion = useReducedMotion();
+
     return (
       <motion.button
-        whileTap={{ scale: 0.98 }}
+        whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
         ref={ref}
         className={cn(buttonVariants({ variant, size, className }))}
         disabled={isLoading || props.disabled}

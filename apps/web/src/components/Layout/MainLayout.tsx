@@ -1,13 +1,16 @@
+import { AnimatePresence } from 'framer-motion';
 import React, { useState } from 'react';
-import { Outlet, ScrollRestoration } from 'react-router-dom';
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 
 import Footer from './Footer';
 import Header from './Header';
+import PageTransition from './PageTransition';
 import Sidebar from './Sidebar';
 import TopLoadingBar from './TopLoadingBar';
 
 const MainLayout: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const location = useLocation();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -18,7 +21,11 @@ const MainLayout: React.FC = () => {
 
       {/* Main Content */}
       <main className="flex-1">
-        <Outlet />
+        <AnimatePresence mode="wait">
+          <PageTransition key={location.pathname}>
+            <Outlet />
+          </PageTransition>
+        </AnimatePresence>
       </main>
 
       <Footer />

@@ -35,7 +35,7 @@ describe('Modal', () => {
     );
 
     // The backdrop is the first child of the portal container's first child
-    const backdrop = document.querySelector('.bg-black\\/50');
+    const backdrop = document.querySelector('.bg-black\\/40');
     if (backdrop) {
       fireEvent.click(backdrop);
     }

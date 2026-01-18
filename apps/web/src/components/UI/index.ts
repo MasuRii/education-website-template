@@ -1,5 +1,6 @@
 export { default as Alert } from './Alert';
 export * from './Alert';
+export * from './Avatar';
 export * from './Badge';
 export * from './Button';
 export * from './Card';

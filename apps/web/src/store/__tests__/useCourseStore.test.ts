@@ -19,6 +19,7 @@ describe('useCourseStore', () => {
         categoryId: null,
         level: null,
         priceRange: null,
+        priceTypes: [],
         rating: null,
       },
       searchQuery: '',
@@ -35,6 +36,7 @@ describe('useCourseStore', () => {
       categoryId: null,
       level: null,
       priceRange: null,
+      priceTypes: [],
       rating: null,
     });
     expect(state.searchQuery).toBe('');

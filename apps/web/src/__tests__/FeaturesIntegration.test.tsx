@@ -109,6 +109,7 @@ describe('Features Integration', () => {
         categoryId: null,
         level: null,
         priceRange: null,
+        priceTypes: [],
         rating: null,
       }, 
       searchQuery: '' 

@@ -7,6 +7,7 @@ export interface CourseFilters {
   categoryId: string | null;
   level: CourseLevel | null;
   priceRange: [number, number] | null;
+  priceTypes: string[];
   rating: number | null;
 }
 
@@ -43,6 +44,7 @@ export const useCourseStore = create<CourseState>((set, get) => ({
     categoryId: null,
     level: null,
     priceRange: null,
+    priceTypes: [],
     rating: null,
   },
   searchQuery: '',

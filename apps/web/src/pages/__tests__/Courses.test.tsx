@@ -114,6 +114,7 @@ describe('Courses Page', () => {
         level: null,
         rating: null,
         priceRange: null,
+        priceTypes: [],
       },
       setFilters: mockSetFilters,
     });
@@ -141,7 +142,7 @@ describe('Courses Page', () => {
       loadCourses: mockLoadCourses,
       searchQuery: '',
       setSearchQuery: mockSetSearchQuery,
-      filters: { level: 'beginner' },
+      filters: { level: 'beginner', priceTypes: [] },
       setFilters: mockSetFilters,
     });
 
@@ -162,7 +163,7 @@ describe('Courses Page', () => {
       loadCourses: mockLoadCourses,
       searchQuery: '',
       setSearchQuery: mockSetSearchQuery,
-      filters: { rating: 4.9 },
+      filters: { rating: 4.9, priceTypes: [] },
       setFilters: mockSetFilters,
     });
 
@@ -183,7 +184,7 @@ describe('Courses Page', () => {
       loadCourses: mockLoadCourses,
       searchQuery: '',
       setSearchQuery: mockSetSearchQuery,
-      filters: {},
+      filters: { priceTypes: [] },
       setFilters: mockSetFilters,
     });
 
@@ -204,7 +205,7 @@ describe('Courses Page', () => {
       loadCourses: mockLoadCourses,
       searchQuery: 'React',
       setSearchQuery: mockSetSearchQuery,
-      filters: {},
+      filters: { priceTypes: [] },
       setFilters: mockSetFilters,
     });
 
@@ -225,7 +226,7 @@ describe('Courses Page', () => {
       loadCourses: mockLoadCourses,
       searchQuery: 'Non-existent',
       setSearchQuery: mockSetSearchQuery,
-      filters: {},
+      filters: { priceTypes: [] },
       setFilters: mockSetFilters,
     });
 
@@ -245,7 +246,7 @@ describe('Courses Page', () => {
       loadCourses: mockLoadCourses,
       searchQuery: 'React',
       setSearchQuery: mockSetSearchQuery,
-      filters: { categoryId: 'cat1' },
+      filters: { categoryId: 'cat1', priceTypes: [] },
       setFilters: mockSetFilters,
     });
 
@@ -266,7 +267,7 @@ describe('Courses Page', () => {
       loadCourses: mockLoadCourses,
       searchQuery: 'SomethingThatDoesNotExist',
       setSearchQuery: mockSetSearchQuery,
-      filters: { categoryId: 'cat1' },
+      filters: { categoryId: 'cat1', priceTypes: [] },
       setFilters: mockSetFilters,
     });
 
@@ -284,6 +285,7 @@ describe('Courses Page', () => {
       level: null,
       rating: null,
       priceRange: null,
+      priceTypes: [],
     });
     expect(mockSetSearchQuery).toHaveBeenCalledWith('');
   });
@@ -313,7 +315,7 @@ describe('Courses Page', () => {
       loadCourses: mockLoadCourses,
       searchQuery: '',
       setSearchQuery: mockSetSearchQuery,
-      filters: { categoryId: 'cat1' },
+      filters: { categoryId: 'cat1', priceTypes: [] },
       setFilters: mockSetFilters,
     });
 
@@ -405,6 +407,27 @@ describe('Courses Page', () => {
     fireEvent.click(screen.getByText('4.5+ Stars'));
 
     expect(mockSetFilters).toHaveBeenCalledWith(expect.objectContaining({ rating: 4.5 }));
+  });
+
+  it('filters courses by price type', () => {
+    (useCourseStore as any).mockReturnValue({
+      courses: mockCourses,
+      isLoading: false,
+      loadCourses: mockLoadCourses,
+      searchQuery: '',
+      setSearchQuery: mockSetSearchQuery,
+      filters: { priceTypes: ['free'] },
+      setFilters: mockSetFilters,
+    });
+
+    render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('React Basics')).toBeInTheDocument();
+    expect(screen.queryByText('Advanced TypeScript')).not.toBeInTheDocument();
   });
 
   it('handles level filter change', () => {

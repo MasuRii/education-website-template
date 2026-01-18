@@ -65,7 +65,7 @@ const Courses: React.FC = () => {
   const activeFilters: FilterBarState = useMemo(() => ({
     categories: filters.categoryId ? [filters.categoryId] : [],
     levels: filters.level ? [filters.level] : [],
-    prices: filters.priceRange ? (filters.priceRange[1] === 0 ? ['free'] : ['paid']) : [],
+    prices: filters.priceTypes,
     ratings: filters.rating,
   }), [filters]);
 
@@ -88,6 +88,15 @@ const Courses: React.FC = () => {
     // Level filter
     if (filters.level) {
       result = result.filter((c) => c.level === filters.level);
+    }
+
+    // Price type filter
+    if (filters.priceTypes && filters.priceTypes.length > 0) {
+      result = result.filter((c) => {
+        if (filters.priceTypes.includes('free') && c.price === 0) return true;
+        if (filters.priceTypes.includes('paid') && c.price > 0) return true;
+        return false;
+      });
     }
 
     // Rating filter
@@ -137,7 +146,7 @@ const Courses: React.FC = () => {
       categoryId: newFilters.categories[0] || null,
       level: (newFilters.levels[0] as CourseLevel) || null,
       rating: newFilters.ratings,
-      // Price range is a bit more complex in the store, keeping it simple for now
+      priceTypes: newFilters.prices,
     });
     setPage(1); // Reset to first page on filter change
   };
@@ -148,6 +157,7 @@ const Courses: React.FC = () => {
       level: null,
       rating: null,
       priceRange: null,
+      priceTypes: [],
     });
     setSearchQuery('');
     setPage(1);

@@ -1,7 +1,6 @@
 export { default as Alert } from './Alert';
 export * from './Alert';
-export type { BadgeProps, BadgeSize, BadgeVariant } from './Badge';
-export { default as Badge } from './Badge';
+export * from './Badge';
 export * from './Button';
 export * from './Card';
 export * from './Dropdown';

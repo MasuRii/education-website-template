@@ -1,3 +1,4 @@
+export * from './CountUp';
 export * from './FadeIn';
 export * from './layout';
 export * from './PressAnimation';

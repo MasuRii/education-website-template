@@ -8,7 +8,7 @@ describe('Alert Component', () => {
     render(<Alert>Test Message</Alert>);
     const alert = screen.getByRole('alert');
     expect(alert).toBeInTheDocument();
-    expect(alert).toHaveClass('bg-blue-50');
+    expect(alert).toHaveClass('bg-info-light');
     expect(screen.getByText('Test Message')).toBeInTheDocument();
   });
 
@@ -20,13 +20,13 @@ describe('Alert Component', () => {
 
   it('renders different variants', () => {
     const { rerender } = render(<Alert variant="success">Success</Alert>);
-    expect(screen.getByRole('alert')).toHaveClass('bg-green-50');
+    expect(screen.getByRole('alert')).toHaveClass('bg-success-light');
 
     rerender(<Alert variant="warning">Warning</Alert>);
-    expect(screen.getByRole('alert')).toHaveClass('bg-yellow-50');
+    expect(screen.getByRole('alert')).toHaveClass('bg-warning-light');
 
     rerender(<Alert variant="error">Error</Alert>);
-    expect(screen.getByRole('alert')).toHaveClass('bg-red-50');
+    expect(screen.getByRole('alert')).toHaveClass('bg-error-light');
   });
 
   it('calls onClose when close button is clicked', () => {

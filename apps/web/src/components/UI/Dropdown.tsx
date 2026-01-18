@@ -87,13 +87,17 @@ interface DropdownItemProps extends React.HTMLAttributes<HTMLDivElement> {
   disabled?: boolean;
 }
 
-const DropdownItem = ({ children, disabled, className, ...props }: DropdownItemProps) => (
+const DropdownItem = ({ children, disabled, className, onClick, ...props }: DropdownItemProps) => (
   <div
     className={cn(
       'block w-full cursor-pointer px-4 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900',
       disabled && 'pointer-events-none opacity-50',
       className
     )}
+    onClick={(e) => {
+      if (disabled) return;
+      onClick?.(e);
+    }}
     {...props}
   >
     {children}

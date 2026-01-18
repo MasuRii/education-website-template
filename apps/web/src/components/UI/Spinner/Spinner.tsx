@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { HTMLMotionProps, motion } from 'framer-motion';
 import React from 'react';
 
 import { cn } from '../../../utils/cn';
@@ -13,6 +14,7 @@ const spinnerVariants = cva('animate-spin', {
       danger: 'text-error',
       white: 'text-white',
       neutral: 'text-neutral-500',
+      current: 'text-current',
     },
     size: {
       xs: 'h-3 w-3',
@@ -29,7 +31,7 @@ const spinnerVariants = cva('animate-spin', {
 });
 
 export interface SpinnerProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends Omit<HTMLMotionProps<'div'>, 'variant'>,
     VariantProps<typeof spinnerVariants> {
   label?: string;
   labelClassName?: string;
@@ -38,9 +40,13 @@ export interface SpinnerProps
 export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
   ({ className, variant, size, label, labelClassName, ...props }, ref) => {
     return (
-      <div
+      <motion.div
         ref={ref}
         role="status"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2 }}
         className={cn('inline-flex flex-col items-center justify-center gap-2', className)}
         {...props}
       >
@@ -68,7 +74,7 @@ export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
         <span className={cn(!label && 'sr-only', label && 'text-sm font-medium text-text-secondary', labelClassName)}>
           {label || 'Loading...'}
         </span>
-      </div>
+      </motion.div>
     );
   }
 );

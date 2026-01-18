@@ -77,8 +77,9 @@ export const router = createBrowserRouter([
       },
       {
         path: 'contact',
-        element: <Placeholder title="Contact" />,
+        lazy: () => import('./pages/Contact').then((m) => ({ Component: m.default })),
       },
+
       {
         path: '404',
         lazy: () => import('./pages/NotFound').then((m) => ({ Component: m.default })),

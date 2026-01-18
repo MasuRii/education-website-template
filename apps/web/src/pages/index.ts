@@ -2,6 +2,7 @@ export { default as About } from './About';
 export { default as Admin } from './Admin';
 export { default as Cart } from './Cart';
 export { default as Categories } from './Categories';
+export { default as Contact } from './Contact';
 export { default as CourseDetail } from './CourseDetail';
 export { default as Courses } from './Courses';
 export { default as Dashboard } from './Dashboard';

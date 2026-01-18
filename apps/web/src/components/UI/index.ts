@@ -16,3 +16,5 @@ export { default as Rating } from './Rating';
 export { default as Skeleton } from './Skeleton';
 export { default as Spinner } from './Spinner';
 export * from './Tabs';
+export type { TextareaProps } from './Textarea';
+export { default as Textarea } from './Textarea';

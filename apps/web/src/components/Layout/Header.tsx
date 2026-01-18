@@ -1,9 +1,10 @@
 import { GraduationCap, Menu, ShoppingCart, User } from 'lucide-react';
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import { useCartStore, useUserStore } from '../../store';
 import { SearchBar } from '../Features';
+import { Button } from '../UI';
 import Navbar from './Navbar';
 
 interface HeaderProps {
@@ -11,6 +12,7 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
+  const navigate = useNavigate();
   const cartCount = useCartStore((state) => state.items.length);
   const user = useUserStore((state) => state.user);
   const isAuthenticated = useUserStore((state) => state.isAuthenticated);
@@ -40,18 +42,20 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
 
         {/* Actions */}
         <div className="flex items-center gap-4">
-          <Link
-            to="/cart"
-            className="relative p-2 text-gray-600 hover:text-primary transition-colors"
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => navigate('/cart')}
+            className="relative text-gray-600 hover:text-primary"
             data-testid="cart-link"
           >
             <ShoppingCart className="h-5 w-5" />
             {cartCount > 0 && (
-              <span className="absolute right-0 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+              <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
                 {cartCount}
               </span>
             )}
-          </Link>
+          </Button>
 
           <div className="hidden sm:flex items-center gap-2">
             {isAuthenticated ? (
@@ -88,13 +92,15 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
             )}
           </div>
 
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={onMenuClick}
-            className="p-2 text-gray-600 hover:text-primary lg:hidden"
+            className="text-gray-600 hover:text-primary lg:hidden"
             aria-label="Open menu"
           >
             <Menu className="h-6 w-6" />
-          </button>
+          </Button>
         </div>
       </div>
     </header>

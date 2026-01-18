@@ -98,6 +98,25 @@ export const rotateIn: Variants = {
 };
 
 /**
+ * Hover animations for micro-interactions
+ */
+export const hover: Variants = {
+  hover: {
+    scale: 1.05,
+    transition: { duration: 0.2, ease: 'easeOut' },
+  },
+};
+
+/**
+ * Reduced motion hover animations (no scale)
+ */
+export const reducedHover: Variants = {
+  hover: {
+    scale: 1,
+  },
+};
+
+/**
  * Press animations for interactive elements
  */
 export const press: Variants = {

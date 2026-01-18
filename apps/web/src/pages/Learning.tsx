@@ -3,11 +3,10 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import { LessonSidebar, Notes, VideoPlayer } from '../components/Features';
-import { Spinner } from '../components/UI';
+import { Button, Spinner } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { useProgressStore } from '../store/useProgressStore';
-import { cn } from '../utils';
 
 const Learning: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -97,12 +96,15 @@ const Learning: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-white border-b lg:px-6 shrink-0">
         <div className="flex items-center gap-4">
-          <button 
+          <Button 
+            variant="ghost"
+            size="icon"
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="p-2 transition-colors rounded-lg lg:hidden hover:bg-gray-100"
+            className="lg:hidden"
+            aria-label={isSidebarOpen ? 'Close sidebar' : 'Open sidebar'}
           >
             {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          </Button>
           <h1 className="text-lg font-semibold truncate max-w-[200px] md:max-w-md">
             {course.title}
           </h1>
@@ -130,27 +132,13 @@ const Learning: React.FC = () => {
             <div className="p-6 bg-white border rounded-xl shadow-sm">
               <div className="flex flex-col justify-between gap-4 mb-6 md:flex-row md:items-center">
                 <h2 className="text-2xl font-bold">{currentLesson?.title}</h2>
-                <button
+                <Button
+                    variant={id && currentLesson && isLessonCompleted(id, currentLesson.id) ? 'success' : 'outline'}
                     onClick={handleToggleComplete}
-                    className={cn(
-                        'flex items-center gap-2 px-4 py-2 text-sm font-semibold transition-colors rounded-lg border',
-                        id && currentLesson && isLessonCompleted(id, currentLesson.id)
-                            ? 'bg-green-50 text-green-700 border-green-200'
-                            : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
-                    )}
+                    leftIcon={id && currentLesson && isLessonCompleted(id, currentLesson.id) ? <CheckCircle size={18} /> : <Circle size={18} />}
                 >
-                    {id && currentLesson && isLessonCompleted(id, currentLesson.id) ? (
-                        <>
-                            <CheckCircle size={18} />
-                            Completed
-                        </>
-                    ) : (
-                        <>
-                            <Circle size={18} />
-                            Mark as Complete
-                        </>
-                    )}
-                </button>
+                    {id && currentLesson && isLessonCompleted(id, currentLesson.id) ? 'Completed' : 'Mark as Complete'}
+                </Button>
               </div>
 
               <div 
@@ -166,22 +154,21 @@ const Learning: React.FC = () => {
 
             {/* Navigation Buttons */}
             <div className="flex items-center justify-between mt-8">
-              <button
+              <Button
+                variant="outline"
                 onClick={handlePrev}
                 disabled={!prevLesson}
-                className="flex items-center gap-2 px-4 py-2 font-semibold text-gray-700 transition-colors bg-white border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                leftIcon={<ChevronLeft size={20} />}
               >
-                <ChevronLeft size={20} />
                 Previous
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={handleNext}
                 disabled={!nextLesson}
-                className="flex items-center gap-2 px-6 py-2 font-semibold text-white transition-colors rounded-lg bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
+                rightIcon={<ChevronRight size={20} />}
               >
                 Next Lesson
-                <ChevronRight size={20} />
-              </button>
+              </Button>
             </div>
           </div>
         </div>

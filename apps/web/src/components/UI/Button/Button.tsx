@@ -47,7 +47,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     return (
       <motion.button
-        whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
+        whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
+        whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
         ref={ref}
         className={cn(buttonVariants({ variant, size, className }))}
         disabled={isLoading || props.disabled}

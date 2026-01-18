@@ -235,9 +235,9 @@ const FilterBar: React.FC<FilterBarProps> = ({
         <div className="lg:hidden p-4 bg-gray-50 rounded-lg space-y-6">
           <div className="flex items-center justify-between">
             <h3 className="font-bold">Filters</h3>
-            <button onClick={() => setIsMobileFiltersOpen(false)}>
+            <Button variant="ghost" size="icon" onClick={() => setIsMobileFiltersOpen(false)} aria-label="Close filters">
               <X className="h-5 w-5" />
-            </button>
+            </Button>
           </div>
 
           <div>

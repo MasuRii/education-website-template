@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { motion } from 'framer-motion';
 import React from 'react';
 
+import { Shimmer } from '../../../animations/Shimmer';
 import { cn } from '../../../utils/cn';
 
 const skeletonVariants = cva(
@@ -43,21 +43,7 @@ const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
         className={cn(skeletonVariants({ variant, animation: isWave ? 'none' : animation, className }))}
         {...props}
       >
-        {isWave && (
-          <motion.div
-            className="absolute inset-0 z-10"
-            style={{
-              background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent)',
-            }}
-            initial={{ x: '-100%' }}
-            animate={{ x: '100%' }}
-            transition={{
-              repeat: Infinity,
-              duration: 1.5,
-              ease: 'linear',
-            }}
-          />
-        )}
+        {isWave && <Shimmer />}
       </div>
     );
   }

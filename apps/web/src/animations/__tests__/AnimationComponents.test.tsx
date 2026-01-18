@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { FadeIn, PresenceChild, PressAnimation, SlideIn, StaggerContainer } from '../index';
+import { FadeIn, PresenceChild, PressAnimation, Shimmer, SlideIn, StaggerContainer } from '../index';
 
 describe('Animation Components', () => {
 
@@ -78,6 +78,19 @@ describe('Animation Components', () => {
     it('applies custom className', () => {
       const { container } = render(<PressAnimation className="custom-press">Content</PressAnimation>);
       expect(container.firstChild).toHaveClass('custom-press');
+    });
+  });
+
+  describe('Shimmer', () => {
+    it('renders correctly', () => {
+      const { container } = render(<Shimmer />);
+      expect(container.firstChild).toBeInTheDocument();
+      expect(container.firstChild).toHaveClass('absolute', 'inset-0');
+    });
+
+    it('applies custom className', () => {
+      const { container } = render(<Shimmer className="custom-shimmer" />);
+      expect(container.firstChild).toHaveClass('custom-shimmer');
     });
   });
 });

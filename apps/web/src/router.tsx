@@ -56,7 +56,7 @@ export const router = createBrowserRouter([
 
       {
         path: 'dashboard',
-        element: <Placeholder title="Dashboard" />,
+        lazy: () => import('./pages/Dashboard').then((m) => ({ Component: m.default })),
       },
       {
         path: 'admin',

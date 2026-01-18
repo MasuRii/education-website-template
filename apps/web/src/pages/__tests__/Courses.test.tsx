@@ -335,10 +335,10 @@ describe('Courses Page', () => {
       </MemoryRouter>
     );
 
-    fireEvent.click(screen.getByText('Most Popular'));
-    fireEvent.click(screen.getByText('Newest'));
+    fireEvent.click(screen.getByRole('button', { name: /most popular/i }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /newest/i }));
 
-    expect(screen.getByText('Newest')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /newest/i })).toBeInTheDocument();
   });
 
   it('handles rating sort', () => {
@@ -348,10 +348,10 @@ describe('Courses Page', () => {
       </MemoryRouter>
     );
 
-    fireEvent.click(screen.getByText('Most Popular'));
-    fireEvent.click(screen.getByText('Highest Rated'));
+    fireEvent.click(screen.getByRole('button', { name: /most popular/i }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /highest rated/i }));
 
-    expect(screen.getByText('Highest Rated')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /highest rated/i })).toBeInTheDocument();
   });
 
   it('handles price asc sort', () => {
@@ -361,10 +361,10 @@ describe('Courses Page', () => {
       </MemoryRouter>
     );
 
-    fireEvent.click(screen.getByText('Most Popular'));
-    fireEvent.click(screen.getByText('Price: Low to High'));
+    fireEvent.click(screen.getByRole('button', { name: /most popular/i }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /price: low to high/i }));
 
-    expect(screen.getByText('Price: Low to High')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /price: low to high/i })).toBeInTheDocument();
   });
 
   it('handles price desc sort', () => {
@@ -374,10 +374,10 @@ describe('Courses Page', () => {
       </MemoryRouter>
     );
 
-    fireEvent.click(screen.getByText('Most Popular'));
-    fireEvent.click(screen.getByText('Price: High to Low'));
+    fireEvent.click(screen.getByRole('button', { name: /most popular/i }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /price: high to low/i }));
 
-    expect(screen.getByText('Price: High to Low')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /price: high to low/i })).toBeInTheDocument();
   });
 
   it('handles search query changes', () => {

@@ -160,6 +160,15 @@ export default {
       transitionTimingFunction: {
         spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
       },
+      keyframes: {
+        'progress-stripe': {
+          '0%': { backgroundPosition: '1rem 0' },
+          '100%': { backgroundPosition: '0 0' },
+        },
+      },
+      animation: {
+        'progress-stripe': 'progress-stripe 1s linear infinite',
+      },
     },
   },
   plugins: [

@@ -11,8 +11,10 @@ export { default as Learning } from './Learning';
 export { default as Login } from './Login';
 export { default as MyCourses } from './MyCourses';
 export { default as NotFound } from './NotFound';
+export { default as PrivacyPolicy } from './PrivacyPolicy';
 export { default as Profile } from './Profile';
 export { default as Register } from './Register';
+export { default as TermsOfService } from './TermsOfService';
 
 
 

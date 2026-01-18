@@ -62,10 +62,10 @@ const Footer: React.FC = () => {
                 <a href="#" className="text-sm hover:text-white transition-colors">Help Center</a>
               </li>
               <li>
-                <a href="#" className="text-sm hover:text-white transition-colors">Privacy Policy</a>
+                <Link to="/privacy" className="text-sm hover:text-white transition-colors">Privacy Policy</Link>
               </li>
               <li>
-                <a href="#" className="text-sm hover:text-white transition-colors">Terms of Service</a>
+                <Link to="/terms" className="text-sm hover:text-white transition-colors">Terms of Service</Link>
               </li>
               <li>
                 <a href="#" className="text-sm hover:text-white transition-colors">FAQ</a>

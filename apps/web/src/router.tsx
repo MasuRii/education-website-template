@@ -79,7 +79,14 @@ export const router = createBrowserRouter([
         path: 'contact',
         lazy: () => import('./pages/Contact').then((m) => ({ Component: m.default })),
       },
-
+      {
+        path: 'privacy',
+        lazy: () => import('./pages/PrivacyPolicy').then((m) => ({ Component: m.default })),
+      },
+      {
+        path: 'terms',
+        lazy: () => import('./pages/TermsOfService').then((m) => ({ Component: m.default })),
+      },
       {
         path: '404',
         lazy: () => import('./pages/NotFound').then((m) => ({ Component: m.default })),

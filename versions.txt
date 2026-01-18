@@ -7,6 +7,8 @@ Timestamp: 2026-01-19T11:15:00Z
 
 Dependencies:
 - framer-motion: ^12.27.0
+- clsx: ^2.1.1
+- class-variance-authority: ^0.7.1
 
 Test Baseline (2026-01-19):
 - Pass Rate: 100% (428/428 tests, 55 files)

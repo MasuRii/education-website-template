@@ -1,18 +1,11 @@
 import { act, renderHook } from '@testing-library/react';
-import React, { useContext } from 'react';
+import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { ToastContext, ToastProvider } from '../ToastContext';
-
-const useToast = () => {
-  const context = useContext(ToastContext);
-  if (!context) {
-    throw new Error('useToast must be used within a ToastProvider');
-  }
-  return context;
-};
+import { ToastProvider, useToast } from '../ToastContext';
 
 describe('ToastContext', () => {
+
   it('should add and remove toasts', () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <ToastProvider>{children}</ToastProvider>

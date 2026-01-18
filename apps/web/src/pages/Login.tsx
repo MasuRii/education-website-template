@@ -9,7 +9,7 @@ import { isRequired,isValidEmail } from '../utils/validators';
 const Login: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { login, isLoading, error, setError } = useUserStore();
+  const { login, loginWithSocial, isLoading, error, setError } = useUserStore();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -35,6 +35,16 @@ const Login: React.FC = () => {
 
     try {
       await login(email, password);
+      navigate(from, { replace: true });
+    } catch {
+      // Error is handled by the store
+    }
+  };
+
+  const handleSocialLogin = async (provider: 'google' | 'github') => {
+    setError(null);
+    try {
+      await loginWithSocial(provider);
       navigate(from, { replace: true });
     } catch {
       // Error is handled by the store
@@ -107,11 +117,21 @@ const Login: React.FC = () => {
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-4">
-            <Button variant="outline" className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300">
+            <Button 
+              variant="outline" 
+              className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+              onClick={() => handleSocialLogin('google')}
+              disabled={isLoading}
+            >
               <Chrome size={20} className="mr-2 text-gray-700" />
               <span className="text-gray-700 font-medium">Google</span>
             </Button>
-            <Button variant="outline" className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300">
+            <Button 
+              variant="outline" 
+              className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+              onClick={() => handleSocialLogin('github')}
+              disabled={isLoading}
+            >
               <Github size={20} className="mr-2 text-gray-700" />
               <span className="text-gray-700 font-medium">GitHub</span>
             </Button>

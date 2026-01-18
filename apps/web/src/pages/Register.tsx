@@ -8,7 +8,7 @@ import { isRequired, isValidEmail, minLength } from '../utils/validators';
 
 const Register: React.FC = () => {
   const navigate = useNavigate();
-  const { register, isLoading, error, setError } = useUserStore();
+  const { register, loginWithSocial, isLoading, error, setError } = useUserStore();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -51,6 +51,16 @@ const Register: React.FC = () => {
 
     try {
       await register(name, email, password);
+      navigate('/dashboard');
+    } catch {
+      // Error is handled by the store
+    }
+  };
+
+  const handleSocialLogin = async (provider: 'google' | 'github') => {
+    setError(null);
+    try {
+      await loginWithSocial(provider);
       navigate('/dashboard');
     } catch {
       // Error is handled by the store
@@ -144,11 +154,21 @@ const Register: React.FC = () => {
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-4">
-            <Button variant="outline" className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300">
+            <Button 
+              variant="outline" 
+              className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+              onClick={() => handleSocialLogin('google')}
+              disabled={isLoading}
+            >
               <Chrome size={20} className="mr-2 text-gray-700" />
               <span className="text-gray-700 font-medium">Google</span>
             </Button>
-            <Button variant="outline" className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300">
+            <Button 
+              variant="outline" 
+              className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+              onClick={() => handleSocialLogin('github')}
+              disabled={isLoading}
+            >
               <Github size={20} className="mr-2 text-gray-700" />
               <span className="text-gray-700 font-medium">GitHub</span>
             </Button>

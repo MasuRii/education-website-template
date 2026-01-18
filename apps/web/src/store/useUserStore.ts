@@ -14,6 +14,7 @@ interface UserState {
 
   // Actions
   login: (email: string, password?: string) => Promise<void>;
+  loginWithSocial: (provider: 'google' | 'github') => Promise<void>;
   register: (name: string, email: string, password?: string) => Promise<void>;
   logout: () => void;
   enrollInCourse: (courseId: string) => void;
@@ -62,6 +63,33 @@ export const useUserStore = create<UserState>()(
         } catch (error) {
           set({
             error: error instanceof Error ? error.message : 'Login failed',
+            isLoading: false,
+          });
+        }
+      },
+      loginWithSocial: async (provider) => {
+        set({ isLoading: true, error: null });
+        try {
+          // Mock social login
+          const mockUser: User = {
+            id: `social-${provider}-${Math.random().toString(36).substring(2, 11)}`,
+            email: `${provider}-user@example.com`,
+            name: `${provider.charAt(0).toUpperCase() + provider.slice(1)} User`,
+            avatar: `https://ui-avatars.com/api/?name=${provider}&background=random`,
+            role: 'student',
+            enrolledCourses: [],
+            completedCourses: [],
+            createdAt: new Date().toISOString(),
+          };
+
+          set({
+            user: mockUser,
+            isAuthenticated: true,
+            isLoading: false,
+          });
+        } catch (error) {
+          set({
+            error: error instanceof Error ? error.message : `${provider} login failed`,
             isLoading: false,
           });
         }

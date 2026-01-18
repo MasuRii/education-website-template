@@ -10,7 +10,7 @@ export { default as ErrorBoundary } from './ErrorBoundary';
 export * from './Input';
 export * from './Modal';
 export { default as PageLoader } from './PageLoader';
-export { default as Pagination } from './Pagination';
+export * from './Pagination';
 export * from './Progress';
 export { default as Rating } from './Rating';
 export { default as Skeleton } from './Skeleton';

@@ -25,6 +25,19 @@ describe('Pagination Component', () => {
     expect(screen.getByText('3')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /previous/i })).toBeDisabled();
     expect(screen.getByRole('button', { name: /next/i })).not.toBeDisabled();
+    expect(screen.getByRole('button', { name: /first page/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /last page/i })).not.toBeDisabled();
+  });
+
+  it('handles first and last page buttons', () => {
+    const onPageChange = vi.fn();
+    render(<Pagination currentPage={5} totalPages={10} onPageChange={onPageChange} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /first page/i }));
+    expect(onPageChange).toHaveBeenCalledWith(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /last page/i }));
+    expect(onPageChange).toHaveBeenCalledWith(10);
   });
 
   it('handles page clicks', () => {

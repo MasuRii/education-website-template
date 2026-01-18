@@ -12,7 +12,7 @@ export { default as PageLoader } from './PageLoader';
 export * from './Pagination';
 export * from './Progress';
 export * from './Rating';
-export { default as Skeleton } from './Skeleton';
+export * from './Skeleton';
 export * from './Spinner';
 export * from './Tabs';
 

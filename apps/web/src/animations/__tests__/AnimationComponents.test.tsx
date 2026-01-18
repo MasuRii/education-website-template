@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { FadeIn, SlideIn, StaggerContainer } from '../index';
+import { FadeIn, PresenceChild, SlideIn, StaggerContainer } from '../index';
 
 describe('Animation Components', () => {
   describe('FadeIn', () => {
@@ -44,6 +44,27 @@ describe('Animation Components', () => {
     it('applies custom className', () => {
       const { container } = render(<StaggerContainer className="custom-stagger">Content</StaggerContainer>);
       expect(container.firstChild).toHaveClass('custom-stagger');
+    });
+  });
+
+  describe('PresenceChild', () => {
+    it('renders children correctly', () => {
+      render(<PresenceChild>Present me</PresenceChild>);
+      expect(screen.getByText('Present me')).toBeInTheDocument();
+    });
+
+    it('applies custom className', () => {
+      const { container } = render(<PresenceChild className="custom-presence">Content</PresenceChild>);
+      expect(container.firstChild).toHaveClass('custom-presence');
+    });
+
+    it('accepts different variants', () => {
+      const { rerender } = render(<PresenceChild variant="layout">Layout</PresenceChild>);
+      expect(screen.getByText('Layout')).toBeInTheDocument();
+
+
+      rerender(<PresenceChild variant="list">List</PresenceChild>);
+      expect(screen.getByText('List')).toBeInTheDocument();
     });
   });
 });

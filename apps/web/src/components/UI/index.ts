@@ -4,6 +4,7 @@ export * from './Avatar';
 export * from './Badge';
 export * from './Button';
 export * from './Card';
+export * from './CircularProgress';
 export * from './Dropdown';
 export { default as ErrorBoundary } from './ErrorBoundary';
 export * from './Input';

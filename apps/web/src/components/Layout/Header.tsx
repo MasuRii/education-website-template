@@ -1,8 +1,10 @@
+import { motion } from 'framer-motion';
 import { GraduationCap, Menu, ShoppingCart, User } from 'lucide-react';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { useCartStore, useUserStore } from '../../store';
+import { cn } from '../../utils/cn';
 import { SearchBar } from '../Features';
 import { Button } from '../UI';
 import Navbar from './Navbar';
@@ -18,14 +20,37 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
   const isAuthenticated = useUserStore((state) => state.isAuthenticated);
   const logout = useUserStore((state) => state.logout);
 
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+    <header
+      className={cn(
+        'sticky top-0 z-50 w-full transition-all duration-300',
+        isScrolled
+          ? 'bg-white/80 backdrop-blur-md shadow-md py-2'
+          : 'bg-white border-b py-4'
+      )}
+    >
+      <div className="container mx-auto flex items-center justify-between px-4">
         {/* Logo and Main Nav */}
         <div className="flex items-center gap-8">
-          <Link to="/" className="flex items-center gap-2">
-            <GraduationCap className="h-8 w-8 text-primary" />
-            <span className="hidden text-xl font-bold text-primary sm:block">
+          <Link to="/" className="flex items-center gap-2 group">
+            <motion.div
+              whileHover={{ rotate: 15 }}
+              transition={{ type: 'spring', stiffness: 300 }}
+            >
+              <GraduationCap className="h-8 w-8 text-primary transition-colors group-hover:text-primary-dark" />
+            </motion.div>
+            <span className="hidden text-xl font-bold text-primary sm:block group-hover:text-primary-dark transition-colors">
               EduPlatform
             </span>
           </Link>
@@ -51,9 +76,14 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           >
             <ShoppingCart className="h-5 w-5" />
             {cartCount > 0 && (
-              <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                key={cartCount}
+                className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white"
+              >
                 {cartCount}
-              </span>
+              </motion.span>
             )}
           </Button>
 
@@ -99,7 +129,12 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
             className="text-gray-600 hover:text-primary lg:hidden"
             aria-label="Open menu"
           >
-            <Menu className="h-6 w-6" />
+            <motion.div
+              whileTap={{ scale: 0.9 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 10 }}
+            >
+              <Menu className="h-6 w-6" />
+            </motion.div>
           </Button>
         </div>
       </div>

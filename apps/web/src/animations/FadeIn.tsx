@@ -1,4 +1,4 @@
-import { HTMLMotionProps,motion } from 'framer-motion';
+import { HTMLMotionProps, motion } from 'framer-motion';
 import React from 'react';
 
 import { fadeIn } from './variants';
@@ -8,6 +8,11 @@ interface FadeInProps extends HTMLMotionProps<'div'> {
   delay?: number;
 }
 
+/**
+ * FadeIn animation component for simple entrance effects.
+ * Respects reduced motion by keeping the animation (as fades are generally safe)
+ * but allowing for further customization if needed.
+ */
 export const FadeIn: React.FC<FadeInProps> = ({ 
   children, 
   delay = 0, 

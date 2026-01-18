@@ -1,7 +1,6 @@
-import { motion } from 'framer-motion';
 import React from 'react';
 
-import { pageTransitionVariants } from '../../animations';
+import { PresenceChild } from '../../animations';
 
 interface PageTransitionProps {
   children: React.ReactNode;
@@ -10,19 +9,16 @@ interface PageTransitionProps {
 
 /**
  * PageTransition component wraps page content with standardized entry/exit animations.
- * Wrapped in motion.div to work correctly with AnimatePresence in MainLayout.
+ * Uses PresenceChild to handle variants and respect reduced motion preferences.
  */
 const PageTransition: React.FC<PageTransitionProps> = ({ children, className }) => {
   return (
-    <motion.div
-      variants={pageTransitionVariants}
-      initial="initial"
-      animate="animate"
-      exit="exit"
+    <PresenceChild
+      variant="page"
       className={className}
     >
       {children}
-    </motion.div>
+    </PresenceChild>
   );
 };
 

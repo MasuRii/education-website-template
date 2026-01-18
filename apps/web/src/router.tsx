@@ -54,6 +54,11 @@ export const router = createBrowserRouter([
         lazy: () => import('./pages/Login').then((m) => ({ Component: m.default })),
       },
       {
+        path: 'register',
+        lazy: () => import('./pages/Register').then((m) => ({ Component: m.default })),
+      },
+
+      {
         path: 'profile',
         lazy: () => import('./pages/Profile').then((m) => ({ Component: m.default })),
       },

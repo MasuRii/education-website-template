@@ -10,6 +10,8 @@ export { default as Login } from './Login';
 export { default as MyCourses } from './MyCourses';
 export { default as NotFound } from './NotFound';
 export { default as Profile } from './Profile';
+export { default as Register } from './Register';
+
 
 
 

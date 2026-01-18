@@ -48,3 +48,14 @@ export const isValidUrl = (url: string): boolean => {
     return false;
   }
 };
+
+/**
+ * Validates if a string has a minimum length.
+ * 
+ * @param value - The string to check.
+ * @param length - The minimum length.
+ * @returns True if the string meets the minimum length, false otherwise.
+ */
+export const minLength = (value: string, length: number): boolean => {
+  return value.length >= length;
+};

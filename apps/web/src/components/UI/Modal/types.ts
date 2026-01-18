@@ -10,3 +10,15 @@ export interface ModalProps {
   size?: ModalSize;
   showCloseButton?: boolean;
 }
+
+export interface ConfirmDialogProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onConfirm: () => void;
+  title: string;
+  message: React.ReactNode;
+  confirmText?: string;
+  cancelText?: string;
+  variant?: 'primary' | 'danger' | 'warning';
+  isLoading?: boolean;
+}

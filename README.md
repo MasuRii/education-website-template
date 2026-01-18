@@ -3,6 +3,8 @@
 [![CI](https://github.com/MasuRii/education-website-template/actions/workflows/ci.yml/badge.svg)](https://github.com/MasuRii/education-website-template/actions/workflows/ci.yml)
 [![Deploy to GitHub Pages](https://github.com/MasuRii/education-website-template/actions/workflows/deploy.yml/badge.svg)](https://github.com/MasuRii/education-website-template/actions/workflows/deploy.yml)
 
+[**Live Demo**](https://MasuRii.github.io/education-website-template/)
+
 A comprehensive Education Website Template built with **React**, **Vite**, and **TailwindCSS**. This project is a UI demonstration platform that uses static JSON data to simulate a full education platform experience on GitHub Pages.
 
 ## 🚀 Quick Start

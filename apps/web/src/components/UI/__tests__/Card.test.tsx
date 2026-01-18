@@ -88,7 +88,23 @@ describe('Card Components', () => {
       render(<CardDescription>Description</CardDescription>);
       const description = screen.getByText('Description');
       expect(description).toHaveClass('text-sm');
-      expect(description).toHaveClass('text-gray-500');
+      expect(description).toHaveClass('text-neutral-500');
+    });
+
+    it('applies new variants', () => {
+      const { rerender } = render(<Card variant="glass">Glass Card</Card>);
+      expect(screen.getByText('Glass Card')).toHaveClass('bg-white/70');
+
+      rerender(<Card variant="elevated">Elevated Card</Card>);
+      expect(screen.getByText('Elevated Card')).toHaveClass('shadow-lg');
+
+      rerender(<Card variant="outlined">Outlined Card</Card>);
+      expect(screen.getByText('Outlined Card')).toHaveClass('bg-transparent');
+    });
+
+    it('applies hover effects', () => {
+      render(<Card hover={true}>Hover Card</Card>);
+      expect(screen.getByText('Hover Card')).toHaveClass('hover:scale-[1.02]');
     });
 
     it('forwards ref correctly', () => {

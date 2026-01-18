@@ -151,6 +151,12 @@ describe('useUserStore', () => {
       expect(useUserStore.getState().enrolledCourses).toContain('course-1');
       expect(useUserStore.getState().user).toBeNull();
     });
+
+    it('should handle user object being null during enrollment', () => {
+      useUserStore.setState({ user: null, enrolledCourses: [] });
+      useUserStore.getState().enrollInCourse('course-1');
+      expect(useUserStore.getState().user).toBeNull();
+    });
   });
 
   describe('completeCourse', () => {
@@ -176,6 +182,12 @@ describe('useUserStore', () => {
     it('should handle completion when user is not logged in', () => {
       useUserStore.getState().completeCourse('course-1');
       expect(useUserStore.getState().completedCourses).toContain('course-1');
+      expect(useUserStore.getState().user).toBeNull();
+    });
+
+    it('should handle user object being null during completion', () => {
+      useUserStore.setState({ user: null, completedCourses: [] });
+      useUserStore.getState().completeCourse('course-1');
       expect(useUserStore.getState().user).toBeNull();
     });
   });

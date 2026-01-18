@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../Tabs';
@@ -22,7 +22,7 @@ describe('Tabs Component', () => {
     expect(screen.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute('aria-selected', 'false');
   });
 
-  it('switches tabs on click', () => {
+  it('switches tabs on click', async () => {
     render(
       <Tabs defaultValue="tab1">
         <TabsList>
@@ -36,13 +36,16 @@ describe('Tabs Component', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Tab 2' }));
 
-    expect(screen.queryByText('Content 1')).not.toBeInTheDocument();
-    expect(screen.getByText('Content 2')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText('Content 1')).not.toBeInTheDocument();
+      expect(screen.getByText('Content 2')).toBeInTheDocument();
+    });
+    
     expect(screen.getByRole('tab', { name: 'Tab 1' })).toHaveAttribute('aria-selected', 'false');
     expect(screen.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute('aria-selected', 'true');
   });
 
-  it('works as a controlled component', () => {
+  it('works as a controlled component', async () => {
     const onValueChange = vi.fn();
     const { rerender } = render(
       <Tabs value="tab1" onValueChange={onValueChange} defaultValue="tab1">
@@ -72,7 +75,9 @@ describe('Tabs Component', () => {
       </Tabs>
     );
 
-    expect(screen.getByText('Content 2')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText('Content 2')).toBeInTheDocument();
+    });
   });
 
   it('throws error when used outside of Tabs context', () => {
@@ -109,6 +114,23 @@ describe('Tabs Component', () => {
     fireEvent.click(disabledTab);
     expect(screen.getByText('Content 1')).toBeInTheDocument();
     expect(screen.queryByText('Content 2')).not.toBeInTheDocument();
+  });
+
+  it('supports vertical orientation', () => {
+    const { container } = render(
+      <Tabs defaultValue="tab1" orientation="vertical">
+        <TabsList>
+          <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+          <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+        </TabsList>
+        <TabsContent value="tab1">Content 1</TabsContent>
+      </Tabs>
+    );
+
+    // Main container should have flex-row for vertical orientation (list left, content right)
+    expect(container.firstChild).toHaveClass('flex-row');
+    // TabsList should have flex-col
+    expect(container.querySelector('.flex-col')).toBeInTheDocument();
   });
 
   it('applies custom className to Tabs components', () => {

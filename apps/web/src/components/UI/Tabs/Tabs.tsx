@@ -1,0 +1,185 @@
+import { cva, type VariantProps } from 'class-variance-authority';
+import { AnimatePresence,motion } from 'framer-motion';
+import React, { createContext, useContext, useState } from 'react';
+
+import { cn } from '../../../utils/cn';
+
+const tabsListVariants = cva(
+  'inline-flex items-center justify-center rounded-lg bg-neutral-100 p-1 text-neutral-500',
+  {
+    variants: {
+      orientation: {
+        horizontal: 'flex-row w-full sm:w-auto',
+        vertical: 'flex-col h-full items-stretch',
+      },
+    },
+    defaultVariants: {
+      orientation: 'horizontal',
+    },
+  }
+);
+
+const tabsTriggerVariants = cva(
+  'relative inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 z-10',
+  {
+    variants: {
+      orientation: {
+        horizontal: 'w-full sm:w-auto min-w-[80px]',
+        vertical: 'w-full justify-start',
+      },
+    },
+    defaultVariants: {
+      orientation: 'horizontal',
+    },
+  }
+);
+
+interface TabsContextType {
+  value: string;
+  onValueChange: (value: string) => void;
+  orientation: 'horizontal' | 'vertical';
+}
+
+const TabsContext = createContext<TabsContextType | undefined>(undefined);
+
+export interface TabsProps extends VariantProps<typeof tabsListVariants> {
+  defaultValue: string;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  children: React.ReactNode;
+  className?: string;
+  orientation?: 'horizontal' | 'vertical';
+}
+
+export const Tabs: React.FC<TabsProps> = ({
+  defaultValue,
+  value: controlledValue,
+  onValueChange,
+  orientation = 'horizontal',
+  children,
+  className,
+}) => {
+  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
+  const isControlled = controlledValue !== undefined;
+  const activeValue = isControlled ? controlledValue : uncontrolledValue;
+
+  const handleValueChange = (newValue: string) => {
+    if (!isControlled) {
+      setUncontrolledValue(newValue);
+    }
+    onValueChange?.(newValue);
+  };
+
+  return (
+    <TabsContext.Provider
+      value={{
+        value: activeValue,
+        onValueChange: handleValueChange,
+        orientation: orientation || 'horizontal',
+      }}
+    >
+      <div
+        className={cn(
+          orientation === 'vertical' ? 'flex flex-row gap-8' : 'flex flex-col gap-4',
+          'w-full',
+          className
+        )}
+      >
+        {children}
+      </div>
+    </TabsContext.Provider>
+  );
+};
+
+export interface TabsListProps extends VariantProps<typeof tabsListVariants> {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export const TabsList: React.FC<TabsListProps> = ({ children, className, orientation: listOrientation }) => {
+  const context = useContext(TabsContext);
+  const orientation = listOrientation || context?.orientation || 'horizontal';
+
+  return (
+    <div className={cn(tabsListVariants({ orientation }), 'h-auto', className)}>
+      {children}
+    </div>
+  );
+};
+
+export interface TabsTriggerProps extends VariantProps<typeof tabsTriggerVariants> {
+  value: string;
+  children: React.ReactNode;
+  className?: string;
+  disabled?: boolean;
+}
+
+export const TabsTrigger: React.FC<TabsTriggerProps> = ({
+  value,
+  children,
+  className,
+  disabled,
+  orientation: triggerOrientation,
+}) => {
+  const context = useContext(TabsContext);
+  if (!context) throw new Error('TabsTrigger must be used within Tabs');
+
+  const isActive = context.value === value;
+  const orientation = triggerOrientation || context.orientation;
+
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={isActive}
+      disabled={disabled}
+      onClick={() => context.onValueChange(value)}
+      className={cn(
+        tabsTriggerVariants({ orientation }),
+        isActive ? 'text-neutral-900' : 'hover:text-neutral-700 hover:bg-neutral-50/50',
+        className
+      )}
+    >
+      {isActive && (
+        <motion.div
+          layoutId="activeTab"
+          className="absolute inset-0 z-0 rounded-md bg-white shadow-sm"
+          transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
+        />
+      )}
+      <span className="relative z-10">{children}</span>
+    </button>
+  );
+};
+
+export interface TabsContentProps {
+  value: string;
+  children: React.ReactNode;
+  className?: string;
+}
+
+export const TabsContent: React.FC<TabsContentProps> = ({ value, children, className }) => {
+  const context = useContext(TabsContext);
+  if (!context) throw new Error('TabsContent must be used within Tabs');
+
+  return (
+    <AnimatePresence mode="wait">
+      {context.value === value && (
+        <motion.div
+          key={value}
+          role="tabpanel"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          className={cn(
+            'flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2',
+            className
+          )}
+        >
+          {children}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};

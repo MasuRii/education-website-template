@@ -20,8 +20,9 @@ const Rating: React.FC<RatingProps> = ({
   starClassName,
   size = 'md',
 }) => {
-  const fullStars = Math.floor(rating);
-  const hasHalfStar = rating % 1 >= 0.5;
+  const normalizedRating = Math.max(0, Math.min(rating, maxRating));
+  const fullStars = Math.floor(normalizedRating);
+  const hasHalfStar = normalizedRating % 1 >= 0.5;
   const emptyStars = Math.max(0, maxRating - fullStars - (hasHalfStar ? 1 : 0));
 
   const sizes = {

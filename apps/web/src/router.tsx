@@ -60,7 +60,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'admin',
-        element: <Placeholder title="Admin" />,
+        lazy: () => import('./pages/Admin').then((m) => ({ Component: m.default })),
       },
       {
         path: 'about',

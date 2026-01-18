@@ -29,7 +29,11 @@ export const truncate = (str: string, length: number): string => {
  * @returns A random alphanumeric string.
  */
 export const generateId = (length: number = 8): string => {
-  return Math.random().toString(36).substring(2, 2 + length);
+  let result = '';
+  while (result.length < length) {
+    result += Math.random().toString(36).substring(2);
+  }
+  return result.substring(0, length);
 };
 
 /**

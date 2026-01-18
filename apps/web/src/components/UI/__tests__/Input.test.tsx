@@ -23,7 +23,7 @@ describe('Input Component', () => {
     render(<Input error="This field is required" placeholder="Enter text" />);
     const input = screen.getByPlaceholderText('Enter text');
     expect(screen.getByText('This field is required')).toBeInTheDocument();
-    expect(input).toHaveClass('border-red-500');
+    expect(input).toHaveClass('border-error');
   });
 
   it('renders with helper text', () => {

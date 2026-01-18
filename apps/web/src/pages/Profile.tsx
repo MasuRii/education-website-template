@@ -1,24 +1,41 @@
 import { 
+  Award,
   Bell, 
   BookOpen, 
   CheckCircle, 
   LogOut, 
   Mail, 
+  Search,
   Shield, 
   User as UserIcon 
 } from 'lucide-react';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { Alert, Button, Card, Input, Tabs, TabsContent, TabsList, TabsTrigger } from '../components/UI';
+import { CourseCard } from '../components/Features';
+import { Alert, Button, Card, Input, Spinner, Tabs, TabsContent, TabsList, TabsTrigger } from '../components/UI';
+import { useCourses } from '../hooks/useCourses';
+import { useProgressStore } from '../store/useProgressStore';
 import { useUserStore } from '../store/useUserStore';
 
 const Profile: React.FC = () => {
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useUserStore();
+  const { courses, loading: coursesLoading } = useCourses();
+  const { courseProgress } = useProgressStore();
   
   const [activeTab, setActiveTab] = useState('personal');
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  const enrolledCoursesData = useMemo(() => {
+    if (!user) return [];
+    return courses.filter(course => user.enrolledCourses.includes(course.id));
+  }, [courses, user]);
+
+  const completedCoursesData = useMemo(() => {
+    if (!user) return [];
+    return courses.filter(course => user.completedCourses.includes(course.id));
+  }, [courses, user]);
 
   if (!isAuthenticated || !user) {
     return (
@@ -110,8 +127,10 @@ const Profile: React.FC = () => {
         {/* Profile Content */}
         <div className="md:col-span-2">
           <Tabs defaultValue="personal" value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="mb-6">
+            <TabsList className="mb-6 flex-wrap h-auto">
               <TabsTrigger value="personal">Personal info</TabsTrigger>
+              <TabsTrigger value="learning">My Learning</TabsTrigger>
+              <TabsTrigger value="certificates">Certificates</TabsTrigger>
               <TabsTrigger value="security">Security</TabsTrigger>
               <TabsTrigger value="notifications">Notifications</TabsTrigger>
             </TabsList>
@@ -145,6 +164,75 @@ const Profile: React.FC = () => {
                   </div>
                 </form>
               </Card>
+            </TabsContent>
+
+            <TabsContent value="learning">
+              <div className="space-y-6">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-bold text-gray-900">Enrolled Courses</h3>
+                  <Button variant="ghost" size="sm" onClick={() => navigate('/my-courses')}>
+                    View All <Search size={14} className="ml-1" />
+                  </Button>
+                </div>
+                
+                {coursesLoading ? (
+                  <div className="flex justify-center py-12">
+                    <Spinner size="md" />
+                  </div>
+                ) : enrolledCoursesData.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {enrolledCoursesData.slice(0, 4).map((course) => (
+                      <CourseCard 
+                        key={course.id} 
+                        course={course} 
+                        progress={courseProgress[course.id] || 0}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <Card className="p-12 text-center border-dashed border-2">
+                    <BookOpen size={48} className="mx-auto text-gray-300 mb-4" />
+                    <h4 className="text-gray-900 font-bold mb-1">No courses yet</h4>
+                    <p className="text-gray-500 text-sm mb-6">Start your learning journey by exploring our courses.</p>
+                    <Button variant="outline" onClick={() => navigate('/courses')}>Browse Courses</Button>
+                  </Card>
+                )}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="certificates">
+              <div className="space-y-6">
+                <h3 className="text-lg font-bold text-gray-900">Earned Certificates</h3>
+                
+                {coursesLoading ? (
+                  <div className="flex justify-center py-12">
+                    <Spinner size="md" />
+                  </div>
+                ) : completedCoursesData.length > 0 ? (
+                  <div className="grid grid-cols-1 gap-4">
+                    {completedCoursesData.map((course) => (
+                      <Card key={`cert-${course.id}`} className="p-4 flex items-center justify-between border-primary-100 bg-primary-50/20">
+                        <div className="flex items-center gap-4">
+                          <div className="p-2 bg-primary-100 text-primary-600 rounded-lg">
+                            <Award size={20} />
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-gray-900 text-sm">{course.title}</h4>
+                            <p className="text-xs text-gray-500">Verified Certificate of Completion</p>
+                          </div>
+                        </div>
+                        <Button size="sm" variant="outline" className="bg-white">Download</Button>
+                      </Card>
+                    ))}
+                  </div>
+                ) : (
+                  <Card className="p-12 text-center border-dashed border-2">
+                    <Award size={48} className="mx-auto text-gray-300 mb-4" />
+                    <h4 className="text-gray-900 font-bold mb-1">No certificates yet</h4>
+                    <p className="text-gray-500 text-sm mb-2">Complete a course 100% to earn your first certificate.</p>
+                  </Card>
+                )}
+              </div>
             </TabsContent>
 
             <TabsContent value="security">

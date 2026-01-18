@@ -1,0 +1,132 @@
+import { Chrome,Github, Lock, Mail } from 'lucide-react';
+import React, { useState } from 'react';
+import { Link, useLocation,useNavigate } from 'react-router-dom';
+
+import { Alert, Button, Card, Input } from '../components/UI';
+import { useUserStore } from '../store/useUserStore';
+import { isRequired,isValidEmail } from '../utils/validators';
+
+const Login: React.FC = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { login, isLoading, error, setError } = useUserStore();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [formErrors, setFormErrors] = useState<{ email?: string; password?: string }>({});
+
+  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/dashboard';
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormErrors({});
+    setError(null);
+
+    const errors: { email?: string; password?: string } = {};
+    if (!isRequired(email)) errors.email = 'Email is required';
+    else if (!isValidEmail(email)) errors.email = 'Please enter a valid email address';
+    
+    if (!isRequired(password)) errors.password = 'Password is required';
+
+    if (Object.keys(errors).length > 0) {
+      setFormErrors(errors);
+      return;
+    }
+
+    try {
+      await login(email, password);
+      navigate(from, { replace: true });
+    } catch {
+      // Error is handled by the store
+    }
+  };
+
+  return (
+    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-gray-50/50">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-900">Welcome Back</h1>
+          <p className="text-gray-600 mt-2">Log in to your account to continue your learning journey.</p>
+        </div>
+
+        <Card className="p-8 shadow-xl border-none ring-1 ring-gray-200">
+          {error && (
+            <Alert variant="error" className="mb-6" onClose={() => setError(null)}>
+              {error}
+            </Alert>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <label className="text-sm font-semibold text-gray-700 block ml-1">Email Address</label>
+              <Input
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                error={formErrors.email}
+                leftIcon={<Mail size={18} className="text-gray-400" />}
+                className="bg-white"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between ml-1">
+                <label className="text-sm font-semibold text-gray-700">Password</label>
+                <Link to="/forgot-password" title="Forgot Password" className="text-xs font-medium text-primary-600 hover:text-primary-700 transition-colors">
+                  Forgot password?
+                </Link>
+              </div>
+              <Input
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                error={formErrors.password}
+                leftIcon={<Lock size={18} className="text-gray-400" />}
+                className="bg-white"
+              />
+            </div>
+
+            <Button
+              type="submit"
+              className="w-full py-6 text-base font-bold shadow-lg shadow-primary-500/20"
+              isLoading={isLoading}
+            >
+              Sign In
+            </Button>
+          </form>
+
+          <div className="mt-8 relative">
+            <div className="absolute inset-0 flex items-center" aria-hidden="true">
+              <div className="w-full border-t border-gray-200"></div>
+            </div>
+            <div className="relative flex justify-center text-sm">
+              <span className="px-2 bg-white text-gray-500">Or continue with</span>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-2 gap-4">
+            <Button variant="outline" className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300">
+              <Chrome size={20} className="mr-2 text-gray-700" />
+              <span className="text-gray-700 font-medium">Google</span>
+            </Button>
+            <Button variant="outline" className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300">
+              <Github size={20} className="mr-2 text-gray-700" />
+              <span className="text-gray-700 font-medium">GitHub</span>
+            </Button>
+          </div>
+        </Card>
+
+        <p className="mt-8 text-center text-sm text-gray-600">
+          Don&apos;t have an account?{' '}
+          <Link to="/register" className="font-bold text-primary-600 hover:text-primary-700 transition-colors">
+            Sign up for free
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default Login;

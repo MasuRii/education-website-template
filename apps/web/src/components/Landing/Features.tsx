@@ -1,6 +1,8 @@
 import { BookOpen, GraduationCap, ShieldCheck, Users } from 'lucide-react';
 import React from 'react';
 
+import { ScrollTrigger } from '../../animations/ScrollTrigger';
+import { StaggerContainer } from '../../animations/StaggerContainer';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../UI/Card';
 
 const features = [
@@ -35,32 +37,40 @@ const Features: React.FC = () => {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-base font-semibold text-primary-600 tracking-wide uppercase">Why Choose Us</h2>
-          <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
-            Everything you need to succeed
-          </p>
-          <p className="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
-            Our platform is designed to provide you with the best learning experience, combining quality content with flexible accessibility.
-          </p>
+          <ScrollTrigger animation="fade">
+            <h2 className="text-base font-semibold text-primary-600 tracking-wide uppercase">Why Choose Us</h2>
+          </ScrollTrigger>
+          <ScrollTrigger animation="fade" delay={0.1}>
+            <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              Everything you need to succeed
+            </p>
+          </ScrollTrigger>
+          <ScrollTrigger animation="fade" delay={0.2}>
+            <p className="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+              Our platform is designed to provide you with the best learning experience, combining quality content with flexible accessibility.
+            </p>
+          </ScrollTrigger>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((feature, index) => (
-            <Card key={index} className="border-none shadow-none hover:shadow-xl transition-shadow duration-300">
-              <CardHeader className="pb-4">
-                <div className={`${feature.color} w-16 h-16 rounded-2xl flex items-center justify-center mb-2`}>
-                  {feature.icon}
-                </div>
-                <CardTitle className="text-xl font-bold">{feature.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base leading-relaxed">
-                  {feature.description}
-                </CardDescription>
-              </CardContent>
-            </Card>
+            <ScrollTrigger key={index} animation="slideUp">
+              <Card className="border-none shadow-none hover:shadow-xl transition-shadow duration-300 h-full">
+                <CardHeader className="pb-4">
+                  <div className={`${feature.color} w-16 h-16 rounded-2xl flex items-center justify-center mb-2`}>
+                    {feature.icon}
+                  </div>
+                  <CardTitle className="text-xl font-bold">{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-base leading-relaxed">
+                    {feature.description}
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            </ScrollTrigger>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

@@ -1,5 +1,8 @@
 import React from 'react';
 
+import { ScrollTrigger } from '../../animations/ScrollTrigger';
+import { StaggerContainer } from '../../animations/StaggerContainer';
+
 const companies = [
   { 
     name: 'Google', 
@@ -27,20 +30,23 @@ const TrustedBy: React.FC = () => {
   return (
     <section className="py-12 bg-white border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-sm font-semibold text-gray-500 uppercase tracking-wider mb-8">
-          Trusted by leading companies worldwide
-        </p>
-        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-300">
+        <ScrollTrigger animation="fade">
+          <p className="text-center text-sm font-semibold text-gray-500 uppercase tracking-wider mb-8">
+            Trusted by leading companies worldwide
+          </p>
+        </ScrollTrigger>
+        <StaggerContainer className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-300">
           {companies.map((company) => (
-            <img
-              key={company.name}
-              src={company.logo}
-              alt={company.name}
-              className="h-6 md:h-8 w-auto object-contain"
-              loading="lazy"
-            />
+            <ScrollTrigger key={company.name} animation="fade">
+              <img
+                src={company.logo}
+                alt={company.name}
+                className="h-6 md:h-8 w-auto object-contain"
+                loading="lazy"
+              />
+            </ScrollTrigger>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

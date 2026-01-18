@@ -13,6 +13,6 @@ export * from './Pagination';
 export * from './Progress';
 export * from './Rating';
 export { default as Skeleton } from './Skeleton';
-export { default as Spinner } from './Spinner';
+export * from './Spinner';
 export * from './Tabs';
 

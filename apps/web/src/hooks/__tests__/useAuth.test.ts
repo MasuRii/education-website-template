@@ -1,12 +1,14 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { useUserStore } from '../../store/useUserStore';
 import { useAuth } from '../useAuth';
 import * as useLocalStorageModule from '../useLocalStorage';
 
 describe('useAuth', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    useUserStore.setState({ user: null, isAuthenticated: false, enrolledCourses: [], completedCourses: [] });
     vi.useFakeTimers();
   });
 

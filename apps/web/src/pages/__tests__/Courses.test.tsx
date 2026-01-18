@@ -17,7 +17,11 @@ vi.mock('../../services/categoryService', () => ({
 }));
 
 // Mock useSearchParams
-const mockSetSearchParams = vi.fn();
+const mockSetSearchParams = vi.fn((updater) => {
+    if (typeof updater === 'function') {
+        updater(new URLSearchParams());
+    }
+});
 let mockSearchParams = new URLSearchParams();
 
 vi.mock('react-router-dom', async () => {
@@ -66,6 +70,24 @@ describe('Courses Page', () => {
       tags: ['typescript'],
       skills: ['typescript'],
     },
+    {
+      id: '3',
+      title: 'Zustand Mastery',
+      description: 'State management',
+      thumbnail: 'thumb3.jpg',
+      price: 19.99,
+      level: 'intermediate' as const,
+      duration: 60,
+      instructorId: 'inst1',
+      categoryId: 'cat1',
+      rating: 4.5,
+      reviewCount: 50,
+      enrollmentCount: 500,
+      isPublished: true,
+      createdAt: '2023-03-01T00:00:00.000Z',
+      tags: ['zustand'],
+      skills: ['zustand'],
+    },
   ];
 
   const mockCategories = [
@@ -110,6 +132,48 @@ describe('Courses Page', () => {
     expect(screen.getByText('React Basics')).toBeInTheDocument();
     expect(screen.getByText('Advanced TypeScript')).toBeInTheDocument();
     expect(mockLoadCourses).toHaveBeenCalled();
+  });
+
+  it('filters courses by level', () => {
+    (useCourseStore as any).mockReturnValue({
+      courses: mockCourses,
+      isLoading: false,
+      loadCourses: mockLoadCourses,
+      searchQuery: '',
+      setSearchQuery: mockSetSearchQuery,
+      filters: { level: 'beginner' },
+      setFilters: mockSetFilters,
+    });
+
+    render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('React Basics')).toBeInTheDocument();
+    expect(screen.queryByText('Advanced TypeScript')).not.toBeInTheDocument();
+  });
+
+  it('filters courses by rating', () => {
+    (useCourseStore as any).mockReturnValue({
+      courses: mockCourses,
+      isLoading: false,
+      loadCourses: mockLoadCourses,
+      searchQuery: '',
+      setSearchQuery: mockSetSearchQuery,
+      filters: { rating: 4.9 },
+      setFilters: mockSetFilters,
+    });
+
+    render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Advanced TypeScript')).toBeInTheDocument();
+    expect(screen.queryByText('React Basics')).not.toBeInTheDocument();
   });
 
   it('shows loading skeletons when isLoading is true', () => {
@@ -234,5 +298,125 @@ describe('Courses Page', () => {
     );
 
     expect(mockSetFilters).toHaveBeenCalledWith({ categoryId: 'cat2' });
+  });
+
+  it('updates URL when filters change in store', () => {
+    const { rerender } = render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    (useCourseStore as any).mockReturnValue({
+      courses: mockCourses,
+      isLoading: false,
+      loadCourses: mockLoadCourses,
+      searchQuery: '',
+      setSearchQuery: mockSetSearchQuery,
+      filters: { categoryId: 'cat1' },
+      setFilters: mockSetFilters,
+    });
+
+    rerender(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    expect(mockSetSearchParams).toHaveBeenCalled();
+  });
+
+  it('handles sort changes', () => {
+    render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByText('Most Popular'));
+    fireEvent.click(screen.getByText('Newest'));
+
+    expect(screen.getByText('Newest')).toBeInTheDocument();
+  });
+
+  it('handles rating sort', () => {
+    render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByText('Most Popular'));
+    fireEvent.click(screen.getByText('Highest Rated'));
+
+    expect(screen.getByText('Highest Rated')).toBeInTheDocument();
+  });
+
+  it('handles price asc sort', () => {
+    render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByText('Most Popular'));
+    fireEvent.click(screen.getByText('Price: Low to High'));
+
+    expect(screen.getByText('Price: Low to High')).toBeInTheDocument();
+  });
+
+  it('handles price desc sort', () => {
+    render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByText('Most Popular'));
+    fireEvent.click(screen.getByText('Price: High to Low'));
+
+    expect(screen.getByText('Price: High to Low')).toBeInTheDocument();
+  });
+
+  it('handles search query changes', () => {
+    render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    const searchInput = screen.getByPlaceholderText(/search/i);
+    fireEvent.change(searchInput, { target: { value: 'New Search' } });
+    
+    // SearchBar triggers onSearch on submit
+    fireEvent.submit(searchInput.closest('form')!);
+    
+    expect(mockSetSearchQuery).toHaveBeenCalledWith('New Search');
+  });
+
+  it('handles rating filter change', () => {
+    render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByText('Ratings'));
+    fireEvent.click(screen.getByText('4.5+ Stars'));
+
+    expect(mockSetFilters).toHaveBeenCalledWith(expect.objectContaining({ rating: 4.5 }));
+  });
+
+  it('handles level filter change', () => {
+    render(
+      <MemoryRouter>
+        <Courses />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByText('Level'));
+    fireEvent.click(screen.getByText('Beginner'));
+
+    expect(mockSetFilters).toHaveBeenCalledWith(expect.objectContaining({ level: 'beginner' }));
   });
 });

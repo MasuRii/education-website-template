@@ -187,10 +187,11 @@ const CourseDetail: React.FC = () => {
                       <Button 
                         variant="primary" 
                         className="w-full py-4"
-                        onClick={() => !inCart && addToCart(course)}
+                        onClick={() => inCart ? navigate('/cart') : addToCart(course)}
                       >
                         {inCart ? 'Go to Cart' : 'Add to Cart'}
                       </Button>
+
                       <Button 
                         variant="outline" 
                         className="w-full py-4"

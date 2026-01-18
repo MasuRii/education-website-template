@@ -62,6 +62,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
           <button
             onClick={onMenuClick}
             className="p-2 text-gray-600 hover:text-primary lg:hidden"
+            aria-label="Open menu"
           >
             <Menu className="h-6 w-6" />
           </button>

@@ -277,4 +277,132 @@ describe('CourseDetail Page', () => {
     expect(screen.getByText('Introduction')).toBeInTheDocument();
     expect(screen.getByText('Components')).toBeInTheDocument();
   });
+
+  it('navigates to learn page when lesson is clicked and user is enrolled', () => {
+    (useUserStore as any).mockReturnValue({
+      enrolledCourses: ['1'],
+      enrollInCourse: mockEnrollInCourse,
+      isAuthenticated: true,
+    });
+    render(
+      <MemoryRouter>
+        <CourseDetail />
+      </MemoryRouter>
+    );
+
+    const lesson = screen.getByText('Introduction');
+    fireEvent.click(lesson);
+    expect(mockNavigate).toHaveBeenCalledWith('/courses/1/learn?lesson=l1');
+  });
+
+  it('renders correctly when no lessons are available', async () => {
+    (useLessons as any).mockReturnValue({
+      lessons: [],
+      loading: false,
+      error: null,
+    });
+
+    render(
+      <MemoryRouter>
+        <CourseDetail />
+      </MemoryRouter>
+    );
+
+    const previewTriggers = screen.getAllByText('Preview this course');
+    fireEvent.click(previewTriggers[0]!);
+
+    expect(screen.getByText(/Preview video not available/i)).toBeInTheDocument();
+  });
+
+  it('renders correctly when preview lesson has no videoUrl', async () => {
+    (useLessons as any).mockReturnValue({
+      lessons: [{ id: 'l1', courseId: '1', title: 'Lesson 1', videoUrl: '' }],
+      loading: false,
+      error: null,
+    });
+
+    render(
+      <MemoryRouter>
+        <CourseDetail />
+      </MemoryRouter>
+    );
+
+    const previewTriggers = screen.getAllByText('Preview this course');
+    fireEvent.click(previewTriggers[0]!);
+
+    expect(screen.getByText(/Preview video not available/i)).toBeInTheDocument();
+  });
+
+  it('renders free course correctly', async () => {
+     (useCourse as any).mockReturnValue({
+      course: { ...mockCourse, price: 0 },
+      loading: false,
+      error: null,
+    });
+    render(
+      <MemoryRouter>
+        <CourseDetail />
+      </MemoryRouter>
+    );
+    expect(screen.getAllByText('Free').length).toBeGreaterThan(0);
+  });
+
+  it('handles "Go to Cart" button click', async () => {
+    mockIsInCart.mockReturnValue(true);
+    render(
+      <MemoryRouter>
+        <CourseDetail />
+      </MemoryRouter>
+    );
+    const cartButtons = screen.getAllByText('Go to Cart');
+    fireEvent.click(cartButtons[0]!);
+    expect(mockNavigate).toHaveBeenCalledWith('/cart');
+  });
+
+  it('handles "Go to Course" button click', async () => {
+    (useUserStore as any).mockReturnValue({
+      enrolledCourses: ['1'],
+      enrollInCourse: mockEnrollInCourse,
+      isAuthenticated: true,
+    });
+    render(
+      <MemoryRouter>
+        <CourseDetail />
+      </MemoryRouter>
+    );
+    const courseLink = screen.getAllByRole('link').find(l => l.getAttribute('href') === '/courses/1/learn');
+    expect(courseLink).toBeDefined();
+  });
+
+  it('renders correctly when instructor or reviews are not found', async () => {
+    (fetchInstructorById as any).mockResolvedValue(null);
+    (fetchReviewsByCourse as any).mockResolvedValue([]);
+
+    render(
+      <MemoryRouter>
+        <CourseDetail />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+        expect(screen.queryByText('Instructor Expert')).not.toBeInTheDocument();
+    });
+  });
+
+  it('handles instructor or reviews fetch failure', async () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    (fetchInstructorById as any).mockRejectedValue(new Error('Instructor fail'));
+    (fetchReviewsByCourse as any).mockRejectedValue(new Error('Reviews fail'));
+
+    render(
+      <MemoryRouter>
+        <CourseDetail />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+        expect(consoleSpy).toHaveBeenCalled();
+    });
+    consoleSpy.mockRestore();
+  });
 });

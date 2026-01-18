@@ -84,4 +84,16 @@ describe('CourseCard', () => {
     renderWithRouter(<CourseCard course={mixedCourse} />);
     expect(screen.getByText('2h 30m')).toBeInTheDocument();
   });
+
+  it('renders "Course" when tags are empty', () => {
+    const noTagsCourse = { ...mockCourse, tags: [] };
+    renderWithRouter(<CourseCard course={noTagsCourse} />);
+    expect(screen.getByText('Course')).toBeInTheDocument();
+  });
+
+  it('renders "Free" in horizontal mode when price is 0', () => {
+    const freeCourse = { ...mockCourse, price: 0 };
+    renderWithRouter(<CourseCard course={freeCourse} horizontal />);
+    expect(screen.getByText('Free')).toBeInTheDocument();
+  });
 });

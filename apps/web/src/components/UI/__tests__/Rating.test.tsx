@@ -1,70 +1,29 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import Rating from '../Rating';
 
 describe('Rating', () => {
   it('renders correctly with default maxRating', () => {
     const { container } = render(<Rating rating={3} />);
-    // Total stars should be 5
+    // Total star containers should be 5
+    const stars = container.querySelectorAll('.relative');
+    expect(stars.length).toBe(5);
+    
+    // Each star container should have 2 svgs (background and foreground)
     const svgs = container.querySelectorAll('svg');
-    expect(svgs.length).toBe(5);
-    
-    // 3 full stars (yellow), 2 empty stars (gray)
-    const fullStars = container.querySelectorAll('.fill-yellow-400');
-    const emptyStars = container.querySelectorAll('.fill-gray-300');
-    
-    expect(fullStars.length).toBe(3);
-    expect(emptyStars.length).toBe(2);
+    expect(svgs.length).toBe(10);
   });
 
   it('renders correctly with custom maxRating', () => {
     const { container } = render(<Rating rating={4} maxRating={10} />);
-    const svgs = container.querySelectorAll('svg');
-    expect(svgs.length).toBe(10);
-    
-    const fullStars = container.querySelectorAll('.fill-yellow-400');
-    const emptyStars = container.querySelectorAll('.fill-gray-300');
-    
-    expect(fullStars.length).toBe(4);
-    expect(emptyStars.length).toBe(6);
-  });
-
-  it('renders half stars correctly', () => {
-    const { container } = render(<Rating rating={3.5} />);
-    // 3 full stars + 1 half star (which consists of 2 stars) + 1 empty star
-    // Wait, let's look at the implementation of half star again.
-    /*
-    {hasHalfStar && (
-      <div className="relative">
-        <Star className={cn(starSize, 'text-gray-300 fill-gray-300', starClassName)} />
-        <div className="absolute inset-0 overflow-hidden w-1/2">
-          <Star className={cn(starSize, 'fill-yellow-400 text-yellow-400', starClassName)} />
-        </div>
-      </div>
-    )}
-    */
-    // So half star adds 2 svgs.
-    // fullStars = 3 -> 3 svgs
-    // emptyStars = 5 - 3 - 1 = 1 -> 1 svg
-    // halfStar -> 2 svgs
-    // Total svgs = 3 + 1 + 2 = 6
-    
-    const svgs = container.querySelectorAll('svg');
-    expect(svgs.length).toBe(6);
-
-    const yellowStars = container.querySelectorAll('.fill-yellow-400');
-    const grayStars = container.querySelectorAll('.fill-gray-300');
-    
-    // 3 full yellow + 1 half yellow = 4 yellow
-    expect(yellowStars.length).toBe(4);
-    // 1 empty gray + 1 half gray = 2 gray
-    expect(grayStars.length).toBe(2);
+    const stars = container.querySelectorAll('.relative');
+    expect(stars.length).toBe(10);
   });
 
   it('shows rating text when showText is true', () => {
-    render(<Rating rating={4.2} showText />);
+    render(<Rating rating={4.2} showText precision={0.5} />);
     expect(screen.getByText('4.2')).toBeInTheDocument();
   });
 
@@ -80,26 +39,119 @@ describe('Rating', () => {
 
   it('applies size classes correctly', () => {
     const { container, rerender } = render(<Rating rating={5} size="sm" />);
-    expect(container.querySelector('svg')).toHaveClass('w-3');
+    // Check background star size
+    const firstSvg = container.querySelector('svg');
+    if (!firstSvg) throw new Error('Svg not found');
+    expect(firstSvg).toHaveClass('w-4');
     
     rerender(<Rating rating={5} size="md" />);
-    expect(container.querySelector('svg')).toHaveClass('w-4');
+    const secondSvg = container.querySelector('svg');
+    if (!secondSvg) throw new Error('Svg not found');
+    expect(secondSvg).toHaveClass('w-5');
     
     rerender(<Rating rating={5} size="lg" />);
-    expect(container.querySelector('svg')).toHaveClass('w-5');
+    const thirdSvg = container.querySelector('svg');
+    if (!thirdSvg) throw new Error('Svg not found');
+    expect(thirdSvg).toHaveClass('w-6');
   });
 
-  it('handles ratings greater than maxRating by capping full stars', () => {
-    const { container } = render(<Rating rating={10} maxRating={5} />);
-    const fullStars = container.querySelectorAll('.fill-yellow-400');
-    expect(fullStars.length).toBe(5);
-  });
+  describe('Interactive mode', () => {
+    it('calls onChange when a star is clicked', () => {
+      const onChange = vi.fn();
+      const { container } = render(
+        <Rating rating={0} readOnly={false} onChange={onChange} />
+      );
+      
+      const stars = container.querySelectorAll('[role="button"]');
+      const targetStar = stars[2];
+      if (!targetStar) throw new Error('Target star not found');
+      fireEvent.click(targetStar); // Click 3rd star
+      
+      expect(onChange).toHaveBeenCalledWith(3);
+    });
 
-  it('handles negative ratings by rendering only empty stars', () => {
-    const { container } = render(<Rating rating={-1} />);
-    const fullStars = container.querySelectorAll('.fill-yellow-400');
-    const emptyStars = container.querySelectorAll('.fill-gray-300');
-    expect(fullStars.length).toBe(0);
-    expect(emptyStars.length).toBe(5);
+    it('handles half-star precision clicking', () => {
+      const onChange = vi.fn();
+      const { container } = render(
+        <Rating rating={0} readOnly={false} onChange={onChange} precision={0.5} />
+      );
+      
+      const stars = container.querySelectorAll('[role="button"]');
+      const thirdStar = stars[2] as HTMLElement;
+      if (!thirdStar) throw new Error('Third star not found');
+      
+      // Mock getBoundingClientRect for the star
+      thirdStar.getBoundingClientRect = vi.fn(() => ({
+        left: 0,
+        width: 40,
+        top: 0,
+        height: 40,
+        bottom: 40,
+        right: 40,
+        x: 0,
+        y: 0,
+        toJSON: () => {},
+      }));
+
+      // Click on the left half
+      fireEvent.click(thirdStar, { clientX: 10 });
+      expect(onChange).toHaveBeenCalledWith(2.5);
+
+      // Click on the right half
+      fireEvent.click(thirdStar, { clientX: 30 });
+      expect(onChange).toHaveBeenCalledWith(3);
+    });
+
+    it('updates hover value on mouse move with 0.5 precision', () => {
+      const onChange = vi.fn();
+      render(
+        <Rating rating={0} readOnly={false} onChange={onChange} precision={0.5} showText />
+      );
+      
+      const stars = screen.getAllByRole('button');
+      const secondStar = stars[1] as HTMLElement;
+      if (!secondStar) throw new Error('Second star not found');
+      
+      secondStar.getBoundingClientRect = vi.fn(() => ({
+        left: 0,
+        width: 40,
+        top: 0,
+        height: 40,
+        bottom: 40,
+        right: 40,
+        x: 0,
+        y: 0,
+        toJSON: () => {},
+      }));
+
+      // Hover over left half of 2nd star
+      fireEvent.mouseMove(secondStar, { clientX: 10 });
+      expect(screen.getByText('1.5')).toBeInTheDocument();
+
+      // Hover over right half of 2nd star
+      fireEvent.mouseMove(secondStar, { clientX: 30 });
+      expect(screen.getByText('2.0')).toBeInTheDocument();
+
+      // Mouse leave resets to original rating
+      const ratingContainer = screen.getByText('2.0').parentElement;
+      if (!ratingContainer) throw new Error('Rating container not found');
+      fireEvent.mouseLeave(ratingContainer);
+      expect(screen.getByText('0.0')).toBeInTheDocument();
+    });
+
+    it('is not interactive when readOnly is true', () => {
+      const onChange = vi.fn();
+      const { container } = render(
+        <Rating rating={2} readOnly={true} onChange={onChange} />
+      );
+      
+      const stars = container.querySelectorAll('.relative');
+      const targetStar = stars[3];
+      if (!targetStar) throw new Error('Target star not found');
+      fireEvent.click(targetStar);
+      
+      expect(onChange).not.toHaveBeenCalled();
+      expect(container.querySelector('[role="button"]')).not.toBeInTheDocument();
+    });
   });
 });

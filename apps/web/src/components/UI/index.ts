@@ -11,7 +11,7 @@ export * from './Modal';
 export { default as PageLoader } from './PageLoader';
 export * from './Pagination';
 export * from './Progress';
-export { default as Rating } from './Rating';
+export * from './Rating';
 export { default as Skeleton } from './Skeleton';
 export { default as Spinner } from './Spinner';
 export * from './Tabs';

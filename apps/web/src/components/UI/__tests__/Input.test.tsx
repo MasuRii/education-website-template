@@ -118,11 +118,9 @@ describe('Input Component', () => {
   });
 
   it('handles focus and blur with floating label', () => {
-    render(
-      <Input label="Floating Label" labelVariant="floating" />
-    );
+    render(<Input label="Floating Label" labelVariant="floating" />);
     const input = screen.getByRole('textbox');
-    
+
     // Initial state (not focused, no value)
     // We can't easily test Framer Motion animate values in unit tests,
     // but we can verify the focus/blur events are handled.

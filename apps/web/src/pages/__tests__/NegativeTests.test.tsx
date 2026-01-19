@@ -1,9 +1,4 @@
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-} from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -50,7 +45,9 @@ describe('Negative and Edge Case Tests', () => {
         fireEvent.click(screen.getByRole('button', { name: /Sign In/i }));
       });
 
-      expect(await screen.findByText(/Please enter a valid email address/i)).toBeInTheDocument();
+      expect(
+        await screen.findByText(/Please enter a valid email address/i)
+      ).toBeInTheDocument();
     });
   });
 
@@ -76,38 +73,46 @@ describe('Negative and Edge Case Tests', () => {
         fireEvent.change(passwordInputs[1]!, {
           target: { value: '12345' },
         });
-        fireEvent.click(screen.getByRole('button', { name: /Create Account/i }));
+        fireEvent.click(
+          screen.getByRole('button', { name: /Create Account/i })
+        );
       });
 
-      expect(await screen.findByText(/Password must be at least 6 characters/i)).toBeInTheDocument();
+      expect(
+        await screen.findByText(/Password must be at least 6 characters/i)
+      ).toBeInTheDocument();
     });
 
     it('shows error for invalid email format on registration', async () => {
-        render(
-          <MemoryRouter>
-            <Register />
-          </MemoryRouter>
-        );
-  
-        await act(async () => {
-          fireEvent.change(screen.getByPlaceholderText(/John Doe/i), {
-            target: { value: 'John Doe' },
-          });
-          fireEvent.change(screen.getByPlaceholderText(/you@example\.com/i), {
-            target: { value: 'not-an-email' },
-          });
-          const passwordInputs = screen.getAllByPlaceholderText(/••••••••/);
-          fireEvent.change(passwordInputs[0]!, {
-            target: { value: 'password123' },
-          });
-          fireEvent.change(passwordInputs[1]!, {
-            target: { value: 'password123' },
-          });
-          fireEvent.click(screen.getByRole('button', { name: /Create Account/i }));
+      render(
+        <MemoryRouter>
+          <Register />
+        </MemoryRouter>
+      );
+
+      await act(async () => {
+        fireEvent.change(screen.getByPlaceholderText(/John Doe/i), {
+          target: { value: 'John Doe' },
         });
-  
-        expect(await screen.findByText(/Please enter a valid email address/i)).toBeInTheDocument();
+        fireEvent.change(screen.getByPlaceholderText(/you@example\.com/i), {
+          target: { value: 'not-an-email' },
+        });
+        const passwordInputs = screen.getAllByPlaceholderText(/••••••••/);
+        fireEvent.change(passwordInputs[0]!, {
+          target: { value: 'password123' },
+        });
+        fireEvent.change(passwordInputs[1]!, {
+          target: { value: 'password123' },
+        });
+        fireEvent.click(
+          screen.getByRole('button', { name: /Create Account/i })
+        );
       });
+
+      expect(
+        await screen.findByText(/Please enter a valid email address/i)
+      ).toBeInTheDocument();
+    });
 
     it('shows error for password mismatch', async () => {
       render(
@@ -130,10 +135,14 @@ describe('Negative and Edge Case Tests', () => {
         fireEvent.change(passwordInputs[1]!, {
           target: { value: 'different' },
         });
-        fireEvent.click(screen.getByRole('button', { name: /Create Account/i }));
+        fireEvent.click(
+          screen.getByRole('button', { name: /Create Account/i })
+        );
       });
 
-      expect(await screen.findByText(/Passwords do not match/i)).toBeInTheDocument();
+      expect(
+        await screen.findByText(/Passwords do not match/i)
+      ).toBeInTheDocument();
     });
   });
 });

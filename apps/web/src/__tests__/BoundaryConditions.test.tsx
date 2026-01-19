@@ -109,7 +109,11 @@ describe('Boundary Conditions', () => {
   it('handles small mobile viewport dimensions', () => {
     // Mock window.innerWidth
     const originalInnerWidth = window.innerWidth;
-    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 320 });
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: 320,
+    });
     fireEvent(window, new Event('resize'));
 
     render(
@@ -122,6 +126,10 @@ describe('Boundary Conditions', () => {
     expect(screen.getByText(longTitle)).toBeDefined();
 
     // Reset innerWidth
-    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: originalInnerWidth });
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: originalInnerWidth,
+    });
   });
 });

@@ -23,7 +23,7 @@ describe('Reduced Motion', () => {
       </PresenceChild>
     );
 
-    // We can't easily check internal framer-motion state, 
+    // We can't easily check internal framer-motion state,
     // but we can verify that the hook was called.
     expect(useReducedMotion).toHaveBeenCalled();
   });

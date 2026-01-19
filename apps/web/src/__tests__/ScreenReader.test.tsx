@@ -2,9 +2,18 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { Dropdown, DropdownCheckboxItem,DropdownItem } from '../components/UI/Dropdown';
+import {
+  Dropdown,
+  DropdownCheckboxItem,
+  DropdownItem,
+} from '../components/UI/Dropdown';
 import { Modal, ModalHeader, ModalTitle } from '../components/UI/Modal';
-import { Tabs, TabsContent,TabsList, TabsTrigger } from '../components/UI/Tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '../components/UI/Tabs';
 import { Toast } from '../components/UI/Toast';
 import { Tooltip } from '../components/UI/Tooltip';
 
@@ -22,13 +31,13 @@ describe('Screen Reader Accessibility (ARIA)', () => {
 
       const dialog = screen.getByRole('dialog');
       expect(dialog).toHaveAttribute('aria-modal', 'true');
-      
+
       const title = screen.getByText('Modal Title');
       expect(title).toHaveAttribute('id');
       const titleId = title.getAttribute('id');
-      
+
       expect(dialog).toHaveAttribute('aria-labelledby', titleId);
-      
+
       const closeButton = screen.getByLabelText('Close modal');
       expect(closeButton).toBeInTheDocument();
     });
@@ -52,16 +61,16 @@ describe('Screen Reader Accessibility (ARIA)', () => {
 
       const tab1 = screen.getByRole('tab', { name: /tab 1/i });
       const tab2 = screen.getByRole('tab', { name: /tab 2/i });
-      
+
       expect(tab1).toHaveAttribute('aria-selected', 'true');
       expect(tab2).toHaveAttribute('aria-selected', 'false');
-      
+
       const panel1 = screen.getByRole('tabpanel');
       expect(panel1).toHaveTextContent('Content 1');
-      
+
       const tab1Id = tab1.getAttribute('id');
       const panel1Id = panel1.getAttribute('id');
-      
+
       expect(tab1).toHaveAttribute('aria-controls', panel1Id);
       expect(panel1).toHaveAttribute('aria-labelledby', tab1Id);
     });
@@ -72,7 +81,9 @@ describe('Screen Reader Accessibility (ARIA)', () => {
       render(
         <Dropdown trigger={<button>Open Menu</button>}>
           <DropdownItem>Item 1</DropdownItem>
-          <DropdownCheckboxItem checked={true}>Checkbox Item</DropdownCheckboxItem>
+          <DropdownCheckboxItem checked={true}>
+            Checkbox Item
+          </DropdownCheckboxItem>
         </Dropdown>
       );
 
@@ -81,17 +92,19 @@ describe('Screen Reader Accessibility (ARIA)', () => {
       expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
       fireEvent.click(trigger);
-      
+
       expect(trigger).toHaveAttribute('aria-expanded', 'true');
       const triggerId = trigger?.getAttribute('id');
-      
+
       const menu = screen.getByRole('menu');
       expect(menu).toHaveAttribute('aria-labelledby', triggerId);
-      
+
       const item = screen.getByRole('menuitem', { name: /item 1/i });
       expect(item).toBeInTheDocument();
-      
-      const checkboxItem = screen.getByRole('menuitemcheckbox', { name: /checkbox item/i });
+
+      const checkboxItem = screen.getByRole('menuitemcheckbox', {
+        name: /checkbox item/i,
+      });
       expect(checkboxItem).toHaveAttribute('aria-checked', 'true');
     });
   });
@@ -118,8 +131,10 @@ describe('Screen Reader Accessibility (ARIA)', () => {
 
   describe('Toast', () => {
     it('should have correct ARIA roles', () => {
-      render(<Toast message="Success message" variant="success" onClose={() => {}} />);
-      
+      render(
+        <Toast message="Success message" variant="success" onClose={() => {}} />
+      );
+
       const toast = screen.getByRole('status');
       expect(toast).toHaveAttribute('aria-live', 'polite');
       expect(screen.getByLabelText('Close')).toBeInTheDocument();

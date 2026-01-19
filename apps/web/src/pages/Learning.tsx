@@ -30,8 +30,18 @@ const Learning: React.FC = () => {
   const lessonId = searchParams.get('lesson');
   const navigate = useNavigate();
 
-  const { course, loading: courseLoading, error: courseError, refetch: refetchCourse } = useCourse(id);
-  const { lessons, loading: lessonsLoading, error: lessonsError, refetch: refetchLessons } = useLessons(id);
+  const {
+    course,
+    loading: courseLoading,
+    error: courseError,
+    refetch: refetchCourse,
+  } = useCourse(id);
+  const {
+    lessons,
+    loading: lessonsLoading,
+    error: lessonsError,
+    refetch: refetchLessons,
+  } = useLessons(id);
 
   const {
     markLessonComplete,

@@ -199,7 +199,9 @@ describe('CourseDetail Page', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText('Failed to load course details')).toBeInTheDocument();
+    expect(
+      screen.getByText('Failed to load course details')
+    ).toBeInTheDocument();
     expect(screen.getByText('Failed to fetch')).toBeInTheDocument();
   });
 

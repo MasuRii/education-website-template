@@ -75,7 +75,9 @@ vi.mock('../hooks/useLessons', () => ({
 }));
 
 vi.mock('../services/userService', () => ({
-  fetchInstructorById: vi.fn(() => Promise.resolve({ id: 'inst1', name: 'Test Instructor' })),
+  fetchInstructorById: vi.fn(() =>
+    Promise.resolve({ id: 'inst1', name: 'Test Instructor' })
+  ),
 }));
 
 vi.mock('../services/reviewService', () => ({
@@ -109,11 +111,17 @@ const routes = [
     element: <MainLayout />,
     children: [
       { index: true, element: <div data-testid="home-page">Home Page</div> },
-      { path: 'courses', element: <div data-testid="courses-page">Courses Page</div> },
+      {
+        path: 'courses',
+        element: <div data-testid="courses-page">Courses Page</div>,
+      },
       { path: 'courses/:id', element: <CourseDetail /> },
       { path: 'login', element: <Login /> },
       { path: 'cart', element: <div data-testid="cart-page">Cart Page</div> },
-      { path: 'dashboard', element: <div data-testid="dashboard-page">Dashboard</div> },
+      {
+        path: 'dashboard',
+        element: <div data-testid="dashboard-page">Dashboard</div>,
+      },
     ],
   },
 ];
@@ -126,14 +134,14 @@ describe('Integration Tests', () => {
       render(<RouterProvider router={router} />);
 
       expect(screen.getByTestId('home-page')).toBeInTheDocument();
-      
+
       const coursesLink = screen.getByRole('link', { name: /^courses$/i });
       await user.click(coursesLink);
 
       await waitFor(() => {
         expect(screen.getByTestId('courses-page')).toBeInTheDocument();
       });
-      
+
       expect(screen.getByRole('banner')).toBeInTheDocument();
       expect(screen.getByRole('contentinfo')).toBeInTheDocument();
     });
@@ -143,8 +151,10 @@ describe('Integration Tests', () => {
     it('triggers a toast when adding a course to cart', async () => {
       const user = userEvent.setup();
       mockAddToast.mockClear();
-      
-      const router = createMemoryRouter(routes, { initialEntries: ['/courses/1'] });
+
+      const router = createMemoryRouter(routes, {
+        initialEntries: ['/courses/1'],
+      });
       render(<RouterProvider router={router} />);
 
       await waitFor(() => {
@@ -154,7 +164,10 @@ describe('Integration Tests', () => {
       const addToCartButton = screen.getAllByText(/Add to Cart/i)[0]!;
       await user.click(addToCartButton);
 
-      expect(mockAddToast).toHaveBeenCalledWith('Course added to cart!', 'success');
+      expect(mockAddToast).toHaveBeenCalledWith(
+        'Course added to cart!',
+        'success'
+      );
     });
   });
 
@@ -163,7 +176,7 @@ describe('Integration Tests', () => {
       const user = userEvent.setup();
       mockAddToast.mockClear();
       mockLogin.mockClear();
-      
+
       const router = createMemoryRouter(routes, { initialEntries: ['/login'] });
       render(<RouterProvider router={router} />);
 
@@ -172,16 +185,22 @@ describe('Integration Tests', () => {
 
       await user.type(emailInput, 'test@example.com');
       await user.type(passwordInput, 'password123');
-      
+
       const submitButton = screen.getByRole('button', { name: /Sign In/i });
       fireEvent.click(submitButton);
 
       await waitFor(() => {
-        expect(mockLogin).toHaveBeenCalledWith('test@example.com', 'password123');
+        expect(mockLogin).toHaveBeenCalledWith(
+          'test@example.com',
+          'password123'
+        );
       });
-      
+
       await waitFor(() => {
-        expect(mockAddToast).toHaveBeenCalledWith('Successfully logged in!', 'success');
+        expect(mockAddToast).toHaveBeenCalledWith(
+          'Successfully logged in!',
+          'success'
+        );
       });
     });
   });

@@ -50,9 +50,7 @@ describe('Card Components', () => {
 
     it('applies hover effects correctly', () => {
       render(<Card hover={true}>Hover Card</Card>);
-      expect(screen.getByText('Hover Card')).toHaveClass(
-        'hover:scale-[1.02]'
-      );
+      expect(screen.getByText('Hover Card')).toHaveClass('hover:scale-[1.02]');
     });
   });
 

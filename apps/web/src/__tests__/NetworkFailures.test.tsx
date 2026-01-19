@@ -53,39 +53,54 @@ vi.mock('../store/useProgressStore', () => ({
   }),
 }));
 
-const { fetchCourses, fetchCourseById } = await import('../services/courseService');
+const { fetchCourses, fetchCourseById } =
+  await import('../services/courseService');
 const { fetchCategories } = await import('../services/categoryService');
 
 describe('Network Failures', () => {
   describe('6.7.2.1 Courses Page Failure', () => {
     it('displays error alert when courses fail to load', async () => {
-      (fetchCourses as any).mockRejectedValueOnce(new ApiError('Network Error', 500));
+      (fetchCourses as any).mockRejectedValueOnce(
+        new ApiError('Network Error', 500)
+      );
       (fetchCategories as any).mockResolvedValue([]);
 
-      const router = createMemoryRouter([{ path: '/courses', element: <Courses /> }], {
-        initialEntries: ['/courses'],
-      });
+      const router = createMemoryRouter(
+        [{ path: '/courses', element: <Courses /> }],
+        {
+          initialEntries: ['/courses'],
+        }
+      );
       render(<RouterProvider router={router} />);
 
       await waitFor(() => {
         expect(screen.getByText(/Failed to load courses/i)).toBeInTheDocument();
         expect(screen.getByText(/Network Error/i)).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument();
+        expect(
+          screen.getByRole('button', { name: /retry/i })
+        ).toBeInTheDocument();
       });
     });
   });
 
   describe('6.7.2.2 Course Detail Failure', () => {
     it('displays error alert when course details fail to load', async () => {
-      (fetchCourseById as any).mockRejectedValueOnce(new ApiError('Server Timeout', 504));
+      (fetchCourseById as any).mockRejectedValueOnce(
+        new ApiError('Server Timeout', 504)
+      );
 
-      const router = createMemoryRouter([{ path: '/courses/:id', element: <CourseDetail /> }], {
-        initialEntries: ['/courses/1'],
-      });
+      const router = createMemoryRouter(
+        [{ path: '/courses/:id', element: <CourseDetail /> }],
+        {
+          initialEntries: ['/courses/1'],
+        }
+      );
       render(<RouterProvider router={router} />);
 
       await waitFor(() => {
-        expect(screen.getByText(/Failed to load course details/i)).toBeInTheDocument();
+        expect(
+          screen.getByText(/Failed to load course details/i)
+        ).toBeInTheDocument();
         expect(screen.getByText(/Server Timeout/i)).toBeInTheDocument();
       });
     });
@@ -93,11 +108,16 @@ describe('Network Failures', () => {
 
   describe('6.7.2.3 Dashboard Failure', () => {
     it('displays error alert when courses fail to load in dashboard', async () => {
-      (fetchCourses as any).mockRejectedValueOnce(new ApiError('Connection Lost', 0));
+      (fetchCourses as any).mockRejectedValueOnce(
+        new ApiError('Connection Lost', 0)
+      );
 
-      const router = createMemoryRouter([{ path: '/dashboard', element: <Dashboard /> }], {
-        initialEntries: ['/dashboard'],
-      });
+      const router = createMemoryRouter(
+        [{ path: '/dashboard', element: <Dashboard /> }],
+        {
+          initialEntries: ['/dashboard'],
+        }
+      );
       render(<RouterProvider router={router} />);
 
       await waitFor(() => {
@@ -108,15 +128,22 @@ describe('Network Failures', () => {
 
   describe('6.7.2.4 My Courses Failure', () => {
     it('displays error alert when enrolled courses fail to load', async () => {
-      (fetchCourses as any).mockRejectedValueOnce(new ApiError('Network Error Detail', 500));
+      (fetchCourses as any).mockRejectedValueOnce(
+        new ApiError('Network Error Detail', 500)
+      );
 
-      const router = createMemoryRouter([{ path: '/my-courses', element: <MyCourses /> }], {
-        initialEntries: ['/my-courses'],
-      });
+      const router = createMemoryRouter(
+        [{ path: '/my-courses', element: <MyCourses /> }],
+        {
+          initialEntries: ['/my-courses'],
+        }
+      );
       render(<RouterProvider router={router} />);
 
       await waitFor(() => {
-        expect(screen.getByText(/Failed to load your courses/i)).toBeInTheDocument();
+        expect(
+          screen.getByText(/Failed to load your courses/i)
+        ).toBeInTheDocument();
         expect(screen.getByText(/Network Error Detail/i)).toBeInTheDocument();
       });
     });

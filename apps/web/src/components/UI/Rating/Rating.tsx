@@ -63,7 +63,10 @@ export const Rating: React.FC<RatingProps> = ({
     }
   };
 
-  const handleClick = (index: number, event: React.MouseEvent | React.KeyboardEvent) => {
+  const handleClick = (
+    index: number,
+    event: React.MouseEvent | React.KeyboardEvent
+  ) => {
     if (readOnly || !onChange) return;
 
     let newValue = index + 1;

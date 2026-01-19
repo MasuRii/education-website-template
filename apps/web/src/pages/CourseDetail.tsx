@@ -48,7 +48,12 @@ const CourseDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { addToast } = useToast();
-  const { course, loading: courseLoading, error: courseError, refetch: refetchCourse } = useCourse(id);
+  const {
+    course,
+    loading: courseLoading,
+    error: courseError,
+    refetch: refetchCourse,
+  } = useCourse(id);
   const { lessons } = useLessons(id);
 
   const previewLesson = lessons[0];

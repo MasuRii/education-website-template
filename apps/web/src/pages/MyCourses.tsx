@@ -27,7 +27,12 @@ import { fadeIn } from '../theme/animations';
 
 const MyCourses: React.FC = () => {
   const navigate = useNavigate();
-  const { courses, loading: coursesLoading, error: coursesError, refetch: refetchCourses } = useCourses();
+  const {
+    courses,
+    loading: coursesLoading,
+    error: coursesError,
+    refetch: refetchCourses,
+  } = useCourses();
   const { enrolledCourses, isAuthenticated } = useUserStore();
   const { courseProgress } = useProgressStore();
 

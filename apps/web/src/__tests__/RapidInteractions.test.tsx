@@ -63,7 +63,7 @@ describe('Rapid Interactions', () => {
 
   it('prevents multiple login submissions when isLoading is true', async () => {
     mockUserStore.isLoading = true; // Simulate loading state
-    
+
     render(
       <MemoryRouter>
         <Login />
@@ -71,13 +71,13 @@ describe('Rapid Interactions', () => {
     );
 
     const submitButton = screen.getByRole('button', { name: /Sign In/i });
-    
+
     // Button should be disabled
     expect(submitButton).toBeDisabled();
-    
+
     // Attempting to click via fireEvent
     fireEvent.click(submitButton);
-    
+
     // Should not call login because button is disabled
     expect(mockUserStore.login).not.toHaveBeenCalled();
   });
@@ -91,14 +91,14 @@ describe('Rapid Interactions', () => {
 
     // The button is in the hover overlay
     const addToCartButton = screen.getByRole('button');
-    
+
     // First click
     fireEvent.click(addToCartButton);
     expect(mockCartStore.addToCart).toHaveBeenCalledTimes(1);
-    
+
     // Mock that it's now in cart
     mockCartStore.isInCart.mockReturnValue(true);
-    
+
     // Rerender to reflect state change
     rerender(
       <MemoryRouter>
@@ -107,13 +107,13 @@ describe('Rapid Interactions', () => {
     );
 
     const updatedButton = screen.getByRole('button');
-    
+
     // It should be disabled now
     expect(updatedButton).toBeDisabled();
-    
+
     // Second click attempt
     fireEvent.click(updatedButton);
-    
+
     // Should still be 1
     expect(mockCartStore.addToCart).toHaveBeenCalledTimes(1);
   });

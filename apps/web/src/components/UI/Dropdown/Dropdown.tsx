@@ -126,7 +126,8 @@ const Dropdown = ({
         React.cloneElement(trigger as React.ReactElement<any>, {
           id: triggerId,
           onClick: (e: React.MouseEvent) => {
-            if ((trigger.props as any).onClick) (trigger.props as any).onClick(e);
+            if ((trigger.props as any).onClick)
+              (trigger.props as any).onClick(e);
             setIsOpen(!isOpen);
           },
           'aria-haspopup': 'true',

@@ -1,3 +1,4 @@
+import { motion, Variants } from 'framer-motion';
 import { BookOpen, GraduationCap, ShieldCheck, Users } from 'lucide-react';
 import React from 'react';
 
@@ -32,6 +33,15 @@ const features = [
   },
 ];
 
+const iconVariants: Variants = {
+  initial: { scale: 1, rotate: 0 },
+  hover: { 
+    scale: 1.1, 
+    rotate: 5,
+    transition: { type: 'spring', stiffness: 400, damping: 10 }
+  },
+};
+
 const Features: React.FC = () => {
   return (
     <section className="py-20 bg-white">
@@ -55,11 +65,17 @@ const Features: React.FC = () => {
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((feature, index) => (
             <ScrollTrigger key={index} animation="slideUp">
-              <Card className="border-none shadow-none hover:shadow-xl transition-shadow duration-300 h-full">
+              <Card 
+                className="border-none shadow-none hover:shadow-xl transition-shadow duration-300 h-full group"
+                whileHover="hover"
+              >
                 <CardHeader className="pb-4">
-                  <div className={`${feature.color} w-16 h-16 rounded-2xl flex items-center justify-center mb-2`}>
+                  <motion.div 
+                    className={`${feature.color} w-16 h-16 rounded-2xl flex items-center justify-center mb-2`}
+                    variants={iconVariants}
+                  >
                     {feature.icon}
-                  </div>
+                  </motion.div>
                   <CardTitle className="text-xl font-bold">{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>

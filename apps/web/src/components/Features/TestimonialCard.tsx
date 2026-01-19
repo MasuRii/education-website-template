@@ -1,8 +1,10 @@
+import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import React from 'react';
 
 import { Testimonial } from '../../types';
 import { cn } from '../../utils/cn';
+import { Avatar } from '../UI/Avatar';
 import { Card, CardContent, CardHeader } from '../UI/Card';
 import Rating from '../UI/Rating';
 
@@ -15,11 +17,18 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial, classNam
   return (
     <Card className={cn('h-full flex flex-col', className)}>
       <CardHeader className="flex flex-row items-center gap-4 pb-4">
-        <img
-          src={testimonial.avatar}
-          alt={testimonial.name}
-          className="w-12 h-12 rounded-full object-cover border-2 border-primary-100"
-        />
+        <motion.div
+          whileHover={{ scale: 1.1, rotate: 5 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 10 }}
+        >
+          <Avatar
+            src={testimonial.avatar}
+            alt={testimonial.name}
+            size="lg"
+            bordered
+            className="border-primary-100"
+          />
+        </motion.div>
         <div className="flex flex-col">
           <h4 className="font-semibold text-gray-900 leading-tight">{testimonial.name}</h4>
           <p className="text-xs text-gray-500 font-medium">{testimonial.role}</p>

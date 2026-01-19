@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, Variants } from 'framer-motion';
 import { Check } from 'lucide-react';
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 
@@ -104,10 +104,13 @@ const Dropdown = ({
       case ' ':
         event.preventDefault();
         if (activeIndex >= 0) {
-          const activeItem = items[activeIndex] as React.ReactElement<any>;
+          const activeItem = items[activeIndex] as React.ReactElement<{
+            disabled?: boolean;
+            onClick?: React.MouseEventHandler;
+          }>;
           if (!activeItem.props.disabled) {
             if (activeItem.props.onClick) {
-              activeItem.props.onClick(event);
+              activeItem.props.onClick(event as unknown as React.MouseEvent);
             }
             setIsOpen(false);
           }
@@ -123,11 +126,18 @@ const Dropdown = ({
       onKeyDown={handleKeyDown}
     >
       {React.isValidElement(trigger) ? (
-        React.cloneElement(trigger as React.ReactElement<any>, {
+        React.cloneElement(trigger as React.ReactElement<{
+          id?: string;
+          onClick?: React.MouseEventHandler;
+          'aria-haspopup'?: string | boolean;
+          'aria-expanded'?: boolean;
+          'aria-controls'?: string;
+        }>, {
           id: triggerId,
           onClick: (e: React.MouseEvent) => {
-            if ((trigger.props as any).onClick)
-              (trigger.props as any).onClick(e);
+            const originalOnClick = (trigger.props as { onClick?: React.MouseEventHandler })
+              .onClick;
+            if (originalOnClick) originalOnClick(e);
             setIsOpen(!isOpen);
           },
           'aria-haspopup': 'true',
@@ -152,7 +162,7 @@ const Dropdown = ({
         {isOpen && (
           <motion.div
             id={menuId}
-            variants={scaleIn as any}
+            variants={scaleIn as Variants}
             initial="hidden"
             animate="visible"
             exit="hidden"
@@ -172,7 +182,10 @@ const Dropdown = ({
                     if (child.type === DropdownDivider) return child;
 
                     const currentIndex = itemCounter++;
-                    const childElement = child as React.ReactElement<any>;
+                    const childElement = child as React.ReactElement<{
+                      active?: boolean;
+                      onClick?: React.MouseEventHandler;
+                    }>;
                     return React.cloneElement(childElement, {
                       active: currentIndex === activeIndex,
                       onClick: (e: React.MouseEvent) => {

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, Variants } from 'framer-motion';
 import { ChevronDown, Filter, X } from 'lucide-react';
 import React, { useState } from 'react';
 
@@ -95,7 +95,7 @@ const FilterBar: React.FC<FilterBarProps> = ({
 
   return (
     <motion.div
-      variants={slideUp as any}
+      variants={slideUp as Variants}
       initial="hidden"
       animate="visible"
       className={cn('space-y-4', className)}

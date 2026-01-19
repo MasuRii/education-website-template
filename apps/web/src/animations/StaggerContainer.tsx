@@ -1,4 +1,4 @@
-import { HTMLMotionProps, motion } from 'framer-motion';
+import { HTMLMotionProps, motion, TargetAndTransition } from 'framer-motion';
 import React from 'react';
 
 import { staggerContainer } from './variants';
@@ -23,7 +23,7 @@ export const StaggerContainer: React.FC<StaggerContainerProps> = ({
       whileInView="visible"
       viewport={{ once: true }}
       transition={{
-        ...((staggerContainer.visible as any)?.transition || {}),
+        ...((staggerContainer.visible as TargetAndTransition)?.transition || {}),
         staggerChildren: staggerDelay,
         delayChildren: delay,
         ...transition,

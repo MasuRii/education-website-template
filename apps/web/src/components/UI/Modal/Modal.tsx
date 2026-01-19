@@ -81,7 +81,7 @@ const Modal = ({
           >
             {React.Children.map(children, (child) => {
               if (React.isValidElement(child) && child.type === ModalHeader) {
-                return React.cloneElement(child as React.ReactElement<any>, {
+                return React.cloneElement(child as React.ReactElement<{ titleId: string }>, {
                   titleId,
                 });
               }
@@ -114,7 +114,7 @@ const ModalHeader = ({
   >
     {React.Children.map(children, (child) => {
       if (React.isValidElement(child) && child.type === ModalTitle) {
-        return React.cloneElement(child as React.ReactElement<any>, {
+        return React.cloneElement(child as React.ReactElement<{ id: string }>, {
           id: titleId,
         });
       }

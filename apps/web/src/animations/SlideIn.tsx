@@ -1,4 +1,9 @@
-import { HTMLMotionProps, motion, useReducedMotion } from 'framer-motion';
+import {
+  HTMLMotionProps,
+  motion,
+  TargetAndTransition,
+  useReducedMotion,
+} from 'framer-motion';
 import React from 'react';
 
 import {
@@ -37,7 +42,7 @@ export const SlideIn: React.FC<SlideInProps> = ({
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const variants = shouldReduceMotion ? fadeIn : variantsMap[direction];
-  const variantVisible = (variants.visible || (variants as any).animate) as any;
+  const variantVisible = variants.visible as TargetAndTransition;
 
   return (
     <motion.div

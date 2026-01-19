@@ -1,4 +1,9 @@
-import { HTMLMotionProps, motion, useReducedMotion } from 'framer-motion';
+import {
+  HTMLMotionProps,
+  motion,
+  TargetAndTransition,
+  useReducedMotion,
+} from 'framer-motion';
 import React from 'react';
 
 import { press, reducedPress } from './variants';
@@ -22,13 +27,13 @@ export const PressAnimation: React.FC<PressAnimationProps> = ({
   const shouldReduceMotion = useReducedMotion();
 
   // Determine tap animation based on reduced motion and props
-  const tapAnimation = shouldReduceMotion
+  const tapAnimation = (shouldReduceMotion
     ? reducedPress.tap
     : {
         ...press.tap,
         ...(scale !== undefined ? { scale } : {}),
-        ...((whileTap as any) || {}),
-      };
+        ...(typeof whileTap === 'object' ? (whileTap as TargetAndTransition) : {}),
+      }) as TargetAndTransition;
 
   return (
     <motion.div whileTap={tapAnimation} {...props}>

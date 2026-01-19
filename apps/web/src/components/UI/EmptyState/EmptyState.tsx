@@ -23,8 +23,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   className,
   headingLevel = 'h3',
 }) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const TitleTag = (motion as any)[headingLevel];
+  const TitleTag = motion[headingLevel];
 
   return (
     <motion.div
@@ -41,8 +40,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           <div className="mx-auto max-w-[240px]">{illustration}</div>
         ) : icon && React.isValidElement(icon) ? (
           <div className="flex h-20 w-20 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
-            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-            {React.cloneElement(icon as React.ReactElement<any>, {
+            {React.cloneElement(icon as React.ReactElement<{ size?: number; strokeWidth?: number }>, {
               size: 40,
               strokeWidth: 1.5,
             })}

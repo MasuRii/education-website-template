@@ -15,15 +15,16 @@ interface UIState {
   modal: {
     isOpen: boolean;
     type: string | null;
-    data: any;
+    data: unknown;
   };
   theme: Theme;
   toasts: Toast[];
 
   // Actions
   toggleSidebar: (open?: boolean) => void;
-  openModal: (type: string, data?: any) => void;
+  openModal: (type: string, data?: unknown) => void;
   closeModal: () => void;
+
   setTheme: (theme: Theme) => void;
   addToast: (toast: Omit<Toast, 'id'>) => void;
   removeToast: (id: string) => void;

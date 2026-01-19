@@ -1,4 +1,4 @@
-import { HTMLMotionProps, motion } from 'framer-motion';
+import { HTMLMotionProps, motion, TargetAndTransition } from 'framer-motion';
 import React from 'react';
 
 import { fadeIn } from './variants';
@@ -26,7 +26,7 @@ export const FadeIn: React.FC<FadeInProps> = ({
       whileInView="visible"
       viewport={{ once: true }}
       transition={{
-        ...((fadeIn.visible as any)?.transition || {}),
+        ...((fadeIn.visible as TargetAndTransition)?.transition || {}),
         delay,
         ...transition,
       }}

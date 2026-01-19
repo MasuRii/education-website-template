@@ -126,24 +126,28 @@ const Dropdown = ({
       onKeyDown={handleKeyDown}
     >
       {React.isValidElement(trigger) ? (
-        React.cloneElement(trigger as React.ReactElement<{
-          id?: string;
-          onClick?: React.MouseEventHandler;
-          'aria-haspopup'?: string | boolean;
-          'aria-expanded'?: boolean;
-          'aria-controls'?: string;
-        }>, {
-          id: triggerId,
-          onClick: (e: React.MouseEvent) => {
-            const originalOnClick = (trigger.props as { onClick?: React.MouseEventHandler })
-              .onClick;
-            if (originalOnClick) originalOnClick(e);
-            setIsOpen(!isOpen);
-          },
-          'aria-haspopup': 'true',
-          'aria-expanded': isOpen,
-          'aria-controls': isOpen ? menuId : undefined,
-        })
+        React.cloneElement(
+          trigger as React.ReactElement<{
+            id?: string;
+            onClick?: React.MouseEventHandler;
+            'aria-haspopup'?: string | boolean;
+            'aria-expanded'?: boolean;
+            'aria-controls'?: string;
+          }>,
+          {
+            id: triggerId,
+            onClick: (e: React.MouseEvent) => {
+              const originalOnClick = (
+                trigger.props as { onClick?: React.MouseEventHandler }
+              ).onClick;
+              if (originalOnClick) originalOnClick(e);
+              setIsOpen(!isOpen);
+            },
+            'aria-haspopup': 'true',
+            'aria-expanded': isOpen,
+            'aria-controls': isOpen ? menuId : undefined,
+          }
+        )
       ) : (
         <button
           id={triggerId}

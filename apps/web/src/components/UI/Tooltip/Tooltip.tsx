@@ -65,9 +65,12 @@ const Tooltip = ({
       onFocus={showTooltip}
       onBlur={hideTooltip}
     >
-      {React.cloneElement(children as React.ReactElement<{ 'aria-describedby'?: string }>, {
-        'aria-describedby': isVisible ? tooltipId : undefined,
-      })}
+      {React.cloneElement(
+        children as React.ReactElement<{ 'aria-describedby'?: string }>,
+        {
+          'aria-describedby': isVisible ? tooltipId : undefined,
+        }
+      )}
       <AnimatePresence>
         {isVisible && (
           <motion.div

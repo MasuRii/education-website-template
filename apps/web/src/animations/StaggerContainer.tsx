@@ -23,7 +23,8 @@ export const StaggerContainer: React.FC<StaggerContainerProps> = ({
       whileInView="visible"
       viewport={{ once: true }}
       transition={{
-        ...((staggerContainer.visible as TargetAndTransition)?.transition || {}),
+        ...((staggerContainer.visible as TargetAndTransition)?.transition ||
+          {}),
         staggerChildren: staggerDelay,
         delayChildren: delay,
         ...transition,

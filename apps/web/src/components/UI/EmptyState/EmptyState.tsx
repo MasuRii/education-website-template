@@ -40,10 +40,16 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           <div className="mx-auto max-w-[240px]">{illustration}</div>
         ) : icon && React.isValidElement(icon) ? (
           <div className="flex h-20 w-20 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
-            {React.cloneElement(icon as React.ReactElement<{ size?: number; strokeWidth?: number }>, {
-              size: 40,
-              strokeWidth: 1.5,
-            })}
+            {React.cloneElement(
+              icon as React.ReactElement<{
+                size?: number;
+                strokeWidth?: number;
+              }>,
+              {
+                size: 40,
+                strokeWidth: 1.5,
+              }
+            )}
           </div>
         ) : null}
       </motion.div>

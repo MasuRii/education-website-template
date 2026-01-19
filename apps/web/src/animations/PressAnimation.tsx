@@ -27,13 +27,17 @@ export const PressAnimation: React.FC<PressAnimationProps> = ({
   const shouldReduceMotion = useReducedMotion();
 
   // Determine tap animation based on reduced motion and props
-  const tapAnimation = (shouldReduceMotion
-    ? reducedPress.tap
-    : {
-        ...press.tap,
-        ...(scale !== undefined ? { scale } : {}),
-        ...(typeof whileTap === 'object' ? (whileTap as TargetAndTransition) : {}),
-      }) as TargetAndTransition;
+  const tapAnimation = (
+    shouldReduceMotion
+      ? reducedPress.tap
+      : {
+          ...press.tap,
+          ...(scale !== undefined ? { scale } : {}),
+          ...(typeof whileTap === 'object'
+            ? (whileTap as TargetAndTransition)
+            : {}),
+        }
+  ) as TargetAndTransition;
 
   return (
     <motion.div whileTap={tapAnimation} {...props}>

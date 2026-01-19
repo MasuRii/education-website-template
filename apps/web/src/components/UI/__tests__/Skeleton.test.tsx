@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { CardSkeleton,Skeleton } from '../Skeleton';
+import { CardSkeleton, CourseCardSkeleton, ProfileSkeleton, Skeleton, StatsSkeleton } from '../Skeleton';
 
 describe('Skeleton Component', () => {
   it('renders correctly with default props', () => {
@@ -57,5 +57,31 @@ describe('CardSkeleton Component', () => {
   it('applies custom className', () => {
     const { container } = render(<CardSkeleton className="custom-card-skeleton" />);
     expect(container.firstChild).toHaveClass('custom-card-skeleton');
+  });
+});
+
+describe('CourseCardSkeleton Component', () => {
+  it('renders correctly in vertical mode', () => {
+    const { container } = render(<CourseCardSkeleton />);
+    expect(container.firstChild).toHaveClass('flex-col');
+  });
+
+  it('renders correctly in horizontal mode', () => {
+    const { container } = render(<CourseCardSkeleton horizontal />);
+    expect(container.firstChild).not.toHaveClass('flex-col');
+  });
+});
+
+describe('ProfileSkeleton Component', () => {
+  it('renders correctly', () => {
+    const { container } = render(<ProfileSkeleton />);
+    expect(container.firstChild).toHaveClass('grid-cols-1', 'md:grid-cols-3');
+  });
+});
+
+describe('StatsSkeleton Component', () => {
+  it('renders correctly', () => {
+    const { container } = render(<StatsSkeleton />);
+    expect(container.firstChild).toHaveClass('rounded-xl', 'border');
   });
 });

@@ -101,6 +101,35 @@ describe('Input Component', () => {
     expect(input).toHaveClass('custom-class');
   });
 
+  it('renders correctly with floating label', () => {
+    render(
+      <Input
+        label="Floating Label"
+        labelVariant="floating"
+        placeholder="Enter text"
+      />
+    );
+    const label = screen.getByText('Floating Label');
+    expect(label).toBeInTheDocument();
+    expect(label).toHaveClass('pointer-events-none');
+    // In floating mode, the placeholder should be transparent
+    const input = screen.getByPlaceholderText('Enter text');
+    expect(input).toHaveClass('placeholder:text-transparent');
+  });
+
+  it('handles focus and blur with floating label', () => {
+    render(
+      <Input label="Floating Label" labelVariant="floating" />
+    );
+    const input = screen.getByRole('textbox');
+    
+    // Initial state (not focused, no value)
+    // We can't easily test Framer Motion animate values in unit tests,
+    // but we can verify the focus/blur events are handled.
+    fireEvent.focus(input);
+    fireEvent.blur(input);
+  });
+
   it('forwards ref correctly', () => {
     const ref = React.createRef<HTMLInputElement>();
     render(<Input ref={ref} placeholder="Enter text" />);

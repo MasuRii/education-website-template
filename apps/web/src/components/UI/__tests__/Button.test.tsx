@@ -40,8 +40,12 @@ describe('Button', () => {
     render(<Button isLoading>Loading</Button>);
     const button = screen.getByRole('button');
     expect(button).toBeDisabled();
-    expect(button.querySelector('svg')).toBeInTheDocument();
-    expect(button.querySelector('svg')).toHaveClass('animate-spin');
+    // The spinner should be present
+    const spinner = button.querySelector('svg');
+    expect(spinner).toBeInTheDocument();
+    expect(spinner).toHaveClass('animate-spin');
+    // Children should still be present but icons should be hidden (as per implementation)
+    expect(screen.getByText('Loading')).toBeInTheDocument();
   });
 
   it('handles disabled state', () => {
@@ -59,6 +63,7 @@ describe('Button', () => {
     );
     expect(screen.getByTestId('left-icon')).toBeInTheDocument();
     expect(screen.getByTestId('right-icon')).toBeInTheDocument();
+    expect(screen.getByText('With Icons')).toBeInTheDocument();
   });
 
   it('handles click events', () => {

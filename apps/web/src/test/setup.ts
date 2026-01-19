@@ -21,6 +21,15 @@ class IntersectionObserverMock {
 
 vi.stubGlobal('IntersectionObserver', IntersectionObserverMock);
 
+// Mock AnimatePresence to be instantaneous
+vi.mock('framer-motion', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('framer-motion')>();
+  return {
+    ...actual,
+    AnimatePresence: ({ children }: any) => children,
+  };
+});
+
 // Mock useToast hook
 vi.mock('../context/ToastContext', () => ({
   useToast: () => ({

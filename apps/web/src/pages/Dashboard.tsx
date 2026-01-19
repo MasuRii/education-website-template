@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { 
   ArrowRight, 
   BookOpen, 
@@ -9,9 +10,25 @@ import {
 import React, { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 
+import { 
+  CountUp,
+  ScrollTrigger,
+  SlideIn,
+  StaggerContainer,
+} from '../animations';
 import CourseCard from '../components/Features/CourseCard';
-import ProgressBar from '../components/Features/ProgressBar';
-import { Badge,Button, Card, CardContent, CardFooter, CardHeader, CardTitle } from '../components/UI';
+import PageTransition from '../components/Layout/PageTransition';
+import { 
+  Badge,
+  Button, 
+  Card, 
+  CardContent, 
+  CardFooter, 
+  CardHeader, 
+  CardTitle,
+  HoverCard,
+  Progress 
+} from '../components/UI';
 import { useCourseStore, useProgressStore,useUserStore } from '../store';
 import { Course } from '../types/course';
 import { formatDuration } from '../utils';
@@ -106,66 +123,79 @@ const Dashboard: React.FC = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Header */}
-      <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
+      <StaggerContainer className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <SlideIn>
           <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <LayoutDashboard className="w-6 h-6 text-primary-600" />
+            <LayoutDashboard className="w-6 h-6 text-brand-500" />
             Dashboard
           </h1>
           <p className="text-gray-600 mt-1">
             Welcome back, <span className="font-semibold text-gray-900">{user.name}</span>! Ready to continue your learning journey?
           </p>
-        </div>
-        <div className="flex gap-2">
+        </SlideIn>
+        <SlideIn direction="left" className="flex gap-2">
           <Link to="/courses">
             <Button variant="outline" size="sm">Browse Courses</Button>
           </Link>
           <Link to="/my-courses">
             <Button size="sm">My Courses</Button>
           </Link>
-        </div>
-      </div>
+        </SlideIn>
+      </StaggerContainer>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {stats.map((stat, index) => (
-          <Card key={index} className="border-none shadow-sm ring-1 ring-gray-200">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-500">{stat.label}</p>
-                  <p className="text-2xl font-bold text-gray-900 mt-1">{stat.value}</p>
+          <SlideIn key={index}>
+            <HoverCard className="border-none shadow-sm ring-1 ring-neutral-200">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-text-secondary">{stat.label}</p>
+                    <div className="text-2xl font-bold text-text-primary mt-1">
+                      {typeof stat.value === 'number' ? (
+                        <CountUp to={stat.value} />
+                      ) : (
+                        <>
+                          <CountUp to={parseInt(stat.value)} />
+                          {stat.value.toString().replace(/[0-9]/g, '')}
+                        </>
+                      )}
+                    </div>
+                  </div>
+                  <div className={`${stat.bg} p-3 rounded-xl`}>
+                    <stat.icon className={`w-6 h-6 ${stat.color}`} />
+                  </div>
                 </div>
-                <div className={`${stat.bg} p-3 rounded-xl`}>
-                  <stat.icon className={`w-6 h-6 ${stat.color}`} />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </HoverCard>
+          </SlideIn>
         ))}
-      </div>
+      </StaggerContainer>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Content Column */}
         <div className="lg:col-span-2 space-y-8">
           {/* Continue Learning */}
           {continueLearningCourse && (
-            <section>
+            <ScrollTrigger animation="slideUp">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-bold text-gray-900">Continue Learning</h2>
                 <Link 
                   to={`/courses/${continueLearningCourse.id}/learn`}
-                  className="text-primary-600 hover:text-primary-700 font-medium text-sm flex items-center gap-1"
+                  className="text-brand-600 hover:text-brand-700 font-medium text-sm flex items-center gap-1"
                 >
                   Resume <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-              <Card className="overflow-hidden border-none shadow-md ring-1 ring-gray-200 bg-gradient-to-br from-white to-gray-50">
+              <Card className="overflow-hidden border-none shadow-md ring-1 ring-neutral-200 bg-gradient-to-br from-white to-neutral-50">
                 <div className="flex flex-col md:flex-row">
-                  <div className="md:w-1/3 aspect-video md:aspect-auto">
-                    <img 
+                  <div className="md:w-1/3 aspect-video md:aspect-auto overflow-hidden">
+                    <motion.img 
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.4 }}
                       src={continueLearningCourse.thumbnail} 
                       alt={continueLearningCourse.title}
                       className="w-full h-full object-cover"
@@ -176,22 +206,20 @@ const Dashboard: React.FC = () => {
                       <Badge variant="secondary" className="capitalize">
                         {continueLearningCourse.level}
                       </Badge>
-                      <span className="text-xs text-gray-500 flex items-center gap-1">
+                      <span className="text-xs text-text-tertiary flex items-center gap-1">
                         <Clock className="w-3 h-3" /> {formatDuration(continueLearningCourse.duration)}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-1">
+                    <h3 className="text-lg font-bold text-text-primary mb-2 line-clamp-1">
                       {continueLearningCourse.title}
                     </h3>
                     <div className="mb-4">
-                      <div className="flex justify-between text-sm mb-1">
-                        <span className="text-gray-600 font-medium">Progress</span>
-                        <span className="text-primary-600 font-bold">{courseProgress[continueLearningCourse.id] || 0}%</span>
-                      </div>
-                      <ProgressBar 
+                      <Progress 
                         value={courseProgress[continueLearningCourse.id] || 0} 
                         size="sm"
-                        className="bg-gray-200"
+                        label="Progress"
+                        showValue
+                        variant="primary"
                       />
                     </div>
                     <Link to={`/courses/${continueLearningCourse.id}/learn`}>
@@ -202,132 +230,151 @@ const Dashboard: React.FC = () => {
                   </CardContent>
                 </div>
               </Card>
-            </section>
+            </ScrollTrigger>
           )}
 
           {/* Recent Enrolled Courses */}
-          <section>
+          <ScrollTrigger animation="slideUp" delay={0.1}>
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold text-gray-900">Recently Enrolled</h2>
               <Link 
                 to="/my-courses"
-                className="text-primary-600 hover:text-primary-700 font-medium text-sm"
+                className="text-brand-600 hover:text-brand-700 font-medium text-sm"
               >
                 See All
               </Link>
             </div>
             {enrolledCoursesData.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {enrolledCoursesData.slice(0, 4).map((course: Course) => (
-                <CourseCard key={course.id} course={course} />
-              ))}
-            </div>
-          ) : (
-            <Card className="bg-gray-50 border-dashed border-2 border-gray-200">
-              <CardContent className="py-12 text-center">
-                <GraduationCap className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                <p className="text-gray-500 font-medium">You haven&apos;t enrolled in any courses yet.</p>
-                <Link to="/courses" className="mt-4 inline-block">
-                  <Button variant="outline" size="sm">Start Browsing</Button>
-                </Link>
-              </CardContent>
-            </Card>
-          )}
-        </section>
-      </div>
+              <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {enrolledCoursesData.slice(0, 4).map((course: Course) => (
+                  <SlideIn key={course.id}>
+                    <CourseCard course={course} />
+                  </SlideIn>
+                ))}
+              </StaggerContainer>
+            ) : (
+              <Card className="bg-neutral-50 border-dashed border-2 border-neutral-200">
+                <CardContent className="py-12 text-center">
+                  <GraduationCap className="w-12 h-12 text-neutral-300 mx-auto mb-3" />
+                  <p className="text-text-secondary font-medium">You haven&apos;t enrolled in any courses yet.</p>
+                  <Link to="/courses" className="mt-4 inline-block">
+                    <Button variant="outline" size="sm">Start Browsing</Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            )}
+          </ScrollTrigger>
+        </div>
 
       {/* Sidebar Column */}
       <div className="space-y-6">
         {/* Quick Actions */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Quick Actions</CardTitle>
-          </CardHeader>
-          <CardContent className="grid grid-cols-1 gap-2">
-            <Link to="/profile">
-              <Button variant="ghost" className="w-full justify-start gap-3 h-auto py-3">
-                <div className="bg-primary-50 p-2 rounded-lg group-hover:bg-primary-100">
-                  <CheckCircle className="w-5 h-5 text-primary-600" />
-                </div>
-                <div className="text-left">
-                  <p className="font-semibold text-sm">Account Settings</p>
-                  <p className="text-xs text-gray-500">Manage your profile</p>
-                </div>
-              </Button>
-            </Link>
-            <Link to="/cart">
-              <Button variant="ghost" className="w-full justify-start gap-3 h-auto py-3">
-                <div className="bg-blue-50 p-2 rounded-lg">
-                  <BookOpen className="w-5 h-5 text-blue-600" />
-                </div>
-                <div className="text-left">
-                  <p className="font-semibold text-sm">View Cart</p>
-                  <p className="text-xs text-gray-500">Finish your enrollments</p>
-                </div>
-              </Button>
-            </Link>
-            <Link to="/help">
-              <Button variant="ghost" className="w-full justify-start gap-3 h-auto py-3">
-                <div className="bg-amber-50 p-2 rounded-lg">
-                  <GraduationCap className="w-5 h-5 text-amber-600" />
-                </div>
-                <div className="text-left">
-                  <p className="font-semibold text-sm">Learning Help</p>
-                  <p className="text-xs text-gray-500">Get support and tips</p>
-                </div>
-              </Button>
-            </Link>
-          </CardContent>
-        </Card>
+        <ScrollTrigger animation="slideRight">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Quick Actions</CardTitle>
+            </CardHeader>
+            <CardContent className="grid grid-cols-1 gap-2">
+              <Link to="/profile">
+                <Button variant="ghost" className="w-full justify-start gap-3 h-auto py-3">
+                  <div className="bg-brand-50 p-2 rounded-lg group-hover:bg-brand-100">
+                    <CheckCircle className="w-5 h-5 text-brand-600" />
+                  </div>
+                  <div className="text-left">
+                    <p className="font-semibold text-sm">Account Settings</p>
+                    <p className="text-xs text-text-tertiary">Manage your profile</p>
+                  </div>
+                </Button>
+              </Link>
+              <Link to="/cart">
+                <Button variant="ghost" className="w-full justify-start gap-3 h-auto py-3">
+                  <div className="bg-blue-50 p-2 rounded-lg">
+                    <BookOpen className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div className="text-left">
+                    <p className="font-semibold text-sm">View Cart</p>
+                    <p className="text-xs text-text-tertiary">Finish your enrollments</p>
+                  </div>
+                </Button>
+              </Link>
+              <Link to="/help">
+                <Button variant="ghost" className="w-full justify-start gap-3 h-auto py-3">
+                  <div className="bg-amber-50 p-2 rounded-lg">
+                    <GraduationCap className="w-5 h-5 text-amber-600" />
+                  </div>
+                  <div className="text-left">
+                    <p className="font-semibold text-sm">Learning Help</p>
+                    <p className="text-xs text-text-tertiary">Get support and tips</p>
+                  </div>
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+        </ScrollTrigger>
 
         {/* Achievement/Badge Card Placeholder */}
-        <Card className="bg-primary-600 text-white border-none overflow-hidden relative">
-          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-primary-500 rounded-full opacity-50 blur-2xl"></div>
-          <CardContent className="p-6 relative z-10">
-            <GraduationCap className="w-10 h-10 mb-3" />
-            <h3 className="text-lg font-bold mb-1">Weekly Goal</h3>
-            <p className="text-primary-100 text-sm mb-4">You&apos;ve completed 2/5 lessons this week. Keep it up!</p>
-            <ProgressBar value={40} className="bg-primary-700" />
-          </CardContent>
-        </Card>
+        <ScrollTrigger animation="slideRight" delay={0.1}>
+          <Card className="bg-brand-600 text-white border-none overflow-hidden relative">
+            <motion.div 
+              animate={{ 
+                scale: [1, 1.2, 1],
+                opacity: [0.3, 0.5, 0.3],
+              }}
+              transition={{ 
+                duration: 4,
+                repeat: Infinity,
+                ease: 'easeInOut'
+              }}
+              className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-brand-400 rounded-full blur-2xl" 
+            />
+            <CardContent className="p-6 relative z-10">
+              <GraduationCap className="w-10 h-10 mb-3 text-white" />
+              <h3 className="text-lg font-bold mb-1 text-white">Weekly Goal</h3>
+              <p className="text-brand-100 text-sm mb-4">You&apos;ve completed 2/5 lessons this week. Keep it up!</p>
+              <Progress value={40} variant="secondary" className="bg-brand-700" />
+            </CardContent>
+          </Card>
+        </ScrollTrigger>
 
         {/* Recently Viewed / Recommended placeholder */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Recommended for You</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {courses.slice(10, 13).map((course: Course) => (
-              <Link key={course.id} to={`/courses/${course.id}`} className="group block">
-                  <div className="flex gap-3">
-                    <img 
-                      src={course.thumbnail} 
-                      alt={course.title} 
-                      className="w-16 h-12 object-cover rounded-md shadow-sm"
-                    />
-                    <div>
-                      <h4 className="text-sm font-bold text-gray-900 group-hover:text-primary-600 transition-colors line-clamp-1">
-                        {course.title}
-                      </h4>
-                      <div className="flex items-center gap-1 mt-1">
-                        <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 border-gray-200 text-gray-500">
-                          {course.level}
-                        </Badge>
+        <ScrollTrigger animation="slideRight" delay={0.2}>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Recommended for You</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {courses.slice(10, 13).map((course: Course) => (
+                  <Link key={course.id} to={`/courses/${course.id}`} className="group block">
+                      <div className="flex gap-3">
+                        <img 
+                          src={course.thumbnail} 
+                          alt={course.title} 
+                          className="w-16 h-12 object-cover rounded-md shadow-sm"
+                        />
+                        <div>
+                          <h4 className="text-sm font-bold text-text-primary group-hover:text-brand-600 transition-colors line-clamp-1">
+                            {course.title}
+                          </h4>
+                          <div className="flex items-center gap-1 mt-1">
+                            <Badge variant="outline" className="text-[10px] px-1 py-0 h-4 border-neutral-200 text-text-tertiary">
+                              {course.level}
+                            </Badge>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </CardContent>
-            <CardFooter className="pt-0">
-              <Link to="/courses" className="w-full">
-                <Button variant="outline" size="sm" className="w-full">Explore More</Button>
-              </Link>
-            </CardFooter>
-          </Card>
+                    </Link>
+                  ))}
+                </CardContent>
+                <CardFooter className="pt-0">
+                  <Link to="/courses" className="w-full">
+                    <Button variant="outline" size="sm" className="w-full">Explore More</Button>
+                  </Link>
+                </CardFooter>
+              </Card>
+          </ScrollTrigger>
         </div>
       </div>
-    </div>
+    </PageTransition>
   );
 };
 

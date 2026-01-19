@@ -42,9 +42,11 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 
-# Environment
-.env
-.env.local
+# Playwright
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
 .env.development.local
 .env.test.local
 .env.production.local

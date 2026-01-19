@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { AnimatePresence, motion } from 'framer-motion';
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useId, useState } from 'react';
 
 import { cn } from '../../../utils/cn';
 
@@ -38,6 +38,7 @@ interface TabsContextType {
   value: string;
   onValueChange: (value: string) => void;
   orientation: 'horizontal' | 'vertical';
+  baseId: string;
 }
 
 const TabsContext = createContext<TabsContextType | undefined>(undefined);
@@ -62,6 +63,7 @@ export const Tabs: React.FC<TabsProps> = ({
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
   const isControlled = controlledValue !== undefined;
   const activeValue = isControlled ? controlledValue : uncontrolledValue;
+  const baseId = useId();
 
   const handleValueChange = (newValue: string) => {
     if (!isControlled) {
@@ -76,6 +78,7 @@ export const Tabs: React.FC<TabsProps> = ({
         value: activeValue,
         onValueChange: handleValueChange,
         orientation: orientation || 'horizontal',
+        baseId,
       }}
     >
       <div
@@ -107,7 +110,11 @@ export const TabsList: React.FC<TabsListProps> = ({
   const orientation = listOrientation || context?.orientation || 'horizontal';
 
   return (
-    <div className={cn(tabsListVariants({ orientation }), 'h-auto', className)}>
+    <div
+      role="tablist"
+      aria-orientation={orientation}
+      className={cn(tabsListVariants({ orientation }), 'h-auto', className)}
+    >
       {children}
     </div>
   );
@@ -134,12 +141,16 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = ({
 
   const isActive = context.value === value;
   const orientation = triggerOrientation || context.orientation;
+  const triggerId = `${context.baseId}-trigger-${value}`;
+  const contentId = `${context.baseId}-content-${value}`;
 
   return (
     <button
       type="button"
+      id={triggerId}
       role="tab"
       aria-selected={isActive}
+      aria-controls={contentId}
       disabled={disabled}
       onClick={() => context.onValueChange(value)}
       className={cn(
@@ -176,12 +187,17 @@ export const TabsContent: React.FC<TabsContentProps> = ({
   const context = useContext(TabsContext);
   if (!context) throw new Error('TabsContent must be used within Tabs');
 
+  const triggerId = `${context.baseId}-trigger-${value}`;
+  const contentId = `${context.baseId}-content-${value}`;
+
   return (
     <AnimatePresence mode="wait">
       {context.value === value && (
         <motion.div
           key={value}
+          id={contentId}
           role="tabpanel"
+          aria-labelledby={triggerId}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}

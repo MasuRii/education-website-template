@@ -1,10 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 
 import { cn } from '../../../utils/cn';
 
 interface TooltipProps {
-  children: React.ReactNode;
+  children: React.ReactElement;
   content: React.ReactNode;
   position?: 'top' | 'bottom' | 'left' | 'right';
   delay?: number;
@@ -22,6 +22,8 @@ const Tooltip = ({
 }: TooltipProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const id = useId();
+  const tooltipId = `tooltip-${id}`;
 
   const showTooltip = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -63,10 +65,13 @@ const Tooltip = ({
       onFocus={showTooltip}
       onBlur={hideTooltip}
     >
-      {children}
+      {React.cloneElement(children as React.ReactElement<any>, {
+        'aria-describedby': isVisible ? tooltipId : undefined,
+      })}
       <AnimatePresence>
         {isVisible && (
           <motion.div
+            id={tooltipId}
             initial={{
               opacity: 0,
               scale: 0.95,

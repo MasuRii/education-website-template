@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { scaleIn } from '../../../theme/animations';
 import { cn } from '../../../utils/cn';
@@ -25,6 +25,9 @@ const Dropdown = ({
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const id = useId();
+  const triggerId = `dropdown-trigger-${id}`;
+  const menuId = `dropdown-menu-${id}`;
 
   const isOpen =
     controlledOpen !== undefined ? controlledOpen : uncontrolledOpen;
@@ -119,13 +122,35 @@ const Dropdown = ({
       ref={containerRef}
       onKeyDown={handleKeyDown}
     >
-      <div onClick={() => setIsOpen(!isOpen)} className="cursor-pointer">
-        {trigger}
-      </div>
+      {React.isValidElement(trigger) ? (
+        React.cloneElement(trigger as React.ReactElement<any>, {
+          id: triggerId,
+          onClick: (e: React.MouseEvent) => {
+            if ((trigger.props as any).onClick) (trigger.props as any).onClick(e);
+            setIsOpen(!isOpen);
+          },
+          'aria-haspopup': 'true',
+          'aria-expanded': isOpen,
+          'aria-controls': isOpen ? menuId : undefined,
+        })
+      ) : (
+        <button
+          id={triggerId}
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="cursor-pointer bg-transparent border-none p-0"
+          aria-haspopup="true"
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? menuId : undefined}
+        >
+          {trigger}
+        </button>
+      )}
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id={menuId}
             variants={scaleIn as any}
             initial="hidden"
             animate="visible"
@@ -136,6 +161,7 @@ const Dropdown = ({
             )}
             role="menu"
             aria-orientation="vertical"
+            aria-labelledby={triggerId}
           >
             <div className="py-1">
               {(() => {
@@ -221,6 +247,8 @@ const DropdownCheckboxItem = ({
 }: DropdownCheckboxItemProps) => (
   <DropdownItem
     {...props}
+    role="menuitemcheckbox"
+    aria-checked={checked}
     onClick={(e) => {
       onCheckedChange?.(!checked);
       onClick?.(e);

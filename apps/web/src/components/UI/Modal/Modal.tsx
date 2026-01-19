@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
-import React, { useEffect } from 'react';
+import React, { useEffect, useId } from 'react';
 import { createPortal } from 'react-dom';
 
 import { cn } from '../../../utils/cn';
@@ -25,6 +25,9 @@ const Modal = ({
   className,
   size = 'md',
 }: ModalProps) => {
+  const id = useId();
+  const titleId = `modal-title-${id}`;
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -68,6 +71,7 @@ const Modal = ({
             transition={{ duration: 0.2, ease: 'easeOut' }}
             role="dialog"
             aria-modal="true"
+            aria-labelledby={titleId}
             tabIndex={-1}
             className={cn(
               'relative z-10 w-full overflow-hidden rounded-xl bg-white shadow-2xl flex flex-col focus:outline-none',
@@ -75,7 +79,14 @@ const Modal = ({
               className
             )}
           >
-            {children}
+            {React.Children.map(children, (child) => {
+              if (React.isValidElement(child) && child.type === ModalHeader) {
+                return React.cloneElement(child as React.ReactElement<any>, {
+                  titleId,
+                });
+              }
+              return child;
+            })}
           </motion.div>
         </div>
       )}
@@ -88,8 +99,12 @@ const ModalHeader = ({
   className,
   children,
   onClose,
+  titleId,
   ...props
-}: React.HTMLAttributes<HTMLDivElement> & { onClose?: () => void }) => (
+}: React.HTMLAttributes<HTMLDivElement> & {
+  onClose?: () => void;
+  titleId?: string;
+}) => (
   <div
     className={cn(
       'flex items-center justify-between border-b border-neutral-100 px-4 py-4 sm:px-6',
@@ -97,12 +112,20 @@ const ModalHeader = ({
     )}
     {...props}
   >
-    {children}
+    {React.Children.map(children, (child) => {
+      if (React.isValidElement(child) && child.type === ModalTitle) {
+        return React.cloneElement(child as React.ReactElement<any>, {
+          id: titleId,
+        });
+      }
+      return child;
+    })}
     {onClose && (
       <Button
         variant="ghost"
         size="icon"
         onClick={onClose}
+        aria-label="Close modal"
         className="ml-auto -mr-2 h-9 w-9 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 rounded-full"
       >
         <X className="h-5 w-5" />

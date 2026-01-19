@@ -20,7 +20,7 @@ const Navbar: React.FC = () => {
           to={link.path}
           className={({ isActive }) =>
             `relative px-1 py-2 text-sm font-medium transition-colors hover:text-brand-primary ${
-              isActive ? 'text-brand-primary' : 'text-neutral-600'
+              isActive ? 'text-brand-primary' : 'text-text-secondary'
             }`
           }
         >

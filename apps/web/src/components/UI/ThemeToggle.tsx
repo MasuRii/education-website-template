@@ -19,7 +19,8 @@ export const ThemeToggle: React.FC = () => {
       size="icon"
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-      className="rounded-full w-10 h-10 flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+      aria-pressed={theme === 'dark'}
+      className="rounded-full w-10 h-10 flex items-center justify-center hover:bg-surface-secondary transition-colors"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.div

@@ -13,7 +13,7 @@ const MainLayout: React.FC = () => {
   const location = useLocation();
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-surface-primary text-text-primary">
       <ScrollRestoration />
       <TopLoadingBar />
       <Header onMenuClick={() => setIsSidebarOpen(true)} />

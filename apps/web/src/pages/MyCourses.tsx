@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, Variants } from 'framer-motion';
 import { Award } from 'lucide-react';
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { ScrollTrigger, SlideIn, StaggerContainer } from '../animations';
@@ -38,6 +38,18 @@ const MyCourses: React.FC = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('all');
+
+  const handleSearch = useCallback((query: string) => {
+    setSearchQuery(query);
+  }, []);
+
+  const handleTabChange = useCallback((value: string) => {
+    setActiveTab(value);
+  }, []);
+
+  const handleExploreClick = useCallback(() => {
+    navigate('/courses');
+  }, [navigate]);
 
   // Filter courses that the user is enrolled in
   const myCourses = useMemo(() => {
@@ -135,7 +147,7 @@ const MyCourses: React.FC = () => {
             <SearchBar
               value={searchQuery}
               placeholder="Search my courses..."
-              onSearch={setSearchQuery}
+              onSearch={handleSearch}
             />
           </SlideIn>
         </StaggerContainer>
@@ -143,7 +155,7 @@ const MyCourses: React.FC = () => {
         <Tabs
           defaultValue="all"
           value={activeTab}
-          onValueChange={setActiveTab}
+          onValueChange={handleTabChange}
           className="w-full"
         >
           <TabsList className="mb-8">
@@ -196,7 +208,7 @@ const MyCourses: React.FC = () => {
                   action={
                     <Button
                       variant="outline"
-                      onClick={() => navigate('/courses')}
+                      onClick={handleExploreClick}
                     >
                       Explore Courses
                     </Button>

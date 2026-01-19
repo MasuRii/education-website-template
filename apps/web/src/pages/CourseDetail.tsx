@@ -9,7 +9,7 @@ import {
   Star,
   Users,
 } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { ScrollTrigger, slideUp, StaggerContainer } from '../animations';
@@ -41,7 +41,7 @@ import { useLessons } from '../hooks/useLessons';
 import { fetchReviewsByCourse } from '../services/reviewService';
 import { fetchInstructorById } from '../services/userService';
 import { useCartStore, useUserStore } from '../store';
-import { Instructor, Review } from '../types';
+import { Instructor, Lesson, Review } from '../types';
 import { formatDuration } from '../utils/formatters';
 
 const CourseDetail: React.FC = () => {
@@ -113,7 +113,7 @@ const CourseDetail: React.FC = () => {
     };
   }, [course?.instructorId, id]);
 
-  const handleEnroll = () => {
+  const handleEnroll = useCallback(() => {
     if (!id) return;
     if (!isAuthenticated) {
       navigate('/login');
@@ -122,9 +122,9 @@ const CourseDetail: React.FC = () => {
     enrollInCourse(id);
     addToast('Successfully enrolled in course!', 'success');
     navigate(`/courses/${id}/learn`);
-  };
+  }, [id, isAuthenticated, enrollInCourse, addToast, navigate]);
 
-  const handleCartAction = () => {
+  const handleCartAction = useCallback(() => {
     if (!course) return;
     if (inCart) {
       navigate('/cart');
@@ -132,7 +132,15 @@ const CourseDetail: React.FC = () => {
       addToCart(course);
       addToast('Course added to cart!', 'success');
     }
-  };
+  }, [course, inCart, addToCart, addToast, navigate]);
+
+  const handleLessonClick = useCallback((lesson: Lesson) => {
+    if (isEnrolled && id) {
+      navigate(
+        `/courses/${id}/learn?lesson=${lesson.id}`
+      );
+    }
+  }, [id, isEnrolled, navigate]);
 
   if (courseLoading) {
     return <CourseDetailSkeleton />;
@@ -372,13 +380,7 @@ const CourseDetail: React.FC = () => {
                         courseId={course.id}
                         lessons={lessons}
                         isLocked={!isEnrolled}
-                        onLessonClick={(lesson) => {
-                          if (isEnrolled) {
-                            navigate(
-                              `/courses/${course.id}/learn?lesson=${lesson.id}`
-                            );
-                          }
-                        }}
+                        onLessonClick={handleLessonClick}
                       />
                     </div>
                   </div>

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { CourseCard, FilterBar, SearchBar } from '../components/Features';
@@ -173,7 +173,7 @@ const Courses: React.FC = () => {
     return filteredCourses.slice(startIndex, endIndex);
   }, [filteredCourses, startIndex, endIndex]);
 
-  const handleFilterChange = (newFilters: FilterBarState) => {
+  const handleFilterChange = useCallback((newFilters: FilterBarState) => {
     setFilters({
       categoryId: newFilters.categories[0] || null,
       level: (newFilters.levels[0] as CourseLevel) || null,
@@ -181,9 +181,9 @@ const Courses: React.FC = () => {
       priceTypes: newFilters.prices,
     });
     setPage(1); // Reset to first page on filter change
-  };
+  }, [setFilters, setPage]);
 
-  const handleClearFilters = () => {
+  const handleClearFilters = useCallback(() => {
     setFilters({
       categoryId: null,
       level: null,
@@ -193,17 +193,17 @@ const Courses: React.FC = () => {
     });
     setSearchQuery('');
     setPage(1);
-  };
+  }, [setFilters, setSearchQuery, setPage]);
 
-  const handleSortChange = (sort: string) => {
+  const handleSortChange = useCallback((sort: string) => {
     setCurrentSort(sort);
     setPage(1);
-  };
+  }, [setPage]);
 
-  const handleSearchChange = (query: string) => {
+  const handleSearchChange = useCallback((query: string) => {
     setSearchQuery(query);
     setPage(1);
-  };
+  }, [setSearchQuery, setPage]);
 
   return (
     <div className="bg-surface-secondary min-h-screen py-8">

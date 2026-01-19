@@ -9,7 +9,7 @@ const navLinks = [
   { name: 'Contact', path: '/contact' },
 ];
 
-const Navbar: React.FC = () => {
+const Navbar: React.FC = React.memo(function Navbar() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -51,6 +51,6 @@ const Navbar: React.FC = () => {
       ))}
     </nav>
   );
-};
+});
 
 export default Navbar;

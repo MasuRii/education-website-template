@@ -26,6 +26,7 @@ import {
   CardFooter, 
   CardHeader, 
   CardTitle,
+  CourseCardSkeleton,
   HoverCard,
   Progress 
 } from '../components/UI';
@@ -39,7 +40,7 @@ import { formatDuration } from '../utils';
  */
 const Dashboard: React.FC = () => {
   const { user, enrolledCourses, completedCourses } = useUserStore();
-  const { courses, loadCourses } = useCourseStore();
+  const { courses, isLoading: coursesLoading, loadCourses } = useCourseStore();
   const { courseProgress, lastAccessedLesson } = useProgressStore();
 
   useEffect(() => {
@@ -244,7 +245,13 @@ const Dashboard: React.FC = () => {
                 See All
               </Link>
             </div>
-            {enrolledCoursesData.length > 0 ? (
+            {coursesLoading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {Array.from({ length: 2 }).map((_, i) => (
+                  <CourseCardSkeleton key={i} />
+                ))}
+              </div>
+            ) : enrolledCoursesData.length > 0 ? (
               <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {enrolledCoursesData.slice(0, 4).map((course: Course) => (
                   <SlideIn key={course.id}>

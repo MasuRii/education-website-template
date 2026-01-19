@@ -194,7 +194,8 @@ describe('Courses Page', () => {
       </MemoryRouter>
     );
 
-    const skeletons = document.querySelectorAll('.animate-pulse');
+    // Should show skeletons (which contain shimmers)
+    const skeletons = document.querySelectorAll('.bg-neutral-200'); // Base skeleton color
     expect(skeletons.length).toBeGreaterThan(0);
   });
 

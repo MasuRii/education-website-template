@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 
 import { CourseCard, FilterBar, SearchBar } from '../components/Features';
 import { FilterState as FilterBarState } from '../components/Features/FilterBar';
-import { Pagination } from '../components/UI';
+import { CourseCardSkeleton, Pagination } from '../components/UI';
 import { usePagination } from '../hooks';
 import { fetchCategories } from '../services/categoryService';
 import { useCourseStore } from '../store';
@@ -213,7 +213,7 @@ const Courses: React.FC = () => {
             {isLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="h-80 bg-white rounded-xl border border-gray-200 animate-pulse" />
+                  <CourseCardSkeleton key={i} />
                 ))}
               </div>
             ) : filteredCourses.length > 0 ? (

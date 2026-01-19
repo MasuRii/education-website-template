@@ -6,7 +6,7 @@ import { ScrollTrigger } from '../../animations/ScrollTrigger';
 import { StaggerContainer } from '../../animations/StaggerContainer';
 import { useCourses } from '../../hooks/useCourses';
 import CourseCard from '../Features/CourseCard';
-import { Button, Skeleton } from '../UI';
+import { Button, CourseCardSkeleton } from '../UI';
 
 const CoursesPreview: React.FC = () => {
   const { courses, loading, error } = useCourses();
@@ -52,18 +52,7 @@ const CoursesPreview: React.FC = () => {
         <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {loading
             ? Array.from({ length: 4 }).map((_, index) => (
-                <div key={index} className="flex flex-col h-[400px]">
-                  <Skeleton className="w-full aspect-video rounded-t-xl" />
-                  <div className="p-4 space-y-3 flex-1 bg-white border border-t-0 rounded-b-xl">
-                    <Skeleton className="h-4 w-1/4" />
-                    <Skeleton className="h-6 w-full" />
-                    <Skeleton className="h-4 w-1/2" />
-                    <div className="pt-4 flex justify-between items-center">
-                      <Skeleton className="h-4 w-1/3" />
-                      <Skeleton className="h-6 w-1/4" />
-                    </div>
-                  </div>
-                </div>
+                <CourseCardSkeleton key={index} />
               ))
             : featuredCourses.map((course) => (
                 <ScrollTrigger key={course.id} animation="slideUp">

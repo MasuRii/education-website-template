@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ChevronLeft,
   ChevronRight,
@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import React from 'react';
 
+import { slideInUp } from '../../../animations/variants';
 import { cn } from '../../../utils/cn';
 import Button from '../Button';
 
@@ -28,6 +29,8 @@ export const Pagination: React.FC<PaginationProps> = ({
   maxVisiblePages = 5,
   showFirstLast = true,
 }) => {
+  const shouldReduceMotion = useReducedMotion();
+
   if (totalPages <= 1) return null;
 
   const getPageNumbers = () => {
@@ -80,7 +83,10 @@ export const Pagination: React.FC<PaginationProps> = ({
   const pages = getPageNumbers();
 
   return (
-    <nav
+    <motion.nav
+      variants={slideInUp}
+      initial="hidden"
+      animate="visible"
       className={cn('flex items-center justify-center space-x-2', className)}
       aria-label="Pagination"
     >
@@ -111,13 +117,15 @@ export const Pagination: React.FC<PaginationProps> = ({
       <div className="flex items-center space-x-1">
         {pages.map((page, index) =>
           page === 'ellipsis' ? (
-            <div
+            <motion.div
               key={`ellipsis-${index}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               className="flex h-8 w-8 items-center justify-center"
               aria-hidden="true"
             >
               <MoreHorizontal className="h-4 w-4 text-gray-400" />
-            </div>
+            </motion.div>
           ) : (
             <Button
               key={page}
@@ -135,7 +143,11 @@ export const Pagination: React.FC<PaginationProps> = ({
                 <motion.div
                   layoutId="pagination-active"
                   className="absolute inset-0 z-0 rounded-md bg-brand-primary"
-                  transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
+                  transition={{
+                    type: 'spring',
+                    bounce: 0.2,
+                    duration: shouldReduceMotion ? 0 : 0.5,
+                  }}
                 />
               )}
               <span className="relative z-10">{page}</span>
@@ -167,7 +179,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           <ChevronsRight className="h-4 w-4" />
         </Button>
       )}
-    </nav>
+    </motion.nav>
   );
 };
 

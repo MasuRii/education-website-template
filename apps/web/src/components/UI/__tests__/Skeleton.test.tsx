@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { CardSkeleton, CourseCardSkeleton, ProfileSkeleton, Skeleton, StatsSkeleton } from '../Skeleton';
+import { CardSkeleton, CourseCardSkeleton, CourseDetailSkeleton, ProfileSkeleton, Skeleton, StatsSkeleton } from '../Skeleton';
 
 describe('Skeleton Component', () => {
   it('renders correctly with default props', () => {
@@ -83,5 +83,15 @@ describe('StatsSkeleton Component', () => {
   it('renders correctly', () => {
     const { container } = render(<StatsSkeleton />);
     expect(container.firstChild).toHaveClass('rounded-xl', 'border');
+  });
+});
+
+describe('CourseDetailSkeleton Component', () => {
+  it('renders correctly', () => {
+    const { container } = render(<CourseDetailSkeleton />);
+    expect(container.firstChild).toHaveClass('bg-white');
+    // Should have both hero and main content sections
+    expect(container.querySelectorAll('.bg-neutral-900').length).toBeGreaterThanOrEqual(1);
+    expect(container.querySelectorAll('.grid').length).toBeGreaterThanOrEqual(2);
   });
 });

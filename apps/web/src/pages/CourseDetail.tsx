@@ -15,7 +15,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ScrollTrigger, slideUp,StaggerContainer } from '../animations';
 import { CurriculumList, InstructorCard, RelatedCourses, ReviewList, VideoPlayer } from '../components/Features';
 import PageTransition from '../components/Layout/PageTransition';
-import { Badge, Button, Card, Modal, ModalContent, ModalHeader, ModalTitle, Skeleton } from '../components/UI';
+import { Badge, Button, Card, CourseDetailSkeleton, Modal, ModalContent, ModalHeader, ModalTitle, Skeleton } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { fetchReviewsByCourse } from '../services/reviewService';
@@ -82,22 +82,9 @@ const CourseDetail: React.FC = () => {
   };
 
   if (courseLoading) {
-    return (
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-6">
-            <Skeleton className="h-10 w-3/4" />
-            <Skeleton className="h-6 w-1/2" />
-            <Skeleton className="h-40 w-full" />
-            <Skeleton className="h-64 w-full" />
-          </div>
-          <div className="lg:col-span-1">
-            <Skeleton className="h-96 w-full" />
-          </div>
-        </div>
-      </div>
-    );
+    return <CourseDetailSkeleton />;
   }
+
 
   if (courseError || !course) {
     return (

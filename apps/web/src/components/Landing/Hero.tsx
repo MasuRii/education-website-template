@@ -7,23 +7,25 @@ import Button from '../UI/Button';
 
 const Hero: React.FC = () => {
   return (
-    <section className="relative bg-primary-600 overflow-hidden">
-      {/* Background patterns */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-primary-500 rounded-full blur-3xl opacity-50" />
-        <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-primary-700 rounded-full blur-3xl opacity-50" />
+    <section className="relative bg-brand-primary overflow-hidden">
+      {/* Enhanced Background Gradients and Mesh Pattern */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-primary via-brand-primary to-brand-secondary/30 opacity-90" />
+        <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[40rem] h-[40rem] bg-brand-primary-light rounded-full blur-[120px] opacity-40 animate-pulse" />
+        <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-[35rem] h-[35rem] bg-brand-secondary rounded-full blur-[100px] opacity-30" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60rem] h-[60rem] bg-brand-primary-dark/20 rounded-full blur-[150px] opacity-20" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 flex flex-col lg:flex-row items-center">
         <div className="flex-1 text-center lg:text-left mb-12 lg:mb-0">
           <ScrollTrigger animation="slideUp">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
-              Master New Skills with <span className="text-secondary-400">World-Class</span> Online Learning
+              Master New Skills with <span className="text-brand-secondary-light">World-Class</span> Online Learning
             </h1>
           </ScrollTrigger>
           
           <ScrollTrigger animation="slideUp" delay={0.1}>
-            <p className="text-lg sm:text-xl text-primary-100 mb-8 max-w-2xl mx-auto lg:mx-0">
+            <p className="text-lg sm:text-xl text-brand-primary-subtle mb-8 max-w-2xl mx-auto lg:mx-0">
               Access thousands of courses from top industry experts and leading universities. 
               Start your journey today and transform your career with flexible, high-quality education.
             </p>
@@ -53,13 +55,13 @@ const Hero: React.FC = () => {
           </ScrollTrigger>
           
           <ScrollTrigger animation="fade" delay={0.4}>
-            <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-primary-100 text-sm font-medium">
+            <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-brand-primary-subtle text-sm font-medium">
               <div className="flex items-center gap-2">
                 <div className="flex -space-x-2">
                   {[1, 2, 3, 4].map((i) => (
                     <img
                       key={i}
-                      className="w-8 h-8 rounded-full border-2 border-primary-600"
+                      className="w-8 h-8 rounded-full border-2 border-brand-primary"
                       src={`https://i.pravatar.cc/100?u=user${i}`}
                       alt="User"
                     />

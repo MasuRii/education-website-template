@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist, StateStorage } from 'zustand/middleware';
 
 export type Theme = 'light' | 'dark';
 
@@ -10,8 +10,38 @@ interface ThemeState {
 }
 
 /**
+ * Custom storage with error handling for localStorage.
+ * Prevents crashes if localStorage is disabled or throws errors.
+ */
+const customStorage: StateStorage = {
+  getItem: (name: string): string | null => {
+    try {
+      return localStorage.getItem(name);
+    } catch (error) {
+      console.error(`Error reading from localStorage for ${name}:`, error);
+      return null;
+    }
+  },
+  setItem: (name: string, value: string): void => {
+    try {
+      localStorage.setItem(name, value);
+    } catch (error) {
+      console.error(`Error writing to localStorage for ${name}:`, error);
+    }
+  },
+  removeItem: (name: string): void => {
+    try {
+      localStorage.removeItem(name);
+    } catch (error) {
+      console.error(`Error removing from localStorage for ${name}:`, error);
+    }
+  },
+};
+
+/**
  * Store for managing the application theme (light/dark mode).
- * Persists the user preference to localStorage and respects system settings on initial load.
+ * Persists the user preference to localStorage with error handling
+ * and respects system settings on initial load.
  */
 export const useThemeStore = create<ThemeState>()(
   persist(
@@ -30,6 +60,7 @@ export const useThemeStore = create<ThemeState>()(
     }),
     {
       name: 'education-platform-theme',
+      storage: createJSONStorage(() => customStorage),
     }
   )
 );

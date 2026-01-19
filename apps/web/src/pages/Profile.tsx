@@ -410,9 +410,9 @@ const Profile: React.FC = () => {
                           desc: 'Hear about new courses and special offers.',
                           icon: Bell,
                         },
-                      ].map((item, idx) => (
+                      ].map((item) => (
                         <div
-                          key={idx}
+                          key={item.title}
                           className="flex items-center justify-between py-2"
                         >
                           <div className="flex items-start gap-3">
@@ -432,7 +432,7 @@ const Profile: React.FC = () => {
                             <input
                               type="checkbox"
                               className="sr-only peer"
-                              defaultChecked={idx !== 2}
+                              defaultChecked={item.title !== 'Promotions'}
                             />
                             <div className="w-11 h-6 bg-surface-tertiary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-primary-subtle rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-text-inverse after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-primary after:border-border-primary after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-primary"></div>
                           </div>

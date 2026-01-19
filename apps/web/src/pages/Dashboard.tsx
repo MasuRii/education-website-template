@@ -170,8 +170,8 @@ const Dashboard: React.FC = () => {
 
       {/* Stats Grid */}
       <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        {stats.map((stat, index) => (
-          <SlideIn key={index}>
+        {stats.map((stat) => (
+          <SlideIn key={stat.label}>
             <HoverCard className="border-none shadow-sm ring-1 ring-border-primary">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">

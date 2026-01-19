@@ -42,13 +42,13 @@ const Footer: React.FC = () => {
                 </p>
                 <div className="flex gap-4">
                   {[
-                    { Icon: Facebook, href: '#' },
-                    { Icon: Twitter, href: '#' },
-                    { Icon: Instagram, href: '#' },
-                    { Icon: Linkedin, href: '#' },
-                  ].map(({ Icon, href }, index) => (
+                    { name: 'Facebook', Icon: Facebook, href: '#' },
+                    { name: 'Twitter', Icon: Twitter, href: '#' },
+                    { name: 'Instagram', Icon: Instagram, href: '#' },
+                    { name: 'Linkedin', Icon: Linkedin, href: '#' },
+                  ].map(({ Icon, href, name }) => (
                     <a
-                      key={index}
+                      key={name}
                       href={href}
                       className="p-2 bg-neutral-800 rounded-full hover:bg-brand-primary hover:text-white transition-all duration-300 transform hover:-translate-y-1"
                     >
@@ -93,8 +93,8 @@ const Footer: React.FC = () => {
                     { label: 'Privacy Policy', to: '/privacy' },
                     { label: 'Terms of Service', to: '/terms' },
                     { label: 'FAQ', href: '#' },
-                  ].map((link, index) => (
-                    <li key={index}>
+                  ].map((link) => (
+                    <li key={link.label}>
                       {link.to ? (
                         <Link
                           to={link.to}

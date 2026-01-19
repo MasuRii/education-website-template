@@ -80,9 +80,9 @@ const About: React.FC = () => {
       <section className="py-12 -mt-10">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {stats.map((stat, index) => (
+            {stats.map((stat) => (
               <Card
-                key={index}
+                key={stat.label}
                 className="p-6 text-center shadow-lg border-none hover:translate-y-[-4px] transition-transform"
               >
                 <div className="flex justify-center mb-3">{stat.icon}</div>
@@ -142,8 +142,8 @@ const About: React.FC = () => {
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => (
-              <div key={index} className="text-center p-6">
+            {values.map((value) => (
+              <div key={value.title} className="text-center p-6">
                 <div className="flex justify-center">{value.icon}</div>
                 <h3 className="text-xl font-bold text-text-primary mb-3">
                   {value.title}
@@ -168,7 +168,7 @@ const About: React.FC = () => {
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="text-center">
+              <div key={`team-${i}`} className="text-center">
                 <div className="w-48 h-48 mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-brand-primary-subtle">
                   <img
                     src={`https://i.pravatar.cc/300?img=${i + 10}`}

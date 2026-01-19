@@ -334,9 +334,9 @@ const CourseDetail: React.FC = () => {
                     What you&apos;ll learn
                   </h2>
                   <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {course.tags.map((skill, index) => (
+                    {course.tags.map((skill) => (
                       <motion.div
-                        key={index}
+                        key={skill}
                         variants={slideUp}
                         className="flex items-start gap-3"
                       >

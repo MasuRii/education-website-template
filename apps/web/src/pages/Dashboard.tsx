@@ -18,7 +18,6 @@ import {
   StaggerContainer,
 } from '../animations';
 import CourseCard from '../components/Features/CourseCard';
-import PageTransition from '../components/Layout/PageTransition';
 import {
   Badge,
   Button,
@@ -127,7 +126,7 @@ const Dashboard: React.FC = () => {
 
   if (!user) {
     return (
-      <PageTransition className="flex items-center justify-center min-h-[60vh]">
+      <div className="flex items-center justify-center min-h-[60vh]">
         <EmptyState
           illustration={<GeneralIllustration />}
           title="Please Log In"
@@ -138,12 +137,12 @@ const Dashboard: React.FC = () => {
             </Link>
           }
         />
-      </PageTransition>
+      </div>
     );
   }
 
   return (
-    <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Header */}
       <StaggerContainer className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <SlideIn>
@@ -461,7 +460,7 @@ const Dashboard: React.FC = () => {
           </ScrollTrigger>
         </div>
       </div>
-    </PageTransition>
+    </div>
   );
 };
 

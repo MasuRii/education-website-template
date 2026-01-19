@@ -23,6 +23,7 @@ const MainLayout: React.FC = () => {
       {/* Main Content */}
       <main className="flex-1">
         <AnimatePresence mode="wait">
+          {/* Stable unique key ensures clean transitions between routes */}
           <PageTransition key={location.pathname}>
             <ErrorBoundary>
               <Outlet />

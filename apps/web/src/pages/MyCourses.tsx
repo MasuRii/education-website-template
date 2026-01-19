@@ -5,7 +5,6 @@ import { useNavigate } from 'react-router-dom';
 
 import { ScrollTrigger, SlideIn, StaggerContainer } from '../animations';
 import { CourseCard, SearchBar } from '../components/Features';
-import PageTransition from '../components/Layout/PageTransition';
 import {
   Button,
   CourseCardSkeleton,
@@ -84,8 +83,7 @@ const MyCourses: React.FC = () => {
   }, [myCourses, searchQuery, activeTab, courseProgress]);
 
   return (
-    <PageTransition>
-      <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
+    <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
         <AnimatePresence mode="wait">
           {!isAuthenticated ? (
             <motion.div
@@ -296,9 +294,7 @@ const MyCourses: React.FC = () => {
           )}
         </AnimatePresence>
       </div>
-    </PageTransition>
-  );
-};
-
+    );
+  };
 
 export default MyCourses;

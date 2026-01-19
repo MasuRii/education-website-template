@@ -15,7 +15,6 @@ import { useNavigate } from 'react-router-dom';
 
 import { FadeIn, SlideIn, StaggerContainer } from '../animations';
 import { CourseCard } from '../components/Features';
-import PageTransition from '../components/Layout/PageTransition';
 import {
   Avatar,
   Button,
@@ -60,7 +59,7 @@ const Profile: React.FC = () => {
 
   if (!isAuthenticated || !user) {
     return (
-      <PageTransition className="max-w-7xl mx-auto px-4 py-16">
+      <div className="max-w-7xl mx-auto px-4 py-16">
         <EmptyState
           illustration={<GeneralIllustration />}
           title="Profile"
@@ -71,7 +70,7 @@ const Profile: React.FC = () => {
             </Button>
           }
         />
-      </PageTransition>
+      </div>
     );
   }
 
@@ -86,8 +85,7 @@ const Profile: React.FC = () => {
   };
 
   return (
-    <PageTransition>
-      <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
+    <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
         <SlideIn direction="down">
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-text-primary">
@@ -457,9 +455,8 @@ const Profile: React.FC = () => {
               </TabsContent>
             </Tabs>
           </SlideIn>
-        </StaggerContainer>
-      </div>
-    </PageTransition>
+      </StaggerContainer>
+    </div>
   );
 };
 

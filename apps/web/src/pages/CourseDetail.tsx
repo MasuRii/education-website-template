@@ -20,7 +20,6 @@ import {
   ReviewList,
   VideoPlayer,
 } from '../components/Features';
-import PageTransition from '../components/Layout/PageTransition';
 import {
   Badge,
   Button,
@@ -149,19 +148,19 @@ const CourseDetail: React.FC = () => {
 
   if (courseError) {
     return (
-      <PageTransition className="max-w-7xl mx-auto px-4 py-24">
+      <div className="max-w-7xl mx-auto px-4 py-24">
         <ErrorAlert
           title="Failed to load course details"
           message={courseError.message}
           onRetry={refetchCourse}
         />
-      </PageTransition>
+      </div>
     );
   }
 
   if (!course) {
     return (
-      <PageTransition className="max-w-7xl mx-auto px-4 py-24">
+      <div className="max-w-7xl mx-auto px-4 py-24">
         <EmptyState
           illustration={<GeneralIllustration />}
           title="Course not found"
@@ -174,13 +173,12 @@ const CourseDetail: React.FC = () => {
             </Link>
           }
         />
-      </PageTransition>
+      </div>
     );
   }
 
   return (
-    <PageTransition>
-      <div className="bg-surface-primary">
+    <div className="bg-surface-primary">
         {/* Hero Section */}
         <div className="relative bg-neutral-900 text-text-inverse py-12 lg:py-16 overflow-hidden">
           {/* Background Gradients and Mesh Pattern */}
@@ -579,9 +577,8 @@ const CourseDetail: React.FC = () => {
               </div>
             )}
           </ModalContent>
-        </Modal>
-      </div>
-    </PageTransition>
+      </Modal>
+    </div>
   );
 };
 

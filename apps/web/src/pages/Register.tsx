@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { FadeIn, SlideIn, StaggerContainer } from '../animations';
-import PageTransition from '../components/Layout/PageTransition';
 import { Alert, Button, Card, Input } from '../components/UI';
 import { useToast } from '../context/ToastContext';
 import { useUserStore } from '../store/useUserStore';
@@ -79,8 +78,7 @@ const Register: React.FC = () => {
   };
 
   return (
-    <PageTransition>
-      <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-surface-secondary/50">
+    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-surface-secondary/50">
         <StaggerContainer className="w-full max-w-md">
           <SlideIn direction="down" className="text-center mb-8">
             <h1 className="text-3xl font-bold text-text-primary">Create Account</h1>
@@ -229,9 +227,8 @@ const Register: React.FC = () => {
               Sign in instead
             </Link>
           </SlideIn>
-        </StaggerContainer>
-      </div>
-    </PageTransition>
+      </StaggerContainer>
+    </div>
   );
 };
 

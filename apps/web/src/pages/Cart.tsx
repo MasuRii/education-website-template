@@ -9,7 +9,6 @@ import {
   staggerContainer,
 } from '../animations/variants';
 import { CartItem } from '../components/Features';
-import PageTransition from '../components/Layout/PageTransition';
 import {
   Badge,
   Button,
@@ -76,30 +75,27 @@ const Cart: React.FC = () => {
 
   if (items.length === 0) {
     return (
-      <PageTransition>
-        <div className="container mx-auto px-4 py-16">
-          <EmptyState
-            illustration={<CartIllustration />}
-            title="Your cart is empty"
-            description="Looks like you haven't added any courses to your cart yet. Start browsing our catalog to find your next favorite course!"
-            action={
-              <Button
-                onClick={() => navigate('/courses')}
-                size="lg"
-                className="px-8"
-              >
-                Browse Courses
-              </Button>
-            }
-          />
-        </div>
-      </PageTransition>
+      <div className="container mx-auto px-4 py-16">
+        <EmptyState
+          illustration={<CartIllustration />}
+          title="Your cart is empty"
+          description="Looks like you haven't added any courses to your cart yet. Start browsing our catalog to find your next favorite course!"
+          action={
+            <Button
+              onClick={() => navigate('/courses')}
+              size="lg"
+              className="px-8"
+            >
+              Browse Courses
+            </Button>
+          }
+        />
+      </div>
     );
   }
 
   return (
-    <PageTransition>
-      <div className="container mx-auto px-4 py-8 lg:py-12">
+    <div className="container mx-auto px-4 py-8 lg:py-12">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -273,8 +269,7 @@ const Cart: React.FC = () => {
           </div>
         </motion.div>
       </div>
-    </PageTransition>
-  );
-};
+    );
+  };
 
 export default Cart;

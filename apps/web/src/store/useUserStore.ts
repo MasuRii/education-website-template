@@ -43,6 +43,11 @@ export const useUserStore = create<UserState>()(
         if (get().isLoading) return;
         set({ isLoading: true, error: null });
         try {
+          // Simulate network delay
+          if (import.meta.env.DEV) {
+            await new Promise((resolve) => setTimeout(resolve, 800));
+          }
+
           // Mock login: simulates a successful login
           // In a real application, this would call an API
           const mockUser: User = {
@@ -72,6 +77,11 @@ export const useUserStore = create<UserState>()(
         if (get().isLoading) return;
         set({ isLoading: true, error: null });
         try {
+          // Simulate network delay
+          if (import.meta.env.DEV) {
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+          }
+
           // Mock social login
           const mockUser: User = {
             id: `social-${provider}-${Math.random().toString(36).substring(2, 11)}`,
@@ -104,6 +114,11 @@ export const useUserStore = create<UserState>()(
         if (get().isLoading) return;
         set({ isLoading: true, error: null });
         try {
+          // Simulate network delay
+          if (import.meta.env.DEV) {
+            await new Promise((resolve) => setTimeout(resolve, 1200));
+          }
+
           // Mock registration: simulates a successful registration
           const mockUser: User = {
             id: `user-${Math.random().toString(36).substring(2, 11)}`,

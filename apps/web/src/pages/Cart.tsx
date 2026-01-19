@@ -31,6 +31,7 @@ const Cart: React.FC = () => {
 
   const [promoCode, setPromoCode] = useState('');
   const [isApplyingPromo, setIsApplyingPromo] = useState(false);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [promoError, setPromoError] = useState('');
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
 
@@ -57,19 +58,26 @@ const Cart: React.FC = () => {
     }, 1000);
   };
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (!user) {
       navigate('/login', { state: { from: { pathname: '/cart' } } });
       return;
     }
 
-    // Mock checkout process
+    setIsCheckingOut(true);
+
+    // Mock checkout process with artificial delay in development
+    if (import.meta.env.DEV) {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
+
     // Enroll the user in all courses in the cart
     items.forEach((course) => {
       enrollInCourse(course.id);
     });
 
     clearCart();
+    setIsCheckingOut(false);
     navigate('/my-courses', { state: { checkoutSuccess: true } });
   };
 
@@ -203,6 +211,7 @@ const Cart: React.FC = () => {
                     size="lg"
                     className="w-full mb-4 shadow-lg shadow-brand-primary/20"
                     onClick={handleCheckout}
+                    isLoading={isCheckingOut}
                   >
                     Proceed to Checkout
                   </Button>

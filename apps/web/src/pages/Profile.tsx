@@ -44,6 +44,7 @@ const Profile: React.FC = () => {
   const { addToast } = useToast();
 
   const [activeTab, setActiveTab] = useState('personal');
+  const [isSaving, setIsSaving] = useState(false);
 
   const enrolledCoursesData = useMemo(() => {
     if (!user) return [];
@@ -79,8 +80,14 @@ const Profile: React.FC = () => {
     navigate('/');
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSaving(true);
+    // Simulate save delay in development
+    if (import.meta.env.DEV) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+    setIsSaving(false);
     addToast('Profile settings saved successfully!', 'success');
   };
 
@@ -212,7 +219,9 @@ const Profile: React.FC = () => {
                       </div>
 
                       <div className="pt-4 border-t border-border-primary flex justify-end">
-                        <Button type="submit">Save Changes</Button>
+                        <Button type="submit" isLoading={isSaving}>
+                          Save Changes
+                        </Button>
                       </div>
                     </form>
                   </Card>
@@ -354,7 +363,9 @@ const Profile: React.FC = () => {
                       </div>
 
                       <div className="pt-4 border-t border-border-primary flex justify-end">
-                        <Button type="submit">Update Password</Button>
+                        <Button type="submit" isLoading={isSaving}>
+                          Update Password
+                        </Button>
                       </div>
                     </form>
 
@@ -439,12 +450,8 @@ const Profile: React.FC = () => {
 
                       <div className="pt-6 border-t border-border-primary flex justify-end">
                         <Button
-                          onClick={() => {
-                            addToast(
-                              'Notification preferences updated!',
-                              'success'
-                            );
-                          }}
+                          onClick={handleSave}
+                          isLoading={isSaving}
                         >
                           Save Preferences
                         </Button>

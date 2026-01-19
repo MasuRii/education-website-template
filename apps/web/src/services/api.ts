@@ -46,6 +46,12 @@ const requestCache = new Map<string, Promise<unknown>>();
  * @returns A promise that resolves to the response data.
  */
 export const fetchWithCache = async <T>(url: string): Promise<T> => {
+  // Simulate network delay for demo purposes (Phase 4.4.2)
+  // Only apply in development mode to make loading states visible
+  if (import.meta.env.DEV) {
+    await new Promise((resolve) => setTimeout(resolve, 600));
+  }
+
   const cachedPromise = requestCache.get(url);
 
   if (cachedPromise) {

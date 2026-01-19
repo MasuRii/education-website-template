@@ -203,7 +203,7 @@ describe('Cart Page', () => {
     expect(screen.getByText(/Invalid promo code/i)).toBeInTheDocument();
   });
 
-  it('handles checkout successfully when user is logged in', () => {
+  it('handles checkout successfully when user is logged in', async () => {
     mockCartStore.items = mockCourses;
     mockCartStore.getCartTotal.mockReturnValue(150);
     mockUserStore.user = {
@@ -222,6 +222,11 @@ describe('Cart Page', () => {
       name: /Proceed to Checkout/i,
     });
     fireEvent.click(checkoutButton);
+
+    // Wait for the mock checkout process
+    await act(async () => {
+      vi.runAllTimers();
+    });
 
     expect(mockUserStore.enrollInCourse).toHaveBeenCalledTimes(2);
     expect(mockUserStore.enrollInCourse).toHaveBeenCalledWith('1');

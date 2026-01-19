@@ -44,5 +44,20 @@ This report documents findings from the diagnostic analysis phase of the project
   - `CourseDetail.tsx` (Share buttons)
   - Data files: `instructors.json`, `coursera-courses.csv`.
 
+## 5. Layout Components (New)
+
+### 5.1 Component Audit
+- **Layout Files:** `Footer.tsx`, `Header.tsx`, `MainLayout.tsx`, `Navbar.tsx`, `PageTransition.tsx`, `Sidebar.tsx`, `TopLoadingBar.tsx`.
+- **Usage:** All pages are wrapped in `MainLayout` via the React Router configuration in `router.tsx`.
+- **Hierarchy:**
+  - `MainLayout` (Parent Container)
+    - `TopLoadingBar` (Navigation progress)
+    - `Header` (Sticky top bar)
+      - `Navbar` (Navigation links)
+    - `Sidebar` (Mobile navigation drawer)
+    - `PageTransition` (Framer Motion animation wrapper)
+      - `Outlet` (Dynamic page content)
+    - `Footer` (Site footer)
+
 ---
-*Report generated for TASK-1.2.8*
+*Report updated for TASK-3.4.1*

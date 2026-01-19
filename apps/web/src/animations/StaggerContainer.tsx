@@ -29,6 +29,7 @@ export const StaggerContainer: React.FC<StaggerContainerProps> = ({
         delayChildren: delay,
         ...transition,
       }}
+      style={{ overflowAnchor: 'none', ...props.style }}
       {...props}
     >
       {children}

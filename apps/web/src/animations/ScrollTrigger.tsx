@@ -79,6 +79,7 @@ export const ScrollTrigger: React.FC<ScrollTriggerProps> = ({
         ...(duration ? { duration } : {}),
         ...transition,
       }}
+      style={{ overflowAnchor: 'none', ...props.style }}
       {...props}
     >
       {children}

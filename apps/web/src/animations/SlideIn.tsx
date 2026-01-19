@@ -55,6 +55,7 @@ export const SlideIn: React.FC<SlideInProps> = ({
         delay,
         ...transition,
       }}
+      style={{ overflowAnchor: 'none', ...props.style }}
       {...props}
     >
       {children}

@@ -30,6 +30,7 @@ export const FadeIn: React.FC<FadeInProps> = ({
         delay,
         ...transition,
       }}
+      style={{ overflowAnchor: 'none', ...props.style }}
       {...props}
     >
       {children}

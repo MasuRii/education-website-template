@@ -122,6 +122,7 @@ const ReviewList: React.FC<ReviewListProps> = React.memo(
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
+          style={{ overflowAnchor: 'none' }}
           className="flex justify-center pt-4"
         >
           <Button

@@ -1,0 +1,48 @@
+# Diagnostics Report
+
+**Date:** 2026-01-20
+**Status:** Initial Audit Complete
+
+This report documents findings from the diagnostic analysis phase of the project, focusing on loading performance, theming, rendering stability, and link handling.
+
+## 1. Loading & Hydration Issues (High Priority)
+
+### 1.1 React Router Hydration
+- **Findings:** The current React Router configuration in `apps/web/src/main.tsx` and `apps/web/src/App.tsx` lacks a `HydrateFallback` component. While `Suspense` is used for code splitting, the absence of a proper hydration fallback leads to console warnings and potentially unstable initial renders on slower connections.
+- **Affected Files:** `apps/web/src/main.tsx`, `apps/web/src/App.tsx`, `apps/web/src/router.tsx`.
+
+### 1.2 CSS Parsing & Assets
+- **Findings:** An audit of `apps/web/src/theme/tokens.css` and `apps/web/src/index.css` showed no invalid properties like incorrect opacity syntax or vendor prefixes.
+- **Font Loading:** Potential for optimization identified in `index.html` regarding font-display and preloading.
+
+## 2. Theming System (Medium Priority)
+
+### 2.1 CSS Variables
+- **Findings:** `apps/web/src/theme/tokens.css` contains over 100 semantic tokens (brand, neutral, surface, text, border). However, there are no dark mode overrides defined.
+- **Implementation Need:** A system to toggle and persist theme preference (light/dark) is required, along with a `dark-theme.css` file.
+
+## 3. Rendering Stability (High Priority)
+
+### 3.1 Zustand Store Anti-Patterns
+- **Findings:** Widespread use of store destructuring (e.g., `const { data, action } = useStore()`) identified in components. This causes unnecessary re-renders when unrelated parts of the state change.
+- **Action Items:**
+  - `useCourseStore.ts`: `loadCourseById` lacks a loading guard, potentially causing race conditions.
+  - `useCartStore.ts` / `useProgressStore.ts`: Updates are non-atomic.
+
+### 3.2 List Rendering & Memoization
+- **Findings:** Multiple components use array indices as keys in `.map()` calls, which can cause rendering bugs and performance issues when lists are updated.
+- **Affected Components:** `Dashboard.tsx`, `CourseDetail.tsx`, `Profile.tsx`, `Admin.tsx`, `About.tsx`.
+- **Memoization Candidates:** `CourseCard`, `CategoryCard`, `InstructorCard`, `CartItem`, `CurriculumList`, `ReviewList`.
+
+## 4. External Link Handling (Low Priority)
+
+### 4.1 Demo Modal Integration
+- **Findings:** Social media and external links are currently hardcoded as standard `<a>` tags. To maintain a "demo" experience, these should be intercepted to show a `DemoModal`.
+- **Identified Locations:**
+  - `InstructorCard.tsx` (LinkedIn, Twitter, Youtube)
+  - `Footer.tsx` (Facebook, Twitter, Instagram, Linkedin)
+  - `CourseDetail.tsx` (Share buttons)
+  - Data files: `instructors.json`, `coursera-courses.csv`.
+
+---
+*Report generated for TASK-1.2.8*

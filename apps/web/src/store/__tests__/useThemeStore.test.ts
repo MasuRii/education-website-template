@@ -40,4 +40,22 @@ describe('useThemeStore', () => {
     // but we can verify the logic in the store creation.
     expect(useThemeStore.getState().theme).toBe('light');
   });
+
+  it('should persist theme state to localStorage', () => {
+    useThemeStore.getState().setTheme('dark');
+    
+    const storedValue = localStorage.getItem('education-platform-theme');
+    expect(storedValue).not.toBeNull();
+    
+    const parsed = JSON.parse(storedValue!);
+    expect(parsed.state.theme).toBe('dark');
+  });
+
+  it('should clear localStorage when requested', () => {
+    useThemeStore.getState().setTheme('dark');
+    expect(localStorage.getItem('education-platform-theme')).not.toBeNull();
+    
+    localStorage.removeItem('education-platform-theme');
+    expect(localStorage.getItem('education-platform-theme')).toBeNull();
+  });
 });

@@ -165,6 +165,7 @@ const Dropdown = ({
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            key="dropdown-menu"
             id={menuId}
             variants={scaleIn as Variants}
             initial="hidden"

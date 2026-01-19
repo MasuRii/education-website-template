@@ -264,6 +264,7 @@ const FilterBar: React.FC<FilterBarProps> = React.memo(
         <AnimatePresence>
           {isMobileFiltersOpen && (
             <motion.div
+              key="mobile-filters-content"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -372,6 +373,7 @@ const FilterBar: React.FC<FilterBarProps> = React.memo(
           <AnimatePresence mode="popLayout">
             {activeFilterCount > 0 && (
               <motion.div
+                key="active-filters-summary"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}

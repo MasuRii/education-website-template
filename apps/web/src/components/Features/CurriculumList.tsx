@@ -172,6 +172,7 @@ const CurriculumList: React.FC<CurriculumListProps> = React.memo(
             <AnimatePresence initial={false}>
               {isExpanded && (
                 <motion.div
+                  key="lessons-content"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}

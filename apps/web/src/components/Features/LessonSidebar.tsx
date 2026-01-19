@@ -46,6 +46,7 @@ const LessonSidebar: React.FC<LessonSidebarProps> = ({
   return (
     <AnimatePresence mode="wait">
       <motion.div
+        key="lesson-sidebar"
         initial={false}
         animate={{
           x: isOpen ? 0 : '100%',

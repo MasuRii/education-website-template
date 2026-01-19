@@ -75,6 +75,7 @@ const SearchBar: React.FC<SearchBarProps> = React.memo(
               <AnimatePresence>
                 {query && (
                   <motion.button
+                    key="clear-search"
                     type="button"
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}

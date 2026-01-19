@@ -74,6 +74,7 @@ const Tooltip = ({
       <AnimatePresence>
         {isVisible && (
           <motion.div
+            key="tooltip-content"
             id={tooltipId}
             initial={{
               opacity: 0,

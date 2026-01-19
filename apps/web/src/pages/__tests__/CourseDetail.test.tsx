@@ -159,8 +159,7 @@ describe('CourseDetail Page', () => {
       </MemoryRouter>
     );
 
-    const skeletons = document.querySelectorAll('.animate-pulse');
-    expect(skeletons.length).toBeGreaterThan(0);
+    expect(screen.getByTestId('course-detail-skeleton')).toBeInTheDocument();
   });
 
   it('shows error state when course not found', () => {

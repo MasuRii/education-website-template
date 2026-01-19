@@ -1,45 +1,23 @@
-import { useEffect, useState } from 'react';
-
 import { fetchCourses } from '../services/courseService';
 import { Course } from '../types';
+import { useFetch } from './useFetch';
 
 /**
  * Custom hook to fetch and manage the list of courses.
  * Handles loading and error states for the course list.
  */
 export const useCourses = () => {
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<Error | null>(null);
+  const {
+    data: courses,
+    loading,
+    error,
+    refetch,
+  } = useFetch<Course[]>(fetchCourses, [], null, 'Failed to fetch courses');
 
-  useEffect(() => {
-    let isMounted = true;
-
-    const getCourses = async () => {
-      try {
-        setLoading(true);
-        const data = await fetchCourses();
-        if (isMounted) {
-          setCourses(data);
-          setError(null);
-        }
-      } catch (err) {
-        if (isMounted) {
-          setError(err instanceof Error ? err : new Error('Failed to fetch courses'));
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    };
-
-    getCourses();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  return { courses, loading, error };
+  return {
+    courses: courses || [],
+    loading,
+    error,
+    refetch,
+  };
 };

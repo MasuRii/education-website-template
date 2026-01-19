@@ -12,7 +12,7 @@ export interface CourseDetailSkeletonProps {
  */
 export const CourseDetailSkeleton: React.FC<CourseDetailSkeletonProps> = ({ className }) => {
   return (
-    <div className={cn('bg-white dark:bg-neutral-950', className)}>
+    <div className={cn('bg-white dark:bg-neutral-950', className)} data-testid="course-detail-skeleton">
       {/* Hero Skeleton */}
       <div className="bg-neutral-900 py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

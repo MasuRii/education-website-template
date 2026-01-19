@@ -18,8 +18,14 @@ describe('Tabs Component', () => {
 
     expect(screen.getByText('Content 1')).toBeInTheDocument();
     expect(screen.queryByText('Content 2')).not.toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Tab 1' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute('aria-selected', 'false');
+    expect(screen.getByRole('tab', { name: 'Tab 1' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+    expect(screen.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute(
+      'aria-selected',
+      'false'
+    );
   });
 
   it('switches tabs on click', async () => {
@@ -40,9 +46,15 @@ describe('Tabs Component', () => {
       expect(screen.queryByText('Content 1')).not.toBeInTheDocument();
       expect(screen.getByText('Content 2')).toBeInTheDocument();
     });
-    
-    expect(screen.getByRole('tab', { name: 'Tab 1' })).toHaveAttribute('aria-selected', 'false');
-    expect(screen.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute('aria-selected', 'true');
+
+    expect(screen.getByRole('tab', { name: 'Tab 1' })).toHaveAttribute(
+      'aria-selected',
+      'false'
+    );
+    expect(screen.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
   });
 
   it('works as a controlled component', async () => {
@@ -84,12 +96,12 @@ describe('Tabs Component', () => {
     // Suppress console.error for this test
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
-    expect(() => render(<TabsTrigger value="test">Trigger</TabsTrigger>)).toThrow(
-      'TabsTrigger must be used within Tabs'
-    );
-    expect(() => render(<TabsContent value="test">Content</TabsContent>)).toThrow(
-      'TabsContent must be used within Tabs'
-    );
+    expect(() =>
+      render(<TabsTrigger value="test">Trigger</TabsTrigger>)
+    ).toThrow('TabsTrigger must be used within Tabs');
+    expect(() =>
+      render(<TabsContent value="test">Content</TabsContent>)
+    ).toThrow('TabsContent must be used within Tabs');
 
     consoleSpy.mockRestore();
   });

@@ -28,7 +28,9 @@ export const fetchInstructors = async (): Promise<Instructor[]> => {
  * Fetches a single instructor by their unique ID.
  * @param id - The UUID of the instructor.
  */
-export const fetchInstructorById = async (id: string): Promise<Instructor | null> => {
+export const fetchInstructorById = async (
+  id: string
+): Promise<Instructor | null> => {
   const instructors = await fetchInstructors();
   return instructors.find((instructor) => instructor.id === id) || null;
 };

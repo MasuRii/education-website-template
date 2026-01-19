@@ -86,4 +86,3 @@ export const useNotesStore = create<NotesState>()(
 );
 
 export default useNotesStore;
-

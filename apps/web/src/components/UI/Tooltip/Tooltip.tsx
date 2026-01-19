@@ -67,11 +67,11 @@ const Tooltip = ({
       <AnimatePresence>
         {isVisible && (
           <motion.div
-            initial={{ 
-              opacity: 0, 
+            initial={{
+              opacity: 0,
               scale: 0.95,
               y: position === 'top' ? 4 : position === 'bottom' ? -4 : 0,
-              x: position === 'left' ? 4 : position === 'right' ? -4 : 0
+              x: position === 'left' ? 4 : position === 'right' ? -4 : 0,
             }}
             animate={{ opacity: 1, scale: 1, y: 0, x: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}

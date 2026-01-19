@@ -27,7 +27,8 @@ export const textareaVariants = cva(
 );
 
 export interface TextareaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+  extends
+    React.TextareaHTMLAttributes<HTMLTextAreaElement>,
     VariantProps<typeof textareaVariants> {
   label?: string;
   error?: string;
@@ -101,7 +102,11 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         <textarea
           id={textareaId}
           className={cn(
-            textareaVariants({ variant: currentVariant, textareaSize, className })
+            textareaVariants({
+              variant: currentVariant,
+              textareaSize,
+              className,
+            })
           )}
           ref={setRefs}
           onChange={handleChange}

@@ -10,7 +10,9 @@ export interface ProfileSkeletonProps {
 /**
  * A skeleton for the profile page layout.
  */
-export const ProfileSkeleton: React.FC<ProfileSkeletonProps> = ({ className }) => {
+export const ProfileSkeleton: React.FC<ProfileSkeletonProps> = ({
+  className,
+}) => {
   return (
     <div className={cn('grid grid-cols-1 md:grid-cols-3 gap-8', className)}>
       {/* Sidebar Skeleton */}

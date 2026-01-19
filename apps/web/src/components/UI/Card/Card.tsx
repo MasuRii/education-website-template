@@ -11,9 +11,11 @@ export const cardVariants = cva(
     variants: {
       variant: {
         default: 'bg-white border-neutral-200 text-neutral-950 shadow-sm',
-        glass: 'bg-white/70 backdrop-blur-md border-white/20 text-neutral-950 shadow-md',
+        glass:
+          'bg-white/70 backdrop-blur-md border-white/20 text-neutral-950 shadow-md',
         elevated: 'bg-white border-transparent text-neutral-950 shadow-lg',
-        outlined: 'bg-transparent border-neutral-300 text-neutral-950 shadow-none',
+        outlined:
+          'bg-transparent border-neutral-300 text-neutral-950 shadow-none',
       },
       hover: {
         true: 'hover:shadow-md hover:-translate-y-1 hover:scale-[1.02]',
@@ -106,4 +108,11 @@ const CardFooter = React.forwardRef<
 ));
 CardFooter.displayName = 'CardFooter';
 
-export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };
+export {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+};

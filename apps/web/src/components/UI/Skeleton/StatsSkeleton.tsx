@@ -12,7 +12,12 @@ export interface StatsSkeletonProps {
  */
 export const StatsSkeleton: React.FC<StatsSkeletonProps> = ({ className }) => {
   return (
-    <div className={cn('overflow-hidden rounded-xl border bg-white p-6 shadow-sm dark:bg-neutral-900', className)}>
+    <div
+      className={cn(
+        'overflow-hidden rounded-xl border bg-white p-6 shadow-sm dark:bg-neutral-900',
+        className
+      )}
+    >
       <div className="flex items-center justify-between">
         <div className="space-y-2 flex-1">
           <Skeleton className="h-4 w-24" animation="wave" />

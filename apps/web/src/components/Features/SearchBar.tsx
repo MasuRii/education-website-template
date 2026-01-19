@@ -51,7 +51,9 @@ const SearchBar: React.FC<SearchBarProps> = ({
             <motion.div
               animate={{
                 scale: isFocused ? 1.2 : 1,
-                color: isFocused ? 'var(--color-brand-primary)' : 'var(--color-text-tertiary)',
+                color: isFocused
+                  ? 'var(--color-brand-primary)'
+                  : 'var(--color-text-tertiary)',
               }}
             >
               <Search className="h-4 w-4" />

@@ -12,16 +12,20 @@ describe('ToastContainer', () => {
 
   it('renders multiple toasts', () => {
     render(<ToastContainer toasts={toasts} onRemove={vi.fn()} />);
-    
+
     expect(screen.getByText('Message 1')).toBeDefined();
     expect(screen.getByText('Message 2')).toBeDefined();
   });
 
   it('renders in different positions', () => {
     const { container } = render(
-      <ToastContainer toasts={toasts} onRemove={vi.fn()} position="bottom-right" />
+      <ToastContainer
+        toasts={toasts}
+        onRemove={vi.fn()}
+        position="bottom-right"
+      />
     );
-    
+
     const div = container.firstChild as HTMLElement;
     expect(div).toHaveClass('bottom-4');
     expect(div).toHaveClass('right-4');
@@ -31,7 +35,7 @@ describe('ToastContainer', () => {
     const { container } = render(
       <ToastContainer toasts={toasts} onRemove={vi.fn()} position="top-left" />
     );
-    
+
     const div = container.firstChild as HTMLElement;
     expect(div).toHaveClass('top-4');
     expect(div).toHaveClass('left-4');

@@ -19,7 +19,13 @@ export const useCourse = (id: string | undefined) => {
     loading,
     error,
     refetch,
-  } = useFetch<Course | null>(fetchFn, [id], null, 'Failed to fetch course', !id);
+  } = useFetch<Course | null>(
+    fetchFn,
+    [id],
+    null,
+    'Failed to fetch course',
+    !id
+  );
 
   return { course, loading, error, refetch };
 };

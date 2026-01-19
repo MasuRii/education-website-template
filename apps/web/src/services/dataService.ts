@@ -1,4 +1,12 @@
-import { Category, Course, Instructor, Lesson, Review, Testimonial, User } from '../types';
+import {
+  Category,
+  Course,
+  Instructor,
+  Lesson,
+  Review,
+  Testimonial,
+  User,
+} from '../types';
 import { fetchWithCache } from './api';
 
 /**
@@ -33,7 +41,9 @@ export const fetchLessons = () => fetchData<Lesson[]>('lessons.json');
  * Fetches all lessons associated with a specific course, sorted by order.
  * @param courseId - The UUID of the course.
  */
-export const fetchLessonsByCourse = async (courseId: string): Promise<Lesson[]> => {
+export const fetchLessonsByCourse = async (
+  courseId: string
+): Promise<Lesson[]> => {
   const lessons = await fetchLessons();
   return lessons
     .filter((lesson) => lesson.courseId === courseId)
@@ -48,13 +58,16 @@ export const fetchCategories = () => fetchData<Category[]>('categories.json');
 /**
  * Fetches all instructors.
  */
-export const fetchInstructors = () => fetchData<Instructor[]>('instructors.json');
+export const fetchInstructors = () =>
+  fetchData<Instructor[]>('instructors.json');
 
 /**
  * Fetches a single instructor by its unique ID.
  * @param id - The UUID of the instructor.
  */
-export const fetchInstructorById = async (id: string): Promise<Instructor | null> => {
+export const fetchInstructorById = async (
+  id: string
+): Promise<Instructor | null> => {
   const instructors = await fetchInstructors();
   return instructors.find((instructor) => instructor.id === id) || null;
 };
@@ -68,7 +81,9 @@ export const fetchReviews = () => fetchData<Review[]>('reviews.json');
  * Fetches all reviews associated with a specific course.
  * @param courseId - The UUID of the course.
  */
-export const fetchReviewsByCourse = async (courseId: string): Promise<Review[]> => {
+export const fetchReviewsByCourse = async (
+  courseId: string
+): Promise<Review[]> => {
   const reviews = await fetchReviews();
   return reviews.filter((review) => review.courseId === courseId);
 };
@@ -76,7 +91,8 @@ export const fetchReviewsByCourse = async (courseId: string): Promise<Review[]> 
 /**
  * Fetches all student testimonials.
  */
-export const fetchTestimonials = () => fetchData<Testimonial[]>('testimonials.json');
+export const fetchTestimonials = () =>
+  fetchData<Testimonial[]>('testimonials.json');
 
 /**
  * Fetches all mock users.

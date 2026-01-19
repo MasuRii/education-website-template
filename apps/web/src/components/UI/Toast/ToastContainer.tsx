@@ -4,7 +4,11 @@ import React from 'react';
 import { cn } from '../../../utils/cn';
 import { Toast } from './Toast';
 
-export type ToastPosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
+export type ToastPosition =
+  | 'top-right'
+  | 'top-left'
+  | 'bottom-right'
+  | 'bottom-left';
 
 interface ToastContainerProps {
   toasts: {

@@ -1,21 +1,26 @@
-import { HTMLMotionProps, motion, useReducedMotion, Variants } from 'framer-motion';
+import {
+  HTMLMotionProps,
+  motion,
+  useReducedMotion,
+  Variants,
+} from 'framer-motion';
 import React from 'react';
 
-import { 
-  fadeIn, 
-  scaleIn, 
-  slideInDown, 
-  slideInLeft, 
-  slideInRight, 
-  slideInUp 
+import {
+  fadeIn,
+  scaleIn,
+  slideInDown,
+  slideInLeft,
+  slideInRight,
+  slideInUp,
 } from './variants';
 
-export type ScrollAnimationType = 
-  | 'fade' 
-  | 'slideUp' 
-  | 'slideDown' 
-  | 'slideLeft' 
-  | 'slideRight' 
+export type ScrollAnimationType =
+  | 'fade'
+  | 'slideUp'
+  | 'slideDown'
+  | 'slideLeft'
+  | 'slideRight'
   | 'scale';
 
 interface ScrollTriggerProps extends HTMLMotionProps<'div'> {
@@ -54,10 +59,10 @@ export const ScrollTrigger: React.FC<ScrollTriggerProps> = ({
   ...props
 }) => {
   const shouldReduceMotion = useReducedMotion();
-  
+
   // Choose variants: custom > map[animation] > fadeIn (fallback)
   let selectedVariants = customVariants || animationMap[animation] || fadeIn;
-  
+
   // Force fade if reduced motion is preferred and it's not already a fade
   if (shouldReduceMotion && animation !== 'fade' && !customVariants) {
     selectedVariants = fadeIn;

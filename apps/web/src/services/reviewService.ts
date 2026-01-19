@@ -12,7 +12,9 @@ export const fetchReviews = async (): Promise<Review[]> => {
  * Fetches reviews for a specific course.
  * @param courseId - The UUID of the course.
  */
-export const fetchReviewsByCourse = async (courseId: string): Promise<Review[]> => {
+export const fetchReviewsByCourse = async (
+  courseId: string
+): Promise<Review[]> => {
   const reviews = await fetchReviews();
   return reviews.filter((review) => review.courseId === courseId);
 };

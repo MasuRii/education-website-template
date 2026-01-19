@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatCurrency, formatDate, formatDuration, formatNumber } from '../formatters';
+import {
+  formatCurrency,
+  formatDate,
+  formatDuration,
+  formatNumber,
+} from '../formatters';
 
 describe('formatters', () => {
   describe('formatCurrency', () => {
@@ -50,7 +55,9 @@ describe('formatters', () => {
     });
 
     it('formats with a different locale', () => {
-      expect(formatDate('2026-01-18T12:00:00Z', 'de-DE')).toMatch(/18\.\s*Januar\s*2026/);
+      expect(formatDate('2026-01-18T12:00:00Z', 'de-DE')).toMatch(
+        /18\.\s*Januar\s*2026/
+      );
     });
   });
 

@@ -72,9 +72,11 @@ describe('Landing Page', () => {
 
     // Check for Hero section content
     expect(screen.getByText(/Master New Skills with/i)).toBeInTheDocument();
-    
+
     // Check for TrustedBy section
-    expect(screen.getByText(/Trusted by leading companies worldwide/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Trusted by leading companies worldwide/i)
+    ).toBeInTheDocument();
 
     // Check for Stats section
     expect(screen.getByText(/Happy Students/i)).toBeInTheDocument();
@@ -87,11 +89,15 @@ describe('Landing Page', () => {
     expect(screen.getByText('Course 1')).toBeInTheDocument();
 
     // Check for Testimonials section
-    expect(screen.getByText(/Trusted by thousands of students/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Trusted by thousands of students/i)
+    ).toBeInTheDocument();
     expect(screen.getByText(/Great course!/i)).toBeInTheDocument();
 
     // Check for CTA section
-    expect(screen.getByText(/Ready to Start Your Learning Journey/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Ready to Start Your Learning Journey/i)
+    ).toBeInTheDocument();
   });
 
   it('renders loading states for courses and testimonials', () => {

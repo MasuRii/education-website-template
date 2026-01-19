@@ -10,7 +10,7 @@ describe('Rating', () => {
     // Total star containers should be 5
     const stars = container.querySelectorAll('.relative');
     expect(stars.length).toBe(5);
-    
+
     // Each star container should have 2 svgs (background and foreground)
     const svgs = container.querySelectorAll('svg');
     expect(svgs.length).toBe(10);
@@ -33,7 +33,9 @@ describe('Rating', () => {
   });
 
   it('applies custom className', () => {
-    const { container } = render(<Rating rating={5} className="custom-rating" />);
+    const { container } = render(
+      <Rating rating={5} className="custom-rating" />
+    );
     expect(container.firstChild).toHaveClass('custom-rating');
   });
 
@@ -43,12 +45,12 @@ describe('Rating', () => {
     const firstSvg = container.querySelector('svg');
     if (!firstSvg) throw new Error('Svg not found');
     expect(firstSvg).toHaveClass('w-4');
-    
+
     rerender(<Rating rating={5} size="md" />);
     const secondSvg = container.querySelector('svg');
     if (!secondSvg) throw new Error('Svg not found');
     expect(secondSvg).toHaveClass('w-5');
-    
+
     rerender(<Rating rating={5} size="lg" />);
     const thirdSvg = container.querySelector('svg');
     if (!thirdSvg) throw new Error('Svg not found');
@@ -61,25 +63,30 @@ describe('Rating', () => {
       const { container } = render(
         <Rating rating={0} readOnly={false} onChange={onChange} />
       );
-      
+
       const stars = container.querySelectorAll('[role="button"]');
       const targetStar = stars[2];
       if (!targetStar) throw new Error('Target star not found');
       fireEvent.click(targetStar); // Click 3rd star
-      
+
       expect(onChange).toHaveBeenCalledWith(3);
     });
 
     it('handles half-star precision clicking', () => {
       const onChange = vi.fn();
       const { container } = render(
-        <Rating rating={0} readOnly={false} onChange={onChange} precision={0.5} />
+        <Rating
+          rating={0}
+          readOnly={false}
+          onChange={onChange}
+          precision={0.5}
+        />
       );
-      
+
       const stars = container.querySelectorAll('[role="button"]');
       const thirdStar = stars[2] as HTMLElement;
       if (!thirdStar) throw new Error('Third star not found');
-      
+
       // Mock getBoundingClientRect for the star
       thirdStar.getBoundingClientRect = vi.fn(() => ({
         left: 0,
@@ -105,13 +112,19 @@ describe('Rating', () => {
     it('updates hover value on mouse move with 0.5 precision', () => {
       const onChange = vi.fn();
       render(
-        <Rating rating={0} readOnly={false} onChange={onChange} precision={0.5} showText />
+        <Rating
+          rating={0}
+          readOnly={false}
+          onChange={onChange}
+          precision={0.5}
+          showText
+        />
       );
-      
+
       const stars = screen.getAllByRole('button');
       const secondStar = stars[1] as HTMLElement;
       if (!secondStar) throw new Error('Second star not found');
-      
+
       secondStar.getBoundingClientRect = vi.fn(() => ({
         left: 0,
         width: 40,
@@ -144,14 +157,16 @@ describe('Rating', () => {
       const { container } = render(
         <Rating rating={2} readOnly={true} onChange={onChange} />
       );
-      
+
       const stars = container.querySelectorAll('.relative');
       const targetStar = stars[3];
       if (!targetStar) throw new Error('Target star not found');
       fireEvent.click(targetStar);
-      
+
       expect(onChange).not.toHaveBeenCalled();
-      expect(container.querySelector('[role="button"]')).not.toBeInTheDocument();
+      expect(
+        container.querySelector('[role="button"]')
+      ).not.toBeInTheDocument();
     });
   });
 });

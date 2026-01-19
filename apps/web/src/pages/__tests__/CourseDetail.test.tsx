@@ -70,8 +70,24 @@ describe('CourseDetail Page', () => {
   };
 
   const mockLessons = [
-    { id: 'l1', courseId: '1', title: 'Introduction', videoUrl: 'https://youtube.com/embed/123', duration: 10, order: 1, type: 'video' },
-    { id: 'l2', courseId: '1', title: 'Components', videoUrl: 'https://youtube.com/embed/456', duration: 15, order: 2, type: 'video' },
+    {
+      id: 'l1',
+      courseId: '1',
+      title: 'Introduction',
+      videoUrl: 'https://youtube.com/embed/123',
+      duration: 10,
+      order: 1,
+      type: 'video',
+    },
+    {
+      id: 'l2',
+      courseId: '1',
+      title: 'Components',
+      videoUrl: 'https://youtube.com/embed/456',
+      duration: 15,
+      order: 2,
+      type: 'video',
+    },
   ];
 
   const mockInstructor = {
@@ -88,7 +104,15 @@ describe('CourseDetail Page', () => {
   };
 
   const mockReviews = [
-    { id: 'r1', userId: 'u1', courseId: '1', rating: 5, comment: 'Great course!', helpful: 10, createdAt: '2023-06-01T00:00:00.000Z' },
+    {
+      id: 'r1',
+      userId: 'u1',
+      courseId: '1',
+      rating: 5,
+      comment: 'Great course!',
+      helpful: 10,
+      createdAt: '2023-06-01T00:00:00.000Z',
+    },
   ];
 
   const mockAddToCart = vi.fn();
@@ -140,7 +164,7 @@ describe('CourseDetail Page', () => {
     expect(screen.getAllByText('$99.99').length).toBeGreaterThan(0);
     expect(screen.getAllByText('beginner').length).toBeGreaterThan(0);
     expect(screen.getByText('2,000 students enrolled')).toBeInTheDocument();
-    
+
     await waitFor(() => {
       expect(screen.getAllByText(/John Doe/).length).toBeGreaterThan(0);
     });
@@ -263,7 +287,9 @@ describe('CourseDetail Page', () => {
     const previewTriggers = screen.getAllByText('Preview this course');
     fireEvent.click(previewTriggers[0]!);
 
-    expect(screen.getByText('Course Preview: React Basics')).toBeInTheDocument();
+    expect(
+      screen.getByText('Course Preview: React Basics')
+    ).toBeInTheDocument();
   });
 
   it('renders lessons in curriculum', () => {
@@ -310,7 +336,9 @@ describe('CourseDetail Page', () => {
     const previewTriggers = screen.getAllByText('Preview this course');
     fireEvent.click(previewTriggers[0]!);
 
-    expect(screen.getByText(/Preview video not available/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Preview video not available/i)
+    ).toBeInTheDocument();
   });
 
   it('renders correctly when preview lesson has no videoUrl', async () => {
@@ -329,11 +357,13 @@ describe('CourseDetail Page', () => {
     const previewTriggers = screen.getAllByText('Preview this course');
     fireEvent.click(previewTriggers[0]!);
 
-    expect(screen.getByText(/Preview video not available/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Preview video not available/i)
+    ).toBeInTheDocument();
   });
 
   it('renders free course correctly', async () => {
-     (useCourse as any).mockReturnValue({
+    (useCourse as any).mockReturnValue({
       course: { ...mockCourse, price: 0 },
       loading: false,
       error: null,
@@ -369,7 +399,9 @@ describe('CourseDetail Page', () => {
         <CourseDetail />
       </MemoryRouter>
     );
-    const courseLink = screen.getAllByRole('link').find(l => l.getAttribute('href') === '/courses/1/learn');
+    const courseLink = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === '/courses/1/learn');
     expect(courseLink).toBeDefined();
   });
 
@@ -384,13 +416,15 @@ describe('CourseDetail Page', () => {
     );
 
     await waitFor(() => {
-        expect(screen.queryByText('Instructor Expert')).not.toBeInTheDocument();
+      expect(screen.queryByText('Instructor Expert')).not.toBeInTheDocument();
     });
   });
 
   it('handles instructor or reviews fetch failure', async () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    (fetchInstructorById as any).mockRejectedValue(new Error('Instructor fail'));
+    (fetchInstructorById as any).mockRejectedValue(
+      new Error('Instructor fail')
+    );
     (fetchReviewsByCourse as any).mockRejectedValue(new Error('Reviews fail'));
 
     render(
@@ -400,7 +434,7 @@ describe('CourseDetail Page', () => {
     );
 
     await waitFor(() => {
-        expect(consoleSpy).toHaveBeenCalled();
+      expect(consoleSpy).toHaveBeenCalled();
     });
     consoleSpy.mockRestore();
   });

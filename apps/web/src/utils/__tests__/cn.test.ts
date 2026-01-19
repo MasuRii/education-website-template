@@ -8,7 +8,9 @@ describe('cn utility', () => {
   });
 
   it('should handle conditional class names', () => {
-    expect(cn('class1', true && 'class2', false && 'class3')).toBe('class1 class2');
+    expect(cn('class1', true && 'class2', false && 'class3')).toBe(
+      'class1 class2'
+    );
   });
 
   it('should merge tailwind classes correctly (tailwind-merge)', () => {
@@ -18,7 +20,9 @@ describe('cn utility', () => {
   });
 
   it('should handle arrays and objects', () => {
-    expect(cn(['class1', 'class2'], { class3: true, class4: false })).toBe('class1 class2 class3');
+    expect(cn(['class1', 'class2'], { class3: true, class4: false })).toBe(
+      'class1 class2 class3'
+    );
   });
 
   it('should handle empty or undefined inputs', () => {

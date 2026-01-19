@@ -18,12 +18,12 @@ const sizeClasses = {
 /**
  * Modal component using React Portal and Framer Motion for animations.
  */
-const Modal = ({ 
-  isOpen, 
-  onClose, 
-  children, 
-  className, 
-  size = 'md'
+const Modal = ({
+  isOpen,
+  onClose,
+  children,
+  className,
+  size = 'md',
 }: ModalProps) => {
   useEffect(() => {
     if (isOpen) {
@@ -84,19 +84,25 @@ const Modal = ({
   );
 };
 
-const ModalHeader = ({ 
-  className, 
-  children, 
-  onClose, 
-  ...props 
+const ModalHeader = ({
+  className,
+  children,
+  onClose,
+  ...props
 }: React.HTMLAttributes<HTMLDivElement> & { onClose?: () => void }) => (
-  <div className={cn('flex items-center justify-between border-b border-neutral-100 px-4 py-4 sm:px-6', className)} {...props}>
+  <div
+    className={cn(
+      'flex items-center justify-between border-b border-neutral-100 px-4 py-4 sm:px-6',
+      className
+    )}
+    {...props}
+  >
     {children}
     {onClose && (
-      <Button 
-        variant="ghost" 
-        size="icon" 
-        onClick={onClose} 
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={onClose}
         className="ml-auto -mr-2 h-9 w-9 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 rounded-full"
       >
         <X className="h-5 w-5" />
@@ -105,16 +111,37 @@ const ModalHeader = ({
   </div>
 );
 
-const ModalTitle = ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
-  <h3 className={cn('text-lg font-semibold text-neutral-900', className)} {...props} />
+const ModalTitle = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLHeadingElement>) => (
+  <h3
+    className={cn('text-lg font-semibold text-neutral-900', className)}
+    {...props}
+  />
 );
 
-const ModalContent = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex-1 overflow-y-auto p-4 sm:p-6', className)} {...props} />
+const ModalContent = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn('flex-1 overflow-y-auto p-4 sm:p-6', className)}
+    {...props}
+  />
 );
 
-const ModalFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex items-center justify-end gap-3 border-t border-neutral-100 px-4 py-4 sm:px-6', className)} {...props} />
+const ModalFooter = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn(
+      'flex items-center justify-end gap-3 border-t border-neutral-100 px-4 py-4 sm:px-6',
+      className
+    )}
+    {...props}
+  />
 );
 
 export { Modal, ModalContent, ModalFooter, ModalHeader, ModalTitle };

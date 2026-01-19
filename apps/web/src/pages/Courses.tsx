@@ -4,7 +4,13 @@ import { useSearchParams } from 'react-router-dom';
 
 import { CourseCard, FilterBar, SearchBar } from '../components/Features';
 import { FilterState as FilterBarState } from '../components/Features/FilterBar';
-import { Button,CourseCardSkeleton, EmptyState, Pagination, SearchIllustration } from '../components/UI';
+import {
+  Button,
+  CourseCardSkeleton,
+  EmptyState,
+  Pagination,
+  SearchIllustration,
+} from '../components/UI';
 import { usePagination } from '../hooks';
 import { fetchCategories } from '../services/categoryService';
 import { useCourseStore } from '../store';
@@ -16,14 +22,14 @@ const Courses: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const categoryIdParam = searchParams.get('categoryId');
   const [categories, setCategories] = useState<Category[]>([]);
-  const { 
-    courses, 
-    isLoading, 
-    loadCourses, 
-    searchQuery, 
+  const {
+    courses,
+    isLoading,
+    loadCourses,
+    searchQuery,
     setSearchQuery,
     filters,
-    setFilters
+    setFilters,
   } = useCourseStore();
 
   const [currentSort, setCurrentSort] = useState('popular');
@@ -48,27 +54,36 @@ const Courses: React.FC = () => {
   useEffect(() => {
     if (filters.categoryId) {
       if (searchParams.get('categoryId') !== filters.categoryId) {
-        setSearchParams(prev => {
-          const next = new URLSearchParams(prev);
-          next.set('categoryId', filters.categoryId!);
-          return next;
-        }, { replace: true });
+        setSearchParams(
+          (prev) => {
+            const next = new URLSearchParams(prev);
+            next.set('categoryId', filters.categoryId!);
+            return next;
+          },
+          { replace: true }
+        );
       }
     } else if (searchParams.has('categoryId')) {
-      setSearchParams(prev => {
-        const next = new URLSearchParams(prev);
-        next.delete('categoryId');
-        return next;
-      }, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete('categoryId');
+          return next;
+        },
+        { replace: true }
+      );
     }
   }, [filters.categoryId, searchParams, setSearchParams]);
 
-  const activeFilters: FilterBarState = useMemo(() => ({
-    categories: filters.categoryId ? [filters.categoryId] : [],
-    levels: filters.level ? [filters.level] : [],
-    prices: filters.priceTypes,
-    ratings: filters.rating,
-  }), [filters]);
+  const activeFilters: FilterBarState = useMemo(
+    () => ({
+      categories: filters.categoryId ? [filters.categoryId] : [],
+      levels: filters.level ? [filters.level] : [],
+      prices: filters.priceTypes,
+      ratings: filters.rating,
+    }),
+    [filters]
+  );
 
   const filteredCourses = useMemo(() => {
     let result = [...courses];
@@ -77,7 +92,9 @@ const Courses: React.FC = () => {
     if (searchQuery) {
       const query = searchQuery.toLowerCase();
       result = result.filter(
-        (c) => c.title.toLowerCase().includes(query) || c.description.toLowerCase().includes(query)
+        (c) =>
+          c.title.toLowerCase().includes(query) ||
+          c.description.toLowerCase().includes(query)
       );
     }
 
@@ -111,7 +128,10 @@ const Courses: React.FC = () => {
         result.sort((a, b) => b.enrollmentCount - a.enrollmentCount);
         break;
       case 'newest':
-        result.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        result.sort(
+          (a, b) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
         break;
       case 'rating':
         result.sort((a, b) => b.rating - a.rating);
@@ -127,16 +147,11 @@ const Courses: React.FC = () => {
     return result;
   }, [courses, searchQuery, filters, currentSort]);
 
-  const {
-    currentPage,
-    totalPages,
-    setPage,
-    startIndex,
-    endIndex,
-  } = usePagination({
-    totalItems: filteredCourses.length,
-    itemsPerPage: ITEMS_PER_PAGE,
-  });
+  const { currentPage, totalPages, setPage, startIndex, endIndex } =
+    usePagination({
+      totalItems: filteredCourses.length,
+      itemsPerPage: ITEMS_PER_PAGE,
+    });
 
   const paginatedCourses = useMemo(() => {
     return filteredCourses.slice(startIndex, endIndex);
@@ -178,16 +193,20 @@ const Courses: React.FC = () => {
     <div className="bg-gray-50 min-h-screen py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-extrabold text-gray-900 mb-2">Explore Courses</h1>
-          <p className="text-gray-600">Discover your next favorite course from our extensive library.</p>
+          <h1 className="text-3xl font-extrabold text-gray-900 mb-2">
+            Explore Courses
+          </h1>
+          <p className="text-gray-600">
+            Discover your next favorite course from our extensive library.
+          </p>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar / Filters */}
           <div className="w-full lg:w-64 shrink-0">
             <div className="sticky top-24">
-              <SearchBar 
-                onSearch={handleSearchChange} 
+              <SearchBar
+                onSearch={handleSearchChange}
                 className="mb-6"
                 placeholder="Search by title or description..."
               />
@@ -206,7 +225,15 @@ const Courses: React.FC = () => {
           <div className="flex-1">
             <div className="flex items-center justify-between mb-6">
               <p className="text-sm text-gray-500">
-                Showing <span className="font-bold text-gray-900">{startIndex + 1}-{endIndex}</span> of <span className="font-bold text-gray-900">{filteredCourses.length}</span> courses
+                Showing{' '}
+                <span className="font-bold text-gray-900">
+                  {startIndex + 1}-{endIndex}
+                </span>{' '}
+                of{' '}
+                <span className="font-bold text-gray-900">
+                  {filteredCourses.length}
+                </span>{' '}
+                courses
               </p>
             </div>
 
@@ -232,7 +259,7 @@ const Courses: React.FC = () => {
                     ))}
                   </motion.div>
                 </AnimatePresence>
-                
+
                 <Pagination
                   currentPage={currentPage}
                   totalPages={totalPages}
@@ -246,16 +273,12 @@ const Courses: React.FC = () => {
                 title="No courses found"
                 description="We couldn't find any courses matching your current filters. Try adjusting your search or filters to find what you're looking for."
                 action={
-                  <Button
-                    onClick={handleClearFilters}
-                    variant="outline"
-                  >
+                  <Button onClick={handleClearFilters} variant="outline">
                     Clear all filters
                   </Button>
                 }
               />
             )}
-
           </div>
         </div>
       </div>
@@ -264,4 +287,3 @@ const Courses: React.FC = () => {
 };
 
 export default Courses;
-

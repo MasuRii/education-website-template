@@ -51,7 +51,9 @@ describe('useFetch', () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     expect(result.current.error).toBeInstanceOf(Error);
-    expect(result.current.error?.message).toBe('An error occurred while fetching data');
+    expect(result.current.error?.message).toBe(
+      'An error occurred while fetching data'
+    );
   });
 
   it('should refetch when dependencies change', async () => {
@@ -82,15 +84,19 @@ describe('useFetch', () => {
 
   it('should not update state if unmounted', async () => {
     let resolve: (value: string) => void = () => {};
-    const fetchFn = vi.fn().mockReturnValue(new Promise((res) => { resolve = res; }));
-    
+    const fetchFn = vi.fn().mockReturnValue(
+      new Promise((res) => {
+        resolve = res;
+      })
+    );
+
     const { unmount } = renderHook(() => useFetch(fetchFn));
-    
+
     unmount();
     await act(async () => {
       resolve('data');
     });
-    
+
     // If it updated state, it would likely log a warning or error in some environments,
     // but here we just ensure it doesn't throw.
     // The implementation uses isMounted check, which is what we are testing indirectly.

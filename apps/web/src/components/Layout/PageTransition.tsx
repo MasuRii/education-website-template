@@ -11,12 +11,12 @@ interface PageTransitionProps {
  * PageTransition component wraps page content with standardized entry/exit animations.
  * Uses PresenceChild to handle variants and respect reduced motion preferences.
  */
-const PageTransition: React.FC<PageTransitionProps> = ({ children, className }) => {
+const PageTransition: React.FC<PageTransitionProps> = ({
+  children,
+  className,
+}) => {
   return (
-    <PresenceChild
-      variant="page"
-      className={className}
-    >
+    <PresenceChild variant="page" className={className}>
       {children}
     </PresenceChild>
   );

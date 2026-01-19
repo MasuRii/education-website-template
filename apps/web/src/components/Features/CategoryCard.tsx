@@ -1,21 +1,21 @@
-import { 
-  BarChart, 
-  Book, 
-  Brain, 
-  Briefcase, 
-  Cloud, 
-  Code, 
-  Cpu, 
-  Database, 
-  DollarSign, 
-  Gamepad, 
-  Infinity, 
-  Layers, 
-  Layout, 
-  Megaphone, 
-  Shield, 
-  Smartphone, 
-  Terminal 
+import {
+  BarChart,
+  Book,
+  Brain,
+  Briefcase,
+  Cloud,
+  Code,
+  Cpu,
+  Database,
+  DollarSign,
+  Gamepad,
+  Infinity,
+  Layers,
+  Layout,
+  Megaphone,
+  Shield,
+  Smartphone,
+  Terminal,
 } from 'lucide-react';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -30,23 +30,23 @@ interface CategoryCardProps {
 }
 
 const iconMap: Record<string, React.ElementType> = {
-  'code': Code,
-  'smartphone': Smartphone,
+  code: Code,
+  smartphone: Smartphone,
   'bar-chart': BarChart,
-  'brain': Brain,
-  'cpu': Cpu,
-  'cloud': Cloud,
-  'infinity': Infinity,
-  'shield': Shield,
-  'database': Database,
-  'terminal': Terminal,
-  'layers': Layers,
-  'gamepad': Gamepad,
-  'layout': Layout,
-  'megaphone': Megaphone,
-  'briefcase': Briefcase,
+  brain: Brain,
+  cpu: Cpu,
+  cloud: Cloud,
+  infinity: Infinity,
+  shield: Shield,
+  database: Database,
+  terminal: Terminal,
+  layers: Layers,
+  gamepad: Gamepad,
+  layout: Layout,
+  megaphone: Megaphone,
+  briefcase: Briefcase,
   'dollar-sign': DollarSign,
-  'book': Book,
+  book: Book,
 };
 
 const colorMap: Record<string, string> = {
@@ -75,15 +75,19 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ category, className }) => {
 
   return (
     <Link to={`/courses?categoryId=${category.id}`} className="block h-full">
-      <Card className={cn(
-        'group hover:shadow-lg transition-all duration-300 border-transparent hover:border-primary/10 overflow-hidden h-full',
-        className
-      )}>
+      <Card
+        className={cn(
+          'group hover:shadow-lg transition-all duration-300 border-transparent hover:border-primary/10 overflow-hidden h-full',
+          className
+        )}
+      >
         <CardContent className="p-6 flex flex-col items-center text-center h-full">
-          <div className={cn(
-            'w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300',
-            colorClasses
-          )}>
+          <div
+            className={cn(
+              'w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300',
+              colorClasses
+            )}
+          >
             <IconComponent className="w-8 h-8" />
           </div>
           <h3 className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors mb-2">

@@ -20,10 +20,10 @@ describe('SearchBar Component', () => {
     const onSearch = vi.fn();
     render(<SearchBar onSearch={onSearch} />);
     const input = screen.getByPlaceholderText(/search/i);
-    
+
     fireEvent.change(input, { target: { value: 'react' } });
     fireEvent.submit(screen.getByRole('searchbox').closest('form')!);
-    
+
     expect(onSearch).toHaveBeenCalledWith('react');
   });
 
@@ -34,7 +34,9 @@ describe('SearchBar Component', () => {
 
   it('does not show search button by default', () => {
     render(<SearchBar />);
-    expect(screen.queryByRole('button', { name: /search/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /search/i })
+    ).not.toBeInTheDocument();
   });
 
   it('shows clear button when query is not empty', () => {
@@ -48,11 +50,11 @@ describe('SearchBar Component', () => {
     const onSearch = vi.fn();
     render(<SearchBar onSearch={onSearch} />);
     const input = screen.getByPlaceholderText(/search/i) as HTMLInputElement;
-    
+
     fireEvent.change(input, { target: { value: 'react' } });
     const clearButton = screen.getByLabelText(/clear search/i);
     fireEvent.click(clearButton);
-    
+
     expect(input.value).toBe('');
     expect(onSearch).toHaveBeenCalledWith('');
   });

@@ -7,7 +7,7 @@ import { CountUp } from '../CountUp';
 vi.mock('framer-motion', async () => {
   const actual = await vi.importActual('framer-motion');
   return {
-    ...actual as any,
+    ...(actual as any),
     useInView: () => true,
     animate: (from: number, to: number, options: any) => {
       // Immediate update for testing

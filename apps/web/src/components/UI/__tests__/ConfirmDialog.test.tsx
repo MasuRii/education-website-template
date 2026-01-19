@@ -20,7 +20,9 @@ describe('ConfirmDialog', () => {
     );
 
     expect(screen.getByText('Confirm Delete')).toBeInTheDocument();
-    expect(screen.getByText('Are you sure you want to delete this item?')).toBeInTheDocument();
+    expect(
+      screen.getByText('Are you sure you want to delete this item?')
+    ).toBeInTheDocument();
   });
 
   it('should call onConfirm when confirm button is clicked', () => {

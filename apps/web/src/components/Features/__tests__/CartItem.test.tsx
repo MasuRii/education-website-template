@@ -1,4 +1,4 @@
-import { fireEvent,render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -21,7 +21,7 @@ describe('CartItem Component', () => {
     isPublished: true,
     createdAt: '',
     tags: [],
-    skills: []
+    skills: [],
   };
 
   it('renders course information', () => {
@@ -48,7 +48,10 @@ describe('CartItem Component', () => {
   it('formats duration with minutes only', () => {
     render(
       <MemoryRouter>
-        <CartItem course={{ ...mockCourse, duration: 45 }} onRemove={() => {}} />
+        <CartItem
+          course={{ ...mockCourse, duration: 45 }}
+          onRemove={() => {}}
+        />
       </MemoryRouter>
     );
     expect(screen.getByText('45m')).toBeInTheDocument();
@@ -57,7 +60,10 @@ describe('CartItem Component', () => {
   it('formats duration with hours and minutes', () => {
     render(
       <MemoryRouter>
-        <CartItem course={{ ...mockCourse, duration: 75 }} onRemove={() => {}} />
+        <CartItem
+          course={{ ...mockCourse, duration: 75 }}
+          onRemove={() => {}}
+        />
       </MemoryRouter>
     );
     expect(screen.getByText('1h 15m')).toBeInTheDocument();

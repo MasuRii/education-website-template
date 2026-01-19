@@ -1,5 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { AnimatePresence, HTMLMotionProps, motion, useReducedMotion } from 'framer-motion';
+import {
+  AnimatePresence,
+  HTMLMotionProps,
+  motion,
+  useReducedMotion,
+} from 'framer-motion';
 import React from 'react';
 
 import { cn } from '../../../utils/cn';
@@ -11,8 +16,10 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary: 'bg-brand-500 text-white hover:bg-brand-600 shadow-sm',
-        secondary: 'bg-secondary-500 text-white hover:bg-secondary-600 shadow-sm',
-        outline: 'border border-neutral-200 bg-surface-primary hover:bg-neutral-50 text-text-primary',
+        secondary:
+          'bg-secondary-500 text-white hover:bg-secondary-600 shadow-sm',
+        outline:
+          'border border-neutral-200 bg-surface-primary hover:bg-neutral-50 text-text-primary',
         ghost: 'bg-transparent hover:bg-neutral-100 text-text-secondary',
         danger: 'bg-error text-white hover:bg-error-dark shadow-sm',
         success: 'bg-success text-white hover:bg-success-dark shadow-sm',
@@ -34,7 +41,8 @@ export const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends Omit<HTMLMotionProps<'button'>, 'variant' | 'children'>,
+  extends
+    Omit<HTMLMotionProps<'button'>, 'variant' | 'children'>,
     VariantProps<typeof buttonVariants> {
   children?: React.ReactNode;
   isLoading?: boolean;
@@ -43,7 +51,19 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, isLoading, leftIcon, rightIcon, children, ...props }, ref) => {
+  (
+    {
+      className,
+      variant,
+      size,
+      isLoading,
+      leftIcon,
+      rightIcon,
+      children,
+      ...props
+    },
+    ref
+  ) => {
     const shouldReduceMotion = useReducedMotion();
 
     return (

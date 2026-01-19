@@ -1,7 +1,12 @@
-import { beforeEach,describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as api from '../api';
-import { fetchCourseById, fetchCourses, fetchCoursesByCategory, fetchCoursesByInstructor } from '../courseService';
+import {
+  fetchCourseById,
+  fetchCourses,
+  fetchCoursesByCategory,
+  fetchCoursesByInstructor,
+} from '../courseService';
 
 vi.mock('../api', () => ({
   fetchWithCache: vi.fn(),

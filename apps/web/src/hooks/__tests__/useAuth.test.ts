@@ -8,7 +8,12 @@ import * as useLocalStorageModule from '../useLocalStorage';
 describe('useAuth', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    useUserStore.setState({ user: null, isAuthenticated: false, enrolledCourses: [], completedCourses: [] });
+    useUserStore.setState({
+      user: null,
+      isAuthenticated: false,
+      enrolledCourses: [],
+      completedCourses: [],
+    });
     vi.useFakeTimers();
   });
 
@@ -63,7 +68,12 @@ describe('useAuth', () => {
 
     let registerPromise: Promise<void>;
     act(() => {
-      registerPromise = result.current.register(email, name, 'password123', 'student');
+      registerPromise = result.current.register(
+        email,
+        name,
+        'password123',
+        'student'
+      );
     });
 
     // Check loading state
@@ -136,15 +146,19 @@ describe('useAuth', () => {
 
   it('should handle errors during login', async () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    
+
     // Mock useLocalStorage to throw when calling the setter
-    const useLocalStorageSpy = vi.spyOn(useLocalStorageModule, 'useLocalStorage').mockReturnValue([
-      null, 
-      () => { throw new Error('Forced failure'); }
-    ]);
+    const useLocalStorageSpy = vi
+      .spyOn(useLocalStorageModule, 'useLocalStorage')
+      .mockReturnValue([
+        null,
+        () => {
+          throw new Error('Forced failure');
+        },
+      ]);
 
     const { result } = renderHook(() => useAuth());
-    
+
     let loginPromise: Promise<void>;
     act(() => {
       loginPromise = result.current.login('error@example.com', 'password');
@@ -164,15 +178,19 @@ describe('useAuth', () => {
 
   it('should handle errors during registration', async () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    
+
     // Mock useLocalStorage to throw when calling the setter
-    const useLocalStorageSpy = vi.spyOn(useLocalStorageModule, 'useLocalStorage').mockReturnValue([
-      null, 
-      () => { throw new Error('Forced failure'); }
-    ]);
+    const useLocalStorageSpy = vi
+      .spyOn(useLocalStorageModule, 'useLocalStorage')
+      .mockReturnValue([
+        null,
+        () => {
+          throw new Error('Forced failure');
+        },
+      ]);
 
     const { result } = renderHook(() => useAuth());
-    
+
     let registerPromise: Promise<void>;
     act(() => {
       registerPromise = result.current.register('error@example.com', 'Error');
@@ -190,4 +208,3 @@ describe('useAuth', () => {
     useLocalStorageSpy.mockRestore();
   });
 });
-

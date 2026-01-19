@@ -27,7 +27,8 @@ const skeletonVariants = cva(
 );
 
 export interface SkeletonProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof skeletonVariants> {}
 
 /**
@@ -40,7 +41,13 @@ const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
     return (
       <div
         ref={ref}
-        className={cn(skeletonVariants({ variant, animation: isWave ? 'none' : animation, className }))}
+        className={cn(
+          skeletonVariants({
+            variant,
+            animation: isWave ? 'none' : animation,
+            className,
+          })
+        )}
         {...props}
       >
         {isWave && <Shimmer />}

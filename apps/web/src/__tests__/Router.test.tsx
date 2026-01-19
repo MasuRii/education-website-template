@@ -42,7 +42,9 @@ describe('Router Integration', () => {
     renderWithRouter('/');
     await waitFor(() => {
       // Use getAllByText because "Master New Skills" might appear in h1 and p
-      expect(screen.getAllByText(/Master New Skills/i).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/Master New Skills/i).length).toBeGreaterThan(
+        0
+      );
     });
   });
 

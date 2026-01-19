@@ -1,5 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Facebook, GraduationCap, Instagram, Linkedin, Twitter, X } from 'lucide-react';
+import {
+  Facebook,
+  GraduationCap,
+  Instagram,
+  Linkedin,
+  Twitter,
+  X,
+} from 'lucide-react';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 
@@ -48,9 +55,15 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
             className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-white shadow-xl lg:hidden"
           >
             <div className="flex h-16 items-center justify-between border-b px-6">
-              <NavLink to="/" className="flex items-center gap-2" onClick={onClose}>
+              <NavLink
+                to="/"
+                className="flex items-center gap-2"
+                onClick={onClose}
+              >
                 <GraduationCap className="h-8 w-8 text-primary" />
-                <span className="text-xl font-bold text-primary">EduPlatform</span>
+                <span className="text-xl font-bold text-primary">
+                  EduPlatform
+                </span>
               </NavLink>
               <button
                 onClick={onClose}

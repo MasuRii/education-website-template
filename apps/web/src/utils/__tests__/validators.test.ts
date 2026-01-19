@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { isRequired, isValidEmail, isValidPassword, isValidUrl, minLength } from '../validators';
+import {
+  isRequired,
+  isValidEmail,
+  isValidPassword,
+  isValidUrl,
+  minLength,
+} from '../validators';
 
 describe('validators', () => {
   describe('isValidEmail', () => {

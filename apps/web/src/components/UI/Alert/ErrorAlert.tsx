@@ -18,11 +18,7 @@ export const ErrorAlert: React.FC<ErrorAlertProps> = ({
   className,
 }) => {
   return (
-    <Alert 
-      variant="error" 
-      title={title} 
-      className={className}
-    >
+    <Alert variant="error" title={title} className={className}>
       <div className="flex flex-col gap-3">
         <p>{message}</p>
         {onRetry && (

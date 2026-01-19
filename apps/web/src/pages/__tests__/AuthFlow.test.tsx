@@ -1,4 +1,10 @@
-import { act,fireEvent, render, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -60,12 +66,14 @@ describe('Auth Flow', () => {
       });
 
       expect(await screen.findByText(/Email is required/i)).toBeInTheDocument();
-      expect(await screen.findByText(/Password is required/i)).toBeInTheDocument();
+      expect(
+        await screen.findByText(/Password is required/i)
+      ).toBeInTheDocument();
     });
 
     it('calls login action on valid submit', async () => {
       mockUserStore.login.mockResolvedValueOnce(undefined);
-      
+
       render(
         <MemoryRouter>
           <Login />
@@ -73,13 +81,20 @@ describe('Auth Flow', () => {
       );
 
       await act(async () => {
-        fireEvent.change(screen.getByPlaceholderText(/you@example\.com/i), { target: { value: 'test@example.com' } });
-        fireEvent.change(screen.getByPlaceholderText(/••••••••/), { target: { value: 'password123' } });
+        fireEvent.change(screen.getByPlaceholderText(/you@example\.com/i), {
+          target: { value: 'test@example.com' },
+        });
+        fireEvent.change(screen.getByPlaceholderText(/••••••••/), {
+          target: { value: 'password123' },
+        });
         fireEvent.click(screen.getByRole('button', { name: /Sign In/i }));
       });
 
       await waitFor(() => {
-        expect(mockUserStore.login).toHaveBeenCalledWith('test@example.com', 'password123');
+        expect(mockUserStore.login).toHaveBeenCalledWith(
+          'test@example.com',
+          'password123'
+        );
       });
     });
   });
@@ -91,7 +106,9 @@ describe('Auth Flow', () => {
           <Register />
         </MemoryRouter>
       );
-      expect(screen.getByRole('heading', { name: /Create Account/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: /Create Account/i })
+      ).toBeInTheDocument();
     });
 
     it('shows validation errors for empty fields', async () => {
@@ -102,10 +119,14 @@ describe('Auth Flow', () => {
       );
 
       await act(async () => {
-        fireEvent.click(screen.getByRole('button', { name: /Create Account/i }));
+        fireEvent.click(
+          screen.getByRole('button', { name: /Create Account/i })
+        );
       });
 
-      expect(await screen.findByText(/Full name is required/i)).toBeInTheDocument();
+      expect(
+        await screen.findByText(/Full name is required/i)
+      ).toBeInTheDocument();
       expect(await screen.findByText(/Email is required/i)).toBeInTheDocument();
     });
 
@@ -117,15 +138,27 @@ describe('Auth Flow', () => {
       );
 
       await act(async () => {
-        fireEvent.change(screen.getByPlaceholderText(/John Doe/i), { target: { value: 'John Doe' } });
-        fireEvent.change(screen.getByPlaceholderText(/you@example\.com/i), { target: { value: 'john@example.com' } });
+        fireEvent.change(screen.getByPlaceholderText(/John Doe/i), {
+          target: { value: 'John Doe' },
+        });
+        fireEvent.change(screen.getByPlaceholderText(/you@example\.com/i), {
+          target: { value: 'john@example.com' },
+        });
         const passwordInputs = screen.getAllByPlaceholderText(/••••••••/);
-        fireEvent.change(passwordInputs[0]!, { target: { value: 'password123' } });
-        fireEvent.change(passwordInputs[1]!, { target: { value: 'different' } });
-        fireEvent.click(screen.getByRole('button', { name: /Create Account/i }));
+        fireEvent.change(passwordInputs[0]!, {
+          target: { value: 'password123' },
+        });
+        fireEvent.change(passwordInputs[1]!, {
+          target: { value: 'different' },
+        });
+        fireEvent.click(
+          screen.getByRole('button', { name: /Create Account/i })
+        );
       });
 
-      expect(await screen.findByText(/Passwords do not match/i)).toBeInTheDocument();
+      expect(
+        await screen.findByText(/Passwords do not match/i)
+      ).toBeInTheDocument();
     });
 
     it('calls register action on valid submit', async () => {
@@ -138,12 +171,22 @@ describe('Auth Flow', () => {
       );
 
       await act(async () => {
-        fireEvent.change(screen.getByPlaceholderText(/John Doe/i), { target: { value: 'John Doe' } });
-        fireEvent.change(screen.getByPlaceholderText(/you@example\.com/i), { target: { value: 'john@example.com' } });
+        fireEvent.change(screen.getByPlaceholderText(/John Doe/i), {
+          target: { value: 'John Doe' },
+        });
+        fireEvent.change(screen.getByPlaceholderText(/you@example\.com/i), {
+          target: { value: 'john@example.com' },
+        });
         const passwordInputs = screen.getAllByPlaceholderText(/••••••••/);
-        fireEvent.change(passwordInputs[0]!, { target: { value: 'password123' } });
-        fireEvent.change(passwordInputs[1]!, { target: { value: 'password123' } });
-        fireEvent.click(screen.getByRole('button', { name: /Create Account/i }));
+        fireEvent.change(passwordInputs[0]!, {
+          target: { value: 'password123' },
+        });
+        fireEvent.change(passwordInputs[1]!, {
+          target: { value: 'password123' },
+        });
+        fireEvent.click(
+          screen.getByRole('button', { name: /Create Account/i })
+        );
       });
 
       await waitFor(() => {
@@ -154,7 +197,7 @@ describe('Auth Flow', () => {
 
   describe('Navigation Flow', () => {
     it('navigates between pages', async () => {
-       render(
+      render(
         <MemoryRouter initialEntries={['/login']}>
           <Routes>
             <Route path="/login" element={<Login />} />

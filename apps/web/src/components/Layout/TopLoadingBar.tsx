@@ -38,10 +38,10 @@ const TopLoadingBar: React.FC = () => {
 
   return (
     <div className="fixed top-0 left-0 right-0 z-[60] h-1 pointer-events-none">
-      <ProgressBar 
-        value={progress} 
-        size="sm" 
-        className="rounded-none" 
+      <ProgressBar
+        value={progress}
+        size="sm"
+        className="rounded-none"
         colorClassName="bg-primary-600 shadow-[0_0_10px_rgba(var(--primary-600),0.5)]"
       />
     </div>

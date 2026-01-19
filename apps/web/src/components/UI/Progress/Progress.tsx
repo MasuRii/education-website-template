@@ -46,7 +46,8 @@ const indicatorVariants = cva('h-full w-full flex-1 transition-all', {
 });
 
 export interface ProgressProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof progressVariants> {
   value?: number;
   max?: number;
@@ -97,7 +98,11 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
             animate={{ width: `${percentage}%` }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
             className={cn(
-              indicatorVariants({ variant, striped, animated: animated && striped })
+              indicatorVariants({
+                variant,
+                striped,
+                animated: animated && striped,
+              })
             )}
           />
         </div>

@@ -1,4 +1,4 @@
-import { beforeEach,describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as errors from '../../utils/errors';
 import api, { fetchWithCache } from '../api';
@@ -38,14 +38,14 @@ describe('api service', () => {
     let callCount = 0;
     const getSpy = vi.spyOn(api, 'get').mockImplementation(async () => {
       callCount++;
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
       return { data: mockData };
     });
 
     const url = 'test-concurrent.json';
     const [res1, res2] = await Promise.all([
       fetchWithCache(url),
-      fetchWithCache(url)
+      fetchWithCache(url),
     ]);
 
     expect(res1).toEqual(mockData);
@@ -56,12 +56,13 @@ describe('api service', () => {
 
   it('fetchWithCache clears cache on failure', async () => {
     const url = 'test-fail.json';
-    const getSpy = vi.spyOn(api, 'get')
+    const getSpy = vi
+      .spyOn(api, 'get')
       .mockRejectedValueOnce(new Error('Fail'))
       .mockResolvedValueOnce({ data: { success: true } });
 
     await expect(fetchWithCache(url)).rejects.toThrow();
-    
+
     const result = await fetchWithCache(url);
     expect(result).toEqual({ success: true });
     expect(getSpy).toHaveBeenCalledTimes(2);
@@ -70,46 +71,52 @@ describe('api service', () => {
 
   it('response interceptor handles errors', async () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    
+
     // We need to trigger the actual interceptor.
     // The interceptor is already attached to the 'api' instance.
     // We can trigger it by making a request that fails if we don't mock 'get' at the top level.
-    
+
     const mockError = {
       response: { status: 404, data: {} },
       message: 'Request failed',
-      isAxiosError: true
+      isAxiosError: true,
     };
 
     // Instead of mocking the whole api.get, we can just mock the implementation of the request
     // or use a more realistic approach.
     // But since 'api' is the default export, we can just use it.
-    
-    // The problem in the previous run was that the interceptor might have been bypassed 
+
+    // The problem in the previous run was that the interceptor might have been bypassed
     // or the expectation was wrong.
-    
-    // Let's try to mock the response handler directly if possible, or just accept that 
+
+    // Let's try to mock the response handler directly if possible, or just accept that
     // it's hard to test the internal state of axios interceptors without a real adapter.
-    
+
     // Actually, I can just check if handleApiError is called when I call the interceptor manually.
     const interceptor = (api.interceptors.response as any).handlers[0];
     const errorCallback = interceptor.rejected;
-    
+
     try {
       await errorCallback(mockError);
     } catch {
       expect(errors.handleApiError).toHaveBeenCalledWith(mockError);
       expect(consoleSpy).toHaveBeenCalled();
     }
-    
+
     consoleSpy.mockRestore();
   });
 
   it('response interceptor handles successful responses', async () => {
-    const mockResponse = { data: { success: true }, status: 200, config: {} as any, headers: {}, statusText: 'OK' };
+    const mockResponse = {
+      data: { success: true },
+      status: 200,
+      config: {} as any,
+      headers: {},
+      statusText: 'OK',
+    };
     const interceptor = (api.interceptors.response as any).handlers[0];
     const successCallback = interceptor.fulfilled;
-    
+
     const result = successCallback(mockResponse);
     expect(result).toBe(mockResponse);
   });

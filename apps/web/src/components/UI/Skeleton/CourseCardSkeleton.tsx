@@ -11,11 +11,22 @@ export interface CourseCardSkeletonProps {
 /**
  * A specific skeleton for the CourseCard component.
  */
-export const CourseCardSkeleton: React.FC<CourseCardSkeletonProps> = ({ className, horizontal = false }) => {
+export const CourseCardSkeleton: React.FC<CourseCardSkeletonProps> = ({
+  className,
+  horizontal = false,
+}) => {
   if (horizontal) {
     return (
-      <div className={cn('flex overflow-hidden rounded-xl border bg-white shadow-sm dark:bg-neutral-900 h-48', className)}>
-        <Skeleton className="w-1/3 min-w-[200px] shrink-0 h-full" animation="wave" />
+      <div
+        className={cn(
+          'flex overflow-hidden rounded-xl border bg-white shadow-sm dark:bg-neutral-900 h-48',
+          className
+        )}
+      >
+        <Skeleton
+          className="w-1/3 min-w-[200px] shrink-0 h-full"
+          animation="wave"
+        />
         <div className="flex flex-col flex-1 p-4 space-y-3">
           <div className="flex justify-between items-center">
             <Skeleton className="h-3 w-16" animation="wave" />
@@ -37,7 +48,12 @@ export const CourseCardSkeleton: React.FC<CourseCardSkeletonProps> = ({ classNam
   }
 
   return (
-    <div className={cn('flex flex-col overflow-hidden rounded-xl border bg-white shadow-sm dark:bg-neutral-900 h-full', className)}>
+    <div
+      className={cn(
+        'flex flex-col overflow-hidden rounded-xl border bg-white shadow-sm dark:bg-neutral-900 h-full',
+        className
+      )}
+    >
       <Skeleton className="aspect-video w-full" animation="wave" />
       <div className="p-4 flex-1 space-y-4">
         <div className="space-y-2">

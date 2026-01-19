@@ -31,8 +31,8 @@ export const Shimmer: React.FC<ShimmerProps> = ({
 }) => {
   const defaultGradient =
     'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent)';
-  
-  // Note: For dark mode, we might want a slightly different opacity, 
+
+  // Note: For dark mode, we might want a slightly different opacity,
   // but since we're using a generic component, white/20 works reasonably well on dark surfaces too.
   // The consumer can override via 'gradient' prop if needed.
 

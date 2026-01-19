@@ -10,7 +10,10 @@ interface RelatedCoursesProps {
   categoryId: string;
 }
 
-const RelatedCourses: React.FC<RelatedCoursesProps> = ({ currentCourseId, categoryId }) => {
+const RelatedCourses: React.FC<RelatedCoursesProps> = ({
+  currentCourseId,
+  categoryId,
+}) => {
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -19,7 +22,9 @@ const RelatedCourses: React.FC<RelatedCoursesProps> = ({ currentCourseId, catego
       try {
         const allCourses = await fetchCourses();
         const related = allCourses
-          .filter(c => c.categoryId === categoryId && c.id !== currentCourseId)
+          .filter(
+            (c) => c.categoryId === categoryId && c.id !== currentCourseId
+          )
           .slice(0, 4);
         setCourses(related);
       } catch (error) {
@@ -53,7 +58,7 @@ const RelatedCourses: React.FC<RelatedCoursesProps> = ({ currentCourseId, catego
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-gray-900">Related Courses</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {courses.map(course => (
+        {courses.map((course) => (
           <CourseCard key={course.id} course={course} />
         ))}
       </div>

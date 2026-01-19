@@ -34,10 +34,16 @@ describe('Progress', () => {
 
   it('handles out of bounds values', () => {
     const { rerender } = render(<Progress value={150} />);
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '150');
-    
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuenow',
+      '150'
+    );
+
     rerender(<Progress value={-50} />);
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '-50');
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuenow',
+      '-50'
+    );
   });
 
   it('applies striped and animated classes', () => {

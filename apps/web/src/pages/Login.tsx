@@ -17,9 +17,14 @@ const Login: React.FC = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [formErrors, setFormErrors] = useState<{ email?: string; password?: string }>({});
+  const [formErrors, setFormErrors] = useState<{
+    email?: string;
+    password?: string;
+  }>({});
 
-  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/dashboard';
+  const from =
+    (location.state as { from?: { pathname: string } })?.from?.pathname ||
+    '/dashboard';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,8 +33,9 @@ const Login: React.FC = () => {
 
     const errors: { email?: string; password?: string } = {};
     if (!isRequired(email)) errors.email = 'Email is required';
-    else if (!isValidEmail(email)) errors.email = 'Please enter a valid email address';
-    
+    else if (!isValidEmail(email))
+      errors.email = 'Please enter a valid email address';
+
     if (!isRequired(password)) errors.password = 'Password is required';
 
     if (Object.keys(errors).length > 0) {
@@ -63,14 +69,20 @@ const Login: React.FC = () => {
         <StaggerContainer className="w-full max-w-md">
           <SlideIn direction="down" className="text-center mb-8">
             <h1 className="text-3xl font-bold text-gray-900">Welcome Back</h1>
-            <p className="text-gray-600 mt-2">Log in to your account to continue your learning journey.</p>
+            <p className="text-gray-600 mt-2">
+              Log in to your account to continue your learning journey.
+            </p>
           </SlideIn>
 
           <SlideIn direction="up">
             <Card className="p-8 shadow-xl border-none ring-1 ring-gray-200">
               {error && (
                 <FadeIn>
-                  <Alert variant="error" className="mb-6" onClose={() => setError(null)}>
+                  <Alert
+                    variant="error"
+                    className="mb-6"
+                    onClose={() => setError(null)}
+                  >
                     {error}
                   </Alert>
                 </FadeIn>
@@ -94,7 +106,11 @@ const Login: React.FC = () => {
                   <SlideIn className="mb-6">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between ml-1">
-                        <Link to="/forgot-password" title="Forgot Password" className="text-xs font-medium text-primary-600 hover:text-primary-700 transition-colors ml-auto">
+                        <Link
+                          to="/forgot-password"
+                          title="Forgot Password"
+                          className="text-xs font-medium text-primary-600 hover:text-primary-700 transition-colors ml-auto"
+                        >
                           Forgot password?
                         </Link>
                       </div>
@@ -122,35 +138,44 @@ const Login: React.FC = () => {
                   </SlideIn>
 
                   <SlideIn className="mt-8 relative py-4">
-                    <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div
+                      className="absolute inset-0 flex items-center"
+                      aria-hidden="true"
+                    >
                       <div className="w-full border-t border-gray-200"></div>
                     </div>
                     <div className="relative flex justify-center text-sm">
-                      <span className="px-2 bg-white text-gray-500">Or continue with</span>
+                      <span className="px-2 bg-white text-gray-500">
+                        Or continue with
+                      </span>
                     </div>
                   </SlideIn>
 
                   <div className="mt-6 grid grid-cols-2 gap-4">
                     <SlideIn>
-                      <Button 
-                        variant="outline" 
+                      <Button
+                        variant="outline"
                         className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
                         onClick={() => handleSocialLogin('google')}
                         disabled={isLoading}
                       >
                         <Chrome size={20} className="mr-2 text-gray-700" />
-                        <span className="text-gray-700 font-medium">Google</span>
+                        <span className="text-gray-700 font-medium">
+                          Google
+                        </span>
                       </Button>
                     </SlideIn>
                     <SlideIn>
-                      <Button 
-                        variant="outline" 
+                      <Button
+                        variant="outline"
                         className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
                         onClick={() => handleSocialLogin('github')}
                         disabled={isLoading}
                       >
                         <Github size={20} className="mr-2 text-gray-700" />
-                        <span className="text-gray-700 font-medium">GitHub</span>
+                        <span className="text-gray-700 font-medium">
+                          GitHub
+                        </span>
                       </Button>
                     </SlideIn>
                   </div>
@@ -159,9 +184,16 @@ const Login: React.FC = () => {
             </Card>
           </SlideIn>
 
-          <SlideIn direction="up" delay={0.4} className="mt-8 text-center text-sm text-gray-600">
+          <SlideIn
+            direction="up"
+            delay={0.4}
+            className="mt-8 text-center text-sm text-gray-600"
+          >
             Don&apos;t have an account?{' '}
-            <Link to="/register" className="font-bold text-primary-600 hover:text-primary-700 transition-colors">
+            <Link
+              to="/register"
+              className="font-bold text-primary-600 hover:text-primary-700 transition-colors"
+            >
               Sign up for free
             </Link>
           </SlideIn>
@@ -172,4 +204,3 @@ const Login: React.FC = () => {
 };
 
 export default Login;
-

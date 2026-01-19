@@ -26,7 +26,9 @@ const CoursesPreview: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div className="max-w-2xl">
             <ScrollTrigger animation="fade">
-              <h2 className="text-base font-semibold text-primary-600 tracking-wide uppercase">Featured Courses</h2>
+              <h2 className="text-base font-semibold text-primary-600 tracking-wide uppercase">
+                Featured Courses
+              </h2>
             </ScrollTrigger>
             <ScrollTrigger animation="fade" delay={0.1}>
               <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
@@ -35,7 +37,8 @@ const CoursesPreview: React.FC = () => {
             </ScrollTrigger>
             <ScrollTrigger animation="fade" delay={0.2}>
               <p className="mt-4 text-xl text-gray-500">
-                Hand-picked courses from industry experts to help you master new skills and reach your goals.
+                Hand-picked courses from industry experts to help you master new
+                skills and reach your goals.
               </p>
             </ScrollTrigger>
           </div>
@@ -61,7 +64,11 @@ const CoursesPreview: React.FC = () => {
               ))}
         </StaggerContainer>
 
-        <ScrollTrigger animation="fade" delay={0.4} className="mt-16 text-center lg:hidden">
+        <ScrollTrigger
+          animation="fade"
+          delay={0.4}
+          className="mt-16 text-center lg:hidden"
+        >
           <Link to="/courses">
             <Button variant="outline" size="lg" className="w-full sm:w-auto">
               Browse All Courses

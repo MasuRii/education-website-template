@@ -12,7 +12,9 @@ export const fetchLessons = async (): Promise<Lesson[]> => {
  * Fetches lessons for a specific course.
  * @param courseId - The UUID of the course.
  */
-export const fetchLessonsByCourse = async (courseId: string): Promise<Lesson[]> => {
+export const fetchLessonsByCourse = async (
+  courseId: string
+): Promise<Lesson[]> => {
   const lessons = await fetchLessons();
   return lessons
     .filter((lesson) => lesson.courseId === courseId)

@@ -11,7 +11,8 @@ import { isRequired, isValidEmail, minLength } from '../utils/validators';
 
 const Register: React.FC = () => {
   const navigate = useNavigate();
-  const { register, loginWithSocial, isLoading, error, setError } = useUserStore();
+  const { register, loginWithSocial, isLoading, error, setError } =
+    useUserStore();
   const { addToast } = useToast();
 
   const [name, setName] = useState('');
@@ -38,15 +39,19 @@ const Register: React.FC = () => {
     } = {};
 
     if (!isRequired(name)) errors.name = 'Full name is required';
-    
-    if (!isRequired(email)) errors.email = 'Email is required';
-    else if (!isValidEmail(email)) errors.email = 'Please enter a valid email address';
-    
-    if (!isRequired(password)) errors.password = 'Password is required';
-    else if (!minLength(password, 6)) errors.password = 'Password must be at least 6 characters';
 
-    if (!isRequired(confirmPassword)) errors.confirmPassword = 'Please confirm your password';
-    else if (password !== confirmPassword) errors.confirmPassword = 'Passwords do not match';
+    if (!isRequired(email)) errors.email = 'Email is required';
+    else if (!isValidEmail(email))
+      errors.email = 'Please enter a valid email address';
+
+    if (!isRequired(password)) errors.password = 'Password is required';
+    else if (!minLength(password, 6))
+      errors.password = 'Password must be at least 6 characters';
+
+    if (!isRequired(confirmPassword))
+      errors.confirmPassword = 'Please confirm your password';
+    else if (password !== confirmPassword)
+      errors.confirmPassword = 'Passwords do not match';
 
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
@@ -79,14 +84,20 @@ const Register: React.FC = () => {
         <StaggerContainer className="w-full max-w-md">
           <SlideIn direction="down" className="text-center mb-8">
             <h1 className="text-3xl font-bold text-gray-900">Create Account</h1>
-            <p className="text-gray-600 mt-2">Join thousands of students and start your learning journey today.</p>
+            <p className="text-gray-600 mt-2">
+              Join thousands of students and start your learning journey today.
+            </p>
           </SlideIn>
 
           <SlideIn direction="up">
             <Card className="p-8 shadow-xl border-none ring-1 ring-gray-200">
               {error && (
                 <FadeIn>
-                  <Alert variant="error" className="mb-6" onClose={() => setError(null)}>
+                  <Alert
+                    variant="error"
+                    className="mb-6"
+                    onClose={() => setError(null)}
+                  >
                     {error}
                   </Alert>
                 </FadeIn>
@@ -102,7 +113,9 @@ const Register: React.FC = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       error={formErrors.name}
-                      leftIcon={<UserIcon size={18} className="text-gray-400" />}
+                      leftIcon={
+                        <UserIcon size={18} className="text-gray-400" />
+                      }
                       className="bg-white"
                     />
                   </SlideIn>
@@ -157,35 +170,44 @@ const Register: React.FC = () => {
                   </SlideIn>
 
                   <SlideIn className="mt-8 relative py-4">
-                    <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div
+                      className="absolute inset-0 flex items-center"
+                      aria-hidden="true"
+                    >
                       <div className="w-full border-t border-gray-200"></div>
                     </div>
                     <div className="relative flex justify-center text-sm">
-                      <span className="px-2 bg-white text-gray-500">Or register with</span>
+                      <span className="px-2 bg-white text-gray-500">
+                        Or register with
+                      </span>
                     </div>
                   </SlideIn>
 
                   <div className="mt-6 grid grid-cols-2 gap-4">
                     <SlideIn>
-                      <Button 
-                        variant="outline" 
+                      <Button
+                        variant="outline"
                         className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
                         onClick={() => handleSocialLogin('google')}
                         disabled={isLoading}
                       >
                         <Chrome size={20} className="mr-2 text-gray-700" />
-                        <span className="text-gray-700 font-medium">Google</span>
+                        <span className="text-gray-700 font-medium">
+                          Google
+                        </span>
                       </Button>
                     </SlideIn>
                     <SlideIn>
-                      <Button 
-                        variant="outline" 
+                      <Button
+                        variant="outline"
                         className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
                         onClick={() => handleSocialLogin('github')}
                         disabled={isLoading}
                       >
                         <Github size={20} className="mr-2 text-gray-700" />
-                        <span className="text-gray-700 font-medium">GitHub</span>
+                        <span className="text-gray-700 font-medium">
+                          GitHub
+                        </span>
                       </Button>
                     </SlideIn>
                   </div>
@@ -194,9 +216,16 @@ const Register: React.FC = () => {
             </Card>
           </SlideIn>
 
-          <SlideIn direction="up" delay={0.4} className="mt-8 text-center text-sm text-gray-600">
+          <SlideIn
+            direction="up"
+            delay={0.4}
+            className="mt-8 text-center text-sm text-gray-600"
+          >
             Already have an account?{' '}
-            <Link to="/login" className="font-bold text-primary-600 hover:text-primary-700 transition-colors">
+            <Link
+              to="/login"
+              className="font-bold text-primary-600 hover:text-primary-700 transition-colors"
+            >
               Sign in instead
             </Link>
           </SlideIn>

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { AlertTriangle, Home,RefreshCw } from 'lucide-react';
+import { AlertTriangle, Home, RefreshCw } from 'lucide-react';
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 
 import { Button } from './Button';
@@ -54,14 +54,14 @@ class ErrorBoundary extends Component<Props, State> {
             <div className="mb-6 flex justify-center">
               <div className="relative">
                 <motion.div
-                  animate={{ 
+                  animate={{
                     scale: [1, 1.1, 1],
-                    rotate: [0, 5, -5, 0]
+                    rotate: [0, 5, -5, 0],
                   }}
-                  transition={{ 
-                    duration: 4, 
+                  transition={{
+                    duration: 4,
                     repeat: Infinity,
-                    ease: 'easeInOut'
+                    ease: 'easeInOut',
                   }}
                   className="flex h-20 w-20 items-center justify-center rounded-full bg-error-light text-error"
                 >
@@ -77,8 +77,9 @@ class ErrorBoundary extends Component<Props, State> {
               Oops! Something went wrong
             </h2>
             <p className="text-sm text-neutral-600 mb-8">
-              We encountered an unexpected error while rendering this part of the application. 
-              Please try resetting the state or refreshing the page.
+              We encountered an unexpected error while rendering this part of
+              the application. Please try resetting the state or refreshing the
+              page.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -90,16 +91,12 @@ class ErrorBoundary extends Component<Props, State> {
               >
                 Try Again
               </Button>
-              <Button
-                onClick={this.handleReload}
-                variant="outline"
-                size="sm"
-              >
+              <Button onClick={this.handleReload} variant="outline" size="sm">
                 Refresh Page
               </Button>
             </div>
-            
-            <a 
+
+            <a
               href="/"
               className="mt-6 inline-flex items-center text-xs font-medium text-brand-primary hover:underline"
             >

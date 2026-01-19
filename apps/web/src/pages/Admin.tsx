@@ -1,28 +1,28 @@
-import { 
-  BarChart3, 
-  BookOpen, 
-  LayoutDashboard, 
-  MoreVertical, 
-  Plus, 
-  Search, 
-  Settings, 
-  Users 
+import {
+  BarChart3,
+  BookOpen,
+  LayoutDashboard,
+  MoreVertical,
+  Plus,
+  Search,
+  Settings,
+  Users,
 } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 
-import { 
-  Badge, 
-  Button, 
-  Card, 
-  CardContent, 
-  CardHeader, 
-  CardTitle, 
-  Input, 
-  Spinner, 
-  Tabs, 
-  TabsContent, 
-  TabsList, 
-  TabsTrigger 
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Input,
+  Spinner,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
 } from '../components/UI';
 import { fetchUsers } from '../services/userService';
 import { useCourseStore, useUserStore } from '../store';
@@ -36,7 +36,7 @@ import { formatCurrency, formatDate } from '../utils';
 const Admin: React.FC = () => {
   const { user: currentUser } = useUserStore();
   const { courses, loadCourses, isLoading: coursesLoading } = useCourseStore();
-  
+
   const [allUsers, setAllUsers] = useState<User[]>([]);
   const [usersLoading, setUsersLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -66,31 +66,64 @@ const Admin: React.FC = () => {
   const stats = useMemo(() => {
     const totalCourses = courses.length;
     const totalUsers = allUsers.length;
-    
+
     // Mock revenue calculation
-    const totalRevenue = courses.reduce((acc, course) => acc + (course.price * course.enrollmentCount), 0) * 0.3; // Assuming 30% platform fee
-    const totalEnrollments = courses.reduce((acc, course) => acc + course.enrollmentCount, 0);
+    const totalRevenue =
+      courses.reduce(
+        (acc, course) => acc + course.price * course.enrollmentCount,
+        0
+      ) * 0.3; // Assuming 30% platform fee
+    const totalEnrollments = courses.reduce(
+      (acc, course) => acc + course.enrollmentCount,
+      0
+    );
 
     return [
-      { label: 'Total Revenue', value: formatCurrency(totalRevenue), icon: BarChart3, color: 'text-emerald-600', bg: 'bg-emerald-50' },
-      { label: 'Total Users', value: totalUsers, icon: Users, color: 'text-blue-600', bg: 'bg-blue-50' },
-      { label: 'Active Courses', value: totalCourses, icon: BookOpen, color: 'text-indigo-600', bg: 'bg-indigo-50' },
-      { label: 'Total Enrollments', value: totalEnrollments, icon: LayoutDashboard, color: 'text-amber-600', bg: 'bg-amber-50' },
+      {
+        label: 'Total Revenue',
+        value: formatCurrency(totalRevenue),
+        icon: BarChart3,
+        color: 'text-emerald-600',
+        bg: 'bg-emerald-50',
+      },
+      {
+        label: 'Total Users',
+        value: totalUsers,
+        icon: Users,
+        color: 'text-blue-600',
+        bg: 'bg-blue-50',
+      },
+      {
+        label: 'Active Courses',
+        value: totalCourses,
+        icon: BookOpen,
+        color: 'text-indigo-600',
+        bg: 'bg-indigo-50',
+      },
+      {
+        label: 'Total Enrollments',
+        value: totalEnrollments,
+        icon: LayoutDashboard,
+        color: 'text-amber-600',
+        bg: 'bg-amber-50',
+      },
     ];
   }, [courses, allUsers]);
 
   // Filtered lists
   const filteredCourses = useMemo(() => {
-    return courses.filter(course => 
-      course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      course.id.includes(searchQuery)
+    return courses.filter(
+      (course) =>
+        course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        course.id.includes(searchQuery)
     );
   }, [courses, searchQuery]);
 
   const filteredUsers = useMemo(() => {
-    return allUsers.filter(user => 
-      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      user.email.toLowerCase().includes(searchQuery.toLowerCase())
+    return allUsers.filter(
+      (user) =>
+        user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        user.email.toLowerCase().includes(searchQuery.toLowerCase())
     );
   }, [allUsers, searchQuery]);
 
@@ -100,9 +133,12 @@ const Admin: React.FC = () => {
         <Settings className="w-16 h-16 text-gray-400 mb-4" />
         <h2 className="text-2xl font-bold text-gray-900">Access Denied</h2>
         <p className="text-gray-600 mt-2 max-w-md">
-          This area is restricted to administrators only. If you believe this is an error, please contact support.
+          This area is restricted to administrators only. If you believe this is
+          an error, please contact support.
         </p>
-        <Button className="mt-6" onClick={() => window.history.back()}>Go Back</Button>
+        <Button className="mt-6" onClick={() => window.history.back()}>
+          Go Back
+        </Button>
       </div>
     );
   }
@@ -126,7 +162,12 @@ const Admin: React.FC = () => {
         </div>
       </div>
 
-      <Tabs defaultValue="overview" value={activeTab} onValueChange={setActiveTab} className="w-full">
+      <Tabs
+        defaultValue="overview"
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="w-full"
+      >
         <TabsList className="mb-8 overflow-x-auto">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="courses">Course Management</TabsTrigger>
@@ -138,12 +179,19 @@ const Admin: React.FC = () => {
           {/* Stats Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {stats.map((stat, index) => (
-              <Card key={index} className="border-none shadow-sm ring-1 ring-gray-200">
+              <Card
+                key={index}
+                className="border-none shadow-sm ring-1 ring-gray-200"
+              >
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-500">{stat.label}</p>
-                      <p className="text-2xl font-bold text-gray-900 mt-1">{stat.value}</p>
+                      <p className="text-sm font-medium text-gray-500">
+                        {stat.label}
+                      </p>
+                      <p className="text-2xl font-bold text-gray-900 mt-1">
+                        {stat.value}
+                      </p>
                     </div>
                     <div className={`${stat.bg} p-3 rounded-xl`}>
                       <stat.icon className={`w-6 h-6 ${stat.color}`} />
@@ -157,20 +205,35 @@ const Admin: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Recent Course Activity</CardTitle>
+                <CardTitle className="text-lg">
+                  Recent Course Activity
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {courses.slice(0, 5).map((course) => (
-                    <div key={course.id} className="flex items-center justify-between py-2 border-b last:border-0">
+                    <div
+                      key={course.id}
+                      className="flex items-center justify-between py-2 border-b last:border-0"
+                    >
                       <div className="flex items-center gap-3">
-                        <img src={course.thumbnail} alt="" className="w-10 h-10 rounded object-cover" />
+                        <img
+                          src={course.thumbnail}
+                          alt=""
+                          className="w-10 h-10 rounded object-cover"
+                        />
                         <div>
-                          <p className="font-semibold text-sm line-clamp-1">{course.title}</p>
-                          <p className="text-xs text-gray-500">{course.enrollmentCount} enrollments</p>
+                          <p className="font-semibold text-sm line-clamp-1">
+                            {course.title}
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            {course.enrollmentCount} enrollments
+                          </p>
                         </div>
                       </div>
-                      <Badge variant={course.isPublished ? 'success' : 'secondary'}>
+                      <Badge
+                        variant={course.isPublished ? 'success' : 'secondary'}
+                      >
                         {course.isPublished ? 'Published' : 'Draft'}
                       </Badge>
                     </div>
@@ -186,15 +249,24 @@ const Admin: React.FC = () => {
               <CardContent>
                 <div className="space-y-4">
                   {allUsers.slice(0, 5).map((u) => (
-                    <div key={u.id} className="flex items-center justify-between py-2 border-b last:border-0">
+                    <div
+                      key={u.id}
+                      className="flex items-center justify-between py-2 border-b last:border-0"
+                    >
                       <div className="flex items-center gap-3">
-                        <img src={u.avatar} alt="" className="w-10 h-10 rounded-full object-cover" />
+                        <img
+                          src={u.avatar}
+                          alt=""
+                          className="w-10 h-10 rounded-full object-cover"
+                        />
                         <div>
                           <p className="font-semibold text-sm">{u.name}</p>
                           <p className="text-xs text-gray-500">{u.email}</p>
                         </div>
                       </div>
-                      <p className="text-xs text-gray-400 font-mono uppercase">{u.role}</p>
+                      <p className="text-xs text-gray-400 font-mono uppercase">
+                        {u.role}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -209,9 +281,9 @@ const Admin: React.FC = () => {
               <CardTitle>Platform Courses</CardTitle>
               <div className="relative w-64">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
-                <Input 
-                  className="pl-8" 
-                  placeholder="Search courses..." 
+                <Input
+                  className="pl-8"
+                  placeholder="Search courses..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -238,16 +310,25 @@ const Admin: React.FC = () => {
                     </thead>
                     <tbody className="divide-y divide-gray-100">
                       {filteredCourses.slice(0, 10).map((course) => (
-                        <tr key={course.id} className="hover:bg-gray-50 transition-colors">
+                        <tr
+                          key={course.id}
+                          className="hover:bg-gray-50 transition-colors"
+                        >
                           <td className="px-6 py-4">
-                            <div className="font-semibold text-gray-900 line-clamp-1">{course.title}</div>
-                            <div className="text-xs text-gray-500 font-mono">{course.id.split('-')[0]}...</div>
+                            <div className="font-semibold text-gray-900 line-clamp-1">
+                              {course.title}
+                            </div>
+                            <div className="text-xs text-gray-500 font-mono">
+                              {course.id.split('-')[0]}...
+                            </div>
                           </td>
                           <td className="px-6 py-4 text-gray-600">
                             {course.instructorId.split('-')[0]}...
                           </td>
                           <td className="px-6 py-4">
-                            <Badge variant="secondary" className="capitalize">{course.level}</Badge>
+                            <Badge variant="secondary" className="capitalize">
+                              {course.level}
+                            </Badge>
                           </td>
                           <td className="px-6 py-4 font-medium">
                             {formatCurrency(course.price)}
@@ -256,7 +337,11 @@ const Admin: React.FC = () => {
                             {course.enrollmentCount.toLocaleString()}
                           </td>
                           <td className="px-6 py-4">
-                            <Badge variant={course.isPublished ? 'success' : 'secondary'}>
+                            <Badge
+                              variant={
+                                course.isPublished ? 'success' : 'secondary'
+                              }
+                            >
                               {course.isPublished ? 'Published' : 'Draft'}
                             </Badge>
                           </td>
@@ -281,9 +366,9 @@ const Admin: React.FC = () => {
               <CardTitle>User Directory</CardTitle>
               <div className="relative w-64">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
-                <Input 
-                  className="pl-8" 
-                  placeholder="Search users..." 
+                <Input
+                  className="pl-8"
+                  placeholder="Search users..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -308,18 +393,38 @@ const Admin: React.FC = () => {
                     </thead>
                     <tbody className="divide-y divide-gray-100">
                       {filteredUsers.slice(0, 10).map((u) => (
-                        <tr key={u.id} className="hover:bg-gray-50 transition-colors">
+                        <tr
+                          key={u.id}
+                          className="hover:bg-gray-50 transition-colors"
+                        >
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
-                              <img src={u.avatar} alt="" className="w-8 h-8 rounded-full" />
+                              <img
+                                src={u.avatar}
+                                alt=""
+                                className="w-8 h-8 rounded-full"
+                              />
                               <div>
-                                <div className="font-semibold text-gray-900">{u.name}</div>
-                                <div className="text-xs text-gray-500">{u.email}</div>
+                                <div className="font-semibold text-gray-900">
+                                  {u.name}
+                                </div>
+                                <div className="text-xs text-gray-500">
+                                  {u.email}
+                                </div>
                               </div>
                             </div>
                           </td>
                           <td className="px-6 py-4">
-                            <Badge variant={u.role === 'admin' ? 'warning' : u.role === 'instructor' ? 'primary' : 'secondary'} className="capitalize">
+                            <Badge
+                              variant={
+                                u.role === 'admin'
+                                  ? 'warning'
+                                  : u.role === 'instructor'
+                                    ? 'primary'
+                                    : 'secondary'
+                              }
+                              className="capitalize"
+                            >
                               {u.role}
                             </Badge>
                           </td>
@@ -348,9 +453,12 @@ const Admin: React.FC = () => {
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-20 text-center">
               <BarChart3 className="w-16 h-16 text-gray-300 mb-4" />
-              <h3 className="text-xl font-bold text-gray-900">Advanced Analytics</h3>
+              <h3 className="text-xl font-bold text-gray-900">
+                Advanced Analytics
+              </h3>
               <p className="text-gray-500 max-w-sm mt-2">
-                Detailed platform performance metrics, revenue growth charts, and student engagement data will appear here.
+                Detailed platform performance metrics, revenue growth charts,
+                and student engagement data will appear here.
               </p>
               <div className="mt-8 flex gap-4">
                 <div className="w-32 h-40 bg-gray-50 rounded-lg flex items-end p-2 gap-1">

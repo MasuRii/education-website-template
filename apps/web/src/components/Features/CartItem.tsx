@@ -44,16 +44,22 @@ const CartItem: React.FC<CartItemProps> = ({ course, onRemove, className }) => {
   };
 
   return (
-    <motion.div 
+    <motion.div
       variants={slideUp}
       layout
       initial="hidden"
       animate="visible"
       exit={{ opacity: 0, x: -20 }}
-      className={cn('flex items-center gap-4 py-4 border-b border-gray-100 last:border-0', className)}
+      className={cn(
+        'flex items-center gap-4 py-4 border-b border-gray-100 last:border-0',
+        className
+      )}
     >
       {/* Course Thumbnail */}
-      <Link to={`/courses/${course.id}`} className="shrink-0 w-24 h-16 sm:w-32 sm:h-20 overflow-hidden rounded-lg bg-gray-100 group">
+      <Link
+        to={`/courses/${course.id}`}
+        className="shrink-0 w-24 h-16 sm:w-32 sm:h-20 overflow-hidden rounded-lg bg-gray-100 group"
+      >
         <motion.img
           src={course.thumbnail}
           alt={course.title}
@@ -63,7 +69,7 @@ const CartItem: React.FC<CartItemProps> = ({ course, onRemove, className }) => {
           loading="lazy"
         />
       </Link>
-      
+
       {/* Course Details */}
       <div className="flex-1 min-w-0">
         <Link to={`/courses/${course.id}`}>
@@ -72,7 +78,11 @@ const CartItem: React.FC<CartItemProps> = ({ course, onRemove, className }) => {
           </h4>
         </Link>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
-          <Badge variant="secondary" size="sm" className="capitalize px-1.5 py-0">
+          <Badge
+            variant="secondary"
+            size="sm"
+            className="capitalize px-1.5 py-0"
+          >
             {course.level}
           </Badge>
           <span className="flex items-center gap-1">

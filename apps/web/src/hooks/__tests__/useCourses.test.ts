@@ -14,7 +14,9 @@ describe('useCourses', () => {
   });
 
   it('should initialize with loading true and empty courses', () => {
-    vi.mocked(courseService.fetchCourses).mockReturnValue(new Promise(() => {}));
+    vi.mocked(courseService.fetchCourses).mockReturnValue(
+      new Promise(() => {})
+    );
     const { result } = renderHook(() => useCourses());
 
     expect(result.current.loading).toBe(true);

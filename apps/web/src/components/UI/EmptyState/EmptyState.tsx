@@ -59,9 +59,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
       </motion.p>
 
       {action && (
-        <motion.div variants={slideUp as Variants}>
-          {action}
-        </motion.div>
+        <motion.div variants={slideUp as Variants}>{action}</motion.div>
       )}
     </motion.div>
   );

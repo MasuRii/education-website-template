@@ -10,7 +10,14 @@ vi.mock('../../../store/useNotesStore', () => ({
 
 describe('Notes Component', () => {
   const mockNotes = [
-    { id: '1', courseId: 'c1', lessonId: 'l1', content: 'Note 1', createdAt: Date.now(), updatedAt: Date.now() },
+    {
+      id: '1',
+      courseId: 'c1',
+      lessonId: 'l1',
+      content: 'Note 1',
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    },
   ];
 
   it('renders correctly', () => {
@@ -36,7 +43,7 @@ describe('Notes Component', () => {
     });
 
     render(<Notes courseId="c1" lessonId="l1" />);
-    
+
     fireEvent.click(screen.getByText('Add Note'));
     const textarea = screen.getByPlaceholderText(/type your note here/i);
     fireEvent.change(textarea, { target: { value: 'New Note' } });
@@ -55,7 +62,7 @@ describe('Notes Component', () => {
     });
 
     render(<Notes courseId="c1" lessonId="l1" />);
-    
+
     fireEvent.click(screen.getByTitle('Edit note'));
     const textarea = screen.getByDisplayValue('Note 1');
     fireEvent.change(textarea, { target: { value: 'Updated Note' } });
@@ -74,7 +81,7 @@ describe('Notes Component', () => {
     });
 
     render(<Notes courseId="c1" lessonId="l1" />);
-    
+
     fireEvent.click(screen.getByTitle('Delete note'));
     expect(deleteNote).toHaveBeenCalledWith('1');
   });
@@ -88,6 +95,8 @@ describe('Notes Component', () => {
     });
 
     render(<Notes courseId="c1" lessonId="l1" />);
-    expect(screen.getByText(/no notes for this lesson yet/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/no notes for this lesson yet/i)
+    ).toBeInTheDocument();
   });
 });

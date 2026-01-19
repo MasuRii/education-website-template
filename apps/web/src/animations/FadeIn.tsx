@@ -13,11 +13,11 @@ interface FadeInProps extends HTMLMotionProps<'div'> {
  * Respects reduced motion by keeping the animation (as fades are generally safe)
  * but allowing for further customization if needed.
  */
-export const FadeIn: React.FC<FadeInProps> = ({ 
-  children, 
-  delay = 0, 
-  transition, 
-  ...props 
+export const FadeIn: React.FC<FadeInProps> = ({
+  children,
+  delay = 0,
+  transition,
+  ...props
 }) => {
   return (
     <motion.div
@@ -25,10 +25,10 @@ export const FadeIn: React.FC<FadeInProps> = ({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      transition={{ 
-        ...((fadeIn.visible as any)?.transition || {}), 
-        delay, 
-        ...transition 
+      transition={{
+        ...((fadeIn.visible as any)?.transition || {}),
+        delay,
+        ...transition,
       }}
       {...props}
     >

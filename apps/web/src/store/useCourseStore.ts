@@ -72,7 +72,8 @@ export const useCourseStore = create<CourseState>((set, get) => ({
       set({ courses, isLoading: false });
     } catch (error) {
       set({
-        error: error instanceof Error ? error.message : 'Failed to fetch courses',
+        error:
+          error instanceof Error ? error.message : 'Failed to fetch courses',
         isLoading: false,
       });
     }
@@ -85,7 +86,8 @@ export const useCourseStore = create<CourseState>((set, get) => ({
       set({ selectedCourse: course, isLoading: false });
     } catch (error) {
       set({
-        error: error instanceof Error ? error.message : 'Failed to fetch course',
+        error:
+          error instanceof Error ? error.message : 'Failed to fetch course',
         isLoading: false,
       });
     }

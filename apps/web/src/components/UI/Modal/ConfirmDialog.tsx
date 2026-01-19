@@ -1,7 +1,13 @@
 import React from 'react';
 
 import Button from '../Button';
-import { Modal, ModalContent, ModalFooter, ModalHeader, ModalTitle } from './Modal';
+import {
+  Modal,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalTitle,
+} from './Modal';
 import { ConfirmDialogProps } from './types';
 
 /**
@@ -18,7 +24,12 @@ export const ConfirmDialog = ({
   variant = 'primary',
   isLoading = false,
 }: ConfirmDialogProps) => {
-  const confirmVariant = variant === 'danger' ? 'danger' : variant === 'warning' ? 'primary' : 'primary';
+  const confirmVariant =
+    variant === 'danger'
+      ? 'danger'
+      : variant === 'warning'
+        ? 'primary'
+        : 'primary';
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="sm">
@@ -26,16 +37,10 @@ export const ConfirmDialog = ({
         <ModalTitle>{title}</ModalTitle>
       </ModalHeader>
       <ModalContent>
-        <p className="text-sm text-neutral-600 leading-relaxed">
-          {message}
-        </p>
+        <p className="text-sm text-neutral-600 leading-relaxed">{message}</p>
       </ModalContent>
       <ModalFooter>
-        <Button
-          variant="ghost"
-          onClick={onClose}
-          disabled={isLoading}
-        >
+        <Button variant="ghost" onClick={onClose} disabled={isLoading}>
           {cancelText}
         </Button>
         <Button

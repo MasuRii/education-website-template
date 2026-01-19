@@ -4,38 +4,45 @@ import React from 'react';
 
 import { cn } from '../../../utils/cn';
 
-const circularProgressVariants = cva('relative inline-flex items-center justify-center', {
-  variants: {
-    size: {
-      xs: 'h-6 w-6',
-      sm: 'h-8 w-8',
-      md: 'h-12 w-12',
-      lg: 'h-16 w-16',
-      xl: 'h-24 w-24',
+const circularProgressVariants = cva(
+  'relative inline-flex items-center justify-center',
+  {
+    variants: {
+      size: {
+        xs: 'h-6 w-6',
+        sm: 'h-8 w-8',
+        md: 'h-12 w-12',
+        lg: 'h-16 w-16',
+        xl: 'h-24 w-24',
+      },
     },
-  },
-  defaultVariants: {
-    size: 'md',
-  },
-});
+    defaultVariants: {
+      size: 'md',
+    },
+  }
+);
 
-const circleVariants = cva('fill-none transition-all duration-500 ease-in-out', {
-  variants: {
-    variant: {
-      primary: 'stroke-brand-primary',
-      secondary: 'stroke-brand-secondary',
-      success: 'stroke-success',
-      warning: 'stroke-warning',
-      danger: 'stroke-error',
+const circleVariants = cva(
+  'fill-none transition-all duration-500 ease-in-out',
+  {
+    variants: {
+      variant: {
+        primary: 'stroke-brand-primary',
+        secondary: 'stroke-brand-secondary',
+        success: 'stroke-success',
+        warning: 'stroke-warning',
+        danger: 'stroke-error',
+      },
     },
-  },
-  defaultVariants: {
-    variant: 'primary',
-  },
-});
+    defaultVariants: {
+      variant: 'primary',
+    },
+  }
+);
 
 export interface CircularProgressProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof circularProgressVariants> {
   value?: number;
   max?: number;
@@ -45,7 +52,10 @@ export interface CircularProgressProps
   label?: string;
 }
 
-const CircularProgress = React.forwardRef<HTMLDivElement, CircularProgressProps>(
+const CircularProgress = React.forwardRef<
+  HTMLDivElement,
+  CircularProgressProps
+>(
   (
     {
       className,
@@ -61,7 +71,7 @@ const CircularProgress = React.forwardRef<HTMLDivElement, CircularProgressProps>
     ref
   ) => {
     const percentage = Math.min(Math.max(0, value), max) / (max / 100);
-    
+
     // Size mapping to pixel values for SVG calculations
     const sizeMap = {
       xs: 24,
@@ -70,9 +80,9 @@ const CircularProgress = React.forwardRef<HTMLDivElement, CircularProgressProps>
       lg: 64,
       xl: 96,
     };
-    
+
     const pixelSize = sizeMap[size || 'md'];
-    const strokeWidth = customStrokeWidth || (pixelSize / 10);
+    const strokeWidth = customStrokeWidth || pixelSize / 10;
     const center = pixelSize / 2;
     const radius = (pixelSize - strokeWidth) / 2;
     const circumference = 2 * Math.PI * radius;

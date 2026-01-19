@@ -1,5 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, ChevronDown, ChevronUp, FileText, HelpCircle, Lock, Play } from 'lucide-react';
+import {
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  FileText,
+  HelpCircle,
+  Lock,
+  Play,
+} from 'lucide-react';
 import React, { useState } from 'react';
 
 import { useProgressStore } from '../../store/useProgressStore';
@@ -33,10 +41,11 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
   // Group lessons into sections (virtual grouping since data doesn't have sections)
   const groupLessons = (allLessons: Lesson[]): Section[] => {
     if (allLessons.length === 0) return [];
-    
+
     const sections: Section[] = [];
-    const lessonsPerSection = allLessons.length > 8 ? 4 : allLessons.length > 4 ? 3 : allLessons.length;
-    
+    const lessonsPerSection =
+      allLessons.length > 8 ? 4 : allLessons.length > 4 ? 3 : allLessons.length;
+
     for (let i = 0; i < allLessons.length; i += lessonsPerSection) {
       const sectionLessons = allLessons.slice(i, i + lessonsPerSection);
       sections.push({
@@ -49,7 +58,8 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
 
   const getSectionTitle = (index: number, firstLessonTitle: string) => {
     if (index === 0) return 'Introduction & Fundamentals';
-    if (firstLessonTitle?.toLowerCase().includes('advanced') || index > 1) return 'Advanced Techniques';
+    if (firstLessonTitle?.toLowerCase().includes('advanced') || index > 1)
+      return 'Advanced Techniques';
     return 'Core Concepts';
   };
 
@@ -57,8 +67,8 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
   const [expandedSections, setExpandedSections] = useState<number[]>([0]); // Expand first section by default
 
   const toggleSection = (index: number) => {
-    setExpandedSections(prev => 
-      prev.includes(index) ? prev.filter(i => i !== index) : [...prev, index]
+    setExpandedSections((prev) =>
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
     );
   };
 
@@ -78,7 +88,9 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
   if (lessons.length === 0) {
     return (
       <div className="text-center py-12 px-4 border-2 border-dashed border-gray-100 rounded-xl">
-        <p className="text-gray-400 text-sm">No lessons available for this course yet.</p>
+        <p className="text-gray-400 text-sm">
+          No lessons available for this course yet.
+        </p>
       </div>
     );
   }
@@ -87,14 +99,22 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
     <div className="space-y-4">
       {sections.map((section, sectionIndex) => {
         const isExpanded = expandedSections.includes(sectionIndex);
-        const completedInSection = courseId 
-          ? section.lessons.filter(l => isLessonCompleted(courseId, l.id)).length 
+        const completedInSection = courseId
+          ? section.lessons.filter((l) => isLessonCompleted(courseId, l.id))
+              .length
           : 0;
-        const sectionProgress = (completedInSection / section.lessons.length) * 100;
-        const totalDuration = section.lessons.reduce((acc, curr) => acc + curr.duration, 0);
+        const sectionProgress =
+          (completedInSection / section.lessons.length) * 100;
+        const totalDuration = section.lessons.reduce(
+          (acc, curr) => acc + curr.duration,
+          0
+        );
 
         return (
-          <div key={sectionIndex} className="border border-gray-100 rounded-xl overflow-hidden bg-white shadow-sm transition-all hover:border-gray-200">
+          <div
+            key={sectionIndex}
+            className="border border-gray-100 rounded-xl overflow-hidden bg-white shadow-sm transition-all hover:border-gray-200"
+          >
             {/* Section Header */}
             <button
               onClick={() => toggleSection(sectionIndex)}
@@ -109,23 +129,39 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
                     {section.lessons.length} Lessons • {totalDuration} min
                   </span>
                   {courseId && sectionProgress > 0 && (
-                    <span className={cn(
-                      'text-[10px] px-1.5 py-0.5 rounded-full font-bold',
-                      sectionProgress === 100 ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'
-                    )}>
-                      {sectionProgress === 100 ? 'Completed' : `${Math.round(sectionProgress)}%`}
+                    <span
+                      className={cn(
+                        'text-[10px] px-1.5 py-0.5 rounded-full font-bold',
+                        sectionProgress === 100
+                          ? 'bg-green-100 text-green-700'
+                          : 'bg-blue-100 text-blue-700'
+                      )}
+                    >
+                      {sectionProgress === 100
+                        ? 'Completed'
+                        : `${Math.round(sectionProgress)}%`}
                     </span>
                   )}
                 </div>
-                <h3 className="text-sm font-bold text-gray-900 truncate">{section.title}</h3>
+                <h3 className="text-sm font-bold text-gray-900 truncate">
+                  {section.title}
+                </h3>
               </div>
               <div className="flex items-center gap-3">
                 {courseId && (
-                   <div className="hidden sm:block w-20">
-                      <Progress value={sectionProgress} size="sm" variant={sectionProgress === 100 ? 'success' : 'primary'} />
-                   </div>
+                  <div className="hidden sm:block w-20">
+                    <Progress
+                      value={sectionProgress}
+                      size="sm"
+                      variant={sectionProgress === 100 ? 'success' : 'primary'}
+                    />
+                  </div>
                 )}
-                {isExpanded ? <ChevronUp className="w-5 h-5 text-gray-400" /> : <ChevronDown className="w-5 h-5 text-gray-400" />}
+                {isExpanded ? (
+                  <ChevronUp className="w-5 h-5 text-gray-400" />
+                ) : (
+                  <ChevronDown className="w-5 h-5 text-gray-400" />
+                )}
               </div>
             </button>
 
@@ -141,7 +177,9 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
                   <div className="p-2 pt-0 space-y-1">
                     {section.lessons.map((lesson) => {
                       const isActive = activeLessonId === lesson.id;
-                      const isCompleted = courseId ? isLessonCompleted(courseId, lesson.id) : false;
+                      const isCompleted = courseId
+                        ? isLessonCompleted(courseId, lesson.id)
+                        : false;
 
                       return (
                         <button
@@ -153,7 +191,9 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
                             isActive
                               ? 'bg-primary-50 text-primary-700 ring-1 ring-primary-100'
                               : 'hover:bg-gray-50 text-gray-700',
-                            isLocked && !isActive && 'opacity-60 cursor-not-allowed'
+                            isLocked &&
+                              !isActive &&
+                              'opacity-60 cursor-not-allowed'
                           )}
                         >
                           <div className="flex items-center gap-3">
@@ -176,16 +216,28 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
                               )}
                             </div>
                             <div>
-                              <p className={cn(
-                                'text-sm font-medium line-clamp-1',
-                                isCompleted && !isActive && 'text-gray-500'
-                              )}>
+                              <p
+                                className={cn(
+                                  'text-sm font-medium line-clamp-1',
+                                  isCompleted && !isActive && 'text-gray-500'
+                                )}
+                              >
                                 {lesson.title}
                               </p>
                               <div className="flex items-center gap-2">
-                                <p className="text-xs text-gray-500">{lesson.duration} min</p>
-                                {lesson.type === 'video' && <span className="text-[10px] text-gray-400">• Video</span>}
-                                {lesson.type === 'quiz' && <span className="text-[10px] text-gray-400">• Quiz</span>}
+                                <p className="text-xs text-gray-500">
+                                  {lesson.duration} min
+                                </p>
+                                {lesson.type === 'video' && (
+                                  <span className="text-[10px] text-gray-400">
+                                    • Video
+                                  </span>
+                                )}
+                                {lesson.type === 'quiz' && (
+                                  <span className="text-[10px] text-gray-400">
+                                    • Quiz
+                                  </span>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -196,7 +248,7 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
                               </span>
                             )}
                             {isCompleted && !isActive && (
-                               <CheckCircle2 className="w-4 h-4 text-green-500" />
+                              <CheckCircle2 className="w-4 h-4 text-green-500" />
                             )}
                           </div>
                         </button>

@@ -1,7 +1,13 @@
 import { HTMLMotionProps, motion, useReducedMotion } from 'framer-motion';
 import React from 'react';
 
-import { fadeIn, slideInDown, slideInLeft, slideInRight, slideInUp } from './variants';
+import {
+  fadeIn,
+  slideInDown,
+  slideInLeft,
+  slideInRight,
+  slideInUp,
+} from './variants';
 
 type Direction = 'up' | 'down' | 'left' | 'right';
 
@@ -22,27 +28,27 @@ const variantsMap = {
  * SlideIn animation component that reveals content from a direction.
  * Automatically falls back to a simple fade animation if reduced motion is enabled.
  */
-export const SlideIn: React.FC<SlideInProps> = ({ 
-  children, 
-  direction = 'up', 
-  delay = 0, 
-  transition, 
-  ...props 
+export const SlideIn: React.FC<SlideInProps> = ({
+  children,
+  direction = 'up',
+  delay = 0,
+  transition,
+  ...props
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const variants = shouldReduceMotion ? fadeIn : variantsMap[direction];
   const variantVisible = (variants.visible || (variants as any).animate) as any;
-  
+
   return (
     <motion.div
       variants={variants}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
-      transition={{ 
-        ...(variantVisible?.transition || {}), 
-        delay, 
-        ...transition 
+      transition={{
+        ...(variantVisible?.transition || {}),
+        delay,
+        ...transition,
       }}
       {...props}
     >

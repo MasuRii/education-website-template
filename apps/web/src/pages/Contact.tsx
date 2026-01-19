@@ -1,7 +1,17 @@
 import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import React, { useState } from 'react';
 
-import { Alert, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Textarea } from '../components/UI';
+import {
+  Alert,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+  Textarea,
+} from '../components/UI';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -13,7 +23,9 @@ const Contact: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -21,7 +33,7 @@ const Contact: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false);
@@ -38,7 +50,6 @@ const Contact: React.FC = () => {
           <p className="text-lg text-gray-600">
             Have questions? We&apos;re here to help. Reach out to us anytime.
           </p>
-
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -81,8 +92,10 @@ const Contact: React.FC = () => {
                   <div>
                     <p className="font-semibold text-gray-900">Office</p>
                     <p className="text-gray-600">
-                      123 Education Way<br />
-                      Knowledge City, ED 12345<br />
+                      123 Education Way
+                      <br />
+                      Knowledge City, ED 12345
+                      <br />
                       United States
                     </p>
                   </div>
@@ -119,16 +132,20 @@ const Contact: React.FC = () => {
               <CardHeader>
                 <CardTitle>Send us a Message</CardTitle>
                 <CardDescription>
-                  Fill out the form below and we&apos;ll get back to you as soon as possible.
+                  Fill out the form below and we&apos;ll get back to you as soon
+                  as possible.
                 </CardDescription>
-
               </CardHeader>
               <CardContent>
                 {submitted && (
-                  <Alert variant="success" className="mb-6" onClose={() => setSubmitted(false)}>
-                    Your message has been sent successfully! We&apos;ll get back to you soon.
+                  <Alert
+                    variant="success"
+                    className="mb-6"
+                    onClose={() => setSubmitted(false)}
+                  >
+                    Your message has been sent successfully! We&apos;ll get back
+                    to you soon.
                   </Alert>
-
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -168,7 +185,11 @@ const Contact: React.FC = () => {
                     value={formData.message}
                     onChange={handleChange}
                   />
-                  <Button type="submit" className="w-full sm:w-auto" isLoading={isSubmitting}>
+                  <Button
+                    type="submit"
+                    className="w-full sm:w-auto"
+                    isLoading={isSubmitting}
+                  >
                     <Send className="w-4 h-4 mr-2" />
                     Send Message
                   </Button>

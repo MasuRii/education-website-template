@@ -21,7 +21,9 @@ export const fetchCourseById = async (id: string): Promise<Course | null> => {
  * Fetches courses by category.
  * @param categoryId - The UUID of the category.
  */
-export const fetchCoursesByCategory = async (categoryId: string): Promise<Course[]> => {
+export const fetchCoursesByCategory = async (
+  categoryId: string
+): Promise<Course[]> => {
   const courses = await fetchCourses();
   return courses.filter((course) => course.categoryId === categoryId);
 };
@@ -30,7 +32,9 @@ export const fetchCoursesByCategory = async (categoryId: string): Promise<Course
  * Fetches courses by instructor.
  * @param instructorId - The UUID of the instructor.
  */
-export const fetchCoursesByInstructor = async (instructorId: string): Promise<Course[]> => {
+export const fetchCoursesByInstructor = async (
+  instructorId: string
+): Promise<Course[]> => {
   const courses = await fetchCourses();
   return courses.filter((course) => course.instructorId === instructorId);
 };

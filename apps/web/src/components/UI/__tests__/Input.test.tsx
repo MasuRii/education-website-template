@@ -27,8 +27,15 @@ describe('Input Component', () => {
   });
 
   it('renders with helper text', () => {
-    render(<Input helperText="We will never share your email" placeholder="Enter email" />);
-    expect(screen.getByText('We will never share your email')).toBeInTheDocument();
+    render(
+      <Input
+        helperText="We will never share your email"
+        placeholder="Enter email"
+      />
+    );
+    expect(
+      screen.getByText('We will never share your email')
+    ).toBeInTheDocument();
   });
 
   it('prioritizes error over helper text', () => {
@@ -40,13 +47,15 @@ describe('Input Component', () => {
       />
     );
     expect(screen.getByText('Invalid email')).toBeInTheDocument();
-    expect(screen.queryByText('We will never share your email')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('We will never share your email')
+    ).not.toBeInTheDocument();
   });
 
   it('renders with left and right icons', () => {
     const LeftIcon = () => <span data-testid="left-icon">Left</span>;
     const RightIcon = () => <span data-testid="right-icon">Right</span>;
-    
+
     render(
       <Input
         leftIcon={<LeftIcon />}
@@ -54,10 +63,10 @@ describe('Input Component', () => {
         placeholder="Enter text"
       />
     );
-    
+
     expect(screen.getByTestId('left-icon')).toBeInTheDocument();
     expect(screen.getByTestId('right-icon')).toBeInTheDocument();
-    
+
     const input = screen.getByPlaceholderText('Enter text');
     expect(input).toHaveClass('pl-10');
     expect(input).toHaveClass('pr-10');
@@ -67,7 +76,7 @@ describe('Input Component', () => {
     const handleChange = vi.fn();
     render(<Input onChange={handleChange} placeholder="Enter text" />);
     const input = screen.getByPlaceholderText('Enter text');
-    
+
     fireEvent.change(input, { target: { value: 'new value' } });
     expect(handleChange).toHaveBeenCalledTimes(1);
     expect(input).toHaveValue('new value');

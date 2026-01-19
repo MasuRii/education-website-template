@@ -24,7 +24,9 @@ describe('CategoryCard Component', () => {
     );
 
     expect(screen.getByText('Web Development')).toBeInTheDocument();
-    expect(screen.getByText('Learn to build modern websites.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Learn to build modern websites.')
+    ).toBeInTheDocument();
     expect(screen.getByText('10 Courses')).toBeInTheDocument();
   });
 
@@ -54,7 +56,8 @@ describe('CategoryCard Component', () => {
 
     // Should still render without crashing.
     // We can check if it uses the default blue color class.
-    const iconContainer = screen.getByText('Web Development').previousElementSibling;
+    const iconContainer =
+      screen.getByText('Web Development').previousElementSibling;
     expect(iconContainer).toHaveClass('bg-blue-50');
   });
 });

@@ -1,6 +1,6 @@
 /**
  * Formats a number as a currency string.
- * 
+ *
  * @param amount - The amount to format.
  * @param currency - The currency code (default: 'USD').
  * @param locale - The locale to use for formatting (default: 'en-US').
@@ -19,7 +19,7 @@ export const formatCurrency = (
 
 /**
  * Formats a duration in minutes into a human-readable string (e.g., "2h 30m" or "45m").
- * 
+ *
  * @param minutes - The duration in minutes.
  * @returns The formatted duration string.
  */
@@ -40,7 +40,7 @@ export const formatDuration = (minutes: number): string => {
 
 /**
  * Formats a date string or Date object into a localized date string.
- * 
+ *
  * @param date - The date to format (Date object or ISO string).
  * @param locale - The locale to use for formatting (default: 'en-US').
  * @returns The formatted date string.
@@ -59,15 +59,12 @@ export const formatDate = (
 
 /**
  * Formats a large number into a compact string (e.g., 1200 -> "1.2k").
- * 
+ *
  * @param num - The number to format.
  * @param locale - The locale to use for formatting (default: 'en-US').
  * @returns The formatted compact number string.
  */
-export const formatNumber = (
-  num: number,
-  locale: string = 'en-US'
-): string => {
+export const formatNumber = (num: number, locale: string = 'en-US'): string => {
   return new Intl.NumberFormat(locale, {
     notation: 'compact',
     compactDisplay: 'short',

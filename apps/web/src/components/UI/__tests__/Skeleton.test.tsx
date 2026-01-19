@@ -2,13 +2,24 @@ import { render } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { CardSkeleton, CourseCardSkeleton, CourseDetailSkeleton, ProfileSkeleton, Skeleton, StatsSkeleton } from '../Skeleton';
+import {
+  CardSkeleton,
+  CourseCardSkeleton,
+  CourseDetailSkeleton,
+  ProfileSkeleton,
+  Skeleton,
+  StatsSkeleton,
+} from '../Skeleton';
 
 describe('Skeleton Component', () => {
   it('renders correctly with default props', () => {
     const { container } = render(<Skeleton />);
     const skeleton = container.firstChild;
-    expect(skeleton).toHaveClass('animate-pulse', 'rounded-md', 'bg-neutral-200');
+    expect(skeleton).toHaveClass(
+      'animate-pulse',
+      'rounded-md',
+      'bg-neutral-200'
+    );
   });
 
   it('renders correctly with circle variant', () => {
@@ -49,13 +60,17 @@ describe('CardSkeleton Component', () => {
     const { container } = render(<CardSkeleton />);
     expect(container.firstChild).toHaveClass('rounded-xl', 'border');
     // CardSkeleton uses wave by default, which creates motion.divs
-    const waveDivs = container.querySelectorAll('div[style*="background: linear-gradient"]');
+    const waveDivs = container.querySelectorAll(
+      'div[style*="background: linear-gradient"]'
+    );
     // There are 7 skeletons in CardSkeleton
     expect(waveDivs.length).toBeGreaterThanOrEqual(1);
   });
 
   it('applies custom className', () => {
-    const { container } = render(<CardSkeleton className="custom-card-skeleton" />);
+    const { container } = render(
+      <CardSkeleton className="custom-card-skeleton" />
+    );
     expect(container.firstChild).toHaveClass('custom-card-skeleton');
   });
 });
@@ -91,7 +106,11 @@ describe('CourseDetailSkeleton Component', () => {
     const { container } = render(<CourseDetailSkeleton />);
     expect(container.firstChild).toHaveClass('bg-white');
     // Should have both hero and main content sections
-    expect(container.querySelectorAll('.bg-neutral-900').length).toBeGreaterThanOrEqual(1);
-    expect(container.querySelectorAll('.grid').length).toBeGreaterThanOrEqual(2);
+    expect(
+      container.querySelectorAll('.bg-neutral-900').length
+    ).toBeGreaterThanOrEqual(1);
+    expect(container.querySelectorAll('.grid').length).toBeGreaterThanOrEqual(
+      2
+    );
   });
 });

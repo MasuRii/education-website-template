@@ -19,7 +19,13 @@ export const useLessons = (courseId: string | undefined) => {
     loading,
     error,
     refetch,
-  } = useFetch<Lesson[]>(fetchFn, [courseId], [], 'Failed to fetch lessons', !courseId);
+  } = useFetch<Lesson[]>(
+    fetchFn,
+    [courseId],
+    [],
+    'Failed to fetch lessons',
+    !courseId
+  );
 
   return {
     lessons: lessons || [],

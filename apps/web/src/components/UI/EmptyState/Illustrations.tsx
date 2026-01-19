@@ -7,7 +7,12 @@ export const SearchIllustration: React.FC = () => (
     xmlns="http://www.w3.org/2000/svg"
     className="h-full w-full"
   >
-    <circle cx="120" cy="120" r="100" fill="var(--color-brand-primary-subtle)" />
+    <circle
+      cx="120"
+      cy="120"
+      r="100"
+      fill="var(--color-brand-primary-subtle)"
+    />
     <path
       d="M165 165L185 185"
       stroke="var(--color-brand-primary)"
@@ -49,7 +54,12 @@ export const CartIllustration: React.FC = () => (
     xmlns="http://www.w3.org/2000/svg"
     className="h-full w-full"
   >
-    <circle cx="120" cy="120" r="100" fill="var(--color-brand-secondary-subtle)" />
+    <circle
+      cx="120"
+      cy="120"
+      r="100"
+      fill="var(--color-brand-secondary-subtle)"
+    />
     <path
       d="M70 80H85L95 150H165L175 100H90"
       stroke="var(--color-brand-secondary)"
@@ -78,7 +88,12 @@ export const CoursesIllustration: React.FC = () => (
     xmlns="http://www.w3.org/2000/svg"
     className="h-full w-full"
   >
-    <circle cx="120" cy="120" r="100" fill="var(--color-brand-primary-subtle)" />
+    <circle
+      cx="120"
+      cy="120"
+      r="100"
+      fill="var(--color-brand-primary-subtle)"
+    />
     <path
       d="M120 70L60 100L120 130L180 100L120 70Z"
       stroke="var(--color-brand-primary)"

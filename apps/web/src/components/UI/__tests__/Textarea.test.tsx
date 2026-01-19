@@ -34,7 +34,7 @@ describe('Textarea Component', () => {
     const handleChange = vi.fn();
     render(<Textarea onChange={handleChange} placeholder="Enter message" />);
     const textarea = screen.getByPlaceholderText('Enter message');
-    
+
     fireEvent.change(textarea, { target: { value: 'Hello' } });
     expect(handleChange).toHaveBeenCalledTimes(1);
     expect(textarea).toHaveValue('Hello');

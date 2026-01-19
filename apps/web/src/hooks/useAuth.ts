@@ -57,7 +57,12 @@ export const useAuth = () => {
    * @param role - The user's role.
    */
   const register = useCallback(
-    async (email: string, name: string, _password?: string, role: UserRole = 'student') => {
+    async (
+      email: string,
+      name: string,
+      _password?: string,
+      role: UserRole = 'student'
+    ) => {
       setIsLoading(true);
       setError(null);
       try {

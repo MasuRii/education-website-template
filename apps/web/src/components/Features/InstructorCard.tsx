@@ -16,13 +16,20 @@ interface InstructorCardProps {
   horizontal?: boolean;
 }
 
-const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, className, horizontal = false }) => {
+const InstructorCard: React.FC<InstructorCardProps> = ({
+  instructor,
+  className,
+  horizontal = false,
+}) => {
   const shouldReduceMotion = useReducedMotion();
 
   if (horizontal) {
     return (
       <HoverCard className={cn('flex overflow-hidden h-48', className)}>
-        <Link to={`/instructors/${instructor.id}`} className="relative w-1/3 min-w-[160px] shrink-0 overflow-hidden flex items-center justify-center bg-gray-50 border-r border-gray-100">
+        <Link
+          to={`/instructors/${instructor.id}`}
+          className="relative w-1/3 min-w-[160px] shrink-0 overflow-hidden flex items-center justify-center bg-gray-50 border-r border-gray-100"
+        >
           <Avatar
             src={instructor.avatar}
             alt={instructor.name}
@@ -40,22 +47,39 @@ const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, className, 
               </Link>
               <div className="flex items-center gap-1 mt-1">
                 <Rating rating={instructor.rating} size="sm" />
-                <span className="text-xs text-gray-500 font-medium">{instructor.rating.toFixed(1)} Instructor Rating</span>
+                <span className="text-xs text-gray-500 font-medium">
+                  {instructor.rating.toFixed(1)} Instructor Rating
+                </span>
               </div>
             </div>
             <div className="flex gap-2">
               {instructor.socialLinks.linkedin && (
-                <a href={instructor.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#0A66C2] transition-colors">
+                <a
+                  href={instructor.socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-[#0A66C2] transition-colors"
+                >
                   <Linkedin className="w-4 h-4" />
                 </a>
               )}
               {instructor.socialLinks.twitter && (
-                <a href={instructor.socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#1DA1F2] transition-colors">
+                <a
+                  href={instructor.socialLinks.twitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-[#1DA1F2] transition-colors"
+                >
                   <Twitter className="w-4 h-4" />
                 </a>
               )}
               {instructor.socialLinks.youtube && (
-                <a href={instructor.socialLinks.youtube} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#FF0000] transition-colors">
+                <a
+                  href={instructor.socialLinks.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-[#FF0000] transition-colors"
+                >
                   <Youtube className="w-4 h-4" />
                 </a>
               )}
@@ -87,8 +111,16 @@ const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, className, 
   }
 
   return (
-    <HoverCard className={cn('flex flex-col overflow-hidden h-full text-center p-6 group', className)}>
-      <Link to={`/instructors/${instructor.id}`} className="relative mx-auto mb-4">
+    <HoverCard
+      className={cn(
+        'flex flex-col overflow-hidden h-full text-center p-6 group',
+        className
+      )}
+    >
+      <Link
+        to={`/instructors/${instructor.id}`}
+        className="relative mx-auto mb-4"
+      >
         <motion.div
           whileHover={shouldReduceMotion ? {} : { scale: 1.1, rotate: 5 }}
           className="relative"
@@ -115,34 +147,61 @@ const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, className, 
       </div>
       <div className="flex items-center justify-center gap-1 mb-4">
         <Rating rating={instructor.rating} size="sm" />
-        <span className="text-xs text-gray-500 font-bold">{instructor.rating.toFixed(1)}</span>
+        <span className="text-xs text-gray-500 font-bold">
+          {instructor.rating.toFixed(1)}
+        </span>
       </div>
       <p className="line-clamp-3 text-sm text-gray-500 mb-6 flex-1">
         {instructor.bio}
       </p>
       <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-100 mb-6">
         <div>
-          <div className="text-lg font-bold text-gray-900">{instructor.courseCount}</div>
-          <div className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Courses</div>
+          <div className="text-lg font-bold text-gray-900">
+            {instructor.courseCount}
+          </div>
+          <div className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">
+            Courses
+          </div>
         </div>
         <div>
-          <div className="text-lg font-bold text-gray-900">{instructor.studentCount > 1000 ? (instructor.studentCount / 1000).toFixed(1) + 'k' : instructor.studentCount}</div>
-          <div className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Students</div>
+          <div className="text-lg font-bold text-gray-900">
+            {instructor.studentCount > 1000
+              ? (instructor.studentCount / 1000).toFixed(1) + 'k'
+              : instructor.studentCount}
+          </div>
+          <div className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">
+            Students
+          </div>
         </div>
       </div>
       <div className="flex justify-center gap-4">
         {instructor.socialLinks.linkedin && (
-          <a href={instructor.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#0A66C2] transition-colors">
+          <a
+            href={instructor.socialLinks.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-400 hover:text-[#0A66C2] transition-colors"
+          >
             <Linkedin className="w-5 h-5" />
           </a>
         )}
         {instructor.socialLinks.twitter && (
-          <a href={instructor.socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#1DA1F2] transition-colors">
+          <a
+            href={instructor.socialLinks.twitter}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-400 hover:text-[#1DA1F2] transition-colors"
+          >
             <Twitter className="w-5 h-5" />
           </a>
         )}
         {instructor.socialLinks.youtube && (
-          <a href={instructor.socialLinks.youtube} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#FF0000] transition-colors">
+          <a
+            href={instructor.socialLinks.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-400 hover:text-[#FF0000] transition-colors"
+          >
             <Youtube className="w-5 h-5" />
           </a>
         )}

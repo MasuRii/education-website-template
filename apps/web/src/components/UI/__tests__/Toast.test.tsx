@@ -1,4 +1,4 @@
-import { fireEvent,render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -28,25 +28,25 @@ describe('Toast', () => {
   it('calls onClose when close button is clicked', () => {
     const onClose = vi.fn();
     render(<Toast {...defaultProps} onClose={onClose} />);
-    
+
     const closeButton = screen.getByLabelText('Close');
     fireEvent.click(closeButton);
-    
+
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it('renders action button and calls onClick', () => {
     const onActionClick = vi.fn();
     render(
-      <Toast 
-        {...defaultProps} 
-        action={{ label: 'Undo', onClick: onActionClick }} 
+      <Toast
+        {...defaultProps}
+        action={{ label: 'Undo', onClick: onActionClick }}
       />
     );
-    
+
     const actionButton = screen.getByText('Undo');
     fireEvent.click(actionButton);
-    
+
     expect(onActionClick).toHaveBeenCalledTimes(1);
   });
 });

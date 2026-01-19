@@ -45,9 +45,9 @@ const Notes: React.FC<NotesProps> = ({ courseId, lessonId }) => {
       <div className="flex items-center justify-between">
         <h3 className="text-xl font-bold">Your Notes</h3>
         {!isAdding && (
-          <Button 
-            onClick={() => setIsAdding(true)} 
-            variant="outline" 
+          <Button
+            onClick={() => setIsAdding(true)}
+            variant="outline"
             size="sm"
             className="flex items-center gap-2"
           >
@@ -68,10 +68,18 @@ const Notes: React.FC<NotesProps> = ({ courseId, lessonId }) => {
               autoFocus
             />
             <div className="flex justify-end gap-2">
-              <Button variant="ghost" size="sm" onClick={() => setIsAdding(false)}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setIsAdding(false)}
+              >
                 Cancel
               </Button>
-              <Button size="sm" onClick={handleAddNote} disabled={!newNoteContent.trim()}>
+              <Button
+                size="sm"
+                onClick={handleAddNote}
+                disabled={!newNoteContent.trim()}
+              >
                 Save Note
               </Button>
             </div>
@@ -96,10 +104,18 @@ const Notes: React.FC<NotesProps> = ({ courseId, lessonId }) => {
                     autoFocus
                   />
                   <div className="flex justify-end gap-2">
-                    <Button variant="ghost" size="sm" onClick={() => setEditingNoteId(null)}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setEditingNoteId(null)}
+                    >
                       Cancel
                     </Button>
-                    <Button size="sm" onClick={() => handleUpdateNote(note.id)} disabled={!editContent.trim()}>
+                    <Button
+                      size="sm"
+                      onClick={() => handleUpdateNote(note.id)}
+                      disabled={!editContent.trim()}
+                    >
                       Update
                     </Button>
                   </div>

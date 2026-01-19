@@ -4,30 +4,40 @@ import React from 'react';
 
 import { ScrollTrigger } from '../../animations/ScrollTrigger';
 import { StaggerContainer } from '../../animations/StaggerContainer';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../UI/Card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '../UI/Card';
 
 const features = [
   {
     title: 'Expert Instructors',
-    description: 'Learn from industry professionals and educators who bring real-world experience to your screen.',
+    description:
+      'Learn from industry professionals and educators who bring real-world experience to your screen.',
     icon: <Users className="w-8 h-8 text-primary-600" />,
     color: 'bg-primary-50',
   },
   {
     title: 'Lifetime Access',
-    description: 'Enroll once and access your courses anytime, anywhere. Your learning never expires.',
+    description:
+      'Enroll once and access your courses anytime, anywhere. Your learning never expires.',
     icon: <ShieldCheck className="w-8 h-8 text-secondary-600" />,
     color: 'bg-secondary-50',
   },
   {
     title: 'Recognized Certificates',
-    description: 'Earn certificates of completion to showcase your achievements and enhance your professional profile.',
+    description:
+      'Earn certificates of completion to showcase your achievements and enhance your professional profile.',
     icon: <GraduationCap className="w-8 h-8 text-green-600" />,
     color: 'bg-green-50',
   },
   {
     title: 'Flexible Learning',
-    description: 'Study at your own pace with a mix of video lessons, practical assignments, and interactive quizzes.',
+    description:
+      'Study at your own pace with a mix of video lessons, practical assignments, and interactive quizzes.',
     icon: <BookOpen className="w-8 h-8 text-blue-600" />,
     color: 'bg-blue-50',
   },
@@ -35,10 +45,10 @@ const features = [
 
 const iconVariants: Variants = {
   initial: { scale: 1, rotate: 0 },
-  hover: { 
-    scale: 1.1, 
+  hover: {
+    scale: 1.1,
     rotate: 5,
-    transition: { type: 'spring', stiffness: 400, damping: 10 }
+    transition: { type: 'spring', stiffness: 400, damping: 10 },
   },
 };
 
@@ -48,7 +58,9 @@ const Features: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <ScrollTrigger animation="fade">
-            <h2 className="text-base font-semibold text-primary-600 tracking-wide uppercase">Why Choose Us</h2>
+            <h2 className="text-base font-semibold text-primary-600 tracking-wide uppercase">
+              Why Choose Us
+            </h2>
           </ScrollTrigger>
           <ScrollTrigger animation="fade" delay={0.1}>
             <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
@@ -57,7 +69,8 @@ const Features: React.FC = () => {
           </ScrollTrigger>
           <ScrollTrigger animation="fade" delay={0.2}>
             <p className="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
-              Our platform is designed to provide you with the best learning experience, combining quality content with flexible accessibility.
+              Our platform is designed to provide you with the best learning
+              experience, combining quality content with flexible accessibility.
             </p>
           </ScrollTrigger>
         </div>
@@ -65,18 +78,20 @@ const Features: React.FC = () => {
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((feature, index) => (
             <ScrollTrigger key={index} animation="slideUp">
-              <Card 
+              <Card
                 className="border-none shadow-none hover:shadow-xl transition-shadow duration-300 h-full group"
                 whileHover="hover"
               >
                 <CardHeader className="pb-4">
-                  <motion.div 
+                  <motion.div
                     className={`${feature.color} w-16 h-16 rounded-2xl flex items-center justify-center mb-2`}
                     variants={iconVariants}
                   >
                     {feature.icon}
                   </motion.div>
-                  <CardTitle className="text-xl font-bold">{feature.title}</CardTitle>
+                  <CardTitle className="text-xl font-bold">
+                    {feature.title}
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <CardDescription className="text-base leading-relaxed">

@@ -36,7 +36,10 @@ describe('ReviewList Component', () => {
     expect(screen.getByText('Jane Doe')).toBeInTheDocument();
     expect(screen.getByText('Great course!')).toBeInTheDocument();
     expect(screen.getByText(/helpful \(10\)/i)).toBeInTheDocument();
-    expect(screen.getByAltText('Jane Doe')).toHaveAttribute('src', 'https://example.com/jane.jpg');
+    expect(screen.getByAltText('Jane Doe')).toHaveAttribute(
+      'src',
+      'https://example.com/jane.jpg'
+    );
   });
 
   it('renders reviews with anonymous user if user data is missing', () => {
@@ -52,18 +55,20 @@ describe('ReviewList Component', () => {
   });
 
   it('renders user initials when avatar is missing', () => {
-    const userWithoutAvatar: User[] = [{
-      id: 'u1',
-      name: 'Jane Doe',
-      email: 'jane@example.com',
-      avatar: '',
-      role: 'student',
-      enrolledCourses: [],
-      completedCourses: [],
-      createdAt: '2022-01-01T00:00:00.000Z',
-    }];
+    const userWithoutAvatar: User[] = [
+      {
+        id: 'u1',
+        name: 'Jane Doe',
+        email: 'jane@example.com',
+        avatar: '',
+        role: 'student',
+        enrolledCourses: [],
+        completedCourses: [],
+        createdAt: '2022-01-01T00:00:00.000Z',
+      },
+    ];
     render(<ReviewList reviews={mockReviews} users={userWithoutAvatar} />);
-    
+
     expect(screen.getByText('J')).toBeInTheDocument();
   });
 
@@ -82,7 +87,7 @@ describe('ReviewList Component', () => {
 
     // Initially shows 5 reviews
     expect(screen.getAllByRole('heading', { level: 4 })).toHaveLength(5);
-    
+
     const loadMoreButton = screen.getByText(/load more reviews/i);
     expect(loadMoreButton).toBeInTheDocument();
 
@@ -90,9 +95,9 @@ describe('ReviewList Component', () => {
 
     // Shows 10 reviews after click
     expect(screen.getAllByRole('heading', { level: 4 })).toHaveLength(10);
-    
+
     fireEvent.click(loadMoreButton);
-    
+
     // Shows all 12 reviews
     expect(screen.getAllByRole('heading', { level: 4 })).toHaveLength(12);
     expect(screen.queryByText(/load more reviews/i)).not.toBeInTheDocument();

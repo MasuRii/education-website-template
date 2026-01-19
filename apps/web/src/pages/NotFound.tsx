@@ -11,7 +11,9 @@ const NotFound: React.FC = () => {
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-2 lg:px-8">
       <div className="max-w-max mx-auto text-center">
         <main className="sm:flex sm:items-center">
-          <p className="text-4xl font-extrabold text-primary-600 sm:text-5xl">404</p>
+          <p className="text-4xl font-extrabold text-primary-600 sm:text-5xl">
+            404
+          </p>
           <div className="sm:ml-6 sm:border-l sm:border-gray-200 sm:pl-6">
             <div className="sm:border-l sm:border-transparent sm:pl-1">
               <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl">

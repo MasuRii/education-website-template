@@ -31,10 +31,15 @@ describe('InstructorCard Component', () => {
     );
 
     expect(screen.getByText('John Doe')).toBeInTheDocument();
-    expect(screen.getByText('Experienced web developer and teacher.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Experienced web developer and teacher.')
+    ).toBeInTheDocument();
     expect(screen.getByText('5')).toBeInTheDocument();
     expect(screen.getByText('1.5k')).toBeInTheDocument(); // 1500 -> 1.5k
-    expect(screen.getByAltText('John Doe')).toHaveAttribute('src', 'https://example.com/avatar.jpg');
+    expect(screen.getByAltText('John Doe')).toHaveAttribute(
+      'src',
+      'https://example.com/avatar.jpg'
+    );
   });
 
   it('renders horizontal layout correctly', () => {
@@ -58,7 +63,9 @@ describe('InstructorCard Component', () => {
     );
 
     const links = screen.getAllByRole('link');
-    const linkedinLink = links.find((l) => l.getAttribute('href') === 'https://linkedin.com/in/johndoe');
+    const linkedinLink = links.find(
+      (l) => l.getAttribute('href') === 'https://linkedin.com/in/johndoe'
+    );
     expect(linkedinLink).toBeInTheDocument();
     expect(linkedinLink).toHaveAttribute('target', '_blank');
   });

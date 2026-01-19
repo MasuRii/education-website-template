@@ -34,10 +34,16 @@ describe('CircularProgress', () => {
 
   it('handles out of bounds values', () => {
     const { rerender } = render(<CircularProgress value={150} />);
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '150');
-    
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuenow',
+      '150'
+    );
+
     rerender(<CircularProgress value={-50} />);
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '-50');
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuenow',
+      '-50'
+    );
   });
 
   it('applies variant classes correctly', () => {

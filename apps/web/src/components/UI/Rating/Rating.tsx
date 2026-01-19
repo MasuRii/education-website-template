@@ -90,7 +90,8 @@ export const Rating: React.FC<RatingProps> = ({
         key={index}
         className={cn(
           'relative outline-none',
-          !readOnly && 'cursor-pointer transition-transform active:scale-90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm'
+          !readOnly &&
+            'cursor-pointer transition-transform active:scale-90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm'
         )}
         onMouseMove={(e) => handleMouseMove(index, e)}
         onClick={(e) => handleClick(index, e)}

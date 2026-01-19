@@ -22,7 +22,9 @@ const Testimonials: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <ScrollTrigger animation="fade">
-            <h2 className="text-base font-semibold text-primary-600 tracking-wide uppercase">Testimonials</h2>
+            <h2 className="text-base font-semibold text-primary-600 tracking-wide uppercase">
+              Testimonials
+            </h2>
           </ScrollTrigger>
           <ScrollTrigger animation="fade" delay={0.1}>
             <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
@@ -31,7 +33,8 @@ const Testimonials: React.FC = () => {
           </ScrollTrigger>
           <ScrollTrigger animation="fade" delay={0.2}>
             <p className="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
-              See what our community has to say about their learning experience and career growth.
+              See what our community has to say about their learning experience
+              and career growth.
             </p>
           </ScrollTrigger>
         </div>

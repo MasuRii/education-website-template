@@ -49,7 +49,9 @@ describe('CurriculumList Component', () => {
 
   it('handles lesson click', () => {
     const onLessonClick = vi.fn();
-    render(<CurriculumList lessons={mockLessons} onLessonClick={onLessonClick} />);
+    render(
+      <CurriculumList lessons={mockLessons} onLessonClick={onLessonClick} />
+    );
 
     fireEvent.click(screen.getByText('Introduction'));
     expect(onLessonClick).toHaveBeenCalledWith(mockLessons[0]);
@@ -59,12 +61,20 @@ describe('CurriculumList Component', () => {
     render(<CurriculumList lessons={mockLessons} activeLessonId="l1" />);
 
     expect(screen.getByText('Playing')).toBeInTheDocument();
-    expect(screen.getByText('Introduction').closest('button')).toHaveClass('bg-primary-50');
+    expect(screen.getByText('Introduction').closest('button')).toHaveClass(
+      'bg-primary-50'
+    );
   });
 
   it('respects the isLocked prop', () => {
     const onLessonClick = vi.fn();
-    render(<CurriculumList lessons={mockLessons} isLocked={true} onLessonClick={onLessonClick} />);
+    render(
+      <CurriculumList
+        lessons={mockLessons}
+        isLocked={true}
+        onLessonClick={onLessonClick}
+      />
+    );
 
     const lessonButton = screen.getByText('Introduction').closest('button')!;
     expect(lessonButton).toBeDisabled();

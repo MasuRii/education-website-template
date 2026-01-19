@@ -19,7 +19,9 @@ describe('Badge', () => {
   });
 
   it('applies variant classes correctly', () => {
-    const { rerender, container } = render(<Badge variant="primary">Primary</Badge>);
+    const { rerender, container } = render(
+      <Badge variant="primary">Primary</Badge>
+    );
     expect(container.firstChild).toHaveClass('bg-brand-50');
 
     rerender(<Badge variant="success">Success</Badge>);
@@ -63,7 +65,9 @@ describe('Badge', () => {
   });
 
   it('applies custom className', () => {
-    const { container } = render(<Badge className="custom-class">Custom</Badge>);
+    const { container } = render(
+      <Badge className="custom-class">Custom</Badge>
+    );
     expect(container.firstChild).toHaveClass('custom-class');
   });
 });

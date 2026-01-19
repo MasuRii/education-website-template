@@ -13,11 +13,7 @@ interface VideoPlayerProps {
 /**
  * A responsive video player component that supports YouTube embeds.
  */
-const VideoPlayer: React.FC<VideoPlayerProps> = ({
-  url,
-  title,
-  className,
-}) => {
+const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, className }) => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   /**
@@ -25,19 +21,20 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({
    */
   const getEmbedUrl = (videoUrl: string) => {
     if (!videoUrl) return '';
-    
+
     if (videoUrl.includes('youtube.com/embed/')) {
       return videoUrl;
     }
-    
+
     // Extract video ID from common YouTube URL formats
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+    const regExp =
+      /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
     const match = videoUrl.match(regExp);
-    
+
     if (match?.[2] && match[2].length === 11) {
       return `https://www.youtube.com/embed/${match[2]}`;
     }
-    
+
     return videoUrl;
   };
 
@@ -45,20 +42,30 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   if (!embedUrl) {
     return (
-      <div className={cn('flex aspect-video w-full items-center justify-center rounded-xl bg-gray-100 text-gray-400', className)}>
+      <div
+        className={cn(
+          'flex aspect-video w-full items-center justify-center rounded-xl bg-gray-100 text-gray-400',
+          className
+        )}
+      >
         <span>No video available</span>
       </div>
     );
   }
 
   return (
-    <div className={cn('relative w-full overflow-hidden rounded-xl bg-black shadow-lg group', className)}>
+    <div
+      className={cn(
+        'relative w-full overflow-hidden rounded-xl bg-black shadow-lg group',
+        className
+      )}
+    >
       {!isLoaded && (
         <div className="absolute inset-0 flex items-center justify-center bg-gray-900 z-10">
           <Spinner size="lg" variant="primary" />
         </div>
       )}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: isLoaded ? 1 : 0 }}
         transition={{ duration: 0.5 }}

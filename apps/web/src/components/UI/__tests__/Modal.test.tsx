@@ -2,7 +2,13 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Modal, ModalContent, ModalFooter, ModalHeader, ModalTitle } from '../Modal';
+import {
+  Modal,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalTitle,
+} from '../Modal';
 
 describe('Modal', () => {
   const onClose = vi.fn();
@@ -91,7 +97,7 @@ describe('Modal', () => {
         <div>Content</div>
       </Modal>
     );
-    
+
     // Find the modal dialog element (the parent of the content)
     const content = screen.getByText('Content');
     const modalDialog = content.closest('.relative.z-10');
@@ -104,7 +110,7 @@ describe('Modal', () => {
       </Modal>
     );
     expect(modalDialog).toHaveClass('max-w-lg');
-    
+
     // Check full
     rerender(
       <Modal isOpen={true} onClose={onClose} size="full">

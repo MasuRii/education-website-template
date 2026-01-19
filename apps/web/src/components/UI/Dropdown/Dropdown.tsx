@@ -26,7 +26,8 @@ const Dropdown = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
 
-  const isOpen = controlledOpen !== undefined ? controlledOpen : uncontrolledOpen;
+  const isOpen =
+    controlledOpen !== undefined ? controlledOpen : uncontrolledOpen;
   const setIsOpen = useCallback(
     (value: boolean) => {
       if (onOpenChange) onOpenChange(value);
@@ -42,7 +43,10 @@ const Dropdown = ({
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
@@ -58,7 +62,11 @@ const Dropdown = ({
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (!isOpen) {
-      if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
+      if (
+        event.key === 'Enter' ||
+        event.key === ' ' ||
+        event.key === 'ArrowDown'
+      ) {
         event.preventDefault();
         setIsOpen(true);
         if (event.key === 'ArrowDown') {
@@ -141,7 +149,8 @@ const Dropdown = ({
                     return React.cloneElement(childElement, {
                       active: currentIndex === activeIndex,
                       onClick: (e: React.MouseEvent) => {
-                        if (childElement.props.onClick) childElement.props.onClick(e);
+                        if (childElement.props.onClick)
+                          childElement.props.onClick(e);
                         setIsOpen(false);
                       },
                     });
@@ -177,7 +186,9 @@ const DropdownItem = ({
     role="menuitem"
     className={cn(
       'flex w-full cursor-pointer items-center px-4 py-2 text-left text-sm text-gray-700 transition-colors',
-      active ? 'bg-gray-100 text-gray-900' : 'hover:bg-gray-100 hover:text-gray-900',
+      active
+        ? 'bg-gray-100 text-gray-900'
+        : 'hover:bg-gray-100 hover:text-gray-900',
       disabled && 'pointer-events-none opacity-50',
       className
     )}
@@ -187,7 +198,11 @@ const DropdownItem = ({
     }}
     {...props}
   >
-    {icon && <span className="mr-3 flex h-4 w-4 items-center justify-center">{icon}</span>}
+    {icon && (
+      <span className="mr-3 flex h-4 w-4 items-center justify-center">
+        {icon}
+      </span>
+    )}
     {children}
   </div>
 );
@@ -218,7 +233,9 @@ const DropdownCheckboxItem = ({
   </DropdownItem>
 );
 
-const DropdownDivider = () => <div className="my-1 h-px bg-gray-100" role="separator" />;
+const DropdownDivider = () => (
+  <div className="my-1 h-px bg-gray-100" role="separator" />
+);
 
-export { Dropdown, DropdownCheckboxItem,DropdownDivider, DropdownItem };
+export { Dropdown, DropdownCheckboxItem, DropdownDivider, DropdownItem };
 export default Dropdown;

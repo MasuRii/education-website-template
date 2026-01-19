@@ -27,7 +27,8 @@ export const inputVariants = cva(
 );
 
 export interface InputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,
+  extends
+    Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,
     VariantProps<typeof inputVariants> {
   label?: string;
   error?: string;
@@ -111,7 +112,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               id={inputId}
               type={type}
               className={cn(
-                inputVariants({ variant: currentVariant, inputSize, className }),
+                inputVariants({
+                  variant: currentVariant,
+                  inputSize,
+                  className,
+                }),
                 leftIcon && 'pl-10',
                 rightIcon && 'pr-10',
                 isFloating && 'placeholder:text-transparent'
@@ -131,12 +136,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                   top: isFocused || hasValue ? '0px' : '50%',
                   scale: isFocused || hasValue ? 0.85 : 1,
                   y: '-50%',
-                  x: isFocused || hasValue ? '12px' : leftIcon ? '36px' : '12px',
+                  x:
+                    isFocused || hasValue ? '12px' : leftIcon ? '36px' : '12px',
                   color: error
                     ? 'var(--color-error)'
                     : isFocused
-                    ? 'var(--color-brand-primary)'
-                    : 'var(--color-text-tertiary)',
+                      ? 'var(--color-brand-primary)'
+                      : 'var(--color-text-tertiary)',
                   backgroundColor: 'var(--color-surface-primary)',
                   paddingLeft: '4px',
                   paddingRight: '4px',

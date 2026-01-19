@@ -32,7 +32,7 @@ const renderWithRouter = (ui: React.ReactElement) => {
 describe('CourseCard', () => {
   it('renders vertical course card correctly', () => {
     renderWithRouter(<CourseCard course={mockCourse} />);
-    
+
     expect(screen.getByText(mockCourse.title)).toBeInTheDocument();
     expect(screen.getByText(mockCourse.tags[0] as string)).toBeInTheDocument();
     expect(screen.getByText('beginner')).toBeInTheDocument();
@@ -43,7 +43,7 @@ describe('CourseCard', () => {
 
   it('renders horizontal course card correctly', () => {
     renderWithRouter(<CourseCard course={mockCourse} horizontal />);
-    
+
     expect(screen.getByText(mockCourse.title)).toBeInTheDocument();
     expect(screen.getByText(mockCourse.description)).toBeInTheDocument();
     expect(screen.getByText('2h')).toBeInTheDocument();
@@ -60,7 +60,7 @@ describe('CourseCard', () => {
 
   it('renders progress bar and "Continue Learning" when progress is provided', () => {
     renderWithRouter(<CourseCard course={mockCourse} progress={45} />);
-    
+
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
     expect(screen.getByText('45%')).toBeInTheDocument();
     expect(screen.getByText('Continue Learning')).toBeInTheDocument();

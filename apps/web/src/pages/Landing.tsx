@@ -1,6 +1,14 @@
 import React from 'react';
 
-import { CoursesPreview, CTA, Features, Hero, Stats, Testimonials, TrustedBy } from '../components/Landing';
+import {
+  CoursesPreview,
+  CTA,
+  Features,
+  Hero,
+  Stats,
+  Testimonials,
+  TrustedBy,
+} from '../components/Landing';
 
 const Landing: React.FC = () => {
   return (
@@ -19,4 +27,3 @@ const Landing: React.FC = () => {
 };
 
 export default Landing;
-

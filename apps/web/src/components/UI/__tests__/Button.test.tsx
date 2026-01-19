@@ -1,4 +1,4 @@
-import { fireEvent,render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -70,7 +70,11 @@ describe('Button', () => {
 
   it('does not fire click events when loading', () => {
     const handleClick = vi.fn();
-    render(<Button isLoading onClick={handleClick}>Loading</Button>);
+    render(
+      <Button isLoading onClick={handleClick}>
+        Loading
+      </Button>
+    );
     fireEvent.click(screen.getByRole('button'));
     expect(handleClick).not.toHaveBeenCalled();
   });

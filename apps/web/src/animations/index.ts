@@ -7,4 +7,3 @@ export * from './Shimmer';
 export * from './SlideIn';
 export * from './StaggerContainer';
 export * from './variants';
-

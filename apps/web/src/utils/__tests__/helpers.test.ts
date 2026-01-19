@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { generateId, groupBy,sleep, truncate, uniqueBy } from '../helpers';
+import { generateId, groupBy, sleep, truncate, uniqueBy } from '../helpers';
 
 describe('helpers', () => {
   describe('sleep', () => {
     it('should resolve after specified time', async () => {
       vi.useFakeTimers();
       const promise = sleep(1000);
-      
+
       vi.advanceTimersByTime(1000);
-      
+
       await expect(promise).resolves.toBeUndefined();
       vi.useRealTimers();
     });

@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ThumbsUp } from 'lucide-react';
 import React, { useState } from 'react';
 
-import { slideUp,StaggerContainer } from '../../animations';
+import { slideUp, StaggerContainer } from '../../animations';
 import { staggerItem } from '../../theme/animations';
 import { Review, User } from '../../types';
 import { Avatar, Button, EmptyState, GeneralIllustration, Rating } from '../UI';
@@ -80,11 +80,14 @@ const ReviewList: React.FC<ReviewListProps> = ({ reviews, users }) => {
                       {user?.name || 'Anonymous User'}
                     </h4>
                     <span className="text-xs text-neutral-500">
-                      {new Date(review.createdAt).toLocaleDateString(undefined, {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      })}
+                      {new Date(review.createdAt).toLocaleDateString(
+                        undefined,
+                        {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                        }
+                      )}
                     </span>
                   </div>
 
@@ -99,7 +102,9 @@ const ReviewList: React.FC<ReviewListProps> = ({ reviews, users }) => {
                       <ThumbsUp className="w-4 h-4 group-hover:fill-brand-50" />
                       <span>Helpful ({review.helpful})</span>
                     </button>
-                    <button className="hover:text-error transition-colors">Report</button>
+                    <button className="hover:text-error transition-colors">
+                      Report
+                    </button>
                   </div>
                 </div>
               </motion.div>

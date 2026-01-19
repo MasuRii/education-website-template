@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 
 import { cn } from '../../../utils/cn';
 
-
 const avatarVariants = cva(
   'relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-neutral-100 font-medium text-neutral-600',
   {
@@ -60,7 +59,8 @@ const statusVariants = cva(
 );
 
 export interface AvatarProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof avatarVariants> {
   src?: string;
   alt?: string;
@@ -69,7 +69,20 @@ export interface AvatarProps
 }
 
 const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
-  ({ className, variant, size, bordered, src, alt, initials, status, ...props }, ref) => {
+  (
+    {
+      className,
+      variant,
+      size,
+      bordered,
+      src,
+      alt,
+      initials,
+      status,
+      ...props
+    },
+    ref
+  ) => {
     const [hasError, setHasError] = useState(false);
 
     return (
@@ -116,18 +129,17 @@ const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
     const remainingCount = childrenArray.length - max;
 
     return (
-      <div
-        ref={ref}
-        className={cn('flex -space-x-3', className)}
-        {...props}
-      >
+      <div ref={ref} className={cn('flex -space-x-3', className)} {...props}>
         {visibleChildren.map((child, index) => {
           if (React.isValidElement(child)) {
-            return React.cloneElement(child as React.ReactElement<AvatarProps>, {
-              size,
-              bordered: true,
-              key: index,
-            });
+            return React.cloneElement(
+              child as React.ReactElement<AvatarProps>,
+              {
+                size,
+                bordered: true,
+                key: index,
+              }
+            );
           }
           return child;
         })}

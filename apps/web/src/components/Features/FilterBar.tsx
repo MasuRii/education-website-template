@@ -4,7 +4,13 @@ import React, { useState } from 'react';
 
 import { slideUp } from '../../theme/animations';
 import { cn } from '../../utils/cn';
-import { Badge, Button, Dropdown, DropdownCheckboxItem, DropdownItem } from '../UI';
+import {
+  Badge,
+  Button,
+  Dropdown,
+  DropdownCheckboxItem,
+  DropdownItem,
+} from '../UI';
 
 interface FilterBarProps {
   onFilterChange: (filters: FilterState) => void;
@@ -75,7 +81,10 @@ const FilterBar: React.FC<FilterBarProps> = ({
   };
 
   const setRating = (rating: number | null) => {
-    onFilterChange({ ...activeFilters, ratings: activeFilters.ratings === rating ? null : rating });
+    onFilterChange({
+      ...activeFilters,
+      ratings: activeFilters.ratings === rating ? null : rating,
+    });
   };
 
   const activeFilterCount =
@@ -107,7 +116,11 @@ const FilterBar: React.FC<FilterBarProps> = ({
           <div className="hidden lg:flex items-center gap-4">
             <Dropdown
               trigger={
-                <Button variant="ghost" size="sm" className="font-medium text-text-secondary hover:text-brand-primary transition-colors">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="font-medium text-text-secondary hover:text-brand-primary transition-colors"
+                >
                   Category
                   <ChevronDown className="ml-1 h-4 w-4" />
                 </Button>
@@ -129,7 +142,11 @@ const FilterBar: React.FC<FilterBarProps> = ({
 
             <Dropdown
               trigger={
-                <Button variant="ghost" size="sm" className="font-medium text-text-secondary hover:text-brand-primary transition-colors">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="font-medium text-text-secondary hover:text-brand-primary transition-colors"
+                >
                   Level
                   <ChevronDown className="ml-1 h-4 w-4" />
                 </Button>
@@ -149,7 +166,11 @@ const FilterBar: React.FC<FilterBarProps> = ({
 
             <Dropdown
               trigger={
-                <Button variant="ghost" size="sm" className="font-medium text-text-secondary hover:text-brand-primary transition-colors">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="font-medium text-text-secondary hover:text-brand-primary transition-colors"
+                >
                   Price
                   <ChevronDown className="ml-1 h-4 w-4" />
                 </Button>
@@ -169,7 +190,11 @@ const FilterBar: React.FC<FilterBarProps> = ({
 
             <Dropdown
               trigger={
-                <Button variant="ghost" size="sm" className="font-medium text-text-secondary hover:text-brand-primary transition-colors">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="font-medium text-text-secondary hover:text-brand-primary transition-colors"
+                >
                   Ratings
                   <ChevronDown className="ml-1 h-4 w-4" />
                 </Button>
@@ -201,11 +226,17 @@ const FilterBar: React.FC<FilterBarProps> = ({
         </div>
 
         <div className="flex items-center gap-2 ml-auto">
-          <span className="text-sm text-text-tertiary hidden sm:inline">Sort by:</span>
+          <span className="text-sm text-text-tertiary hidden sm:inline">
+            Sort by:
+          </span>
           <Dropdown
             align="right"
             trigger={
-              <Button variant="ghost" size="sm" className="font-medium text-text-secondary hover:text-brand-primary transition-colors">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="font-medium text-text-secondary hover:text-brand-primary transition-colors"
+              >
                 {SORTS.find((s) => s.value === currentSort)?.label || 'Sort'}
                 <ChevronDown className="ml-1 h-4 w-4" />
               </Button>
@@ -215,7 +246,10 @@ const FilterBar: React.FC<FilterBarProps> = ({
               <DropdownItem
                 key={sort.value}
                 onClick={() => onSortChange(sort.value)}
-                className={cn(currentSort === sort.value && 'bg-brand-primary/5 text-brand-primary font-medium')}
+                className={cn(
+                  currentSort === sort.value &&
+                    'bg-brand-primary/5 text-brand-primary font-medium'
+                )}
               >
                 {sort.label}
               </DropdownItem>
@@ -237,18 +271,29 @@ const FilterBar: React.FC<FilterBarProps> = ({
             <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-100 space-y-6 mb-4 shadow-inner">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-text-primary">Filters</h3>
-                <Button variant="ghost" size="icon" onClick={() => setIsMobileFiltersOpen(false)} aria-label="Close filters">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setIsMobileFiltersOpen(false)}
+                  aria-label="Close filters"
+                >
                   <X className="h-5 w-5" />
                 </Button>
               </div>
 
               <div>
-                <h4 className="text-sm font-semibold text-text-secondary mb-3 uppercase tracking-wider text-[10px]">Categories</h4>
+                <h4 className="text-sm font-semibold text-text-secondary mb-3 uppercase tracking-wider text-[10px]">
+                  Categories
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((category) => (
                     <Badge
                       key={category.id}
-                      variant={activeFilters.categories.includes(category.id) ? 'primary' : 'outline'}
+                      variant={
+                        activeFilters.categories.includes(category.id)
+                          ? 'primary'
+                          : 'outline'
+                      }
                       className="cursor-pointer select-none active:scale-95 transition-transform"
                       onClick={() => toggleCategory(category.id)}
                     >
@@ -259,12 +304,18 @@ const FilterBar: React.FC<FilterBarProps> = ({
               </div>
 
               <div>
-                <h4 className="text-sm font-semibold text-text-secondary mb-3 uppercase tracking-wider text-[10px]">Level</h4>
+                <h4 className="text-sm font-semibold text-text-secondary mb-3 uppercase tracking-wider text-[10px]">
+                  Level
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {LEVELS.map((level) => (
                     <Badge
                       key={level.value}
-                      variant={activeFilters.levels.includes(level.value) ? 'primary' : 'outline'}
+                      variant={
+                        activeFilters.levels.includes(level.value)
+                          ? 'primary'
+                          : 'outline'
+                      }
                       className="cursor-pointer select-none active:scale-95 transition-transform"
                       onClick={() => toggleLevel(level.value)}
                     >
@@ -275,12 +326,18 @@ const FilterBar: React.FC<FilterBarProps> = ({
               </div>
 
               <div>
-                <h4 className="text-sm font-semibold text-text-secondary mb-3 uppercase tracking-wider text-[10px]">Price</h4>
+                <h4 className="text-sm font-semibold text-text-secondary mb-3 uppercase tracking-wider text-[10px]">
+                  Price
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {PRICES.map((price) => (
                     <Badge
                       key={price.value}
-                      variant={activeFilters.prices.includes(price.value) ? 'primary' : 'outline'}
+                      variant={
+                        activeFilters.prices.includes(price.value)
+                          ? 'primary'
+                          : 'outline'
+                      }
                       className="cursor-pointer select-none active:scale-95 transition-transform"
                       onClick={() => togglePrice(price.value)}
                     >
@@ -291,7 +348,10 @@ const FilterBar: React.FC<FilterBarProps> = ({
               </div>
 
               <div className="pt-4 border-t border-neutral-200 flex gap-4">
-                <Button className="flex-1 shadow-sm" onClick={() => setIsMobileFiltersOpen(false)}>
+                <Button
+                  className="flex-1 shadow-sm"
+                  onClick={() => setIsMobileFiltersOpen(false)}
+                >
                   Apply Filters
                 </Button>
                 {activeFilterCount > 0 && (
@@ -323,7 +383,10 @@ const FilterBar: React.FC<FilterBarProps> = ({
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.8, opacity: 0 }}
                 >
-                  <Badge variant="secondary" className="pl-2.5 pr-1 gap-1.5 shadow-sm border border-brand-secondary/10">
+                  <Badge
+                    variant="secondary"
+                    className="pl-2.5 pr-1 gap-1.5 shadow-sm border border-brand-secondary/10"
+                  >
                     {categories.find((c) => c.id === id)?.name}
                     <button
                       onClick={() => toggleCategory(id)}
@@ -343,7 +406,10 @@ const FilterBar: React.FC<FilterBarProps> = ({
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.8, opacity: 0 }}
                 >
-                  <Badge variant="secondary" className="pl-2.5 pr-1 gap-1.5 shadow-sm border border-brand-secondary/10">
+                  <Badge
+                    variant="secondary"
+                    className="pl-2.5 pr-1 gap-1.5 shadow-sm border border-brand-secondary/10"
+                  >
                     {LEVELS.find((l) => l.value === level)?.label}
                     <button
                       onClick={() => toggleLevel(level)}
@@ -363,7 +429,10 @@ const FilterBar: React.FC<FilterBarProps> = ({
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.8, opacity: 0 }}
                 >
-                  <Badge variant="secondary" className="pl-2.5 pr-1 gap-1.5 shadow-sm border border-brand-secondary/10">
+                  <Badge
+                    variant="secondary"
+                    className="pl-2.5 pr-1 gap-1.5 shadow-sm border border-brand-secondary/10"
+                  >
                     {PRICES.find((p) => p.value === price)?.label}
                     <button
                       onClick={() => togglePrice(price)}
@@ -383,7 +452,10 @@ const FilterBar: React.FC<FilterBarProps> = ({
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.8, opacity: 0 }}
                 >
-                  <Badge variant="secondary" className="pl-2.5 pr-1 gap-1.5 shadow-sm border border-brand-secondary/10">
+                  <Badge
+                    variant="secondary"
+                    className="pl-2.5 pr-1 gap-1.5 shadow-sm border border-brand-secondary/10"
+                  >
                     {activeFilters.ratings}+ Stars
                     <button
                       onClick={() => setRating(null)}

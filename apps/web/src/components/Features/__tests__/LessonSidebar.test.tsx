@@ -108,7 +108,6 @@ describe('LessonSidebar Component', () => {
       />
     );
 
-
     expect(screen.getByText('Course Content')).toBeInTheDocument();
 
     rerender(

@@ -11,8 +11,16 @@ interface ProgressState {
   lastAccessedLesson: Record<string, string>;
 
   // Actions
-  markLessonComplete: (courseId: string, lessonId: string, totalLessons: number) => void;
-  markLessonIncomplete: (courseId: string, lessonId: string, totalLessons: number) => void;
+  markLessonComplete: (
+    courseId: string,
+    lessonId: string,
+    totalLessons: number
+  ) => void;
+  markLessonIncomplete: (
+    courseId: string,
+    lessonId: string,
+    totalLessons: number
+  ) => void;
   setLastAccessedLesson: (courseId: string, lessonId: string) => void;
   isLessonCompleted: (courseId: string, lessonId: string) => boolean;
   getCourseProgress: (courseId: string) => number;
@@ -40,7 +48,10 @@ export const useProgressStore = create<ProgressState>()(
         if (courseLessons.includes(lessonId)) return;
 
         const newCourseLessons = [...courseLessons, lessonId];
-        const newProgress = totalLessons > 0 ? Math.round((newCourseLessons.length / totalLessons) * 100) : 0;
+        const newProgress =
+          totalLessons > 0
+            ? Math.round((newCourseLessons.length / totalLessons) * 100)
+            : 0;
 
         set({
           completedLessons: {
@@ -61,7 +72,10 @@ export const useProgressStore = create<ProgressState>()(
         if (!courseLessons.includes(lessonId)) return;
 
         const newCourseLessons = courseLessons.filter((id) => id !== lessonId);
-        const newProgress = totalLessons > 0 ? Math.round((newCourseLessons.length / totalLessons) * 100) : 0;
+        const newProgress =
+          totalLessons > 0
+            ? Math.round((newCourseLessons.length / totalLessons) * 100)
+            : 0;
 
         set({
           completedLessons: {

@@ -94,7 +94,9 @@ describe('useCourseStore', () => {
     });
 
     it('should handle fetch error', async () => {
-      vi.mocked(courseService.fetchCourses).mockRejectedValue(new Error('Fetch failed'));
+      vi.mocked(courseService.fetchCourses).mockRejectedValue(
+        new Error('Fetch failed')
+      );
 
       await useCourseStore.getState().loadCourses();
 
@@ -133,7 +135,9 @@ describe('useCourseStore', () => {
     });
 
     it('should handle fetch error', async () => {
-      vi.mocked(courseService.fetchCourseById).mockRejectedValue(new Error('Fetch failed'));
+      vi.mocked(courseService.fetchCourseById).mockRejectedValue(
+        new Error('Fetch failed')
+      );
 
       await useCourseStore.getState().loadCourseById('1');
 
@@ -142,7 +146,9 @@ describe('useCourseStore', () => {
     });
 
     it('should handle non-Error fetch error', async () => {
-      vi.mocked(courseService.fetchCourseById).mockRejectedValue('String error');
+      vi.mocked(courseService.fetchCourseById).mockRejectedValue(
+        'String error'
+      );
 
       await useCourseStore.getState().loadCourseById('1');
 

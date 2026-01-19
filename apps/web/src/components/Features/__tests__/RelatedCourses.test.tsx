@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach,describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { fetchCourses } from '../../../services/courseService';
 import RelatedCourses from '../RelatedCourses';
@@ -11,9 +11,57 @@ vi.mock('../../../services/courseService', () => ({
 
 describe('RelatedCourses Component', () => {
   const mockCourses = [
-    { id: '1', title: 'Course 1', categoryId: 'cat1', thumbnail: '', price: 10, rating: 4, reviewCount: 5, enrollmentCount: 100, level: 'beginner', duration: 60, instructorId: 'i1', isPublished: true, createdAt: '', tags: [], skills: [] },
-    { id: '2', title: 'Course 2', categoryId: 'cat1', thumbnail: '', price: 20, rating: 4.5, reviewCount: 10, enrollmentCount: 200, level: 'beginner', duration: 120, instructorId: 'i2', isPublished: true, createdAt: '', tags: [], skills: [] },
-    { id: '3', title: 'Course 3', categoryId: 'cat2', thumbnail: '', price: 30, rating: 5, reviewCount: 15, enrollmentCount: 300, level: 'advanced', duration: 180, instructorId: 'i3', isPublished: true, createdAt: '', tags: [], skills: [] },
+    {
+      id: '1',
+      title: 'Course 1',
+      categoryId: 'cat1',
+      thumbnail: '',
+      price: 10,
+      rating: 4,
+      reviewCount: 5,
+      enrollmentCount: 100,
+      level: 'beginner',
+      duration: 60,
+      instructorId: 'i1',
+      isPublished: true,
+      createdAt: '',
+      tags: [],
+      skills: [],
+    },
+    {
+      id: '2',
+      title: 'Course 2',
+      categoryId: 'cat1',
+      thumbnail: '',
+      price: 20,
+      rating: 4.5,
+      reviewCount: 10,
+      enrollmentCount: 200,
+      level: 'beginner',
+      duration: 120,
+      instructorId: 'i2',
+      isPublished: true,
+      createdAt: '',
+      tags: [],
+      skills: [],
+    },
+    {
+      id: '3',
+      title: 'Course 3',
+      categoryId: 'cat2',
+      thumbnail: '',
+      price: 30,
+      rating: 5,
+      reviewCount: 15,
+      enrollmentCount: 300,
+      level: 'advanced',
+      duration: 180,
+      instructorId: 'i3',
+      isPublished: true,
+      createdAt: '',
+      tags: [],
+      skills: [],
+    },
   ];
 
   beforeEach(() => {
@@ -28,7 +76,9 @@ describe('RelatedCourses Component', () => {
       </MemoryRouter>
     );
     expect(screen.getByText('Related Courses')).toBeInTheDocument();
-    expect(document.querySelectorAll('.animate-pulse').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('.animate-pulse').length).toBeGreaterThan(
+      0
+    );
   });
 
   it('renders related courses correctly', async () => {

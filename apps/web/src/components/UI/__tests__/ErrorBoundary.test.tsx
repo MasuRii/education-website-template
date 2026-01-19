@@ -1,5 +1,5 @@
-import { fireEvent,render, screen } from '@testing-library/react';
-import { beforeEach,describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import ErrorBoundary from '../ErrorBoundary';
 
@@ -44,18 +44,20 @@ describe('ErrorBoundary', () => {
     expect(screen.getByText('Oops! Something went wrong')).toBeInTheDocument();
 
     const tryAgainButton = screen.getByText('Try Again');
-    
+
     // Rerender with child that won't throw
     rerender(
       <ErrorBoundary>
         <ThrowError shouldThrow={false} />
       </ErrorBoundary>
     );
-    
+
     fireEvent.click(tryAgainButton);
-    
+
     expect(screen.getByText('Recovered Content')).toBeInTheDocument();
-    expect(screen.queryByText('Oops! Something went wrong')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Oops! Something went wrong')
+    ).not.toBeInTheDocument();
   });
 
   it('reloads the page when "Refresh Page" is clicked', () => {

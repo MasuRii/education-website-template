@@ -26,28 +26,31 @@ const Categories: React.FC = () => {
             Explore Categories
           </h1>
           <p className="text-xl text-gray-500 max-w-2xl mx-auto">
-            Discover thousands of courses across diverse topics. Find the perfect path for your learning journey.
+            Discover thousands of courses across diverse topics. Find the
+            perfect path for your learning journey.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-          {loading ? (
-            Array.from({ length: 8 }).map((_, index) => (
-              <div key={index} className="h-64">
-                <Skeleton className="h-full w-full rounded-2xl" />
-              </div>
-            ))
-          ) : (
-            categories?.map((category) => (
-              <CategoryCard key={category.id} category={category} />
-            ))
-          )}
+          {loading
+            ? Array.from({ length: 8 }).map((_, index) => (
+                <div key={index} className="h-64">
+                  <Skeleton className="h-full w-full rounded-2xl" />
+                </div>
+              ))
+            : categories?.map((category) => (
+                <CategoryCard key={category.id} category={category} />
+              ))}
         </div>
 
         {!loading && categories?.length === 0 && (
           <div className="text-center py-20 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No categories found</h3>
-            <p className="text-gray-500">We couldn&apos;t find any categories at the moment.</p>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">
+              No categories found
+            </h3>
+            <p className="text-gray-500">
+              We couldn&apos;t find any categories at the moment.
+            </p>
           </div>
         )}
       </div>

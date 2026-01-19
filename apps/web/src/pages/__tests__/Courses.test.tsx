@@ -22,9 +22,9 @@ vi.mock('../../services/categoryService', () => ({
 
 // Mock useSearchParams
 const mockSetSearchParams = vi.fn((updater) => {
-    if (typeof updater === 'function') {
-        updater(new URLSearchParams());
-    }
+  if (typeof updater === 'function') {
+    updater(new URLSearchParams());
+  }
 });
 let mockSearchParams = new URLSearchParams();
 
@@ -95,8 +95,24 @@ describe('Courses Page', () => {
   ];
 
   const mockCategories = [
-    { id: 'cat1', name: 'Web Development', slug: 'web-dev', icon: 'Code', color: 'blue', description: 'Web dev', courseCount: 1 },
-    { id: 'cat2', name: 'Mobile Development', slug: 'mobile-dev', icon: 'Smartphone', color: 'green', description: 'Mobile dev', courseCount: 1 },
+    {
+      id: 'cat1',
+      name: 'Web Development',
+      slug: 'web-dev',
+      icon: 'Code',
+      color: 'blue',
+      description: 'Web dev',
+      courseCount: 1,
+    },
+    {
+      id: 'cat2',
+      name: 'Mobile Development',
+      slug: 'mobile-dev',
+      icon: 'Smartphone',
+      color: 'green',
+      description: 'Mobile dev',
+      courseCount: 1,
+    },
   ];
 
   const mockSetFilters = vi.fn();
@@ -106,7 +122,7 @@ describe('Courses Page', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockSearchParams = new URLSearchParams();
-    
+
     (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
@@ -266,7 +282,7 @@ describe('Courses Page', () => {
     expect(screen.queryByText('Advanced TypeScript')).not.toBeInTheDocument();
 
     // In search bar we search for something that doesn't exist to show empty state
-     (useCourseStore as any).mockReturnValue({
+    (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
       loadCourses: mockLoadCourses,
@@ -356,7 +372,9 @@ describe('Courses Page', () => {
     fireEvent.click(screen.getByRole('button', { name: /most popular/i }));
     fireEvent.click(screen.getByRole('menuitem', { name: /highest rated/i }));
 
-    expect(screen.getByRole('button', { name: /highest rated/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /highest rated/i })
+    ).toBeInTheDocument();
   });
 
   it('handles price asc sort', () => {
@@ -367,9 +385,13 @@ describe('Courses Page', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: /most popular/i }));
-    fireEvent.click(screen.getByRole('menuitem', { name: /price: low to high/i }));
+    fireEvent.click(
+      screen.getByRole('menuitem', { name: /price: low to high/i })
+    );
 
-    expect(screen.getByRole('button', { name: /price: low to high/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /price: low to high/i })
+    ).toBeInTheDocument();
   });
 
   it('handles price desc sort', () => {
@@ -380,9 +402,13 @@ describe('Courses Page', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: /most popular/i }));
-    fireEvent.click(screen.getByRole('menuitem', { name: /price: high to low/i }));
+    fireEvent.click(
+      screen.getByRole('menuitem', { name: /price: high to low/i })
+    );
 
-    expect(screen.getByRole('button', { name: /price: high to low/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /price: high to low/i })
+    ).toBeInTheDocument();
   });
 
   it('handles search query changes', () => {
@@ -394,10 +420,10 @@ describe('Courses Page', () => {
 
     const searchInput = screen.getByPlaceholderText(/search/i);
     fireEvent.change(searchInput, { target: { value: 'New Search' } });
-    
+
     // SearchBar triggers onSearch on submit
     fireEvent.submit(searchInput.closest('form')!);
-    
+
     expect(mockSetSearchQuery).toHaveBeenCalledWith('New Search');
   });
 
@@ -411,7 +437,9 @@ describe('Courses Page', () => {
     fireEvent.click(screen.getByText('Ratings'));
     fireEvent.click(screen.getByText('4.5+ Stars'));
 
-    expect(mockSetFilters).toHaveBeenCalledWith(expect.objectContaining({ rating: 4.5 }));
+    expect(mockSetFilters).toHaveBeenCalledWith(
+      expect.objectContaining({ rating: 4.5 })
+    );
   });
 
   it('filters courses by price type', () => {
@@ -445,6 +473,8 @@ describe('Courses Page', () => {
     fireEvent.click(screen.getByText('Level'));
     fireEvent.click(screen.getByText('Beginner'));
 
-    expect(mockSetFilters).toHaveBeenCalledWith(expect.objectContaining({ level: 'beginner' }));
+    expect(mockSetFilters).toHaveBeenCalledWith(
+      expect.objectContaining({ level: 'beginner' })
+    );
   });
 });

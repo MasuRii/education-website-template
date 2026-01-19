@@ -56,9 +56,9 @@ describe('useLocalStorage', () => {
 
   it('should update when another instance changes the value (same tab)', () => {
     const { result } = renderHook(() => useLocalStorage(key, initialValue));
-    
+
     const newValue = { name: 'Updated in same tab' };
-    
+
     act(() => {
       window.localStorage.setItem(key, JSON.stringify(newValue));
       window.dispatchEvent(new Event('local-storage'));
@@ -69,17 +69,19 @@ describe('useLocalStorage', () => {
 
   it('should update when localStorage changes from another tab', () => {
     const { result } = renderHook(() => useLocalStorage(key, initialValue));
-    
+
     const newValue = { name: 'Updated in another tab' };
-    
+
     act(() => {
       window.localStorage.setItem(key, JSON.stringify(newValue));
       // In JSDOM, setting item manually doesn't fire 'storage' event, so we dispatch it manually
-      window.dispatchEvent(new StorageEvent('storage', {
-        key,
-        newValue: JSON.stringify(newValue),
-        storageArea: window.localStorage
-      }));
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key,
+          newValue: JSON.stringify(newValue),
+          storageArea: window.localStorage,
+        })
+      );
     });
 
     expect(result.current[0]).toEqual(newValue);
@@ -87,21 +89,27 @@ describe('useLocalStorage', () => {
 
   it('should handle JSON parse error', () => {
     window.localStorage.setItem(key, 'invalid-json');
-    const consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const consoleWarnSpy = vi
+      .spyOn(console, 'warn')
+      .mockImplementation(() => {});
 
     const { result } = renderHook(() => useLocalStorage(key, initialValue));
 
     expect(result.current[0]).toEqual(initialValue);
     expect(consoleWarnSpy).toHaveBeenCalled();
-    
+
     consoleWarnSpy.mockRestore();
   });
 
   it('should handle localStorage setItem error', () => {
-    const consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('Quota exceeded');
-    });
+    const consoleWarnSpy = vi
+      .spyOn(console, 'warn')
+      .mockImplementation(() => {});
+    const setItemSpy = vi
+      .spyOn(Storage.prototype, 'setItem')
+      .mockImplementation(() => {
+        throw new Error('Quota exceeded');
+      });
 
     const { result } = renderHook(() => useLocalStorage(key, initialValue));
 
@@ -110,7 +118,7 @@ describe('useLocalStorage', () => {
     });
 
     expect(consoleWarnSpy).toHaveBeenCalled();
-    
+
     consoleWarnSpy.mockRestore();
     setItemSpy.mockRestore();
   });

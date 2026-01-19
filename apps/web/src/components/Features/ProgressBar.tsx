@@ -34,16 +34,20 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
       {(label || showValue) && (
         <div className="flex justify-between items-center mb-1 text-sm font-medium text-gray-700">
           {label && <span>{label}</span>}
-          {showValue && (
-            <span>
-              {Math.round(percentage)}%
-            </span>
-          )}
+          {showValue && <span>{Math.round(percentage)}%</span>}
         </div>
       )}
-      <div className={cn('w-full bg-gray-200 rounded-full overflow-hidden', sizeClasses[size])}>
+      <div
+        className={cn(
+          'w-full bg-gray-200 rounded-full overflow-hidden',
+          sizeClasses[size]
+        )}
+      >
         <div
-          className={cn('h-full transition-all duration-300 ease-in-out rounded-full', colorClassName)}
+          className={cn(
+            'h-full transition-all duration-300 ease-in-out rounded-full',
+            colorClassName
+          )}
           style={{ width: `${percentage}%` }}
           role="progressbar"
           aria-valuenow={value}

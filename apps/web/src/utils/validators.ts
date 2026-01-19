@@ -1,6 +1,6 @@
 /**
  * Validates if a string is a valid email address.
- * 
+ *
  * @param email - The email address to validate.
  * @returns True if the email is valid, false otherwise.
  */
@@ -12,7 +12,7 @@ export const isValidEmail = (email: string): boolean => {
 /**
  * Validates if a string meets minimum password requirements.
  * (Minimum 8 characters, at least one letter and one number)
- * 
+ *
  * @param password - The password to validate.
  * @returns True if the password is valid, false otherwise.
  */
@@ -23,7 +23,7 @@ export const isValidPassword = (password: string): boolean => {
 
 /**
  * Validates if a value is not empty or null/undefined.
- * 
+ *
  * @param value - The value to check.
  * @returns True if the value is present, false otherwise.
  */
@@ -36,7 +36,7 @@ export const isRequired = (value: unknown): boolean => {
 
 /**
  * Validates if a string is a valid URL.
- * 
+ *
  * @param url - The URL to validate.
  * @returns True if the URL is valid, false otherwise.
  */
@@ -51,7 +51,7 @@ export const isValidUrl = (url: string): boolean => {
 
 /**
  * Validates if a string has a minimum length.
- * 
+ *
  * @param value - The string to check.
  * @param length - The minimum length.
  * @returns True if the string meets the minimum length, false otherwise.

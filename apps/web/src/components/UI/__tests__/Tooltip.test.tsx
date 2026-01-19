@@ -20,10 +20,10 @@ describe('Tooltip', () => {
         <button>Hover me</button>
       </Tooltip>
     );
-    
+
     const trigger = screen.getByText('Hover me');
     fireEvent.mouseEnter(trigger);
-    
+
     await waitFor(() => {
       expect(screen.getByRole('tooltip')).toBeInTheDocument();
       expect(screen.getByText('Tooltip message')).toBeInTheDocument();
@@ -36,16 +36,16 @@ describe('Tooltip', () => {
         <button>Hover me</button>
       </Tooltip>
     );
-    
+
     const trigger = screen.getByText('Hover me');
     fireEvent.mouseEnter(trigger);
-    
+
     await waitFor(() => {
       expect(screen.getByRole('tooltip')).toBeInTheDocument();
     });
-    
+
     fireEvent.mouseLeave(trigger);
-    
+
     await waitFor(() => {
       expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
     });
@@ -57,10 +57,10 @@ describe('Tooltip', () => {
         <button>Focus me</button>
       </Tooltip>
     );
-    
+
     const trigger = screen.getByText('Focus me');
     fireEvent.focus(trigger);
-    
+
     await waitFor(() => {
       expect(screen.getByRole('tooltip')).toBeInTheDocument();
     });
@@ -72,9 +72,9 @@ describe('Tooltip', () => {
         <button>Hover me</button>
       </Tooltip>
     );
-    
+
     fireEvent.mouseEnter(screen.getByText('Hover me'));
-    
+
     await waitFor(() => {
       expect(screen.getByRole('tooltip')).toHaveClass('custom-tooltip');
     });

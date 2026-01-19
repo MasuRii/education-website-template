@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { type HTMLMotionProps,motion } from 'framer-motion';
+import { type HTMLMotionProps, motion } from 'framer-motion';
 import React from 'react';
 
 import { cn } from '../../../utils/cn';
@@ -37,7 +37,8 @@ export const badgeVariants = cva(
 );
 
 export interface BadgeProps
-  extends Omit<HTMLMotionProps<'div'>, 'variant' | 'children'>,
+  extends
+    Omit<HTMLMotionProps<'div'>, 'variant' | 'children'>,
     VariantProps<typeof badgeVariants> {
   children?: React.ReactNode;
   showDot?: boolean;

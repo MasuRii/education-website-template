@@ -25,16 +25,43 @@ const routes = [
     element: <MainLayout />,
     children: [
       { index: true, element: <div data-testid="home-page">Home Page</div> },
-      { path: 'courses', element: <div data-testid="courses-page">Courses Page</div> },
-      { path: 'categories', element: <div data-testid="categories-page">Categories Page</div> },
-      { path: 'about', element: <div data-testid="about-page">About Page</div> },
-      { path: 'contact', element: <div data-testid="contact-page">Contact Page</div> },
+      {
+        path: 'courses',
+        element: <div data-testid="courses-page">Courses Page</div>,
+      },
+      {
+        path: 'categories',
+        element: <div data-testid="categories-page">Categories Page</div>,
+      },
+      {
+        path: 'about',
+        element: <div data-testid="about-page">About Page</div>,
+      },
+      {
+        path: 'contact',
+        element: <div data-testid="contact-page">Contact Page</div>,
+      },
       { path: 'cart', element: <div data-testid="cart-page">Cart Page</div> },
-      { path: 'login', element: <div data-testid="login-page">Login Page</div> },
-      { path: 'register', element: <div data-testid="register-page">Register Page</div> },
-      { path: 'privacy', element: <div data-testid="privacy-page">Privacy Policy Page</div> },
-      { path: 'terms', element: <div data-testid="terms-page">Terms of Service Page</div> },
-      { path: '404', element: <div data-testid="not-found-page">Not Found Page</div> },
+      {
+        path: 'login',
+        element: <div data-testid="login-page">Login Page</div>,
+      },
+      {
+        path: 'register',
+        element: <div data-testid="register-page">Register Page</div>,
+      },
+      {
+        path: 'privacy',
+        element: <div data-testid="privacy-page">Privacy Policy Page</div>,
+      },
+      {
+        path: 'terms',
+        element: <div data-testid="terms-page">Terms of Service Page</div>,
+      },
+      {
+        path: '404',
+        element: <div data-testid="not-found-page">Not Found Page</div>,
+      },
     ],
   },
 ];
@@ -52,36 +79,54 @@ describe('Navigation Flow', () => {
 
     // Navigate to Courses
     await user.click(within(header).getByRole('link', { name: /^courses$/i }));
-    await waitFor(() => expect(screen.getByTestId('courses-page')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId('courses-page')).toBeInTheDocument()
+    );
 
     // Navigate to Categories
-    await user.click(within(header).getByRole('link', { name: /^categories$/i }));
-    await waitFor(() => expect(screen.getByTestId('categories-page')).toBeInTheDocument());
+    await user.click(
+      within(header).getByRole('link', { name: /^categories$/i })
+    );
+    await waitFor(() =>
+      expect(screen.getByTestId('categories-page')).toBeInTheDocument()
+    );
 
     // Navigate back to Home using logo
     await user.click(within(header).getByText('EduPlatform'));
-    await waitFor(() => expect(screen.getByTestId('home-page')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId('home-page')).toBeInTheDocument()
+    );
 
     // Navigate to About
     await user.click(within(header).getByRole('link', { name: /^about$/i }));
-    await waitFor(() => expect(screen.getByTestId('about-page')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId('about-page')).toBeInTheDocument()
+    );
 
     // Navigate to Contact
     await user.click(within(header).getByRole('link', { name: /^contact$/i }));
-    await waitFor(() => expect(screen.getByTestId('contact-page')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId('contact-page')).toBeInTheDocument()
+    );
 
     // Navigate to Cart
     const cartLink = screen.getByTestId('cart-link');
     await user.click(cartLink);
-    await waitFor(() => expect(screen.getByTestId('cart-page')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId('cart-page')).toBeInTheDocument()
+    );
 
     // Navigate to Login
     await user.click(within(header).getByText('Log in'));
-    await waitFor(() => expect(screen.getByTestId('login-page')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId('login-page')).toBeInTheDocument()
+    );
 
     // Navigate to Register
     await user.click(within(header).getByText('Sign up'));
-    await waitFor(() => expect(screen.getByTestId('register-page')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId('register-page')).toBeInTheDocument()
+    );
   });
 
   it('navigates to pages from the footer', async () => {
@@ -93,14 +138,20 @@ describe('Navigation Flow', () => {
 
     // Navigate to Privacy Policy from Footer
     await user.click(within(footer).getByText('Privacy Policy'));
-    await waitFor(() => expect(screen.getByTestId('privacy-page')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId('privacy-page')).toBeInTheDocument()
+    );
 
     // Navigate to Terms of Service from Footer
     await user.click(within(footer).getByText('Terms of Service'));
-    await waitFor(() => expect(screen.getByTestId('terms-page')).toBeInTheDocument());
-    
+    await waitFor(() =>
+      expect(screen.getByTestId('terms-page')).toBeInTheDocument()
+    );
+
     // Navigate to Browse Courses from Footer
     await user.click(within(footer).getByText('Browse Courses'));
-    await waitFor(() => expect(screen.getByTestId('courses-page')).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId('courses-page')).toBeInTheDocument()
+    );
   });
 });

@@ -16,7 +16,9 @@ describe('useCourse', () => {
   });
 
   it('should initialize with loading true and null course', () => {
-    (courseService.fetchCourseById as any).mockReturnValue(new Promise(() => {}));
+    (courseService.fetchCourseById as any).mockReturnValue(
+      new Promise(() => {})
+    );
     const { result } = renderHook(() => useCourse('1'));
 
     expect(result.current.loading).toBe(true);

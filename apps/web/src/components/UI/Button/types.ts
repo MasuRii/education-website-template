@@ -5,7 +5,8 @@ import React from 'react';
 import { buttonVariants } from './Button';
 
 export interface ButtonProps
-  extends Omit<HTMLMotionProps<'button'>, 'variant' | 'children'>,
+  extends
+    Omit<HTMLMotionProps<'button'>, 'variant' | 'children'>,
     VariantProps<typeof buttonVariants> {
   children?: React.ReactNode;
   isLoading?: boolean;

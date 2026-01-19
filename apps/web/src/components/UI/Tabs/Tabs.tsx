@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { AnimatePresence,motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import React, { createContext, useContext, useState } from 'react';
 
 import { cn } from '../../../utils/cn';
@@ -80,7 +80,9 @@ export const Tabs: React.FC<TabsProps> = ({
     >
       <div
         className={cn(
-          orientation === 'vertical' ? 'flex flex-row gap-8' : 'flex flex-col gap-4',
+          orientation === 'vertical'
+            ? 'flex flex-row gap-8'
+            : 'flex flex-col gap-4',
           'w-full',
           className
         )}
@@ -96,7 +98,11 @@ export interface TabsListProps extends VariantProps<typeof tabsListVariants> {
   className?: string;
 }
 
-export const TabsList: React.FC<TabsListProps> = ({ children, className, orientation: listOrientation }) => {
+export const TabsList: React.FC<TabsListProps> = ({
+  children,
+  className,
+  orientation: listOrientation,
+}) => {
   const context = useContext(TabsContext);
   const orientation = listOrientation || context?.orientation || 'horizontal';
 
@@ -107,7 +113,9 @@ export const TabsList: React.FC<TabsListProps> = ({ children, className, orienta
   );
 };
 
-export interface TabsTriggerProps extends VariantProps<typeof tabsTriggerVariants> {
+export interface TabsTriggerProps extends VariantProps<
+  typeof tabsTriggerVariants
+> {
   value: string;
   children: React.ReactNode;
   className?: string;
@@ -136,7 +144,9 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = ({
       onClick={() => context.onValueChange(value)}
       className={cn(
         tabsTriggerVariants({ orientation }),
-        isActive ? 'text-neutral-900' : 'hover:text-neutral-700 hover:bg-neutral-50/50',
+        isActive
+          ? 'text-neutral-900'
+          : 'hover:text-neutral-700 hover:bg-neutral-50/50',
         className
       )}
     >
@@ -158,7 +168,11 @@ export interface TabsContentProps {
   className?: string;
 }
 
-export const TabsContent: React.FC<TabsContentProps> = ({ value, children, className }) => {
+export const TabsContent: React.FC<TabsContentProps> = ({
+  value,
+  children,
+  className,
+}) => {
   const context = useContext(TabsContext);
   if (!context) throw new Error('TabsContent must be used within Tabs');
 

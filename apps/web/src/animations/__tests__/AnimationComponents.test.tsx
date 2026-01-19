@@ -2,10 +2,16 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { FadeIn, PresenceChild, PressAnimation, Shimmer, SlideIn, StaggerContainer } from '../index';
+import {
+  FadeIn,
+  PresenceChild,
+  PressAnimation,
+  Shimmer,
+  SlideIn,
+  StaggerContainer,
+} from '../index';
 
 describe('Animation Components', () => {
-
   describe('FadeIn', () => {
     it('renders children correctly', () => {
       render(<FadeIn>Fade me in</FadeIn>);
@@ -13,7 +19,9 @@ describe('Animation Components', () => {
     });
 
     it('applies custom className', () => {
-      const { container } = render(<FadeIn className="custom-fade">Content</FadeIn>);
+      const { container } = render(
+        <FadeIn className="custom-fade">Content</FadeIn>
+      );
       expect(container.firstChild).toHaveClass('custom-fade');
     });
   });
@@ -25,7 +33,9 @@ describe('Animation Components', () => {
     });
 
     it('applies custom className', () => {
-      const { container } = render(<SlideIn className="custom-slide">Content</SlideIn>);
+      const { container } = render(
+        <SlideIn className="custom-slide">Content</SlideIn>
+      );
       expect(container.firstChild).toHaveClass('custom-slide');
     });
   });
@@ -43,7 +53,9 @@ describe('Animation Components', () => {
     });
 
     it('applies custom className', () => {
-      const { container } = render(<StaggerContainer className="custom-stagger">Content</StaggerContainer>);
+      const { container } = render(
+        <StaggerContainer className="custom-stagger">Content</StaggerContainer>
+      );
       expect(container.firstChild).toHaveClass('custom-stagger');
     });
   });
@@ -55,14 +67,17 @@ describe('Animation Components', () => {
     });
 
     it('applies custom className', () => {
-      const { container } = render(<PresenceChild className="custom-presence">Content</PresenceChild>);
+      const { container } = render(
+        <PresenceChild className="custom-presence">Content</PresenceChild>
+      );
       expect(container.firstChild).toHaveClass('custom-presence');
     });
 
     it('accepts different variants', () => {
-      const { rerender } = render(<PresenceChild variant="layout">Layout</PresenceChild>);
+      const { rerender } = render(
+        <PresenceChild variant="layout">Layout</PresenceChild>
+      );
       expect(screen.getByText('Layout')).toBeInTheDocument();
-
 
       rerender(<PresenceChild variant="list">List</PresenceChild>);
       expect(screen.getByText('List')).toBeInTheDocument();
@@ -76,7 +91,9 @@ describe('Animation Components', () => {
     });
 
     it('applies custom className', () => {
-      const { container } = render(<PressAnimation className="custom-press">Content</PressAnimation>);
+      const { container } = render(
+        <PressAnimation className="custom-press">Content</PressAnimation>
+      );
       expect(container.firstChild).toHaveClass('custom-press');
     });
   });
@@ -94,4 +111,3 @@ describe('Animation Components', () => {
     });
   });
 });
-

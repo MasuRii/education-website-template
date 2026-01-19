@@ -8,7 +8,10 @@ import { useLocalStorage } from './useLocalStorage';
  * Uses useLocalStorage for persistence.
  */
 export const useCart = () => {
-  const [cartItems, setCartItems] = useLocalStorage<Course[]>('shopping-cart', []);
+  const [cartItems, setCartItems] = useLocalStorage<Course[]>(
+    'shopping-cart',
+    []
+  );
 
   const addToCart = useCallback(
     (course: Course) => {
@@ -23,7 +26,9 @@ export const useCart = () => {
 
   const removeFromCart = useCallback(
     (courseId: string) => {
-      setCartItems((prevItems) => prevItems.filter((item) => item.id !== courseId));
+      setCartItems((prevItems) =>
+        prevItems.filter((item) => item.id !== courseId)
+      );
     },
     [setCartItems]
   );

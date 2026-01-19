@@ -102,15 +102,15 @@ describe('useUserStore', () => {
   it('should logout and clear state', async () => {
     // Set initial logged in state
     useUserStore.setState({
-      user: { 
-        id: '1', 
-        name: 'Test', 
-        email: 'test@test.com', 
+      user: {
+        id: '1',
+        name: 'Test',
+        email: 'test@test.com',
         avatar: 'https://avatar.com/test',
-        role: 'student', 
-        enrolledCourses: ['c1'], 
-        completedCourses: ['c2'], 
-        createdAt: '' 
+        role: 'student',
+        enrolledCourses: ['c1'],
+        completedCourses: ['c2'],
+        createdAt: '',
       },
       isAuthenticated: true,
       enrolledCourses: ['c1'],
@@ -143,7 +143,7 @@ describe('useUserStore', () => {
     it('should update user object when enrolled', async () => {
       await useUserStore.getState().login('test@test.com');
       useUserStore.getState().enrollInCourse('course-1');
-      
+
       const state = useUserStore.getState();
       expect(state.user?.enrolledCourses).toContain('course-1');
     });
@@ -178,7 +178,7 @@ describe('useUserStore', () => {
     it('should update user object when completed', async () => {
       await useUserStore.getState().login('test@test.com');
       useUserStore.getState().completeCourse('course-1');
-      
+
       const state = useUserStore.getState();
       expect(state.user?.completedCourses).toContain('course-1');
     });
@@ -223,27 +223,27 @@ describe('useUserStore', () => {
     });
 
     it('loginWithSocial should handle potential errors', async () => {
-       // Similar to login, it's mock logic.
-       await useUserStore.getState().loginWithSocial('google');
-       expect(useUserStore.getState().isAuthenticated).toBe(true);
+      // Similar to login, it's mock logic.
+      await useUserStore.getState().loginWithSocial('google');
+      expect(useUserStore.getState().isAuthenticated).toBe(true);
     });
 
     it('login catches error when email is null', async () => {
-        await useUserStore.getState().login(null as any);
-        expect(useUserStore.getState().error).toBeDefined();
-        expect(useUserStore.getState().isLoading).toBe(false);
+      await useUserStore.getState().login(null as any);
+      expect(useUserStore.getState().error).toBeDefined();
+      expect(useUserStore.getState().isLoading).toBe(false);
     });
 
     it('loginWithSocial catches error when provider is null', async () => {
-        await useUserStore.getState().loginWithSocial(null as any);
-        expect(useUserStore.getState().error).toBeDefined();
-        expect(useUserStore.getState().isLoading).toBe(false);
+      await useUserStore.getState().loginWithSocial(null as any);
+      expect(useUserStore.getState().error).toBeDefined();
+      expect(useUserStore.getState().isLoading).toBe(false);
     });
 
     it('register catches error when name is null', async () => {
-        await useUserStore.getState().register(null as any, null as any);
-        expect(useUserStore.getState().error).toBeDefined();
-        expect(useUserStore.getState().isLoading).toBe(false);
+      await useUserStore.getState().register(null as any, null as any);
+      expect(useUserStore.getState().error).toBeDefined();
+      expect(useUserStore.getState().isLoading).toBe(false);
     });
   });
 });

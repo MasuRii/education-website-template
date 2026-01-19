@@ -7,7 +7,6 @@ import { ToastProvider, useToast } from '../ToastContext';
 vi.unmock('../ToastContext');
 
 describe('ToastContext', () => {
-
   it('should add and remove toasts', () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <ToastProvider>{children}</ToastProvider>

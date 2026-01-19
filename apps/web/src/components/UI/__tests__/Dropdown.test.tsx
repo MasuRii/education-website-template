@@ -1,7 +1,12 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Dropdown, DropdownCheckboxItem, DropdownDivider, DropdownItem } from '../Dropdown';
+import {
+  Dropdown,
+  DropdownCheckboxItem,
+  DropdownDivider,
+  DropdownItem,
+} from '../Dropdown';
 
 describe('Dropdown Component', () => {
   it('renders trigger and opens menu on click', () => {
@@ -65,7 +70,9 @@ describe('Dropdown Component', () => {
     fireEvent.click(screen.getByText('Open'));
     expect(screen.getByText('Item 1')).toBeInTheDocument();
 
-    fireEvent.keyDown(screen.getByText('Open').parentElement!, { key: 'Escape' });
+    fireEvent.keyDown(screen.getByText('Open').parentElement!, {
+      key: 'Escape',
+    });
     await waitFor(() => {
       expect(screen.queryByText('Item 1')).not.toBeInTheDocument();
     });
@@ -91,7 +98,11 @@ describe('Dropdown Component', () => {
   it('works as a controlled component', () => {
     const onOpenChange = vi.fn();
     const { rerender } = render(
-      <Dropdown trigger={<button>Open</button>} open={false} onOpenChange={onOpenChange}>
+      <Dropdown
+        trigger={<button>Open</button>}
+        open={false}
+        onOpenChange={onOpenChange}
+      >
         <DropdownItem>Item 1</DropdownItem>
       </Dropdown>
     );
@@ -101,7 +112,11 @@ describe('Dropdown Component', () => {
     expect(screen.queryByText('Item 1')).not.toBeInTheDocument();
 
     rerender(
-      <Dropdown trigger={<button>Open</button>} open={true} onOpenChange={onOpenChange}>
+      <Dropdown
+        trigger={<button>Open</button>}
+        open={true}
+        onOpenChange={onOpenChange}
+      >
         <DropdownItem>Item 1</DropdownItem>
       </Dropdown>
     );
@@ -174,7 +189,7 @@ describe('Dropdown Component', () => {
 
     const trigger = screen.getByTestId('trigger');
     const container = trigger.parentElement!;
-    
+
     // Open with ArrowDown
     fireEvent.keyDown(container, { key: 'ArrowDown' });
     expect(screen.getByText('Item 1')).toBeInTheDocument();

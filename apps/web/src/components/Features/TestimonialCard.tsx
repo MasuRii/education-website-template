@@ -13,7 +13,10 @@ interface TestimonialCardProps {
   className?: string;
 }
 
-const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial, className }) => {
+const TestimonialCard: React.FC<TestimonialCardProps> = ({
+  testimonial,
+  className,
+}) => {
   return (
     <Card className={cn('h-full flex flex-col', className)}>
       <CardHeader className="flex flex-row items-center gap-4 pb-4">
@@ -30,8 +33,12 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial, classNam
           />
         </motion.div>
         <div className="flex flex-col">
-          <h4 className="font-semibold text-gray-900 leading-tight">{testimonial.name}</h4>
-          <p className="text-xs text-gray-500 font-medium">{testimonial.role}</p>
+          <h4 className="font-semibold text-gray-900 leading-tight">
+            {testimonial.name}
+          </h4>
+          <p className="text-xs text-gray-500 font-medium">
+            {testimonial.role}
+          </p>
         </div>
       </CardHeader>
       <CardContent className="flex-grow flex flex-col gap-3">
@@ -43,18 +50,18 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial, classNam
           &quot;{testimonial.quote}&quot;
         </p>
         <div className="mt-auto pt-4 border-t border-gray-50 flex items-center justify-between">
-           <span className="text-[10px] text-gray-400 font-medium">
-             {new Date(testimonial.date).toLocaleDateString('en-US', {
-               month: 'short',
-               day: 'numeric',
-               year: 'numeric'
-             })}
-           </span>
-           {testimonial.courseId && (
-             <span className="text-[10px] text-primary-600 font-semibold uppercase tracking-wider">
-               Verified Learner
-             </span>
-           )}
+          <span className="text-[10px] text-gray-400 font-medium">
+            {new Date(testimonial.date).toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+            })}
+          </span>
+          {testimonial.courseId && (
+            <span className="text-[10px] text-primary-600 font-semibold uppercase tracking-wider">
+              Verified Learner
+            </span>
+          )}
         </div>
       </CardContent>
     </Card>

@@ -23,7 +23,6 @@ vi.mock('react-router-dom', async () => {
 });
 
 describe('Cart Page', () => {
-
   const mockCourses: Course[] = [
     {
       id: '1',
@@ -89,7 +88,7 @@ describe('Cart Page', () => {
 
   it('renders empty cart state correctly', () => {
     mockCartStore.items = [];
-    
+
     render(
       <MemoryRouter>
         <Cart />
@@ -98,7 +97,9 @@ describe('Cart Page', () => {
 
     expect(screen.getByText(/Your cart is empty/i)).toBeInTheDocument();
     expect(screen.getByText(/Start browsing our catalog/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Browse Courses/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Browse Courses/i })
+    ).toBeInTheDocument();
   });
 
   it('renders cart items correctly', () => {
@@ -114,7 +115,7 @@ describe('Cart Page', () => {
     expect(screen.getByText(/Shopping Cart \(2\)/i)).toBeInTheDocument();
     expect(screen.getByText('Course 1')).toBeInTheDocument();
     expect(screen.getByText('Course 2')).toBeInTheDocument();
-    
+
     // Total might appear multiple times (Original Price and Total)
     const totalElements = screen.getAllByText('$150.00');
     expect(totalElements.length).toBeGreaterThanOrEqual(1);
@@ -172,7 +173,9 @@ describe('Cart Page', () => {
       vi.runAllTimers();
     });
 
-    expect(screen.getByText(/Promo code applied successfully!/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Promo code applied successfully!/i)
+    ).toBeInTheDocument();
     expect(screen.getByText(/Discount \(EDUTECH10\)/i)).toBeInTheDocument();
     expect(screen.getByText('$135.00')).toBeInTheDocument();
   });
@@ -203,7 +206,11 @@ describe('Cart Page', () => {
   it('handles checkout successfully when user is logged in', () => {
     mockCartStore.items = mockCourses;
     mockCartStore.getCartTotal.mockReturnValue(150);
-    mockUserStore.user = { id: 'user1', name: 'John Doe', email: 'john@example.com' } as any;
+    mockUserStore.user = {
+      id: 'user1',
+      name: 'John Doe',
+      email: 'john@example.com',
+    } as any;
 
     render(
       <MemoryRouter>
@@ -211,14 +218,19 @@ describe('Cart Page', () => {
       </MemoryRouter>
     );
 
-    const checkoutButton = screen.getByRole('button', { name: /Proceed to Checkout/i });
+    const checkoutButton = screen.getByRole('button', {
+      name: /Proceed to Checkout/i,
+    });
     fireEvent.click(checkoutButton);
 
     expect(mockUserStore.enrollInCourse).toHaveBeenCalledTimes(2);
     expect(mockUserStore.enrollInCourse).toHaveBeenCalledWith('1');
     expect(mockUserStore.enrollInCourse).toHaveBeenCalledWith('2');
     expect(mockCartStore.clearCart).toHaveBeenCalled();
-    expect(mockNavigate).toHaveBeenCalledWith('/my-courses', expect.any(Object));
+    expect(mockNavigate).toHaveBeenCalledWith(
+      '/my-courses',
+      expect.any(Object)
+    );
   });
 
   it('redirects to login when checking out while not logged in', () => {
@@ -232,10 +244,14 @@ describe('Cart Page', () => {
       </MemoryRouter>
     );
 
-    const checkoutButton = screen.getByRole('button', { name: /Proceed to Checkout/i });
+    const checkoutButton = screen.getByRole('button', {
+      name: /Proceed to Checkout/i,
+    });
     fireEvent.click(checkoutButton);
 
-    expect(mockNavigate).toHaveBeenCalledWith('/login', { state: { from: { pathname: '/cart' } } });
+    expect(mockNavigate).toHaveBeenCalledWith('/login', {
+      state: { from: { pathname: '/cart' } },
+    });
     expect(mockUserStore.enrollInCourse).not.toHaveBeenCalled();
     expect(mockCartStore.clearCart).not.toHaveBeenCalled();
   });

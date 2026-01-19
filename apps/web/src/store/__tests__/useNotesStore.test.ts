@@ -54,9 +54,9 @@ describe('useNotesStore', () => {
     it('should update an existing note', () => {
       useNotesStore.getState().addNote('c1', 'l1', 'Original Content');
       const createdAt = useNotesStore.getState().notes[0]!.createdAt;
-      
+
       vi.advanceTimersByTime(1000);
-      
+
       const noteId = useNotesStore.getState().notes[0]!.id;
       const newContent = 'Updated Content';
 
@@ -66,7 +66,9 @@ describe('useNotesStore', () => {
       const note = state.notes[0]!;
       expect(note.content).toBe(newContent);
       expect(note.updatedAt).not.toBe(createdAt);
-      expect(new Date(note.updatedAt).getTime()).toBeGreaterThan(new Date(createdAt).getTime());
+      expect(new Date(note.updatedAt).getTime()).toBeGreaterThan(
+        new Date(createdAt).getTime()
+      );
     });
 
     it('should not update note if id does not match', () => {

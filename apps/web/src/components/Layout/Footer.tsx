@@ -1,8 +1,19 @@
-import { Facebook, GraduationCap, Instagram, Linkedin, Twitter } from 'lucide-react';
+import {
+  Facebook,
+  GraduationCap,
+  Instagram,
+  Linkedin,
+  Twitter,
+} from 'lucide-react';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-import { FadeIn, ScrollTrigger, SlideIn, StaggerContainer } from '../../animations';
+import {
+  FadeIn,
+  ScrollTrigger,
+  SlideIn,
+  StaggerContainer,
+} from '../../animations';
 import { Button, Input } from '../UI';
 
 const Footer: React.FC = () => {
@@ -20,18 +31,21 @@ const Footer: React.FC = () => {
                   <div className="p-2 bg-brand-primary/10 rounded-lg group-hover:bg-brand-primary/20 transition-colors">
                     <GraduationCap className="h-8 w-8 text-brand-primary" />
                   </div>
-                  <span className="text-xl font-bold text-white tracking-tight">EduPlatform</span>
+                  <span className="text-xl font-bold text-white tracking-tight">
+                    EduPlatform
+                  </span>
                 </Link>
                 <p className="text-sm leading-relaxed max-w-xs">
-                  Empowering learners worldwide with high-quality courses and expert instruction. 
-                  Join our community and start your learning journey today.
+                  Empowering learners worldwide with high-quality courses and
+                  expert instruction. Join our community and start your learning
+                  journey today.
                 </p>
                 <div className="flex gap-4">
                   {[
                     { Icon: Facebook, href: '#' },
                     { Icon: Twitter, href: '#' },
                     { Icon: Instagram, href: '#' },
-                    { Icon: Linkedin, href: '#' }
+                    { Icon: Linkedin, href: '#' },
                   ].map(({ Icon, href }, index) => (
                     <a
                       key={index}
@@ -54,11 +68,11 @@ const Footer: React.FC = () => {
                     { label: 'Browse Courses', to: '/courses' },
                     { label: 'Categories', to: '/categories' },
                     { label: 'About Us', to: '/about' },
-                    { label: 'Contact', to: '/contact' }
+                    { label: 'Contact', to: '/contact' },
                   ].map((link) => (
                     <li key={link.to}>
-                      <Link 
-                        to={link.to} 
+                      <Link
+                        to={link.to}
                         className="text-sm hover:text-brand-primary hover:translate-x-1 inline-block transition-all duration-200"
                       >
                         {link.label}
@@ -78,19 +92,19 @@ const Footer: React.FC = () => {
                     { label: 'Help Center', href: '#' },
                     { label: 'Privacy Policy', to: '/privacy' },
                     { label: 'Terms of Service', to: '/terms' },
-                    { label: 'FAQ', href: '#' }
+                    { label: 'FAQ', href: '#' },
                   ].map((link, index) => (
                     <li key={index}>
                       {link.to ? (
-                        <Link 
-                          to={link.to} 
+                        <Link
+                          to={link.to}
                           className="text-sm hover:text-brand-primary hover:translate-x-1 inline-block transition-all duration-200"
                         >
                           {link.label}
                         </Link>
                       ) : (
-                        <a 
-                          href={link.href} 
+                        <a
+                          href={link.href}
                           className="text-sm hover:text-brand-primary hover:translate-x-1 inline-block transition-all duration-200"
                         >
                           {link.label}
@@ -105,11 +119,17 @@ const Footer: React.FC = () => {
             {/* Newsletter (Mock) */}
             <SlideIn direction="up">
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-white">Stay Updated</h3>
+                <h3 className="text-lg font-semibold text-white">
+                  Stay Updated
+                </h3>
                 <p className="text-sm">
-                  Subscribe to our newsletter for the latest updates and resources.
+                  Subscribe to our newsletter for the latest updates and
+                  resources.
                 </p>
-                <form className="flex flex-col gap-3" onSubmit={(e) => e.preventDefault()}>
+                <form
+                  className="flex flex-col gap-3"
+                  onSubmit={(e) => e.preventDefault()}
+                >
                   <Input
                     type="email"
                     placeholder="Enter your email"

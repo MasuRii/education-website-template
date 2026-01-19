@@ -15,8 +15,3 @@ export { default as PrivacyPolicy } from './PrivacyPolicy';
 export { default as Profile } from './Profile';
 export { default as Register } from './Register';
 export { default as TermsOfService } from './TermsOfService';
-
-
-
-
-

@@ -1,40 +1,36 @@
-import { 
+import {
   Award,
-  Bell, 
-  BookOpen, 
+  Bell,
+  BookOpen,
   Camera,
-  CheckCircle, 
-  LogOut, 
-  Mail, 
+  CheckCircle,
+  LogOut,
+  Mail,
   Search,
-  Shield, 
-  User as UserIcon 
+  Shield,
+  User as UserIcon,
 } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { 
-  FadeIn,
-  SlideIn,
-  StaggerContainer,
-} from '../animations';
+import { FadeIn, SlideIn, StaggerContainer } from '../animations';
 import { CourseCard } from '../components/Features';
 import PageTransition from '../components/Layout/PageTransition';
-import { 
+import {
   Avatar,
-  Button, 
+  Button,
   Card,
   CourseCardSkeleton,
   CoursesIllustration,
   EmptyState,
   GeneralIllustration,
   HoverCard,
-  Input, 
-  Spinner, 
-  Tabs, 
-  TabsContent, 
-  TabsList, 
-  TabsTrigger 
+  Input,
+  Spinner,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
 } from '../components/UI';
 import { useToast } from '../context/ToastContext';
 import { useCourses } from '../hooks/useCourses';
@@ -47,17 +43,19 @@ const Profile: React.FC = () => {
   const { courses, loading: coursesLoading } = useCourses();
   const { courseProgress } = useProgressStore();
   const { addToast } = useToast();
-  
+
   const [activeTab, setActiveTab] = useState('personal');
 
   const enrolledCoursesData = useMemo(() => {
     if (!user) return [];
-    return courses.filter(course => user.enrolledCourses.includes(course.id));
+    return courses.filter((course) => user.enrolledCourses.includes(course.id));
   }, [courses, user]);
 
   const completedCoursesData = useMemo(() => {
     if (!user) return [];
-    return courses.filter(course => user.completedCourses.includes(course.id));
+    return courses.filter((course) =>
+      user.completedCourses.includes(course.id)
+    );
   }, [courses, user]);
 
   if (!isAuthenticated || !user) {
@@ -77,7 +75,6 @@ const Profile: React.FC = () => {
     );
   }
 
-
   const handleLogout = () => {
     logout();
     navigate('/');
@@ -93,7 +90,9 @@ const Profile: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
         <SlideIn direction="down">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">Account Settings</h1>
+            <h1 className="text-3xl font-bold text-gray-900">
+              Account Settings
+            </h1>
             <p className="text-gray-600 mt-1">
               Manage your personal information and account preferences.
             </p>
@@ -105,9 +104,9 @@ const Profile: React.FC = () => {
           <SlideIn direction="left" className="md:col-span-1">
             <Card className="p-6 text-center h-full">
               <div className="relative inline-block mb-4 group cursor-pointer">
-                <Avatar 
-                  src={user.avatar} 
-                  alt={user.name} 
+                <Avatar
+                  src={user.avatar}
+                  alt={user.name}
                   size="2xl"
                   className="ring-4 ring-primary-50 transition-transform duration-300 group-hover:scale-105"
                 />
@@ -121,27 +120,33 @@ const Profile: React.FC = () => {
                 </div>
               </div>
               <h2 className="text-xl font-bold text-gray-900">{user.name}</h2>
-              <p className="text-sm text-gray-500 mb-4 capitalize">{user.role}</p>
-              
+              <p className="text-sm text-gray-500 mb-4 capitalize">
+                {user.role}
+              </p>
+
               <div className="flex flex-col gap-2 mt-6">
                 <div className="flex items-center justify-between text-sm py-2 border-b border-gray-50 text-gray-600">
                   <div className="flex items-center gap-2">
                     <BookOpen size={16} className="text-primary-500" />
                     <span>Enrolled</span>
                   </div>
-                  <span className="font-semibold text-gray-900">{user.enrolledCourses.length}</span>
+                  <span className="font-semibold text-gray-900">
+                    {user.enrolledCourses.length}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between text-sm py-2 border-b border-gray-50 text-gray-600">
                   <div className="flex items-center gap-2">
                     <CheckCircle size={16} className="text-green-500" />
                     <span>Completed</span>
                   </div>
-                  <span className="font-semibold text-gray-900">{user.completedCourses.length}</span>
+                  <span className="font-semibold text-gray-900">
+                    {user.completedCourses.length}
+                  </span>
                 </div>
               </div>
 
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 className="w-full mt-8 text-red-600 border-red-100 hover:bg-red-50 hover:text-red-700"
                 onClick={handleLogout}
               >
@@ -153,7 +158,12 @@ const Profile: React.FC = () => {
 
           {/* Profile Content */}
           <SlideIn direction="up" className="md:col-span-2">
-            <Tabs defaultValue="personal" value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <Tabs
+              defaultValue="personal"
+              value={activeTab}
+              onValueChange={setActiveTab}
+              className="w-full"
+            >
               <TabsList className="mb-6 flex-wrap h-auto bg-gray-50/50 p-1 border border-gray-100">
                 <TabsTrigger value="personal">Personal info</TabsTrigger>
                 <TabsTrigger value="learning">My Learning</TabsTrigger>
@@ -168,19 +178,35 @@ const Profile: React.FC = () => {
                     <form onSubmit={handleSave} className="space-y-6">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">Full Name</label>
-                          <Input defaultValue={user.name} placeholder="Your name" />
+                          <label className="text-sm font-medium text-gray-700">
+                            Full Name
+                          </label>
+                          <Input
+                            defaultValue={user.name}
+                            placeholder="Your name"
+                          />
                         </div>
                         <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">Email Address</label>
-                          <Input defaultValue={user.email} placeholder="Your email" type="email" disabled />
-                          <p className="text-xs text-gray-500 italic">Email cannot be changed.</p>
+                          <label className="text-sm font-medium text-gray-700">
+                            Email Address
+                          </label>
+                          <Input
+                            defaultValue={user.email}
+                            placeholder="Your email"
+                            type="email"
+                            disabled
+                          />
+                          <p className="text-xs text-gray-500 italic">
+                            Email cannot be changed.
+                          </p>
                         </div>
                       </div>
 
                       <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700">Bio</label>
-                        <textarea 
+                        <label className="text-sm font-medium text-gray-700">
+                          Bio
+                        </label>
+                        <textarea
                           className="w-full min-h-[100px] px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 border-gray-200"
                           placeholder="Tell us about yourself..."
                           defaultValue="Eager learner and education enthusiast."
@@ -199,12 +225,18 @@ const Profile: React.FC = () => {
                 <FadeIn>
                   <div className="space-y-6">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-bold text-gray-900">Enrolled Courses</h3>
-                      <Button variant="ghost" size="sm" onClick={() => navigate('/my-courses')}>
+                      <h3 className="text-lg font-bold text-gray-900">
+                        Enrolled Courses
+                      </h3>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => navigate('/my-courses')}
+                      >
                         View All <Search size={14} className="ml-1" />
                       </Button>
                     </div>
-                    
+
                     {coursesLoading ? (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {Array.from({ length: 2 }).map((_, i) => (
@@ -215,8 +247,8 @@ const Profile: React.FC = () => {
                       <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {enrolledCoursesData.slice(0, 4).map((course) => (
                           <SlideIn key={course.id} direction="up">
-                            <CourseCard 
-                              course={course} 
+                            <CourseCard
+                              course={course}
                               progress={courseProgress[course.id] || 0}
                             />
                           </SlideIn>
@@ -228,14 +260,16 @@ const Profile: React.FC = () => {
                         title="No courses yet"
                         description="Start your learning journey by exploring our courses."
                         action={
-                          <Button variant="outline" onClick={() => navigate('/courses')}>
+                          <Button
+                            variant="outline"
+                            onClick={() => navigate('/courses')}
+                          >
                             Browse Courses
                           </Button>
                         }
                         className="p-12 border-dashed border-2"
                       />
                     )}
-
                   </div>
                 </FadeIn>
               </TabsContent>
@@ -243,8 +277,10 @@ const Profile: React.FC = () => {
               <TabsContent value="certificates">
                 <FadeIn>
                   <div className="space-y-6">
-                    <h3 className="text-lg font-bold text-gray-900">Earned Certificates</h3>
-                    
+                    <h3 className="text-lg font-bold text-gray-900">
+                      Earned Certificates
+                    </h3>
+
                     {coursesLoading ? (
                       <div className="flex justify-center py-12">
                         <Spinner size="md" />
@@ -259,11 +295,21 @@ const Profile: React.FC = () => {
                                   <Award size={20} />
                                 </div>
                                 <div>
-                                  <h4 className="font-bold text-gray-900 text-sm">{course.title}</h4>
-                                  <p className="text-xs text-gray-500">Verified Certificate of Completion</p>
+                                  <h4 className="font-bold text-gray-900 text-sm">
+                                    {course.title}
+                                  </h4>
+                                  <p className="text-xs text-gray-500">
+                                    Verified Certificate of Completion
+                                  </p>
                                 </div>
                               </div>
-                              <Button size="sm" variant="outline" className="bg-white">Download</Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="bg-white"
+                              >
+                                Download
+                              </Button>
                             </HoverCard>
                           </SlideIn>
                         ))}
@@ -276,7 +322,6 @@ const Profile: React.FC = () => {
                         className="p-12 border-dashed border-2"
                       />
                     )}
-
                   </div>
                 </FadeIn>
               </TabsContent>
@@ -284,20 +329,28 @@ const Profile: React.FC = () => {
               <TabsContent value="security">
                 <FadeIn>
                   <Card className="p-6">
-                    <h3 className="text-lg font-bold text-gray-900 mb-6">Password & Security</h3>
-                    
+                    <h3 className="text-lg font-bold text-gray-900 mb-6">
+                      Password & Security
+                    </h3>
+
                     <form onSubmit={handleSave} className="space-y-6">
                       <div className="space-y-4">
                         <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">Current Password</label>
+                          <label className="text-sm font-medium text-gray-700">
+                            Current Password
+                          </label>
                           <Input type="password" placeholder="••••••••" />
                         </div>
                         <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">New Password</label>
+                          <label className="text-sm font-medium text-gray-700">
+                            New Password
+                          </label>
                           <Input type="password" placeholder="••••••••" />
                         </div>
                         <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">Confirm New Password</label>
+                          <label className="text-sm font-medium text-gray-700">
+                            Confirm New Password
+                          </label>
                           <Input type="password" placeholder="••••••••" />
                         </div>
                       </div>
@@ -313,11 +366,19 @@ const Profile: React.FC = () => {
                           <Shield size={20} />
                         </div>
                         <div>
-                          <h4 className="font-bold text-gray-900">Two-Factor Authentication</h4>
+                          <h4 className="font-bold text-gray-900">
+                            Two-Factor Authentication
+                          </h4>
                           <p className="text-sm text-gray-600 mb-3">
                             Add an extra layer of security to your account.
                           </p>
-                          <Button size="sm" variant="outline" className="bg-white">Enable 2FA</Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="bg-white"
+                          >
+                            Enable 2FA
+                          </Button>
                         </div>
                       </div>
                     </div>
@@ -328,35 +389,67 @@ const Profile: React.FC = () => {
               <TabsContent value="notifications">
                 <FadeIn>
                   <Card className="p-6">
-                    <h3 className="text-lg font-bold text-gray-900 mb-6">Notification Preferences</h3>
-                    
+                    <h3 className="text-lg font-bold text-gray-900 mb-6">
+                      Notification Preferences
+                    </h3>
+
                     <div className="space-y-6">
                       {[
-                        { title: 'Course Updates', desc: 'Get notified when new lessons are added.', icon: BookOpen },
-                        { title: 'Direct Messages', desc: 'Receive notifications for messages from instructors.', icon: Mail },
-                        { title: 'Promotions', desc: 'Hear about new courses and special offers.', icon: Bell },
+                        {
+                          title: 'Course Updates',
+                          desc: 'Get notified when new lessons are added.',
+                          icon: BookOpen,
+                        },
+                        {
+                          title: 'Direct Messages',
+                          desc: 'Receive notifications for messages from instructors.',
+                          icon: Mail,
+                        },
+                        {
+                          title: 'Promotions',
+                          desc: 'Hear about new courses and special offers.',
+                          icon: Bell,
+                        },
                       ].map((item, idx) => (
-                        <div key={idx} className="flex items-center justify-between py-2">
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between py-2"
+                        >
                           <div className="flex items-start gap-3">
                             <div className="mt-1 p-1.5 bg-primary-50 text-primary-600 rounded-lg">
                               <item.icon size={16} />
                             </div>
                             <div>
-                              <h4 className="text-sm font-bold text-gray-900">{item.title}</h4>
-                              <p className="text-xs text-gray-500">{item.desc}</p>
+                              <h4 className="text-sm font-bold text-gray-900">
+                                {item.title}
+                              </h4>
+                              <p className="text-xs text-gray-500">
+                                {item.desc}
+                              </p>
                             </div>
                           </div>
                           <div className="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" className="sr-only peer" defaultChecked={idx !== 2} />
+                            <input
+                              type="checkbox"
+                              className="sr-only peer"
+                              defaultChecked={idx !== 2}
+                            />
                             <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
                           </div>
                         </div>
                       ))}
 
                       <div className="pt-6 border-t border-gray-50 flex justify-end">
-                        <Button onClick={() => {
-                          addToast('Notification preferences updated!', 'success');
-                        }}>Save Preferences</Button>
+                        <Button
+                          onClick={() => {
+                            addToast(
+                              'Notification preferences updated!',
+                              'success'
+                            );
+                          }}
+                        >
+                          Save Preferences
+                        </Button>
                       </div>
                     </div>
                   </Card>

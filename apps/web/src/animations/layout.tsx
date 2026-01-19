@@ -1,4 +1,9 @@
-import { HTMLMotionProps, motion, useReducedMotion, Variants } from 'framer-motion';
+import {
+  HTMLMotionProps,
+  motion,
+  useReducedMotion,
+  Variants,
+} from 'framer-motion';
 import React from 'react';
 
 /**
@@ -34,13 +39,13 @@ export const pageTransitionVariants: Variants = {
  */
 export const reducedPageTransitionVariants: Variants = {
   initial: { opacity: 0 },
-  animate: { 
+  animate: {
     opacity: 1,
-    transition: { duration: 0.3 } 
+    transition: { duration: 0.3 },
   },
-  exit: { 
+  exit: {
     opacity: 0,
-    transition: { duration: 0.2 } 
+    transition: { duration: 0.2 },
   },
 };
 
@@ -93,13 +98,13 @@ export const listItemVariants: Variants = {
  */
 export const reducedListItemVariants: Variants = {
   initial: { opacity: 0 },
-  animate: { 
+  animate: {
     opacity: 1,
-    transition: { duration: 0.2 } 
+    transition: { duration: 0.2 },
   },
-  exit: { 
+  exit: {
     opacity: 0,
-    transition: { duration: 0.2 } 
+    transition: { duration: 0.2 },
   },
 };
 
@@ -121,9 +126,11 @@ export const PresenceChild: React.FC<PresenceChildProps> = ({
   const shouldReduceMotion = useReducedMotion();
 
   let variants: Variants;
-  
+
   if (variant === 'page') {
-    variants = shouldReduceMotion ? reducedPageTransitionVariants : pageTransitionVariants;
+    variants = shouldReduceMotion
+      ? reducedPageTransitionVariants
+      : pageTransitionVariants;
   } else if (variant === 'layout') {
     variants = layoutVariants;
   } else if (variant === 'list') {
@@ -144,4 +151,3 @@ export const PresenceChild: React.FC<PresenceChildProps> = ({
     </motion.div>
   );
 };
-

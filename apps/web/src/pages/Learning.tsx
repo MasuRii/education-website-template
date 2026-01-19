@@ -1,18 +1,29 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle, ChevronLeft, ChevronRight, Circle, Menu, X } from 'lucide-react';
+import {
+  CheckCircle,
+  ChevronLeft,
+  ChevronRight,
+  Circle,
+  Menu,
+  X,
+} from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import { SlideIn, StaggerContainer } from '../animations';
 import { LessonSidebar, Notes, VideoPlayer } from '../components/Features';
 import { PageTransition } from '../components/Layout';
-import { Button, EmptyState, GeneralIllustration, Spinner } from '../components/UI';
+import {
+  Button,
+  EmptyState,
+  GeneralIllustration,
+  Spinner,
+} from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { useProgressStore } from '../store/useProgressStore';
 
 const Learning: React.FC = () => {
-
   const { id } = useParams<{ id: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const lessonId = searchParams.get('lesson');
@@ -21,12 +32,19 @@ const Learning: React.FC = () => {
   const { course, loading: courseLoading } = useCourse(id);
   const { lessons, loading: lessonsLoading } = useLessons(id);
 
-  const { markLessonComplete, isLessonCompleted, setLastAccessedLesson, lastAccessedLesson } = useProgressStore();
-  
+  const {
+    markLessonComplete,
+    isLessonCompleted,
+    setLastAccessedLesson,
+    lastAccessedLesson,
+  } = useProgressStore();
+
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   // Find current lesson
-  const currentLesson = lessons.find(l => l.id === lessonId) || (lessons.length > 0 ? lessons[0] : null);
+  const currentLesson =
+    lessons.find((l) => l.id === lessonId) ||
+    (lessons.length > 0 ? lessons[0] : null);
 
   useEffect(() => {
     if (id && currentLesson) {
@@ -40,13 +58,13 @@ const Learning: React.FC = () => {
 
     const lastId = lastAccessedLesson[id];
     if (!lessonId && lastId && lessons.length > 0) {
-        if (lessons.some(l => l.id === lastId)) {
-            setSearchParams({ lesson: lastId });
-        } else {
-            setSearchParams({ lesson: lessons[0]!.id });
-        }
-    } else if (!lessonId && lessons.length > 0) {
+      if (lessons.some((l) => l.id === lastId)) {
+        setSearchParams({ lesson: lastId });
+      } else {
         setSearchParams({ lesson: lessons[0]!.id });
+      }
+    } else if (!lessonId && lessons.length > 0) {
+      setSearchParams({ lesson: lessons[0]!.id });
     }
   }, [id, lessonId, lastAccessedLesson, lessons, setSearchParams]);
 
@@ -66,7 +84,7 @@ const Learning: React.FC = () => {
           title="Course not found"
           description="We couldn't find the course or lessons you're looking for."
           action={
-            <Button 
+            <Button
               onClick={() => navigate('/courses')}
               variant="outline"
               size="lg"
@@ -79,8 +97,9 @@ const Learning: React.FC = () => {
     );
   }
 
-
-  const currentIndex = currentLesson ? lessons.findIndex(l => l.id === currentLesson.id) : -1;
+  const currentIndex = currentLesson
+    ? lessons.findIndex((l) => l.id === currentLesson.id)
+    : -1;
   const nextLesson = currentIndex !== -1 ? lessons[currentIndex + 1] : null;
   const prevLesson = currentIndex !== -1 ? lessons[currentIndex - 1] : null;
 
@@ -98,7 +117,7 @@ const Learning: React.FC = () => {
 
   const handleToggleComplete = () => {
     if (id && currentLesson) {
-        markLessonComplete(id, currentLesson.id, lessons.length);
+      markLessonComplete(id, currentLesson.id, lessons.length);
     }
   };
 
@@ -108,7 +127,7 @@ const Learning: React.FC = () => {
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 bg-white border-b lg:px-6 shrink-0 z-10">
           <div className="flex items-center gap-4">
-            <Button 
+            <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -122,14 +141,14 @@ const Learning: React.FC = () => {
             </h1>
           </div>
           <div className="flex items-center gap-2">
-              <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => navigate(`/courses/${id}`)}
-                  className="text-gray-600 hover:text-gray-900"
-              >
-                  Back to Detail
-              </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate(`/courses/${id}`)}
+              className="text-gray-600 hover:text-gray-900"
+            >
+              Back to Detail
+            </Button>
           </div>
         </div>
 
@@ -148,19 +167,41 @@ const Learning: React.FC = () => {
               <SlideIn direction="up">
                 <div className="p-6 bg-white border rounded-xl shadow-sm">
                   <div className="flex flex-col justify-between gap-4 mb-6 md:flex-row md:items-center">
-                    <h2 className="text-2xl font-bold">{currentLesson?.title}</h2>
+                    <h2 className="text-2xl font-bold">
+                      {currentLesson?.title}
+                    </h2>
                     <Button
-                        variant={id && currentLesson && isLessonCompleted(id, currentLesson.id) ? 'success' : 'outline'}
-                        onClick={handleToggleComplete}
-                        leftIcon={id && currentLesson && isLessonCompleted(id, currentLesson.id) ? <CheckCircle size={18} /> : <Circle size={18} />}
+                      variant={
+                        id &&
+                        currentLesson &&
+                        isLessonCompleted(id, currentLesson.id)
+                          ? 'success'
+                          : 'outline'
+                      }
+                      onClick={handleToggleComplete}
+                      leftIcon={
+                        id &&
+                        currentLesson &&
+                        isLessonCompleted(id, currentLesson.id) ? (
+                          <CheckCircle size={18} />
+                        ) : (
+                          <Circle size={18} />
+                        )
+                      }
                     >
-                        {id && currentLesson && isLessonCompleted(id, currentLesson.id) ? 'Completed' : 'Mark as Complete'}
+                      {id &&
+                      currentLesson &&
+                      isLessonCompleted(id, currentLesson.id)
+                        ? 'Completed'
+                        : 'Mark as Complete'}
                     </Button>
                   </div>
 
-                  <div 
+                  <div
                     className="prose prose-blue max-w-none"
-                    dangerouslySetInnerHTML={{ __html: currentLesson?.content || '' }}
+                    dangerouslySetInnerHTML={{
+                      __html: currentLesson?.content || '',
+                    }}
                   />
                 </div>
               </SlideIn>
@@ -198,13 +239,13 @@ const Learning: React.FC = () => {
           {/* Sidebar Overlay for Mobile */}
           <AnimatePresence>
             {isSidebarOpen && (
-                <motion.div 
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="fixed inset-0 bg-black/50 z-20 lg:hidden"
-                    onClick={() => setIsSidebarOpen(false)}
-                />
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-black/50 z-20 lg:hidden"
+                onClick={() => setIsSidebarOpen(false)}
+              />
             )}
           </AnimatePresence>
 
@@ -223,7 +264,6 @@ const Learning: React.FC = () => {
       </div>
     </PageTransition>
   );
-
 };
 
 export default Learning;

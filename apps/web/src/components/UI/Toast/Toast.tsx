@@ -30,7 +30,8 @@ const iconMap = {
 };
 
 export interface ToastProps
-  extends Omit<HTMLMotionProps<'div'>, 'variant' | 'children'>,
+  extends
+    Omit<HTMLMotionProps<'div'>, 'variant' | 'children'>,
     VariantProps<typeof toastVariants> {
   message: string;
   onClose?: () => void;
@@ -62,15 +63,19 @@ export const Toast: React.FC<ToastProps> = ({
       {...props}
     >
       <div className="flex gap-3 items-start overflow-hidden">
-        <Icon className={cn(
-          'h-5 w-5 mt-0.5 shrink-0',
-          variant === 'info' ? 'text-brand-primary' : 'text-current'
-        )} />
+        <Icon
+          className={cn(
+            'h-5 w-5 mt-0.5 shrink-0',
+            variant === 'info' ? 'text-brand-primary' : 'text-current'
+          )}
+        />
         <div className="grid gap-1 overflow-hidden">
-          <div className="text-sm font-semibold opacity-90 truncate">{message}</div>
+          <div className="text-sm font-semibold opacity-90 truncate">
+            {message}
+          </div>
         </div>
       </div>
-      
+
       <div className="flex items-center gap-2 shrink-0">
         {action && (
           <button
@@ -83,7 +88,7 @@ export const Toast: React.FC<ToastProps> = ({
             {action.label}
           </button>
         )}
-        
+
         {onClose && (
           <button
             onClick={(e) => {

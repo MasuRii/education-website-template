@@ -41,7 +41,10 @@ export const Pagination: React.FC<PaginationProps> = ({
         pages.push(i);
       }
     } else {
-      let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+      let startPage = Math.max(
+        1,
+        currentPage - Math.floor(maxVisiblePages / 2)
+      );
       const endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
 
       if (endPage === totalPages) {
@@ -134,7 +137,8 @@ export const Pagination: React.FC<PaginationProps> = ({
               onClick={() => handlePageChange(page as number)}
               className={cn(
                 'relative h-8 w-8 p-0 hover:bg-gray-100',
-                currentPage === page && 'text-white hover:bg-transparent hover:text-white'
+                currentPage === page &&
+                  'text-white hover:bg-transparent hover:text-white'
               )}
               aria-current={currentPage === page ? 'page' : undefined}
               aria-label={`Page ${page}`}

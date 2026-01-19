@@ -12,8 +12,16 @@ export interface CardSkeletonProps {
  */
 export const CardSkeleton: React.FC<CardSkeletonProps> = ({ className }) => {
   return (
-    <div className={cn('overflow-hidden rounded-xl border bg-white p-4 shadow-sm dark:bg-neutral-900', className)}>
-      <Skeleton className="mb-4 aspect-video w-full rounded-lg" animation="wave" />
+    <div
+      className={cn(
+        'overflow-hidden rounded-xl border bg-white p-4 shadow-sm dark:bg-neutral-900',
+        className
+      )}
+    >
+      <Skeleton
+        className="mb-4 aspect-video w-full rounded-lg"
+        animation="wave"
+      />
       <div className="space-y-3">
         <Skeleton className="h-6 w-3/4" animation="wave" />
         <div className="space-y-2">

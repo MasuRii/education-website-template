@@ -30,7 +30,8 @@ const iconMap = {
 };
 
 export interface AlertProps
-  extends Omit<HTMLMotionProps<'div'>, 'variant' | 'children'>,
+  extends
+    Omit<HTMLMotionProps<'div'>, 'variant' | 'children'>,
     VariantProps<typeof alertVariants> {
   title?: string;
   onClose?: () => void;
@@ -68,7 +69,12 @@ export const Alert: React.FC<AlertProps> = ({
           <motion.div
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.1, type: 'spring', stiffness: 300, damping: 20 }}
+            transition={{
+              delay: 0.1,
+              type: 'spring',
+              stiffness: 300,
+              damping: 20,
+            }}
             className="flex-shrink-0"
           >
             <Icon className="h-5 w-5 opacity-90" />

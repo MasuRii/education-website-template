@@ -20,7 +20,7 @@ interface UsePaginationReturn {
 
 /**
  * Custom hook for managing pagination state.
- * 
+ *
  * @param totalItems Total number of items to paginate
  * @param itemsPerPage Number of items per page
  * @param initialPage Initial page number (defaults to 1)

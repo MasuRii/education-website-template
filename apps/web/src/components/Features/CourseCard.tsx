@@ -20,7 +20,12 @@ interface CourseCardProps {
   progress?: number;
 }
 
-const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal = false, progress }) => {
+const CourseCard: React.FC<CourseCardProps> = ({
+  course,
+  className,
+  horizontal = false,
+  progress,
+}) => {
   const shouldReduceMotion = useReducedMotion();
   const { addToast } = useToast();
   const { addToCart, isInCart } = useCartStore();
@@ -59,8 +64,14 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
 
   if (horizontal) {
     return (
-      <HoverCard className={cn('flex overflow-hidden h-48', className)} hoverScale={1.01}>
-        <Link to={`/courses/${course.id}`} className="relative w-1/3 min-w-[200px] shrink-0 overflow-hidden">
+      <HoverCard
+        className={cn('flex overflow-hidden h-48', className)}
+        hoverScale={1.01}
+      >
+        <Link
+          to={`/courses/${course.id}`}
+          className="relative w-1/3 min-w-[200px] shrink-0 overflow-hidden"
+        >
           <motion.img
             src={course.thumbnail}
             alt={course.title}
@@ -86,7 +97,10 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
               onClick={handleAddToCart}
               disabled={inCart}
             >
-              <ShoppingCart size={18} className={inCart ? 'text-white/50' : 'text-white'} />
+              <ShoppingCart
+                size={18}
+                className={inCart ? 'text-white/50' : 'text-white'}
+              />
             </Button>
           </div>
         </Link>
@@ -134,8 +148,14 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
   }
 
   return (
-    <HoverCard className={cn('flex flex-col overflow-hidden h-full group', className)} hoverScale={1.02}>
-      <Link to={`/courses/${course.id}`} className="relative aspect-video overflow-hidden">
+    <HoverCard
+      className={cn('flex flex-col overflow-hidden h-full group', className)}
+      hoverScale={1.02}
+    >
+      <Link
+        to={`/courses/${course.id}`}
+        className="relative aspect-video overflow-hidden"
+      >
         <motion.img
           src={course.thumbnail}
           alt={course.title}
@@ -161,13 +181,16 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
             onClick={handleAddToCart}
             disabled={inCart}
           >
-            <ShoppingCart size={18} className={inCart ? 'text-white/50' : 'text-white'} />
+            <ShoppingCart
+              size={18}
+              className={inCart ? 'text-white/50' : 'text-white'}
+            />
           </Button>
         </div>
       </Link>
       <CardContent className="flex-1 p-4">
         <div className="mb-2">
-          <motion.span 
+          <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
@@ -183,13 +206,20 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
         </Link>
         <div className="flex items-center gap-2 mb-4">
           <Rating rating={course.rating} size="sm" showText />
-          <span className="text-xs text-gray-400">({course.reviewCount.toLocaleString()})</span>
+          <span className="text-xs text-gray-400">
+            ({course.reviewCount.toLocaleString()})
+          </span>
         </div>
         <div className="flex items-center justify-between mt-auto pt-2">
           {progress !== undefined ? (
             <div className="w-full">
-              <ProgressBar value={progress} size="sm" showValue className="mb-2" />
-              <Link 
+              <ProgressBar
+                value={progress}
+                size="sm"
+                showValue
+                className="mb-2"
+              />
+              <Link
                 to={`/courses/${course.id}/learn`}
                 className="block w-full text-center py-2 text-sm font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-colors"
               >

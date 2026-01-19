@@ -7,7 +7,7 @@ describe('VideoPlayer Component', () => {
   it('renders iframe with correct embed URL for standard YouTube link', () => {
     const url = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
     render(<VideoPlayer url={url} title="Test Video" />);
-    
+
     const iframe = screen.getByTitle('Test Video') as HTMLIFrameElement;
     expect(iframe).toBeInTheDocument();
     expect(iframe.src).toBe('https://www.youtube.com/embed/dQw4w9WgXcQ');
@@ -16,7 +16,7 @@ describe('VideoPlayer Component', () => {
   it('renders iframe with correct embed URL for youtu.be link', () => {
     const url = 'https://youtu.be/dQw4w9WgXcQ';
     render(<VideoPlayer url={url} />);
-    
+
     const iframe = screen.getByTitle('Video player') as HTMLIFrameElement;
     expect(iframe.src).toBe('https://www.youtube.com/embed/dQw4w9WgXcQ');
   });
@@ -24,7 +24,7 @@ describe('VideoPlayer Component', () => {
   it('handles already embedded URL', () => {
     const url = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
     render(<VideoPlayer url={url} />);
-    
+
     const iframe = screen.getByTitle('Video player') as HTMLIFrameElement;
     expect(iframe.src).toBe(url);
   });
@@ -41,7 +41,9 @@ describe('VideoPlayer Component', () => {
 
   it('applies custom className', () => {
     const url = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
-    const { container } = render(<VideoPlayer url={url} className="custom-player" />);
+    const { container } = render(
+      <VideoPlayer url={url} className="custom-player" />
+    );
     expect(container.firstChild).toHaveClass('custom-player');
   });
 });

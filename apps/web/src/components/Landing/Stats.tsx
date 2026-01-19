@@ -48,23 +48,21 @@ const Stats: React.FC = () => {
               animation="slideUp"
               className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center text-center transition-transform hover:-translate-y-1 duration-300"
             >
-              <div className="p-3 bg-gray-50 rounded-xl mb-4">
-                {stat.icon}
-              </div>
+              <div className="p-3 bg-gray-50 rounded-xl mb-4">{stat.icon}</div>
               <div className="text-4xl font-extrabold text-gray-900 mb-2 flex items-baseline">
-                <CountUp 
-                  to={stat.value} 
-                  precision={stat.precision || 0} 
+                <CountUp
+                  to={stat.value}
+                  precision={stat.precision || 0}
                   duration={1.5}
                 />
-                {stat.suffix && <span className="text-2xl ml-1">{stat.suffix}</span>}
+                {stat.suffix && (
+                  <span className="text-2xl ml-1">{stat.suffix}</span>
+                )}
               </div>
               <div className="text-lg font-semibold text-gray-700 mb-1">
                 {stat.label}
               </div>
-              <p className="text-sm text-gray-500">
-                {stat.description}
-              </p>
+              <p className="text-sm text-gray-500">{stat.description}</p>
             </ScrollTrigger>
           ))}
         </StaggerContainer>

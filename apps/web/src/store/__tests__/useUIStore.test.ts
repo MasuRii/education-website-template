@@ -34,7 +34,7 @@ describe('useUIStore', () => {
     it('should toggle sidebar state when no value provided', () => {
       useUIStore.getState().toggleSidebar();
       expect(useUIStore.getState().sidebarOpen).toBe(true);
-      
+
       useUIStore.getState().toggleSidebar();
       expect(useUIStore.getState().sidebarOpen).toBe(false);
     });
@@ -42,7 +42,7 @@ describe('useUIStore', () => {
     it('should set sidebar state to explicit value', () => {
       useUIStore.getState().toggleSidebar(true);
       expect(useUIStore.getState().sidebarOpen).toBe(true);
-      
+
       useUIStore.getState().toggleSidebar(true);
       expect(useUIStore.getState().sidebarOpen).toBe(true);
 
@@ -55,7 +55,7 @@ describe('useUIStore', () => {
     it('should open modal with type and data', () => {
       const modalData = { id: '123' };
       useUIStore.getState().openModal('TEST_MODAL', modalData);
-      
+
       expect(useUIStore.getState().modal).toEqual({
         isOpen: true,
         type: 'TEST_MODAL',
@@ -73,7 +73,7 @@ describe('useUIStore', () => {
       });
 
       useUIStore.getState().closeModal();
-      
+
       expect(useUIStore.getState().modal).toEqual({
         isOpen: false,
         type: null,
@@ -85,7 +85,7 @@ describe('useUIStore', () => {
   it('should set theme', () => {
     useUIStore.getState().setTheme('dark');
     expect(useUIStore.getState().theme).toBe('dark');
-    
+
     useUIStore.getState().setTheme('light');
     expect(useUIStore.getState().theme).toBe('light');
   });
@@ -109,7 +109,7 @@ describe('useUIStore', () => {
     it('should remove a toast by id', () => {
       useUIStore.getState().addToast({ message: 'Toast 1', type: 'info' });
       const id = useUIStore.getState().toasts[0]!.id;
-      
+
       useUIStore.getState().removeToast(id);
       expect(useUIStore.getState().toasts).toHaveLength(0);
     });
@@ -123,10 +123,10 @@ describe('useUIStore', () => {
     });
 
     it('should auto-dismiss toast after custom duration', () => {
-      useUIStore.getState().addToast({ 
-        message: 'Custom duration', 
+      useUIStore.getState().addToast({
+        message: 'Custom duration',
         type: 'info',
-        duration: 2000 
+        duration: 2000,
       });
 
       vi.advanceTimersByTime(1999);
@@ -137,10 +137,10 @@ describe('useUIStore', () => {
     });
 
     it('should not auto-dismiss if duration is 0', () => {
-      useUIStore.getState().addToast({ 
-        message: 'Persistent toast', 
+      useUIStore.getState().addToast({
+        message: 'Persistent toast',
         type: 'info',
-        duration: 0 
+        duration: 0,
       });
 
       vi.advanceTimersByTime(10000);

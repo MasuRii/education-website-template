@@ -12,66 +12,70 @@ vi.mock('lucide-react', async (importOriginal) => {
   const actual = await importOriginal<typeof import('lucide-react')>();
   const mockIcons: any = {};
   Object.keys(actual).forEach((key) => {
-    mockIcons[key] = (props: any) => <div data-testid={`${key.toLowerCase()}-icon`} {...props} />;
+    mockIcons[key] = (props: any) => (
+      <div data-testid={`${key.toLowerCase()}-icon`} {...props} />
+    );
   });
   return {
     ...mockIcons,
   };
 });
 
-const { mockCourse, mockCategory, mockInstructor, mockLesson } = vi.hoisted(() => {
-  return {
-    mockCourse: {
-      id: 'course-1',
-      title: 'React for Beginners',
-      description: 'Learn React from scratch.',
-      thumbnail: 'react.jpg',
-      price: 49.99,
-      level: 'beginner',
-      duration: 60,
-      instructorId: 'inst-1',
-      categoryId: 'cat-1',
-      rating: 4.8,
-      reviewCount: 150,
-      enrollmentCount: 5000,
-      isPublished: true,
-      createdAt: new Date().toISOString(),
-      tags: ['react', 'web'],
-      skills: ['Hooks', 'JSX'],
-    } as any,
-    mockCategory: {
-      id: 'cat-1',
-      name: 'Web Development',
-      slug: 'web-development',
-      icon: 'code',
-      color: 'blue',
-      description: 'Web dev courses',
-      courseCount: 1,
-    } as any,
-    mockInstructor: {
-      id: 'inst-1',
-      name: 'Jane Doe',
-      avatar: 'jane.jpg',
-      bio: 'Expert React developer',
-      expertise: ['React', 'JavaScript'],
-      socialLinks: {},
-      courseCount: 1,
-      studentCount: 5000,
-      rating: 4.9,
-      joinedAt: new Date().toISOString(),
-    } as any,
-    mockLesson: {
-      id: 'lesson-1',
-      courseId: 'course-1',
-      title: 'Introduction to React',
-      content: '<p>Welcome to the course!</p>',
-      videoUrl: 'https://youtube.com/embed/123',
-      duration: 10,
-      order: 1,
-      type: 'video',
-    } as any,
-  };
-});
+const { mockCourse, mockCategory, mockInstructor, mockLesson } = vi.hoisted(
+  () => {
+    return {
+      mockCourse: {
+        id: 'course-1',
+        title: 'React for Beginners',
+        description: 'Learn React from scratch.',
+        thumbnail: 'react.jpg',
+        price: 49.99,
+        level: 'beginner',
+        duration: 60,
+        instructorId: 'inst-1',
+        categoryId: 'cat-1',
+        rating: 4.8,
+        reviewCount: 150,
+        enrollmentCount: 5000,
+        isPublished: true,
+        createdAt: new Date().toISOString(),
+        tags: ['react', 'web'],
+        skills: ['Hooks', 'JSX'],
+      } as any,
+      mockCategory: {
+        id: 'cat-1',
+        name: 'Web Development',
+        slug: 'web-development',
+        icon: 'code',
+        color: 'blue',
+        description: 'Web dev courses',
+        courseCount: 1,
+      } as any,
+      mockInstructor: {
+        id: 'inst-1',
+        name: 'Jane Doe',
+        avatar: 'jane.jpg',
+        bio: 'Expert React developer',
+        expertise: ['React', 'JavaScript'],
+        socialLinks: {},
+        courseCount: 1,
+        studentCount: 5000,
+        rating: 4.9,
+        joinedAt: new Date().toISOString(),
+      } as any,
+      mockLesson: {
+        id: 'lesson-1',
+        courseId: 'course-1',
+        title: 'Introduction to React',
+        content: '<p>Welcome to the course!</p>',
+        videoUrl: 'https://youtube.com/embed/123',
+        duration: 10,
+        order: 1,
+        type: 'video',
+      } as any,
+    };
+  }
+);
 
 // Mock services
 vi.mock('../services/courseService', () => ({
@@ -103,18 +107,22 @@ describe('Features Integration', () => {
   beforeEach(() => {
     // Reset stores
     useCartStore.setState({ items: [] });
-    useCourseStore.setState({ 
-      courses: [], 
+    useCourseStore.setState({
+      courses: [],
       filters: {
         categoryId: null,
         level: null,
         priceRange: null,
         priceTypes: [],
         rating: null,
-      }, 
-      searchQuery: '' 
+      },
+      searchQuery: '',
     });
-    useUserStore.setState({ user: null, enrolledCourses: [], isAuthenticated: false });
+    useUserStore.setState({
+      user: null,
+      enrolledCourses: [],
+      isAuthenticated: false,
+    });
   });
 
   it('completes a full user flow: Browse -> Add to Cart -> Login -> Checkout -> Learn', async () => {
@@ -129,7 +137,7 @@ describe('Features Integration', () => {
         <RouterProvider router={testRouter} />
       </Suspense>
     );
-    
+
     // Mock login to be instant for test
     const realLogin = useUserStore.getState().login;
     useUserStore.getState().login = async (email, _password) => {
@@ -153,16 +161,22 @@ describe('Features Integration', () => {
       });
 
       // 2. View Course Detail
-      const courseTitleLinks = screen.getAllByRole('link', { name: /react for beginners/i });
+      const courseTitleLinks = screen.getAllByRole('link', {
+        name: /react for beginners/i,
+      });
       expect(courseTitleLinks.length).toBeGreaterThan(0);
       await user.click(courseTitleLinks[0]!);
 
       await waitFor(() => {
-        expect(screen.getByText('Learn React from scratch.')).toBeInTheDocument();
+        expect(
+          screen.getByText('Learn React from scratch.')
+        ).toBeInTheDocument();
       });
 
       // 3. Add to Cart
-      const addToCartButtons = screen.getAllByRole('button', { name: /add to cart/i });
+      const addToCartButtons = screen.getAllByRole('button', {
+        name: /add to cart/i,
+      });
       await user.click(addToCartButtons[0]!);
 
       // Verify cart count in header (should be 1)
@@ -174,7 +188,7 @@ describe('Features Integration', () => {
       // 4. Go to Cart
       const cartLink = screen.getByTestId('cart-link');
       await user.click(cartLink);
-      
+
       await waitFor(() => {
         expect(screen.getByText(/Shopping Cart/i)).toBeInTheDocument();
         expect(screen.getByText('React for Beginners')).toBeInTheDocument();
@@ -201,25 +215,32 @@ describe('Features Integration', () => {
       // After login, should redirect back to cart (or dashboard, but our fix in Cart.tsx should handle return)
       // Actually Login.tsx by default goes to /dashboard if no state.from
       // In Cart.tsx we added state: { from: '/cart' }
-      
+
       await waitFor(() => {
         expect(screen.getByText(/Shopping Cart/i)).toBeInTheDocument();
       });
 
       // Click checkout again
-      const finalCheckoutButtons = screen.getAllByRole('button', { name: /checkout/i });
+      const finalCheckoutButtons = screen.getAllByRole('button', {
+        name: /checkout/i,
+      });
       await user.click(finalCheckoutButtons[0]!);
 
       // After checkout, should navigate to My Courses and cart should be empty in state
-      await waitFor(() => {
-        expect(screen.getByText('My Learning')).toBeInTheDocument();
-      }, { timeout: 3000 });
-      
+      await waitFor(
+        () => {
+          expect(screen.getByText('My Learning')).toBeInTheDocument();
+        },
+        { timeout: 3000 }
+      );
+
       expect(useUserStore.getState().enrolledCourses).toContain('course-1');
       expect(useCartStore.getState().items.length).toBe(0);
 
       // 6. Start Learning
-      const continueButton = screen.getByRole('link', { name: /continue learning/i });
+      const continueButton = screen.getByRole('link', {
+        name: /continue learning/i,
+      });
       await user.click(continueButton);
 
       await waitFor(() => {

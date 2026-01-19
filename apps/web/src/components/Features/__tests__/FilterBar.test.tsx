@@ -132,7 +132,9 @@ describe('FilterBar Component', () => {
     const filterButton = screen.getByText(/filters/i);
     fireEvent.click(filterButton);
 
-    expect(screen.getByRole('heading', { name: 'Filters' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Filters' })
+    ).toBeInTheDocument();
     expect(screen.getByText('Apply Filters')).toBeInTheDocument();
 
     fireEvent.click(screen.getByText('Reset'));
@@ -254,10 +256,10 @@ describe('FilterBar Component', () => {
   });
 
   it('displays labels for level and price in summary', () => {
-    const activeFilters = { 
-      ...initialFilters, 
+    const activeFilters = {
+      ...initialFilters,
       levels: ['beginner'],
-      prices: ['free']
+      prices: ['free'],
     };
     render(
       <FilterBar
@@ -277,9 +279,9 @@ describe('FilterBar Component', () => {
 
   it('allows removing category filter from the summary', () => {
     const onFilterChange = vi.fn();
-    const activeFilters = { 
-      ...initialFilters, 
-      categories: ['1']
+    const activeFilters = {
+      ...initialFilters,
+      categories: ['1'],
     };
     const { container } = render(
       <FilterBar
@@ -293,16 +295,18 @@ describe('FilterBar Component', () => {
     );
 
     const xButton = container.querySelector('.lucide-x.cursor-pointer');
-    fireEvent.click(xButton!); 
-    expect(onFilterChange).toHaveBeenCalledWith(expect.objectContaining({ categories: [] }));
+    fireEvent.click(xButton!);
+    expect(onFilterChange).toHaveBeenCalledWith(
+      expect.objectContaining({ categories: [] })
+    );
   });
 
   it('allows removing level and price filters from the summary', () => {
     const onFilterChange = vi.fn();
-    const activeFilters = { 
-      ...initialFilters, 
+    const activeFilters = {
+      ...initialFilters,
       levels: ['beginner'],
-      prices: ['free']
+      prices: ['free'],
     };
     const { container } = render(
       <FilterBar
@@ -316,13 +320,17 @@ describe('FilterBar Component', () => {
     );
 
     const xButtons = container.querySelectorAll('.lucide-x.cursor-pointer');
-    
+
     // Index 0 is level (since categories is empty in this test)
-    fireEvent.click(xButtons[0]!); 
-    expect(onFilterChange).toHaveBeenCalledWith(expect.objectContaining({ levels: [] }));
+    fireEvent.click(xButtons[0]!);
+    expect(onFilterChange).toHaveBeenCalledWith(
+      expect.objectContaining({ levels: [] })
+    );
 
     // Index 1 is price
     fireEvent.click(xButtons[1]!);
-    expect(onFilterChange).toHaveBeenCalledWith(expect.objectContaining({ prices: [] }));
+    expect(onFilterChange).toHaveBeenCalledWith(
+      expect.objectContaining({ prices: [] })
+    );
   });
 });

@@ -36,7 +36,8 @@ export const useFetch = <T>(
           setError(null);
         }
       } catch (err) {
-        const errorObject = err instanceof Error ? err : new Error(errorMessage);
+        const errorObject =
+          err instanceof Error ? err : new Error(errorMessage);
         if (isMounted) {
           setError(errorObject);
         }

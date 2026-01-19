@@ -89,7 +89,10 @@ export const useUserStore = create<UserState>()(
           });
         } catch (error) {
           set({
-            error: error instanceof Error ? error.message : `${provider} login failed`,
+            error:
+              error instanceof Error
+                ? error.message
+                : `${provider} login failed`,
             isLoading: false,
           });
         }
@@ -119,7 +122,8 @@ export const useUserStore = create<UserState>()(
           });
         } catch (error) {
           set({
-            error: error instanceof Error ? error.message : 'Registration failed',
+            error:
+              error instanceof Error ? error.message : 'Registration failed',
             isLoading: false,
           });
         }
@@ -140,7 +144,9 @@ export const useUserStore = create<UserState>()(
           const newEnrolled = [...state.enrolledCourses, courseId];
           return {
             enrolledCourses: newEnrolled,
-            user: state.user ? { ...state.user, enrolledCourses: newEnrolled } : null,
+            user: state.user
+              ? { ...state.user, enrolledCourses: newEnrolled }
+              : null,
           };
         });
       },
@@ -151,7 +157,9 @@ export const useUserStore = create<UserState>()(
           const newCompleted = [...state.completedCourses, courseId];
           return {
             completedCourses: newCompleted,
-            user: state.user ? { ...state.user, completedCourses: newCompleted } : null,
+            user: state.user
+              ? { ...state.user, completedCourses: newCompleted }
+              : null,
           };
         });
       },

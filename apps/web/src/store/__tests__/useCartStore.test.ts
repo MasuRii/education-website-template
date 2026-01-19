@@ -47,7 +47,7 @@ describe('useCartStore', () => {
   describe('addToCart', () => {
     it('should add a course to the cart', () => {
       useCartStore.getState().addToCart(mockCourse);
-      
+
       const state = useCartStore.getState();
       expect(state.items).toHaveLength(1);
       expect(state.items[0]).toEqual(mockCourse);
@@ -56,7 +56,7 @@ describe('useCartStore', () => {
     it('should not add the same course twice', () => {
       useCartStore.getState().addToCart(mockCourse);
       useCartStore.getState().addToCart(mockCourse);
-      
+
       const state = useCartStore.getState();
       expect(state.items).toHaveLength(1);
     });
@@ -65,9 +65,9 @@ describe('useCartStore', () => {
   describe('removeFromCart', () => {
     it('should remove a course from the cart', () => {
       useCartStore.setState({ items: [mockCourse, mockCourse2] });
-      
+
       useCartStore.getState().removeFromCart(mockCourse.id);
-      
+
       const state = useCartStore.getState();
       expect(state.items).toHaveLength(1);
       expect(state.items[0]?.id).toBe(mockCourse2.id);
@@ -75,9 +75,9 @@ describe('useCartStore', () => {
 
     it('should do nothing if course id does not exist', () => {
       useCartStore.setState({ items: [mockCourse] });
-      
+
       useCartStore.getState().removeFromCart('non-existent');
-      
+
       const state = useCartStore.getState();
       expect(state.items).toHaveLength(1);
     });
@@ -86,9 +86,9 @@ describe('useCartStore', () => {
   describe('clearCart', () => {
     it('should remove all items from the cart', () => {
       useCartStore.setState({ items: [mockCourse, mockCourse2] });
-      
+
       useCartStore.getState().clearCart();
-      
+
       const state = useCartStore.getState();
       expect(state.items).toHaveLength(0);
     });
@@ -97,7 +97,7 @@ describe('useCartStore', () => {
   describe('isInCart', () => {
     it('should return true if course is in cart', () => {
       useCartStore.setState({ items: [mockCourse] });
-      
+
       expect(useCartStore.getState().isInCart(mockCourse.id)).toBe(true);
     });
 
@@ -109,7 +109,7 @@ describe('useCartStore', () => {
   describe('getCartTotal', () => {
     it('should calculate the total price of all items', () => {
       useCartStore.setState({ items: [mockCourse, mockCourse2] });
-      
+
       const expectedTotal = mockCourse.price + mockCourse2.price;
       expect(useCartStore.getState().getCartTotal()).toBe(expectedTotal);
     });
@@ -122,7 +122,7 @@ describe('useCartStore', () => {
   describe('getCartCount', () => {
     it('should return the number of items in the cart', () => {
       useCartStore.setState({ items: [mockCourse, mockCourse2] });
-      
+
       expect(useCartStore.getState().getCartCount()).toBe(2);
     });
 

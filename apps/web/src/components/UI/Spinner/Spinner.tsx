@@ -31,7 +31,8 @@ const spinnerVariants = cva('animate-spin', {
 });
 
 export interface SpinnerProps
-  extends Omit<HTMLMotionProps<'div'>, 'variant'>,
+  extends
+    Omit<HTMLMotionProps<'div'>, 'variant'>,
     VariantProps<typeof spinnerVariants> {
   label?: string;
   labelClassName?: string;
@@ -47,7 +48,10 @@ export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
-        className={cn('inline-flex flex-col items-center justify-center gap-2', className)}
+        className={cn(
+          'inline-flex flex-col items-center justify-center gap-2',
+          className
+        )}
         {...props}
       >
         <svg
@@ -71,7 +75,13 @@ export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
           />
         </svg>
-        <span className={cn(!label && 'sr-only', label && 'text-sm font-medium text-text-secondary', labelClassName)}>
+        <span
+          className={cn(
+            !label && 'sr-only',
+            label && 'text-sm font-medium text-text-secondary',
+            labelClassName
+          )}
+        >
           {label || 'Loading...'}
         </span>
       </motion.div>

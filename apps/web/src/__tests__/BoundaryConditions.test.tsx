@@ -18,10 +18,22 @@ vi.mock('../hooks/useLessons', () => ({
   useLessons: vi.fn(),
 }));
 
-vi.mock('../store', () => ({
-  useCartStore: vi.fn(),
-  useUserStore: vi.fn(),
-}));
+vi.mock('../store', () => {
+  const cartMock = {
+    addToCart: vi.fn(),
+    isInCart: vi.fn().mockReturnValue(false),
+    items: [],
+  };
+  const userMock = {
+    enrolledCourses: [],
+    enrollInCourse: vi.fn(),
+    isAuthenticated: false,
+  };
+  return {
+    useCartStore: vi.fn((fn) => (fn ? fn(cartMock) : cartMock)),
+    useUserStore: vi.fn((fn) => (fn ? fn(userMock) : userMock)),
+  };
+});
 
 vi.mock('../context/ToastContext', () => ({
   useToast: () => ({
@@ -65,8 +77,8 @@ describe('Boundary Conditions', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    (useCartStore as any).mockReturnValue(mockCartStore);
-    (useUserStore as any).mockReturnValue(mockUserStore);
+    (useCartStore as any).mockImplementation((fn: any) => fn ? fn(mockCartStore) : mockCartStore);
+    (useUserStore as any).mockImplementation((fn: any) => fn ? fn(mockUserStore) : mockUserStore);
     (useCourse as any).mockReturnValue({
       course: mockCourse,
       loading: false,

@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { AnimatePresence, motion } from 'framer-motion';
 import { ThumbsUp } from 'lucide-react';
 import React, { useState } from 'react';
@@ -22,8 +23,10 @@ interface ReviewListProps {
  * ReviewList component displays a list of course reviews with ratings,
  * comments, and user information.
  */
-const ReviewList: React.FC<ReviewListProps> = ({ reviews, users }) => {
-  const [visibleCount, setVisibleCount] = useState(5);
+const ReviewList: React.FC<ReviewListProps> = React.memo(
+  function ReviewList({ reviews, users }) {
+    const [visibleCount, setVisibleCount] = useState(5);
+
 
   /**
    * Helper function to find user details for a given userId.
@@ -133,6 +136,6 @@ const ReviewList: React.FC<ReviewListProps> = ({ reviews, users }) => {
       )}
     </div>
   );
-};
+});
 
 export default ReviewList;

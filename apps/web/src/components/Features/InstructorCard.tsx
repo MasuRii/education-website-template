@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { motion, useReducedMotion } from 'framer-motion';
 import { BookOpen, Linkedin, Twitter, Users, Youtube } from 'lucide-react';
 import React from 'react';
@@ -16,12 +17,10 @@ interface InstructorCardProps {
   horizontal?: boolean;
 }
 
-const InstructorCard: React.FC<InstructorCardProps> = ({
-  instructor,
-  className,
-  horizontal = false,
-}) => {
-  const shouldReduceMotion = useReducedMotion();
+const InstructorCard: React.FC<InstructorCardProps> = React.memo(
+  function InstructorCard({ instructor, className, horizontal = false }) {
+    const shouldReduceMotion = useReducedMotion();
+
 
   if (horizontal) {
     return (
@@ -208,6 +207,6 @@ const InstructorCard: React.FC<InstructorCardProps> = ({
       </div>
     </HoverCard>
   );
-};
+});
 
 export default InstructorCard;

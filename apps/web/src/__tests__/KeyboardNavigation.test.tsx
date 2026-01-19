@@ -22,17 +22,25 @@ Object.defineProperty(window, 'matchMedia', {
 });
 
 // Mock hooks and stores
-vi.mock('../store/useCartStore', () => ({
-  useCartStore: vi.fn(() => ({
+vi.mock('../store/useCartStore', () => {
+  const mock = {
     items: [],
-  })),
-}));
+  };
+  return {
+    useCartStore: vi.fn((fn) => (fn ? fn(mock) : mock)),
+  };
+});
 
-vi.mock('../store/useUserStore', () => ({
-  useUserStore: vi.fn(() => ({
+vi.mock('../store/useUserStore', () => {
+  const mock = {
     user: null,
-  })),
-}));
+    isAuthenticated: false,
+    logout: vi.fn(),
+  };
+  return {
+    useUserStore: vi.fn((fn) => (fn ? fn(mock) : mock)),
+  };
+});
 
 vi.mock('../store/useUIStore', () => ({
   useUIStore: vi.fn(() => ({

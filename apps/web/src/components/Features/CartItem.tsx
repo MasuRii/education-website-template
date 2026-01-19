@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { motion } from 'framer-motion';
 import { Trash2 } from 'lucide-react';
 import React from 'react';
@@ -27,8 +28,10 @@ interface CartItemProps {
  * CartItem component displays a single course in the shopping cart
  * with its thumbnail, title, price, and a remove action.
  */
-const CartItem: React.FC<CartItemProps> = ({ course, onRemove, className }) => {
-  const formatPrice = (price: number) => {
+const CartItem: React.FC<CartItemProps> = React.memo(
+  function CartItem({ course, onRemove, className }) {
+    const formatPrice = (price: number) => {
+
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
@@ -109,6 +112,6 @@ const CartItem: React.FC<CartItemProps> = ({ course, onRemove, className }) => {
       </div>
     </motion.div>
   );
-};
+});
 
 export default CartItem;

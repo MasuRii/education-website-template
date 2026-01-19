@@ -9,9 +9,11 @@ import CourseDetail from '../pages/CourseDetail';
 import Login from '../pages/Login';
 
 // Create stable mocks
-const mockAddToast = vi.fn();
-const mockLogin = vi.fn(() => Promise.resolve());
-const mockAddToCart = vi.fn();
+const { mockAddToast, mockLogin, mockAddToCart } = vi.hoisted(() => ({
+  mockAddToast: vi.fn(),
+  mockLogin: vi.fn(() => Promise.resolve()),
+  mockAddToCart: vi.fn(),
+}));
 
 // Mock ToastContext
 vi.mock('../context/ToastContext', () => ({
@@ -85,8 +87,8 @@ vi.mock('../services/reviewService', () => ({
 }));
 
 // Mock stores directly where they are imported from
-vi.mock('../store/useUserStore', () => ({
-  useUserStore: () => ({
+vi.mock('../store/useUserStore', () => {
+  const userStore = {
     login: mockLogin,
     loginWithSocial: vi.fn(() => Promise.resolve()),
     isLoading: false,
@@ -95,15 +97,24 @@ vi.mock('../store/useUserStore', () => ({
     isAuthenticated: false,
     enrolledCourses: [],
     enrollInCourse: vi.fn(),
-  }),
-}));
+    logout: vi.fn(),
+    user: null,
+  };
+  return {
+    useUserStore: vi.fn((fn) => (fn ? fn(userStore) : userStore)),
+  };
+});
 
-vi.mock('../store/useCartStore', () => ({
-  useCartStore: () => ({
+vi.mock('../store/useCartStore', () => {
+  const cartStore = {
+    items: [],
     addToCart: mockAddToCart,
     isInCart: vi.fn(() => false),
-  }),
-}));
+  };
+  return {
+    useCartStore: vi.fn((fn) => (fn ? fn(cartStore) : cartStore)),
+  };
+});
 
 const routes = [
   {

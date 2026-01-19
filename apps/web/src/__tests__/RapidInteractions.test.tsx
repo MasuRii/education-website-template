@@ -9,15 +9,30 @@ import { useUserStore } from '../store/useUserStore';
 import { Course } from '../types';
 
 // Mock stores
-vi.mock('../store/useUserStore', () => ({
-  useUserStore: vi.fn(),
-}));
+vi.mock('../store/useUserStore', () => {
+  const mock = {
+    user: null,
+    isLoading: false,
+    error: null,
+    login: vi.fn(),
+    setError: vi.fn(),
+    loginWithSocial: vi.fn(),
+  };
+  return {
+    useUserStore: vi.fn((fn) => (fn ? fn(mock) : mock)),
+  };
+});
 
-vi.mock('../store', async () => {
-  const actual = await vi.importActual('../store');
+vi.mock('../store', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../store')>();
+  const cartMock = {
+    addToCart: vi.fn(),
+    isInCart: vi.fn().mockReturnValue(false),
+    items: [],
+  };
   return {
     ...actual,
-    useCartStore: vi.fn(),
+    useCartStore: vi.fn((fn) => (fn ? fn(cartMock) : cartMock)),
   };
 });
 
@@ -57,8 +72,8 @@ describe('Rapid Interactions', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    (useUserStore as any).mockReturnValue(mockUserStore);
-    (useCartStore as any).mockReturnValue(mockCartStore);
+    (useUserStore as any).mockImplementation((fn: any) => fn ? fn(mockUserStore) : mockUserStore);
+    (useCartStore as any).mockImplementation((fn: any) => fn ? fn(mockCartStore) : mockCartStore);
   });
 
   it('prevents multiple login submissions when isLoading is true', async () => {
@@ -99,10 +114,10 @@ describe('Rapid Interactions', () => {
     // Mock that it's now in cart
     mockCartStore.isInCart.mockReturnValue(true);
 
-    // Rerender to reflect state change
+    // Rerender to reflect state change - changing className to force re-render of memo component
     rerender(
       <MemoryRouter>
-        <CourseCard course={mockCourse} />
+        <CourseCard course={mockCourse} className="updated" />
       </MemoryRouter>
     );
 

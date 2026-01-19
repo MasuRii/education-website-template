@@ -33,10 +33,21 @@ vi.mock('../../services/userService', () => ({
 }));
 
 // Mock the stores
-vi.mock('../../store', () => ({
-  useCartStore: vi.fn(),
-  useUserStore: vi.fn(),
-}));
+vi.mock('../../store', () => {
+  const cartStore = {
+    addToCart: vi.fn(),
+    isInCart: vi.fn(),
+  };
+  const userStore = {
+    enrolledCourses: [],
+    enrollInCourse: vi.fn(),
+    isAuthenticated: true,
+  };
+  return {
+    useCartStore: vi.fn((fn) => (fn ? fn(cartStore) : cartStore)),
+    useUserStore: vi.fn((fn) => (fn ? fn(userStore) : userStore)),
+  };
+});
 
 // Mock react-router-dom
 const mockNavigate = vi.fn();
@@ -138,15 +149,21 @@ describe('CourseDetail Page', () => {
     (fetchReviewsByCourse as any).mockResolvedValue(mockReviews);
     (fetchCourses as any).mockResolvedValue([]);
 
-    (useCartStore as any).mockReturnValue({
-      addToCart: mockAddToCart,
-      isInCart: mockIsInCart,
+    (useCartStore as any).mockImplementation((fn: any) => {
+      const mock = {
+        addToCart: mockAddToCart,
+        isInCart: mockIsInCart,
+      };
+      return fn ? fn(mock) : mock;
     });
 
-    (useUserStore as any).mockReturnValue({
-      enrolledCourses: [],
-      enrollInCourse: mockEnrollInCourse,
-      isAuthenticated: true,
+    (useUserStore as any).mockImplementation((fn: any) => {
+      const mock = {
+        enrolledCourses: [],
+        enrollInCourse: mockEnrollInCourse,
+        isAuthenticated: true,
+      };
+      return fn ? fn(mock) : mock;
     });
 
     mockIsInCart.mockReturnValue(false);

@@ -74,19 +74,25 @@ vi.mock('../store/useCourseStore', () => ({
   })),
 }));
 
-vi.mock('../store/useCartStore', () => ({
-  useCartStore: vi.fn(() => ({
+vi.mock('../store/useCartStore', () => {
+  const mock = {
     addItem: vi.fn(),
     items: [],
-  })),
-}));
+  };
+  return {
+    useCartStore: vi.fn((fn) => (fn ? fn(mock) : mock)),
+  };
+});
 
-vi.mock('../store/useUserStore', () => ({
-  useUserStore: vi.fn(() => ({
+vi.mock('../store/useUserStore', () => {
+  const mock = {
     user: null,
     login: vi.fn(),
-  })),
-}));
+  };
+  return {
+    useUserStore: vi.fn((fn) => (fn ? fn(mock) : mock)),
+  };
+});
 
 describe('Accessibility tests', () => {
   it('Landing page should have no a11y violations', async () => {

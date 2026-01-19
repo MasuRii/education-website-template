@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import {
   BarChart,
   Book,
@@ -69,8 +70,10 @@ const colorMap: Record<string, string> = {
   gray: 'bg-gray-50 text-gray-600',
 };
 
-const CategoryCard: React.FC<CategoryCardProps> = ({ category, className }) => {
-  const IconComponent = iconMap[category.icon] || Code;
+const CategoryCard: React.FC<CategoryCardProps> = React.memo(
+  function CategoryCard({ category, className }) {
+    const IconComponent = iconMap[category.icon] || Code;
+
   const colorClasses = colorMap[category.color] || colorMap.blue;
 
   return (
@@ -103,6 +106,6 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ category, className }) => {
       </Card>
     </Link>
   );
-};
+});
 
 export default CategoryCard;

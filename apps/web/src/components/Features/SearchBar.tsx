@@ -23,14 +23,14 @@ const SearchBar: React.FC<SearchBarProps> = ({
 }) => {
   const [query, setQuery] = React.useState(value);
   const [isFocused, setIsFocused] = React.useState(false);
+  const [prevValue, setPrevValue] = React.useState(value);
 
   // Sync internal state when external value changes
-  if (value !== query && value === '') {
-    setQuery('');
-  } else if (value !== query && !isFocused) {
-    // Only sync if not focused to avoid cursor jumping
+  if (prevValue !== value) {
+    setPrevValue(value);
     setQuery(value);
   }
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   CheckCircle2,
@@ -28,15 +29,17 @@ interface Section {
   lessons: Lesson[];
 }
 
-const CurriculumList: React.FC<CurriculumListProps> = ({
-  courseId,
-  lessons,
-  activeLessonId,
-  onLessonClick,
-  isLocked = false,
-}) => {
-  const { isLessonCompleted } = useProgressStore();
-  const sortedLessons = [...lessons].sort((a, b) => a.order - b.order);
+const CurriculumList: React.FC<CurriculumListProps> = React.memo(
+  function CurriculumList({
+    courseId,
+    lessons,
+    activeLessonId,
+    onLessonClick,
+    isLocked = false,
+  }) {
+    const isLessonCompleted = useProgressStore((s) => s.isLessonCompleted);
+    const sortedLessons = [...lessons].sort((a, b) => a.order - b.order);
+
 
   // Group lessons into sections (virtual grouping since data doesn't have sections)
   const groupLessons = (allLessons: Lesson[]): Section[] => {
@@ -263,6 +266,6 @@ const CurriculumList: React.FC<CurriculumListProps> = ({
       })}
     </div>
   );
-};
+});
 
 export default CurriculumList;

@@ -1,3 +1,5 @@
+/* eslint-disable react/prop-types */
+/* eslint-disable react/prop-types */
 import { motion, useReducedMotion } from 'framer-motion';
 import { Clock, ShoppingCart, Users } from 'lucide-react';
 import React from 'react';
@@ -20,17 +22,15 @@ interface CourseCardProps {
   progress?: number;
 }
 
-const CourseCard: React.FC<CourseCardProps> = ({
-  course,
-  className,
-  horizontal = false,
-  progress,
-}) => {
-  const shouldReduceMotion = useReducedMotion();
-  const { addToast } = useToast();
-  const { addToCart, isInCart } = useCartStore();
+const CourseCard: React.FC<CourseCardProps> = React.memo(
+  function CourseCard({ course, className, horizontal = false, progress }) {
+    const shouldReduceMotion = useReducedMotion();
+    const { addToast } = useToast();
+    const addToCart = useCartStore((s) => s.addToCart);
+    const isInCart = useCartStore((s) => s.isInCart);
 
-  const inCart = isInCart(course.id);
+    const inCart = isInCart(course.id);
+
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -247,6 +247,6 @@ const CourseCard: React.FC<CourseCardProps> = ({
       </CardContent>
     </HoverCard>
   );
-};
+});
 
 export default CourseCard;

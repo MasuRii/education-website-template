@@ -9,10 +9,13 @@ import Courses from '../Courses';
 // Mock the store
 vi.mock('../../store', () => ({
   useCourseStore: vi.fn(),
-  useCartStore: vi.fn(() => ({
-    addToCart: vi.fn(),
-    isInCart: vi.fn(() => false),
-  })),
+  useCartStore: vi.fn((fn) => {
+    const mock = {
+      addToCart: vi.fn(),
+      isInCart: vi.fn(() => false),
+    };
+    return fn ? fn(mock) : mock;
+  }),
 }));
 
 // Mock the category service

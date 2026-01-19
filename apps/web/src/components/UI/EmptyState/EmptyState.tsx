@@ -11,6 +11,7 @@ export interface EmptyStateProps {
   description: string;
   action?: React.ReactNode;
   className?: string;
+  headingLevel?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 }
 
 const EmptyState: React.FC<EmptyStateProps> = ({
@@ -20,7 +21,11 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   description,
   action,
   className,
+  headingLevel = 'h3',
 }) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const TitleTag = (motion as any)[headingLevel];
+
   return (
     <motion.div
       initial="hidden"
@@ -36,6 +41,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           <div className="mx-auto max-w-[240px]">{illustration}</div>
         ) : icon && React.isValidElement(icon) ? (
           <div className="flex h-20 w-20 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {React.cloneElement(icon as React.ReactElement<any>, {
               size: 40,
               strokeWidth: 1.5,
@@ -44,12 +50,12 @@ const EmptyState: React.FC<EmptyStateProps> = ({
         ) : null}
       </motion.div>
 
-      <motion.h3
+      <TitleTag
         variants={slideUp as Variants}
         className="mb-2 text-xl font-semibold text-text-primary md:text-2xl"
       >
         {title}
-      </motion.h3>
+      </TitleTag>
 
       <motion.p
         variants={slideUp as Variants}

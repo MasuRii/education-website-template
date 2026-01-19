@@ -1,7 +1,11 @@
 import '@testing-library/jest-dom';
+import 'vitest-axe/extend-expect';
 
 import { cleanup } from '@testing-library/react';
-import { afterEach, vi } from 'vitest';
+import { afterEach, expect, vi } from 'vitest';
+import * as axeMatchers from 'vitest-axe/matchers';
+
+expect.extend(axeMatchers);
 
 // Automatically cleanup after each test
 afterEach(() => {
@@ -26,7 +30,7 @@ vi.mock('framer-motion', async (importOriginal) => {
   const actual = await importOriginal<typeof import('framer-motion')>();
   return {
     ...actual,
-    AnimatePresence: ({ children }: any) => children,
+    AnimatePresence: ({ children }: { children: React.ReactNode }) => children,
   };
 });
 
@@ -37,5 +41,5 @@ vi.mock('../context/ToastContext', () => ({
     removeToast: vi.fn(),
     toasts: [],
   }),
-  ToastProvider: ({ children }: any) => children,
+  ToastProvider: ({ children }: { children: React.ReactNode }) => children,
 }));

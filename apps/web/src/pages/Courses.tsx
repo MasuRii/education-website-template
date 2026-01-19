@@ -271,6 +271,7 @@ const Courses: React.FC = () => {
               <EmptyState
                 illustration={<SearchIllustration />}
                 title="No courses found"
+                headingLevel="h2"
                 description="We couldn't find any courses matching your current filters. Try adjusting your search or filters to find what you're looking for."
                 action={
                   <Button onClick={handleClearFilters} variant="outline">

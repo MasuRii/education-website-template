@@ -2,6 +2,8 @@ import { Chrome, Github, Lock, Mail, User as UserIcon } from 'lucide-react';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+import { FadeIn, SlideIn, StaggerContainer } from '../animations';
+import PageTransition from '../components/Layout/PageTransition';
 import { Alert, Button, Card, Input } from '../components/UI';
 import { useUserStore } from '../store/useUserStore';
 import { isRequired, isValidEmail, minLength } from '../utils/validators';
@@ -68,113 +70,135 @@ const Register: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-gray-50/50">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Create Account</h1>
-          <p className="text-gray-600 mt-2">Join thousands of students and start your learning journey today.</p>
-        </div>
+    <PageTransition>
+      <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-gray-50/50">
+        <StaggerContainer className="w-full max-w-md">
+          <SlideIn direction="down" className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-gray-900">Create Account</h1>
+            <p className="text-gray-600 mt-2">Join thousands of students and start your learning journey today.</p>
+          </SlideIn>
 
-        <Card className="p-8 shadow-xl border-none ring-1 ring-gray-200">
-          {error && (
-            <Alert variant="error" className="mb-6" onClose={() => setError(null)}>
-              {error}
-            </Alert>
-          )}
+          <SlideIn direction="up">
+            <Card className="p-8 shadow-xl border-none ring-1 ring-gray-200">
+              {error && (
+                <FadeIn>
+                  <Alert variant="error" className="mb-6" onClose={() => setError(null)}>
+                    {error}
+                  </Alert>
+                </FadeIn>
+              )}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <Input
-              label="Full Name"
-              type="text"
-              placeholder="John Doe"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              error={formErrors.name}
-              leftIcon={<UserIcon size={18} className="text-gray-400" />}
-              className="bg-white"
-            />
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <StaggerContainer>
+                  <SlideIn className="mb-6">
+                    <Input
+                      label="Full Name"
+                      type="text"
+                      placeholder="John Doe"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      error={formErrors.name}
+                      leftIcon={<UserIcon size={18} className="text-gray-400" />}
+                      className="bg-white"
+                    />
+                  </SlideIn>
 
-            <Input
-              label="Email Address"
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              error={formErrors.email}
-              leftIcon={<Mail size={18} className="text-gray-400" />}
-              className="bg-white"
-            />
+                  <SlideIn className="mb-6">
+                    <Input
+                      label="Email Address"
+                      type="email"
+                      placeholder="you@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      error={formErrors.email}
+                      leftIcon={<Mail size={18} className="text-gray-400" />}
+                      className="bg-white"
+                    />
+                  </SlideIn>
 
-            <Input
-              label="Password"
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              error={formErrors.password}
-              leftIcon={<Lock size={18} className="text-gray-400" />}
-              className="bg-white"
-            />
+                  <SlideIn className="mb-6">
+                    <Input
+                      label="Password"
+                      type="password"
+                      placeholder="••••••••"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      error={formErrors.password}
+                      leftIcon={<Lock size={18} className="text-gray-400" />}
+                      className="bg-white"
+                    />
+                  </SlideIn>
 
-            <Input
-              label="Confirm Password"
-              type="password"
-              placeholder="••••••••"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              error={formErrors.confirmPassword}
-              leftIcon={<Lock size={18} className="text-gray-400" />}
-              className="bg-white"
-            />
+                  <SlideIn className="mb-6">
+                    <Input
+                      label="Confirm Password"
+                      type="password"
+                      placeholder="••••••••"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      error={formErrors.confirmPassword}
+                      leftIcon={<Lock size={18} className="text-gray-400" />}
+                      className="bg-white"
+                    />
+                  </SlideIn>
 
-            <Button
-              type="submit"
-              className="w-full py-6 text-base font-bold shadow-lg shadow-primary-500/20"
-              isLoading={isLoading}
-            >
-              Create Account
-            </Button>
-          </form>
+                  <SlideIn>
+                    <Button
+                      type="submit"
+                      className="w-full py-6 text-base font-bold shadow-lg shadow-primary-500/20"
+                      isLoading={isLoading}
+                    >
+                      Create Account
+                    </Button>
+                  </SlideIn>
 
-          <div className="mt-8 relative">
-            <div className="absolute inset-0 flex items-center" aria-hidden="true">
-              <div className="w-full border-t border-gray-200"></div>
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">Or register with</span>
-            </div>
-          </div>
+                  <SlideIn className="mt-8 relative py-4">
+                    <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                      <div className="w-full border-t border-gray-200"></div>
+                    </div>
+                    <div className="relative flex justify-center text-sm">
+                      <span className="px-2 bg-white text-gray-500">Or register with</span>
+                    </div>
+                  </SlideIn>
 
-          <div className="mt-6 grid grid-cols-2 gap-4">
-            <Button 
-              variant="outline" 
-              className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
-              onClick={() => handleSocialLogin('google')}
-              disabled={isLoading}
-            >
-              <Chrome size={20} className="mr-2 text-gray-700" />
-              <span className="text-gray-700 font-medium">Google</span>
-            </Button>
-            <Button 
-              variant="outline" 
-              className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
-              onClick={() => handleSocialLogin('github')}
-              disabled={isLoading}
-            >
-              <Github size={20} className="mr-2 text-gray-700" />
-              <span className="text-gray-700 font-medium">GitHub</span>
-            </Button>
-          </div>
-        </Card>
+                  <div className="mt-6 grid grid-cols-2 gap-4">
+                    <SlideIn>
+                      <Button 
+                        variant="outline" 
+                        className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                        onClick={() => handleSocialLogin('google')}
+                        disabled={isLoading}
+                      >
+                        <Chrome size={20} className="mr-2 text-gray-700" />
+                        <span className="text-gray-700 font-medium">Google</span>
+                      </Button>
+                    </SlideIn>
+                    <SlideIn>
+                      <Button 
+                        variant="outline" 
+                        className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                        onClick={() => handleSocialLogin('github')}
+                        disabled={isLoading}
+                      >
+                        <Github size={20} className="mr-2 text-gray-700" />
+                        <span className="text-gray-700 font-medium">GitHub</span>
+                      </Button>
+                    </SlideIn>
+                  </div>
+                </StaggerContainer>
+              </form>
+            </Card>
+          </SlideIn>
 
-        <p className="mt-8 text-center text-sm text-gray-600">
-          Already have an account?{' '}
-          <Link to="/login" className="font-bold text-primary-600 hover:text-primary-700 transition-colors">
-            Sign in instead
-          </Link>
-        </p>
+          <SlideIn direction="up" delay={0.4} className="mt-8 text-center text-sm text-gray-600">
+            Already have an account?{' '}
+            <Link to="/login" className="font-bold text-primary-600 hover:text-primary-700 transition-colors">
+              Sign in instead
+            </Link>
+          </SlideIn>
+        </StaggerContainer>
       </div>
-    </div>
+    </PageTransition>
   );
 };
 

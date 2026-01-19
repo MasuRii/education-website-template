@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./apps/web/dist",
-      "url": ["/index.html"],
+      "url": ["/"],
       "numberOfRuns": 3
     },
     "upload": {

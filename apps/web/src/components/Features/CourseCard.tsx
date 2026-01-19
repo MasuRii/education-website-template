@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { Clock, Users } from 'lucide-react';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -5,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { Course } from '../../types';
 import { cn } from '../../utils/cn';
 import Badge from '../UI/Badge';
-import { Card, CardContent, CardFooter } from '../UI/Card';
+import { CardContent, CardFooter, HoverCard } from '../UI/Card';
 import Rating from '../UI/Rating';
 import ProgressBar from './ProgressBar';
 
@@ -17,6 +18,8 @@ interface CourseCardProps {
 }
 
 const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal = false, progress }) => {
+  const shouldReduceMotion = useReducedMotion();
+
   const formatDuration = (minutes: number) => {
     const hours = Math.floor(minutes / 60);
     const mins = minutes % 60;
@@ -40,17 +43,22 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
 
   if (horizontal) {
     return (
-      <Card className={cn('flex overflow-hidden h-48', className)}>
-        <Link to={`/courses/${course.id}`} className="relative w-1/3 min-w-[200px] shrink-0">
-          <img
+      <HoverCard className={cn('flex overflow-hidden h-48', className)} hoverScale={1.01}>
+        <Link to={`/courses/${course.id}`} className="relative w-1/3 min-w-[200px] shrink-0 overflow-hidden">
+          <motion.img
             src={course.thumbnail}
             alt={course.title}
-            className="h-full w-full object-cover transition-transform hover:scale-105"
+            className="h-full w-full object-cover"
+            whileHover={shouldReduceMotion ? {} : { scale: 1.1 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
             loading="lazy"
           />
           <Badge
             variant={levelColorMap[course.level]}
             className="absolute left-2 top-2 capitalize shadow-sm"
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.1 }}
           >
             {course.level}
           </Badge>
@@ -94,31 +102,41 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
             </Link>
           </CardFooter>
         </div>
-      </Card>
+      </HoverCard>
     );
   }
 
   return (
-    <Card className={cn('flex flex-col overflow-hidden h-full group', className)}>
+    <HoverCard className={cn('flex flex-col overflow-hidden h-full group', className)} hoverScale={1.02}>
       <Link to={`/courses/${course.id}`} className="relative aspect-video overflow-hidden">
-        <img
+        <motion.img
           src={course.thumbnail}
           alt={course.title}
-          className="h-full w-full object-cover transition-transform group-hover:scale-105"
+          className="h-full w-full object-cover"
+          whileHover={shouldReduceMotion ? {} : { scale: 1.1 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
           loading="lazy"
         />
         <Badge
           variant={levelColorMap[course.level]}
           className="absolute left-2 top-2 capitalize shadow-sm"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.2 }}
         >
           {course.level}
         </Badge>
       </Link>
       <CardContent className="flex-1 p-4">
         <div className="mb-2">
-          <span className="text-[10px] font-bold text-primary uppercase tracking-widest">
+          <motion.span 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="text-[10px] font-bold text-primary uppercase tracking-widest"
+          >
             {course.tags[0] || 'Course'}
-          </span>
+          </motion.span>
         </div>
         <Link to={`/courses/${course.id}`}>
           <h3 className="line-clamp-2 text-base font-bold text-gray-900 group-hover:text-primary transition-colors mb-2 min-h-[3rem]">
@@ -159,7 +177,7 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
           )}
         </div>
       </CardContent>
-    </Card>
+    </HoverCard>
   );
 };
 

@@ -13,7 +13,6 @@ describe('useUIStore', () => {
         type: null,
         data: null,
       },
-      theme: 'light',
       toasts: [],
     });
   });
@@ -26,7 +25,6 @@ describe('useUIStore', () => {
       type: null,
       data: null,
     });
-    expect(state.theme).toBe('light');
     expect(state.toasts).toEqual([]);
   });
 
@@ -80,14 +78,6 @@ describe('useUIStore', () => {
         data: null,
       });
     });
-  });
-
-  it('should set theme', () => {
-    useUIStore.getState().setTheme('dark');
-    expect(useUIStore.getState().theme).toBe('dark');
-
-    useUIStore.getState().setTheme('light');
-    expect(useUIStore.getState().theme).toBe('light');
   });
 
   describe('toast actions', () => {

@@ -1,7 +1,5 @@
 import { create } from 'zustand';
 
-export type Theme = 'light' | 'dark';
-
 export interface Toast {
   id: string;
   message: string;
@@ -17,7 +15,6 @@ interface UIState {
     type: string | null;
     data: unknown;
   };
-  theme: Theme;
   toasts: Toast[];
 
   // Actions
@@ -25,7 +22,6 @@ interface UIState {
   openModal: (type: string, data?: unknown) => void;
   closeModal: () => void;
 
-  setTheme: (theme: Theme) => void;
   addToast: (toast: Omit<Toast, 'id'>) => void;
   removeToast: (id: string) => void;
 }
@@ -41,7 +37,6 @@ export const useUIStore = create<UIState>((set) => ({
     type: null,
     data: null,
   },
-  theme: 'light',
   toasts: [],
 
   // Actions
@@ -67,8 +62,6 @@ export const useUIStore = create<UIState>((set) => ({
         data: null,
       },
     }),
-
-  setTheme: (theme) => set({ theme }),
 
   addToast: (toast) => {
     const id = Math.random().toString(36).substring(2, 9);

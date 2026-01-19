@@ -15,7 +15,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ScrollTrigger, slideUp,StaggerContainer } from '../animations';
 import { CurriculumList, InstructorCard, RelatedCourses, ReviewList, VideoPlayer } from '../components/Features';
 import PageTransition from '../components/Layout/PageTransition';
-import { Badge, Button, Card, CourseDetailSkeleton, Modal, ModalContent, ModalHeader, ModalTitle, Skeleton } from '../components/UI';
+import { Badge, Button, Card, CourseDetailSkeleton, EmptyState, Modal, ModalContent, ModalHeader, ModalTitle, Skeleton } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { fetchReviewsByCourse } from '../services/reviewService';
@@ -88,15 +88,21 @@ const CourseDetail: React.FC = () => {
 
   if (courseError || !course) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-24 text-center">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Course not found</h2>
-        <p className="text-gray-600 mb-8">The course you are looking for does not exist or has been removed.</p>
-        <Link to="/courses">
-          <Button variant="primary">Back to Courses</Button>
-        </Link>
-      </div>
+      <PageTransition className="max-w-7xl mx-auto px-4 py-24">
+        <EmptyState
+          icon={<Layout />}
+          title="Course not found"
+          description="The course you are looking for does not exist or has been removed."
+          action={
+            <Link to="/courses">
+              <Button variant="primary" size="lg">Back to Courses</Button>
+            </Link>
+          }
+        />
+      </PageTransition>
     );
   }
+
 
   return (
     <PageTransition>

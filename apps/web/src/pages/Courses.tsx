@@ -1,10 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { Search } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { CourseCard, FilterBar, SearchBar } from '../components/Features';
 import { FilterState as FilterBarState } from '../components/Features/FilterBar';
-import { CourseCardSkeleton, Pagination } from '../components/UI';
+import { Button,CourseCardSkeleton, EmptyState, Pagination } from '../components/UI';
 import { usePagination } from '../hooks';
 import { fetchCategories } from '../services/categoryService';
 import { useCourseStore } from '../store';
@@ -241,22 +242,21 @@ const Courses: React.FC = () => {
                 />
               </>
             ) : (
-              <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
-                <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 9.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">No courses found</h3>
-                <p className="text-gray-500 mb-6">We couldn&apos;t find any courses matching your current filters.</p>
-                <button
-                  onClick={handleClearFilters}
-                  className="text-primary font-bold hover:underline"
-                >
-                  Clear all filters
-                </button>
-              </div>
+              <EmptyState
+                icon={<Search />}
+                title="No courses found"
+                description="We couldn't find any courses matching your current filters. Try adjusting your search or filters to find what you're looking for."
+                action={
+                  <Button
+                    onClick={handleClearFilters}
+                    variant="outline"
+                  >
+                    Clear all filters
+                  </Button>
+                }
+              />
             )}
+
           </div>
         </div>
       </div>

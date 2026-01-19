@@ -27,6 +27,7 @@ import {
   CardHeader, 
   CardTitle,
   CourseCardSkeleton,
+  EmptyState,
   HoverCard,
   Progress 
 } from '../components/UI';
@@ -110,18 +111,21 @@ const Dashboard: React.FC = () => {
 
   if (!user) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-        <GraduationCap className="w-16 h-16 text-gray-400 mb-4" />
-        <h2 className="text-2xl font-bold text-gray-900">Please Log In</h2>
-        <p className="text-gray-600 mt-2 mb-6 max-w-md">
-          Access your student dashboard to track your progress and manage your courses.
-        </p>
-        <Link to="/login">
-          <Button size="lg">Log In</Button>
-        </Link>
-      </div>
+      <PageTransition className="flex items-center justify-center min-h-[60vh]">
+        <EmptyState
+          icon={<GraduationCap />}
+          title="Please Log In"
+          description="Access your student dashboard to track your progress and manage your courses."
+          action={
+            <Link to="/login">
+              <Button size="lg">Log In</Button>
+            </Link>
+          }
+        />
+      </PageTransition>
     );
   }
+
 
   return (
     <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -260,16 +264,19 @@ const Dashboard: React.FC = () => {
                 ))}
               </StaggerContainer>
             ) : (
-              <Card className="bg-neutral-50 border-dashed border-2 border-neutral-200">
-                <CardContent className="py-12 text-center">
-                  <GraduationCap className="w-12 h-12 text-neutral-300 mx-auto mb-3" />
-                  <p className="text-text-secondary font-medium">You haven&apos;t enrolled in any courses yet.</p>
-                  <Link to="/courses" className="mt-4 inline-block">
+              <EmptyState
+                icon={<GraduationCap />}
+                title="No courses enrolled"
+                description="You haven't enrolled in any courses yet. Start exploring our catalog to find your next favorite course!"
+                className="min-h-[300px] bg-neutral-50/50 rounded-2xl border border-dashed border-neutral-200"
+                action={
+                  <Link to="/courses">
                     <Button variant="outline" size="sm">Start Browsing</Button>
                   </Link>
-                </CardContent>
-              </Card>
+                }
+              />
             )}
+
           </ScrollTrigger>
         </div>
 

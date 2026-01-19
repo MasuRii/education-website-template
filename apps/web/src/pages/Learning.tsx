@@ -1,12 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle, ChevronLeft, ChevronRight, Circle, Menu, X } from 'lucide-react';
+import { CheckCircle, ChevronLeft, ChevronRight, Circle, Layout, Menu, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import { SlideIn, StaggerContainer } from '../animations';
 import { LessonSidebar, Notes, VideoPlayer } from '../components/Features';
 import { PageTransition } from '../components/Layout';
-import { Button, Spinner } from '../components/UI';
+import { Button, EmptyState, Spinner } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { useProgressStore } from '../store/useProgressStore';
@@ -60,18 +60,25 @@ const Learning: React.FC = () => {
 
   if (!course || lessons.length === 0) {
     return (
-      <div className="flex h-[80vh] flex-col items-center justify-center text-center">
-        <h1 className="text-2xl font-bold">Course not found</h1>
-        <p className="mt-2 text-gray-600">We couldn&apos;t find the course you&apos;re looking for.</p>
-        <button 
-          onClick={() => navigate('/courses')}
-          className="mt-4 text-primary hover:underline"
-        >
-          Back to Courses
-        </button>
-      </div>
+      <PageTransition className="flex h-[80vh] items-center justify-center p-4">
+        <EmptyState
+          icon={<Layout />}
+          title="Course not found"
+          description="We couldn't find the course or lessons you're looking for."
+          action={
+            <Button 
+              onClick={() => navigate('/courses')}
+              variant="outline"
+              size="lg"
+            >
+              Back to Courses
+            </Button>
+          }
+        />
+      </PageTransition>
     );
   }
+
 
   const currentIndex = currentLesson ? lessons.findIndex(l => l.id === currentLesson.id) : -1;
   const nextLesson = currentIndex !== -1 ? lessons[currentIndex + 1] : null;

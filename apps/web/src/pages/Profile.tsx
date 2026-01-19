@@ -60,17 +60,21 @@ const Profile: React.FC = () => {
 
   if (!isAuthenticated || !user) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-        <div className="bg-white p-8 rounded-2xl shadow-sm border">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Profile</h1>
-          <p className="text-gray-600 mb-8 max-w-md mx-auto">
-            Please log in to view and manage your profile settings.
-          </p>
-          <Button onClick={() => navigate('/login')}>Log In Now</Button>
-        </div>
-      </div>
+      <PageTransition className="max-w-7xl mx-auto px-4 py-16">
+        <EmptyState
+          icon={<UserIcon />}
+          title="Profile"
+          description="Please log in to view and manage your profile settings."
+          action={
+            <Button onClick={() => navigate('/login')} size="lg">
+              Log In Now
+            </Button>
+          }
+        />
+      </PageTransition>
     );
   }
+
 
   const handleLogout = () => {
     logout();

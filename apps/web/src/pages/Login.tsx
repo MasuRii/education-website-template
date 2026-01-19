@@ -88,7 +88,7 @@ const Login: React.FC = () => {
                 </FadeIn>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                 <StaggerContainer>
                   <SlideIn className="mb-6">
                     <Input

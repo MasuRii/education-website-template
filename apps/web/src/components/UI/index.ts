@@ -17,5 +17,6 @@ export * from './Rating';
 export * from './Skeleton';
 export * from './Spinner';
 export * from './Tabs';
+export * from './ThemeToggle';
 export * from './Toast';
 export * from './Tooltip';

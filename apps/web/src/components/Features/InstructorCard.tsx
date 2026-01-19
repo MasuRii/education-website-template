@@ -1,11 +1,13 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { BookOpen, Linkedin, Twitter, Users, Youtube } from 'lucide-react';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
 import { Instructor } from '../../types';
 import { cn } from '../../utils/cn';
+import { Avatar } from '../UI/Avatar';
 import Badge from '../UI/Badge';
-import { Card } from '../UI/Card';
+import { HoverCard } from '../UI/Card/HoverCard';
 import Rating from '../UI/Rating';
 
 interface InstructorCardProps {
@@ -15,15 +17,17 @@ interface InstructorCardProps {
 }
 
 const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, className, horizontal = false }) => {
+  const shouldReduceMotion = useReducedMotion();
+
   if (horizontal) {
     return (
-      <Card className={cn('flex overflow-hidden h-48', className)}>
-        <Link to={`/instructors/${instructor.id}`} className="relative w-1/3 min-w-[160px] shrink-0 overflow-hidden">
-          <img
+      <HoverCard className={cn('flex overflow-hidden h-48', className)}>
+        <Link to={`/instructors/${instructor.id}`} className="relative w-1/3 min-w-[160px] shrink-0 overflow-hidden flex items-center justify-center bg-gray-50 border-r border-gray-100">
+          <Avatar
             src={instructor.avatar}
             alt={instructor.name}
-            className="h-full w-full object-cover transition-transform hover:scale-105"
-            loading="lazy"
+            size="2xl"
+            className="w-24 h-24 shadow-sm"
           />
         </Link>
         <div className="flex flex-col flex-1 p-4">
@@ -78,19 +82,24 @@ const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, className, 
             </div>
           </div>
         </div>
-      </Card>
+      </HoverCard>
     );
   }
 
   return (
-    <Card className={cn('flex flex-col overflow-hidden h-full text-center p-6 group', className)}>
-      <Link to={`/instructors/${instructor.id}`} className="relative mx-auto mb-4 w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-md">
-        <img
-          src={instructor.avatar}
-          alt={instructor.name}
-          className="h-full w-full object-cover transition-transform group-hover:scale-110"
-          loading="lazy"
-        />
+    <HoverCard className={cn('flex flex-col overflow-hidden h-full text-center p-6 group', className)}>
+      <Link to={`/instructors/${instructor.id}`} className="relative mx-auto mb-4">
+        <motion.div
+          whileHover={shouldReduceMotion ? {} : { scale: 1.1, rotate: 5 }}
+          className="relative"
+        >
+          <Avatar
+            src={instructor.avatar}
+            alt={instructor.name}
+            size="2xl"
+            className="w-32 h-32 border-4 border-white shadow-md"
+          />
+        </motion.div>
       </Link>
       <Link to={`/instructors/${instructor.id}`}>
         <h3 className="text-xl font-bold text-gray-900 group-hover:text-primary transition-colors mb-1">
@@ -138,7 +147,7 @@ const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, className, 
           </a>
         )}
       </div>
-    </Card>
+    </HoverCard>
   );
 };
 

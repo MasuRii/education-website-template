@@ -21,7 +21,6 @@ import {
 import { CourseCard } from '../components/Features';
 import PageTransition from '../components/Layout/PageTransition';
 import { 
-  Alert, 
   Avatar,
   Button, 
   Card,
@@ -37,6 +36,7 @@ import {
   TabsList, 
   TabsTrigger 
 } from '../components/UI';
+import { useToast } from '../context/ToastContext';
 import { useCourses } from '../hooks/useCourses';
 import { useProgressStore } from '../store/useProgressStore';
 import { useUserStore } from '../store/useUserStore';
@@ -46,9 +46,9 @@ const Profile: React.FC = () => {
   const { user, isAuthenticated, logout } = useUserStore();
   const { courses, loading: coursesLoading } = useCourses();
   const { courseProgress } = useProgressStore();
+  const { addToast } = useToast();
   
   const [activeTab, setActiveTab] = useState('personal');
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const enrolledCoursesData = useMemo(() => {
     if (!user) return [];
@@ -85,8 +85,7 @@ const Profile: React.FC = () => {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    setSuccessMessage('Profile settings saved successfully!');
-    setTimeout(() => setSuccessMessage(null), 3000);
+    addToast('Profile settings saved successfully!', 'success');
   };
 
   return (
@@ -100,14 +99,6 @@ const Profile: React.FC = () => {
             </p>
           </div>
         </SlideIn>
-
-        {successMessage && (
-          <FadeIn>
-            <Alert variant="success" className="mb-6">
-              {successMessage}
-            </Alert>
-          </FadeIn>
-        )}
 
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Profile Sidebar */}
@@ -364,8 +355,7 @@ const Profile: React.FC = () => {
 
                       <div className="pt-6 border-t border-gray-50 flex justify-end">
                         <Button onClick={() => {
-                          setSuccessMessage('Notification preferences updated!');
-                          setTimeout(() => setSuccessMessage(null), 3000);
+                          addToast('Notification preferences updated!', 'success');
                         }}>Save Preferences</Button>
                       </div>
                     </div>

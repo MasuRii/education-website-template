@@ -16,6 +16,7 @@ import { ScrollTrigger, slideUp,StaggerContainer } from '../animations';
 import { CurriculumList, InstructorCard, RelatedCourses, ReviewList, VideoPlayer } from '../components/Features';
 import PageTransition from '../components/Layout/PageTransition';
 import { Badge, Button, Card, CourseDetailSkeleton, EmptyState, GeneralIllustration, Modal, ModalContent, ModalHeader, ModalTitle, Skeleton } from '../components/UI';
+import { useToast } from '../context/ToastContext';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { fetchReviewsByCourse } from '../services/reviewService';
@@ -27,6 +28,7 @@ import { formatDuration } from '../utils/formatters';
 const CourseDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { addToast } = useToast();
   const { course, loading: courseLoading, error: courseError } = useCourse(id);
   const { lessons } = useLessons(id);
 
@@ -78,7 +80,18 @@ const CourseDetail: React.FC = () => {
       return;
     }
     enrollInCourse(id);
+    addToast('Successfully enrolled in course!', 'success');
     navigate(`/courses/${id}/learn`);
+  };
+
+  const handleCartAction = () => {
+    if (!course) return;
+    if (inCart) {
+      navigate('/cart');
+    } else {
+      addToCart(course);
+      addToast('Course added to cart!', 'success');
+    }
   };
 
   if (courseLoading) {
@@ -200,7 +213,7 @@ const CourseDetail: React.FC = () => {
                           <Button 
                             variant="primary" 
                             className="w-full py-4"
-                            onClick={() => inCart ? navigate('/cart') : addToCart(course)}
+                            onClick={handleCartAction}
                           >
                             {inCart ? 'Go to Cart' : 'Add to Cart'}
                           </Button>
@@ -352,13 +365,7 @@ const CourseDetail: React.FC = () => {
                         <Button 
                           variant="primary" 
                           className="w-full py-6 text-lg"
-                          onClick={() => {
-                            if (inCart) {
-                              navigate('/cart');
-                            } else {
-                              addToCart(course);
-                            }
-                          }}
+                          onClick={handleCartAction}
                         >
                           {inCart ? 'Go to Cart' : 'Add to Cart'}
                         </Button>

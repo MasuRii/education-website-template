@@ -5,12 +5,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FadeIn, SlideIn, StaggerContainer } from '../animations';
 import PageTransition from '../components/Layout/PageTransition';
 import { Alert, Button, Card, Input } from '../components/UI';
+import { useToast } from '../context/ToastContext';
 import { useUserStore } from '../store/useUserStore';
 import { isRequired, isValidEmail, minLength } from '../utils/validators';
 
 const Register: React.FC = () => {
   const navigate = useNavigate();
   const { register, loginWithSocial, isLoading, error, setError } = useUserStore();
+  const { addToast } = useToast();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -53,9 +55,10 @@ const Register: React.FC = () => {
 
     try {
       await register(name, email, password);
+      addToast('Account created successfully!', 'success');
       navigate('/dashboard');
     } catch {
-      // Error is handled by the store
+      addToast('Failed to create account. Please try again.', 'error');
     }
   };
 
@@ -63,9 +66,10 @@ const Register: React.FC = () => {
     setError(null);
     try {
       await loginWithSocial(provider);
+      addToast(`Successfully registered with ${provider}!`, 'success');
       navigate('/dashboard');
     } catch {
-      // Error is handled by the store
+      addToast(`Failed to register with ${provider}.`, 'error');
     }
   };
 

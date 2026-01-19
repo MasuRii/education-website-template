@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FadeIn, SlideIn, StaggerContainer } from '../animations';
 import PageTransition from '../components/Layout/PageTransition';
 import { Alert, Button, Card, Input } from '../components/UI';
+import { useToast } from '../context/ToastContext';
 import { useUserStore } from '../store/useUserStore';
 import { isRequired, isValidEmail } from '../utils/validators';
 
@@ -12,6 +13,7 @@ const Login: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { login, loginWithSocial, isLoading, error, setError } = useUserStore();
+  const { addToast } = useToast();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -37,9 +39,10 @@ const Login: React.FC = () => {
 
     try {
       await login(email, password);
+      addToast('Successfully logged in!', 'success');
       navigate(from, { replace: true });
     } catch {
-      // Error is handled by the store
+      addToast('Failed to log in. Please check your credentials.', 'error');
     }
   };
 
@@ -47,9 +50,10 @@ const Login: React.FC = () => {
     setError(null);
     try {
       await loginWithSocial(provider);
+      addToast(`Successfully logged in with ${provider}!`, 'success');
       navigate(from, { replace: true });
     } catch {
-      // Error is handled by the store
+      addToast(`Failed to log in with ${provider}.`, 'error');
     }
   };
 

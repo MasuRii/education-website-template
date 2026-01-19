@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import { useToast } from '../context/ToastContext';
+
 /**
  * Generic hook for data fetching with loading and error states.
  *
@@ -8,6 +10,7 @@ import { useCallback, useEffect, useState } from 'react';
  * @param initialData - Optional initial data.
  * @param errorMessage - Optional error message to use if fetch fails with a non-Error.
  * @param skip - If true, the fetch will not be executed automatically.
+ * @param showToastOnError - If true, a toast will be shown when an error occurs.
  * @returns Object containing data, loading state, error state, and refetch function.
  */
 export const useFetch = <T>(
@@ -15,11 +18,13 @@ export const useFetch = <T>(
   dependencies: unknown[] = [],
   initialData: T | null = null,
   errorMessage: string = 'An error occurred while fetching data',
-  skip: boolean = false
+  skip: boolean = false,
+  showToastOnError: boolean = false
 ) => {
   const [data, setData] = useState<T | null>(initialData);
   const [loading, setLoading] = useState<boolean>(!skip);
   const [error, setError] = useState<Error | null>(null);
+  const { addToast } = useToast();
 
   const execute = useCallback(
     async (isMounted: boolean) => {
@@ -31,8 +36,12 @@ export const useFetch = <T>(
           setError(null);
         }
       } catch (err) {
+        const errorObject = err instanceof Error ? err : new Error(errorMessage);
         if (isMounted) {
-          setError(err instanceof Error ? err : new Error(errorMessage));
+          setError(errorObject);
+        }
+        if (showToastOnError) {
+          addToast(errorObject.message, 'error');
         }
       } finally {
         if (isMounted) {
@@ -40,7 +49,7 @@ export const useFetch = <T>(
         }
       }
     },
-    [fetchFn, errorMessage]
+    [fetchFn, errorMessage, showToastOnError, addToast]
   );
 
   useEffect(() => {

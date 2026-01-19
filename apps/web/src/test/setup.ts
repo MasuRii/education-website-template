@@ -21,12 +21,12 @@ class IntersectionObserverMock {
 
 vi.stubGlobal('IntersectionObserver', IntersectionObserverMock);
 
-// Mock Framer Motion to be static in tests
-vi.mock('framer-motion', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('framer-motion')>();
-  const React = await import('react');
-  return {
-    ...actual,
-    AnimatePresence: ({ children }: any) => React.createElement(React.Fragment, null, children),
-  };
-});
+// Mock useToast hook
+vi.mock('../context/ToastContext', () => ({
+  useToast: () => ({
+    addToast: vi.fn(),
+    removeToast: vi.fn(),
+    toasts: [],
+  }),
+  ToastProvider: ({ children }: any) => children,
+}));

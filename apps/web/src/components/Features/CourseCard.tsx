@@ -1,11 +1,14 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Clock, Users } from 'lucide-react';
+import { Clock, ShoppingCart, Users } from 'lucide-react';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+import { useToast } from '../../context/ToastContext';
+import { useCartStore } from '../../store';
 import { Course } from '../../types';
 import { cn } from '../../utils/cn';
 import Badge from '../UI/Badge';
+import Button from '../UI/Button';
 import { CardContent, CardFooter, HoverCard } from '../UI/Card';
 import Rating from '../UI/Rating';
 import ProgressBar from './ProgressBar';
@@ -19,6 +22,19 @@ interface CourseCardProps {
 
 const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal = false, progress }) => {
   const shouldReduceMotion = useReducedMotion();
+  const { addToast } = useToast();
+  const { addToCart, isInCart } = useCartStore();
+
+  const inCart = isInCart(course.id);
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!inCart) {
+      addToCart(course);
+      addToast(`${course.title} added to cart!`, 'success');
+    }
+  };
 
   const formatDuration = (minutes: number) => {
     const hours = Math.floor(minutes / 60);
@@ -62,6 +78,17 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
           >
             {course.level}
           </Badge>
+          <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <Button
+              variant="primary"
+              size="sm"
+              className="rounded-full w-10 h-10 p-0 shadow-lg"
+              onClick={handleAddToCart}
+              disabled={inCart}
+            >
+              <ShoppingCart size={18} className={inCart ? 'text-white/50' : 'text-white'} />
+            </Button>
+          </div>
         </Link>
         <div className="flex flex-col flex-1">
           <CardContent className="flex-1 p-4">
@@ -126,6 +153,17 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, className, horizontal =
         >
           {course.level}
         </Badge>
+        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+          <Button
+            variant="primary"
+            size="sm"
+            className="rounded-full w-10 h-10 p-0 shadow-lg"
+            onClick={handleAddToCart}
+            disabled={inCart}
+          >
+            <ShoppingCart size={18} className={inCart ? 'text-white/50' : 'text-white'} />
+          </Button>
+        </div>
       </Link>
       <CardContent className="flex-1 p-4">
         <div className="mb-2">

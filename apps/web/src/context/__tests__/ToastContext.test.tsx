@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { ToastProvider, useToast } from '../ToastContext';
 
+vi.unmock('../ToastContext');
+
 describe('ToastContext', () => {
 
   it('should add and remove toasts', () => {

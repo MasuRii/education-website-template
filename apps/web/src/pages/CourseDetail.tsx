@@ -263,8 +263,9 @@ const CourseDetail: React.FC = () => {
                     <span className="text-gray-700">All Lessons</span>
                     <button className="text-primary-600 hover:text-primary-700">Expand all sections</button>
                   </div>
-                  <div className="p-4">
+                   <div className="p-4">
                     <CurriculumList 
+                      courseId={course.id}
                       lessons={lessons} 
                       isLocked={!isEnrolled}
                       onLessonClick={(lesson) => {

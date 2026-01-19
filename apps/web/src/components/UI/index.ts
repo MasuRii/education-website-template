@@ -7,6 +7,7 @@ export * from './CircularProgress';
 export * from './Dropdown';
 export * from './EmptyState';
 export { default as ErrorBoundary } from './ErrorBoundary';
+export * from './HydrateFallback';
 export * from './Input';
 export * from './Modal';
 export { default as PageLoader } from './PageLoader';

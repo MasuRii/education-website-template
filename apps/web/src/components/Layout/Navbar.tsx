@@ -30,6 +30,7 @@ const Navbar: React.FC = () => {
                 whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
                 whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
                 className="inline-block"
+                tabIndex={-1}
               >
                 {link.name}
               </motion.span>

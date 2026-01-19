@@ -41,6 +41,12 @@ export const usePagination = ({
   // Derive the current page, ensuring it's within bounds
   const currentPage = Math.min(Math.max(1, pageState), totalPages);
 
+  // Sync internal state when props change or current page is clamped
+  // This ensures that the state doesn't stay on an invalid page
+  if (pageState !== currentPage) {
+    setPageState(currentPage);
+  }
+
   const setPage = useCallback(
     (page: number) => {
       const pageNumber = Math.max(1, Math.min(page, totalPages));

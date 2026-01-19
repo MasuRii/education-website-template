@@ -222,6 +222,7 @@ const Courses: React.FC = () => {
           <div className="w-full lg:w-64 shrink-0">
             <div className="sticky top-24">
               <SearchBar
+                value={searchQuery}
                 onSearch={handleSearchChange}
                 className="mb-6"
                 placeholder="Search by title or description..."

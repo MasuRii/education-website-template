@@ -62,7 +62,12 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
 
         {/* Search Bar */}
         <div className="flex flex-1 items-center justify-center px-4 md:justify-end">
-            <SearchBar className="max-w-sm hidden md:flex" />
+            <SearchBar
+              className="max-w-sm hidden md:flex"
+              onSearch={(query) => {
+                navigate(`/courses?search=${encodeURIComponent(query)}`);
+              }}
+            />
           </div>
 
           {/* Actions */}

@@ -80,7 +80,13 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
             <div className="flex-1 overflow-y-auto">
               {/* Mobile Search */}
               <div className="px-6 py-4 md:hidden">
-                <SearchBar className="w-full" />
+                <SearchBar
+                  className="w-full"
+                  onSearch={(query) => {
+                    // Navigate to courses with search
+                    window.location.href = `${import.meta.env.BASE_URL}courses?search=${encodeURIComponent(query)}`;
+                  }}
+                />
               </div>
 
               <nav className="mt-2 space-y-1 px-4">

@@ -8,6 +8,7 @@ import Input from '../UI/Input';
 
 export interface SearchBarProps {
   placeholder?: string;
+  value?: string;
   onSearch?: (query: string) => void;
   className?: string;
   showButton?: boolean;
@@ -15,12 +16,21 @@ export interface SearchBarProps {
 
 const SearchBar: React.FC<SearchBarProps> = ({
   placeholder = 'Search courses...',
+  value = '',
   onSearch,
   className,
   showButton = false,
 }) => {
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = React.useState(value);
   const [isFocused, setIsFocused] = React.useState(false);
+
+  // Sync internal state when external value changes
+  if (value !== query && value === '') {
+    setQuery('');
+  } else if (value !== query && !isFocused) {
+    // Only sync if not focused to avoid cursor jumping
+    setQuery(value);
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

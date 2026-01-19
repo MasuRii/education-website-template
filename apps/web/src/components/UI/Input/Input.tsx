@@ -63,6 +63,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       !!props.value || !!props.defaultValue || false
     );
 
+    // Sync hasValue when props.value changes externally
+    if (props.value !== undefined && !!props.value !== hasValue) {
+      setHasValue(!!props.value);
+    }
+
     const isFloating = labelVariant === 'floating';
     const currentVariant = error ? 'error' : variant;
 
@@ -81,13 +86,6 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       setHasValue(!!e.target.value);
       props.onChange?.(e);
     };
-
-    // Update hasValue when props.value changes externally
-    React.useEffect(() => {
-      if (props.value !== undefined) {
-        setHasValue(!!props.value);
-      }
-    }, [props.value]);
 
     return (
       <div className="w-full space-y-1.5">

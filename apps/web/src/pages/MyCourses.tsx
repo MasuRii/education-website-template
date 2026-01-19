@@ -133,6 +133,7 @@ const MyCourses: React.FC = () => {
 
           <SlideIn className="w-full md:w-80">
             <SearchBar
+              value={searchQuery}
               placeholder="Search my courses..."
               onSearch={setSearchQuery}
             />

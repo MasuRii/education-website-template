@@ -23,7 +23,7 @@ describe('Card Components', () => {
       const card = screen.getByText('Card');
       expect(card).toHaveClass('rounded-xl');
       expect(card).toHaveClass('border');
-      expect(card).toHaveClass('bg-white');
+      expect(card).toHaveClass('bg-surface-primary');
     });
 
     it('applies custom className', () => {
@@ -39,7 +39,7 @@ describe('Card Components', () => {
 
     it('applies variants correctly', () => {
       const { rerender } = render(<Card variant="glass">Glass Card</Card>);
-      expect(screen.getByText('Glass Card')).toHaveClass('bg-white/70');
+      expect(screen.getByText('Glass Card')).toHaveClass('bg-surface-primary/70');
 
       rerender(<Card variant="elevated">Elevated Card</Card>);
       expect(screen.getByText('Elevated Card')).toHaveClass('shadow-lg');
@@ -111,7 +111,7 @@ describe('Card Components', () => {
       render(<CardDescription>Description</CardDescription>);
       const description = screen.getByText('Description');
       expect(description).toHaveClass('text-sm');
-      expect(description).toHaveClass('text-neutral-500');
+      expect(description).toHaveClass('text-text-tertiary');
     });
 
     it('forwards ref correctly', () => {

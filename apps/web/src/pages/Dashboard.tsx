@@ -212,7 +212,7 @@ const Dashboard: React.FC = () => {
                 </h2>
                 <Link
                   to={`/courses/${continueLearningCourse.id}/learn`}
-                  className="text-brand-600 hover:text-brand-700 font-medium text-sm flex items-center gap-1"
+                  className="text-brand-primary hover:text-brand-primary-dark font-medium text-sm flex items-center gap-1"
                 >
                   Resume <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -269,7 +269,7 @@ const Dashboard: React.FC = () => {
               </h2>
               <Link
                 to="/my-courses"
-                className="text-brand-600 hover:text-brand-700 font-medium text-sm"
+                className="text-brand-primary hover:text-brand-primary-dark font-medium text-sm"
               >
                 See All
               </Link>
@@ -326,8 +326,8 @@ const Dashboard: React.FC = () => {
                     variant="ghost"
                     className="w-full justify-start gap-3 h-auto py-3"
                   >
-                    <div className="bg-brand-50 p-2 rounded-lg group-hover:bg-brand-100">
-                      <CheckCircle className="w-5 h-5 text-brand-600" />
+                    <div className="bg-brand-primary-subtle p-2 rounded-lg group-hover:bg-brand-primary/10">
+                      <CheckCircle className="w-5 h-5 text-brand-primary" />
                     </div>
                     <div className="text-left">
                       <p className="font-semibold text-sm">Account Settings</p>
@@ -342,8 +342,8 @@ const Dashboard: React.FC = () => {
                     variant="ghost"
                     className="w-full justify-start gap-3 h-auto py-3"
                   >
-                    <div className="bg-blue-50 p-2 rounded-lg">
-                      <BookOpen className="w-5 h-5 text-blue-600" />
+                    <div className="bg-info-light p-2 rounded-lg">
+                      <BookOpen className="w-5 h-5 text-info-dark" />
                     </div>
                     <div className="text-left">
                       <p className="font-semibold text-sm">View Cart</p>
@@ -358,8 +358,8 @@ const Dashboard: React.FC = () => {
                     variant="ghost"
                     className="w-full justify-start gap-3 h-auto py-3"
                   >
-                    <div className="bg-amber-50 p-2 rounded-lg">
-                      <GraduationCap className="w-5 h-5 text-amber-600" />
+                    <div className="bg-warning-light p-2 rounded-lg">
+                      <GraduationCap className="w-5 h-5 text-warning-dark" />
                     </div>
                     <div className="text-left">
                       <p className="font-semibold text-sm">Learning Help</p>
@@ -375,7 +375,7 @@ const Dashboard: React.FC = () => {
 
           {/* Achievement/Badge Card Placeholder */}
           <ScrollTrigger animation="slideRight" delay={0.1}>
-            <Card className="bg-brand-600 text-white border-none overflow-hidden relative">
+            <Card className="bg-brand-primary text-white border-none overflow-hidden relative">
               <motion.div
                 animate={{
                   scale: [1, 1.2, 1],
@@ -386,20 +386,20 @@ const Dashboard: React.FC = () => {
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-                className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-brand-400 rounded-full blur-2xl"
+                className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-brand-primary-light rounded-full blur-2xl"
               />
               <CardContent className="p-6 relative z-10">
                 <GraduationCap className="w-10 h-10 mb-3 text-white" />
                 <h3 className="text-lg font-bold mb-1 text-white">
                   Weekly Goal
                 </h3>
-                <p className="text-brand-100 text-sm mb-4">
+                <p className="text-brand-primary-subtle text-sm mb-4">
                   You&apos;ve completed 2/5 lessons this week. Keep it up!
                 </p>
                 <Progress
                   value={40}
                   variant="secondary"
-                  className="bg-brand-700"
+                  className="bg-brand-primary-dark"
                 />
               </CardContent>
             </Card>
@@ -425,7 +425,7 @@ const Dashboard: React.FC = () => {
                         className="w-16 h-12 object-cover rounded-md shadow-sm"
                       />
                       <div>
-                        <h4 className="text-sm font-bold text-text-primary group-hover:text-brand-600 transition-colors line-clamp-1">
+                        <h4 className="text-sm font-bold text-text-primary group-hover:text-brand-primary transition-colors line-clamp-1">
                           {course.title}
                         </h4>
                         <div className="flex items-center gap-1 mt-1">

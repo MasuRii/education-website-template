@@ -18,7 +18,7 @@ describe('HoverCard', () => {
 
   it('passes other props to Card', () => {
     render(<HoverCard variant="glass">Glass Hover Card</HoverCard>);
-    expect(screen.getByText('Glass Hover Card')).toHaveClass('bg-white/70');
+    expect(screen.getByText('Glass Hover Card')).toHaveClass('bg-surface-primary/70');
   });
 
   it('forwards ref correctly', () => {

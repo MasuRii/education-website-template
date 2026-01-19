@@ -13,7 +13,7 @@ describe('Button', () => {
   it('applies default classes', () => {
     render(<Button>Button</Button>);
     const button = screen.getByRole('button');
-    expect(button).toHaveClass('bg-brand-500');
+    expect(button).toHaveClass('bg-brand-primary');
     expect(button).toHaveClass('h-10');
   });
 
@@ -25,7 +25,7 @@ describe('Button', () => {
     expect(screen.getByRole('button')).toHaveClass('bg-success');
 
     rerender(<Button variant="outline">Outline</Button>);
-    expect(screen.getByRole('button')).toHaveClass('border-neutral-200');
+    expect(screen.getByRole('button')).toHaveClass('border-border-primary');
   });
 
   it('applies size classes correctly', () => {

@@ -32,7 +32,7 @@ const stats = [
     value: 4.8,
     suffix: '/5',
     precision: 1,
-    icon: <Star className="w-6 h-6 text-yellow-500 fill-yellow-500" />,
+    icon: <Star className="w-6 h-6 text-warning fill-warning" />,
     description: 'From thousands of student reviews',
   },
 ];

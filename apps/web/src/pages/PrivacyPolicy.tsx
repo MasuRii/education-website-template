@@ -2,15 +2,15 @@ import React from 'react';
 
 const PrivacyPolicy: React.FC = () => {
   return (
-    <div className="bg-white py-16 md:py-24">
+    <div className="bg-surface-primary py-16 md:py-24">
       <div className="container mx-auto px-4 max-w-4xl">
-        <h1 className="text-4xl font-bold text-gray-900 mb-8 text-center">
+        <h1 className="text-4xl font-bold text-text-primary mb-8 text-center">
           Privacy Policy
         </h1>
 
-        <div className="prose prose-blue max-w-none text-gray-600 space-y-8">
+        <div className="prose prose-blue max-w-none text-text-secondary space-y-8">
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-text-primary mb-4">
               1. Introduction
             </h2>
             <p>
@@ -22,7 +22,7 @@ const PrivacyPolicy: React.FC = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-text-primary mb-4">
               2. Information We Collect
             </h2>
             <p>
@@ -39,7 +39,7 @@ const PrivacyPolicy: React.FC = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-text-primary mb-4">
               3. How We Use Your Information
             </h2>
             <p>
@@ -62,7 +62,7 @@ const PrivacyPolicy: React.FC = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-text-primary mb-4">
               4. Log Files
             </h2>
             <p>
@@ -78,7 +78,7 @@ const PrivacyPolicy: React.FC = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-text-primary mb-4">
               5. Cookies and Web Beacons
             </h2>
             <p>
@@ -93,7 +93,7 @@ const PrivacyPolicy: React.FC = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-text-primary mb-4">
               6. Third Party Privacy Policies
             </h2>
             <p>
@@ -107,7 +107,7 @@ const PrivacyPolicy: React.FC = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-text-primary mb-4">
               7. GDPR Data Protection Rights
             </h2>
             <p>
@@ -146,7 +146,7 @@ const PrivacyPolicy: React.FC = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-text-primary mb-4">
               8. Children&apos;s Information
             </h2>
             <p>
@@ -165,7 +165,7 @@ const PrivacyPolicy: React.FC = () => {
             </p>
           </section>
 
-          <section className="pt-8 border-t border-gray-200">
+          <section className="pt-8 border-t border-border-primary">
             <p className="text-sm italic">Last Updated: January 18, 2026</p>
           </section>
         </div>

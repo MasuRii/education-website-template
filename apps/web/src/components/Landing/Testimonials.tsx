@@ -18,21 +18,21 @@ const Testimonials: React.FC = () => {
   const displayTestimonials = testimonials?.slice(0, 3) || [];
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-surface-primary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <ScrollTrigger animation="fade">
-            <h2 className="text-base font-semibold text-primary-600 tracking-wide uppercase">
+            <h2 className="text-base font-semibold text-brand-primary tracking-wide uppercase">
               Testimonials
             </h2>
           </ScrollTrigger>
           <ScrollTrigger animation="fade" delay={0.1}>
-            <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+            <p className="mt-2 text-3xl font-extrabold text-text-primary sm:text-4xl">
               Trusted by thousands of students
             </p>
           </ScrollTrigger>
           <ScrollTrigger animation="fade" delay={0.2}>
-            <p className="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+            <p className="mt-4 max-w-2xl text-xl text-text-tertiary mx-auto">
               See what our community has to say about their learning experience
               and career growth.
             </p>

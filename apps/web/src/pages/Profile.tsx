@@ -90,10 +90,10 @@ const Profile: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
         <SlideIn direction="down">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">
+            <h1 className="text-3xl font-bold text-text-primary">
               Account Settings
             </h1>
-            <p className="text-gray-600 mt-1">
+            <p className="text-text-secondary mt-1">
               Manage your personal information and account preferences.
             </p>
           </div>
@@ -108,38 +108,38 @@ const Profile: React.FC = () => {
                   src={user.avatar}
                   alt={user.name}
                   size="2xl"
-                  className="ring-4 ring-primary-50 transition-transform duration-300 group-hover:scale-105"
+                  className="ring-4 ring-brand-primary-subtle transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <Camera size={24} className="text-white" />
+                  <Camera size={24} className="text-text-inverse" />
                 </div>
-                <div className="absolute bottom-0 right-0 p-1.5 bg-white rounded-full shadow-sm border border-gray-100">
-                  <div className="bg-primary-500 p-1 rounded-full text-white">
+                <div className="absolute bottom-0 right-0 p-1.5 bg-surface-primary rounded-full shadow-sm border border-border-primary">
+                  <div className="bg-brand-primary p-1 rounded-full text-text-inverse">
                     <UserIcon size={12} />
                   </div>
                 </div>
               </div>
-              <h2 className="text-xl font-bold text-gray-900">{user.name}</h2>
-              <p className="text-sm text-gray-500 mb-4 capitalize">
+              <h2 className="text-xl font-bold text-text-primary">{user.name}</h2>
+              <p className="text-sm text-text-tertiary mb-4 capitalize">
                 {user.role}
               </p>
 
               <div className="flex flex-col gap-2 mt-6">
-                <div className="flex items-center justify-between text-sm py-2 border-b border-gray-50 text-gray-600">
+                <div className="flex items-center justify-between text-sm py-2 border-b border-border-primary text-text-secondary">
                   <div className="flex items-center gap-2">
-                    <BookOpen size={16} className="text-primary-500" />
+                    <BookOpen size={16} className="text-brand-primary" />
                     <span>Enrolled</span>
                   </div>
-                  <span className="font-semibold text-gray-900">
+                  <span className="font-semibold text-text-primary">
                     {user.enrolledCourses.length}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-sm py-2 border-b border-gray-50 text-gray-600">
+                <div className="flex items-center justify-between text-sm py-2 border-b border-border-primary text-text-secondary">
                   <div className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-green-500" />
+                    <CheckCircle size={16} className="text-success" />
                     <span>Completed</span>
                   </div>
-                  <span className="font-semibold text-gray-900">
+                  <span className="font-semibold text-text-primary">
                     {user.completedCourses.length}
                   </span>
                 </div>
@@ -147,7 +147,7 @@ const Profile: React.FC = () => {
 
               <Button
                 variant="outline"
-                className="w-full mt-8 text-red-600 border-red-100 hover:bg-red-50 hover:text-red-700"
+                className="w-full mt-8 text-error border-error-light hover:bg-error-light hover:text-error-dark"
                 onClick={handleLogout}
               >
                 <LogOut size={18} className="mr-2" />
@@ -164,7 +164,7 @@ const Profile: React.FC = () => {
               onValueChange={setActiveTab}
               className="w-full"
             >
-              <TabsList className="mb-6 flex-wrap h-auto bg-gray-50/50 p-1 border border-gray-100">
+              <TabsList className="mb-6 flex-wrap h-auto bg-surface-secondary/50 p-1 border border-border-primary">
                 <TabsTrigger value="personal">Personal info</TabsTrigger>
                 <TabsTrigger value="learning">My Learning</TabsTrigger>
                 <TabsTrigger value="certificates">Certificates</TabsTrigger>
@@ -178,7 +178,7 @@ const Profile: React.FC = () => {
                     <form onSubmit={handleSave} className="space-y-6">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">
+                          <label className="text-sm font-medium text-text-primary">
                             Full Name
                           </label>
                           <Input
@@ -187,7 +187,7 @@ const Profile: React.FC = () => {
                           />
                         </div>
                         <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">
+                          <label className="text-sm font-medium text-text-primary">
                             Email Address
                           </label>
                           <Input
@@ -196,24 +196,24 @@ const Profile: React.FC = () => {
                             type="email"
                             disabled
                           />
-                          <p className="text-xs text-gray-500 italic">
+                          <p className="text-xs text-text-tertiary italic">
                             Email cannot be changed.
                           </p>
                         </div>
                       </div>
 
                       <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700">
+                        <label className="text-sm font-medium text-text-primary">
                           Bio
                         </label>
                         <textarea
-                          className="w-full min-h-[100px] px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 border-gray-200"
+                          className="w-full min-h-[100px] px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary border-border-primary bg-surface-primary text-text-primary"
                           placeholder="Tell us about yourself..."
                           defaultValue="Eager learner and education enthusiast."
                         />
                       </div>
 
-                      <div className="pt-4 border-t border-gray-50 flex justify-end">
+                      <div className="pt-4 border-t border-border-primary flex justify-end">
                         <Button type="submit">Save Changes</Button>
                       </div>
                     </form>
@@ -225,7 +225,7 @@ const Profile: React.FC = () => {
                 <FadeIn>
                   <div className="space-y-6">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-bold text-gray-900">
+                      <h3 className="text-lg font-bold text-text-primary">
                         Enrolled Courses
                       </h3>
                       <Button
@@ -277,7 +277,7 @@ const Profile: React.FC = () => {
               <TabsContent value="certificates">
                 <FadeIn>
                   <div className="space-y-6">
-                    <h3 className="text-lg font-bold text-gray-900">
+                    <h3 className="text-lg font-bold text-text-primary">
                       Earned Certificates
                     </h3>
 
@@ -289,16 +289,16 @@ const Profile: React.FC = () => {
                       <StaggerContainer className="grid grid-cols-1 gap-4">
                         {completedCoursesData.map((course) => (
                           <SlideIn key={`cert-${course.id}`} direction="up">
-                            <HoverCard className="p-4 flex items-center justify-between border-primary-100 bg-primary-50/20">
+                            <HoverCard className="p-4 flex items-center justify-between border-brand-primary/20 bg-brand-primary-subtle/20">
                               <div className="flex items-center gap-4">
-                                <div className="p-2 bg-primary-100 text-primary-600 rounded-lg">
+                                <div className="p-2 bg-brand-primary-subtle text-brand-primary rounded-lg">
                                   <Award size={20} />
                                 </div>
                                 <div>
-                                  <h4 className="font-bold text-gray-900 text-sm">
+                                  <h4 className="font-bold text-text-primary text-sm">
                                     {course.title}
                                   </h4>
-                                  <p className="text-xs text-gray-500">
+                                  <p className="text-xs text-text-tertiary">
                                     Verified Certificate of Completion
                                   </p>
                                 </div>
@@ -306,7 +306,7 @@ const Profile: React.FC = () => {
                               <Button
                                 size="sm"
                                 variant="outline"
-                                className="bg-white"
+                                className="bg-surface-primary"
                               >
                                 Download
                               </Button>
@@ -329,53 +329,53 @@ const Profile: React.FC = () => {
               <TabsContent value="security">
                 <FadeIn>
                   <Card className="p-6">
-                    <h3 className="text-lg font-bold text-gray-900 mb-6">
+                    <h3 className="text-lg font-bold text-text-primary mb-6">
                       Password & Security
                     </h3>
 
                     <form onSubmit={handleSave} className="space-y-6">
                       <div className="space-y-4">
                         <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">
+                          <label className="text-sm font-medium text-text-primary">
                             Current Password
                           </label>
                           <Input type="password" placeholder="••••••••" />
                         </div>
                         <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">
+                          <label className="text-sm font-medium text-text-primary">
                             New Password
                           </label>
                           <Input type="password" placeholder="••••••••" />
                         </div>
                         <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">
+                          <label className="text-sm font-medium text-text-primary">
                             Confirm New Password
                           </label>
                           <Input type="password" placeholder="••••••••" />
                         </div>
                       </div>
 
-                      <div className="pt-4 border-t border-gray-50 flex justify-end">
+                      <div className="pt-4 border-t border-border-primary flex justify-end">
                         <Button type="submit">Update Password</Button>
                       </div>
                     </form>
 
-                    <div className="mt-8 pt-8 border-t border-gray-50">
-                      <div className="flex items-start gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100">
-                        <div className="p-2 bg-white rounded-lg text-gray-600 shadow-sm">
+                    <div className="mt-8 pt-8 border-t border-border-primary">
+                      <div className="flex items-start gap-4 p-4 rounded-xl bg-surface-secondary border border-border-primary">
+                        <div className="p-2 bg-surface-primary rounded-lg text-text-secondary shadow-sm">
                           <Shield size={20} />
                         </div>
                         <div>
-                          <h4 className="font-bold text-gray-900">
+                          <h4 className="font-bold text-text-primary">
                             Two-Factor Authentication
                           </h4>
-                          <p className="text-sm text-gray-600 mb-3">
+                          <p className="text-sm text-text-secondary mb-3">
                             Add an extra layer of security to your account.
                           </p>
                           <Button
                             size="sm"
                             variant="outline"
-                            className="bg-white"
+                            className="bg-surface-primary"
                           >
                             Enable 2FA
                           </Button>
@@ -389,7 +389,7 @@ const Profile: React.FC = () => {
               <TabsContent value="notifications">
                 <FadeIn>
                   <Card className="p-6">
-                    <h3 className="text-lg font-bold text-gray-900 mb-6">
+                    <h3 className="text-lg font-bold text-text-primary mb-6">
                       Notification Preferences
                     </h3>
 
@@ -416,14 +416,14 @@ const Profile: React.FC = () => {
                           className="flex items-center justify-between py-2"
                         >
                           <div className="flex items-start gap-3">
-                            <div className="mt-1 p-1.5 bg-primary-50 text-primary-600 rounded-lg">
+                            <div className="mt-1 p-1.5 bg-brand-primary-subtle text-brand-primary rounded-lg">
                               <item.icon size={16} />
                             </div>
                             <div>
-                              <h4 className="text-sm font-bold text-gray-900">
+                              <h4 className="text-sm font-bold text-text-primary">
                                 {item.title}
                               </h4>
-                              <p className="text-xs text-gray-500">
+                              <p className="text-xs text-text-tertiary">
                                 {item.desc}
                               </p>
                             </div>
@@ -434,12 +434,12 @@ const Profile: React.FC = () => {
                               className="sr-only peer"
                               defaultChecked={idx !== 2}
                             />
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                            <div className="w-11 h-6 bg-surface-tertiary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-primary-subtle rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-text-inverse after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-primary after:border-border-primary after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-primary"></div>
                           </div>
                         </div>
                       ))}
 
-                      <div className="pt-6 border-t border-gray-50 flex justify-end">
+                      <div className="pt-6 border-t border-border-primary flex justify-end">
                         <Button
                           onClick={() => {
                             addToast(

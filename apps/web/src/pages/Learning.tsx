@@ -151,7 +151,7 @@ const Learning: React.FC = () => {
     <PageTransition>
       <div className="flex flex-col h-[calc(100vh-64px)] overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 bg-white border-b lg:px-6 shrink-0 z-10">
+        <div className="flex items-center justify-between px-4 py-3 bg-surface-primary border-b lg:px-6 shrink-0 z-10">
           <div className="flex items-center gap-4">
             <Button
               variant="ghost"
@@ -171,7 +171,7 @@ const Learning: React.FC = () => {
               variant="ghost"
               size="sm"
               onClick={() => navigate(`/courses/${id}`)}
-              className="text-gray-600 hover:text-gray-900"
+              className="text-text-secondary hover:text-text-primary"
             >
               Back to Detail
             </Button>
@@ -180,7 +180,7 @@ const Learning: React.FC = () => {
 
         <div className="flex flex-1 overflow-hidden relative">
           {/* Main Content */}
-          <div className="flex-1 overflow-y-auto bg-gray-50 scroll-smooth">
+          <div className="flex-1 overflow-y-auto bg-surface-secondary scroll-smooth">
             <StaggerContainer className="max-w-5xl p-4 mx-auto md:p-8">
               {currentLesson?.type === 'video' ? (
                 <SlideIn direction="up">
@@ -191,7 +191,7 @@ const Learning: React.FC = () => {
               ) : null}
 
               <SlideIn direction="up">
-                <div className="p-6 bg-white border rounded-xl shadow-sm">
+                <div className="p-6 bg-surface-primary border rounded-xl shadow-sm">
                   <div className="flex flex-col justify-between gap-4 mb-6 md:flex-row md:items-center">
                     <h2 className="text-2xl font-bold">
                       {currentLesson?.title}

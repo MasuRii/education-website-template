@@ -111,13 +111,13 @@ const Cart: React.FC = () => {
               variant="ghost"
               size="sm"
               onClick={() => navigate(-1)}
-              className="text-gray-500"
+              className="text-text-tertiary"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back
             </Button>
-            <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 flex items-center gap-3">
-              <ShoppingBag className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
+            <h1 className="text-2xl lg:text-3xl font-bold text-text-primary flex items-center gap-3">
+              <ShoppingBag className="w-6 h-6 lg:w-8 lg:h-8 text-brand-primary" />
               Shopping Cart ({items.length})
             </h1>
           </motion.div>
@@ -126,7 +126,7 @@ const Cart: React.FC = () => {
             {/* Cart Items List */}
             <motion.div variants={slideUp} className="lg:col-span-2 space-y-4">
               <Card className="p-0 overflow-hidden">
-                <div className="divide-y divide-gray-100">
+                <div className="divide-y divide-border-primary">
                   <AnimatePresence mode="popLayout" initial={false}>
                     {items.map((course) => (
                       <CartItem
@@ -143,7 +143,7 @@ const Cart: React.FC = () => {
               <div className="flex justify-between items-center">
                 <Link
                   to="/courses"
-                  className="text-primary hover:underline text-sm font-medium flex items-center group"
+                  className="text-brand-primary hover:underline text-sm font-medium flex items-center group"
                 >
                   <ArrowLeft className="w-4 h-4 mr-1 transition-transform group-hover:-translate-x-1" />
                   Keep Shopping
@@ -152,7 +152,7 @@ const Cart: React.FC = () => {
                   variant="ghost"
                   size="sm"
                   onClick={clearCart}
-                  className="text-gray-500 hover:text-red-600"
+                  className="text-text-tertiary hover:text-error"
                 >
                   Clear Cart
                 </Button>
@@ -163,12 +163,12 @@ const Cart: React.FC = () => {
             <div className="space-y-6">
               <motion.div variants={slideInRight}>
                 <Card className="p-6">
-                  <h2 className="text-lg font-bold text-gray-900 mb-4 border-b pb-4">
+                  <h2 className="text-lg font-bold text-text-primary mb-4 border-b border-border-primary pb-4">
                     Order Summary
                   </h2>
 
                   <div className="space-y-3 mb-6">
-                    <div className="flex justify-between text-gray-600">
+                    <div className="flex justify-between text-text-secondary">
                       <span>Original Price</span>
                       <span>{formatCurrency(total)}</span>
                     </div>
@@ -177,7 +177,7 @@ const Cart: React.FC = () => {
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
-                        className="flex justify-between text-green-600 font-medium"
+                        className="flex justify-between text-success font-medium"
                       >
                         <span className="flex items-center gap-1">
                           <Tag className="w-3 h-3" />
@@ -187,7 +187,7 @@ const Cart: React.FC = () => {
                       </motion.div>
                     )}
 
-                    <div className="flex justify-between text-xl font-bold text-gray-900 pt-3 border-t">
+                    <div className="flex justify-between text-xl font-bold text-text-primary pt-3 border-t border-border-primary">
                       <span>Total</span>
                       <span>{formatCurrency(finalTotal)}</span>
                     </div>
@@ -196,7 +196,7 @@ const Cart: React.FC = () => {
                       <motion.p
                         initial={{ opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-xs text-green-600 font-medium text-right mt-1"
+                        className="text-xs text-success font-medium text-right mt-1"
                       >
                         You saved {formatCurrency(discount)}!
                       </motion.p>
@@ -205,13 +205,13 @@ const Cart: React.FC = () => {
 
                   <Button
                     size="lg"
-                    className="w-full mb-4 shadow-lg shadow-primary/20"
+                    className="w-full mb-4 shadow-lg shadow-brand-primary/20"
                     onClick={handleCheckout}
                   >
                     Proceed to Checkout
                   </Button>
 
-                  <p className="text-xs text-gray-500 text-center">
+                  <p className="text-xs text-text-tertiary text-center">
                     30-Day Money-Back Guarantee
                   </p>
                 </Card>
@@ -221,7 +221,7 @@ const Cart: React.FC = () => {
               <motion.div variants={slideInRight}>
                 <Card className="p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-sm font-bold text-gray-900">
+                    <h3 className="text-sm font-bold text-text-primary">
                       Apply Promo Code
                     </h3>
                     {appliedPromo && (
@@ -252,17 +252,17 @@ const Cart: React.FC = () => {
                     </Button>
                   </form>
                   {promoError && (
-                    <p className="text-xs text-red-500 mt-2">{promoError}</p>
+                    <p className="text-xs text-error mt-2">{promoError}</p>
                   )}
                   {appliedPromo && (
-                    <p className="text-xs text-green-600 mt-2">
+                    <p className="text-xs text-success mt-2">
                       Promo code applied successfully!
                     </p>
                   )}
                   {!appliedPromo && (
-                    <p className="text-[10px] text-gray-400 mt-3">
+                    <p className="text-[10px] text-text-tertiary mt-3">
                       Try code:{' '}
-                      <span className="font-mono font-bold text-gray-500">
+                      <span className="font-mono font-bold text-text-secondary">
                         EDUTECH10
                       </span>
                     </p>

@@ -108,7 +108,7 @@ const Hero: React.FC = () => {
                   </p>
                   <Link
                     to="/courses"
-                    className="text-xs font-bold text-secondary-400 hover:text-secondary-300 flex items-center gap-1"
+                    className="text-xs font-bold text-brand-secondary-light hover:text-brand-secondary transition-colors flex items-center gap-1"
                   >
                     Check it out <ArrowRight className="w-3 h-3" />
                   </Link>
@@ -123,14 +123,14 @@ const Hero: React.FC = () => {
             delay={0.5}
             className="absolute -top-6 -right-6 z-20 hidden md:block"
           >
-            <div className="bg-white p-4 rounded-xl shadow-xl">
+            <div className="bg-surface-primary p-4 rounded-xl shadow-xl border border-border-primary/10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                  <PlayCircle className="w-6 h-6 text-green-600" />
+                <div className="w-10 h-10 bg-success-light rounded-full flex items-center justify-center">
+                  <PlayCircle className="w-6 h-6 text-success-dark" />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500 font-medium">Completed</p>
-                  <p className="text-sm font-bold text-gray-900">
+                  <p className="text-xs text-text-tertiary font-medium">Completed</p>
+                  <p className="text-sm font-bold text-text-primary">
                     Python Basics
                   </p>
                 </div>
@@ -143,11 +143,11 @@ const Hero: React.FC = () => {
             delay={0.6}
             className="absolute -bottom-6 -left-6 z-20 hidden md:block"
           >
-            <div className="bg-white p-4 rounded-xl shadow-xl">
+            <div className="bg-surface-primary p-4 rounded-xl shadow-xl border border-border-primary/10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                <div className="w-10 h-10 bg-info-light rounded-full flex items-center justify-center">
                   <svg
-                    className="w-6 h-6 text-blue-600"
+                    className="w-6 h-6 text-info-dark"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -161,8 +161,8 @@ const Hero: React.FC = () => {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500 font-medium">Learning</p>
-                  <p className="text-sm font-bold text-gray-900">
+                  <p className="text-xs text-text-tertiary font-medium">Learning</p>
+                  <p className="text-sm font-bold text-text-primary">
                     React Advanced
                   </p>
                 </div>

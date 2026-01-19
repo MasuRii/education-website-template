@@ -65,17 +65,17 @@ const Login: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-gray-50/50">
+      <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-surface-secondary/50">
         <StaggerContainer className="w-full max-w-md">
           <SlideIn direction="down" className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">Welcome Back</h1>
-            <p className="text-gray-600 mt-2">
+            <h1 className="text-3xl font-bold text-text-primary">Welcome Back</h1>
+            <p className="text-text-secondary mt-2">
               Log in to your account to continue your learning journey.
             </p>
           </SlideIn>
 
           <SlideIn direction="up">
-            <Card className="p-8 shadow-xl border-none ring-1 ring-gray-200">
+            <Card className="p-8 shadow-xl border-none ring-1 ring-border-primary">
               {error && (
                 <FadeIn>
                   <Alert
@@ -98,8 +98,8 @@ const Login: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       error={formErrors.email}
-                      leftIcon={<Mail size={18} className="text-gray-400" />}
-                      className="bg-white"
+                      leftIcon={<Mail size={18} className="text-text-tertiary" />}
+                      className="bg-surface-primary"
                     />
                   </SlideIn>
 
@@ -109,7 +109,7 @@ const Login: React.FC = () => {
                         <Link
                           to="/forgot-password"
                           title="Forgot Password"
-                          className="text-xs font-medium text-primary-600 hover:text-primary-700 transition-colors ml-auto"
+                          className="text-xs font-medium text-brand-primary hover:text-brand-primary-dark transition-colors ml-auto"
                         >
                           Forgot password?
                         </Link>
@@ -121,8 +121,8 @@ const Login: React.FC = () => {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         error={formErrors.password}
-                        leftIcon={<Lock size={18} className="text-gray-400" />}
-                        className="bg-white"
+                        leftIcon={<Lock size={18} className="text-text-tertiary" />}
+                        className="bg-surface-primary"
                       />
                     </div>
                   </SlideIn>
@@ -130,7 +130,7 @@ const Login: React.FC = () => {
                   <SlideIn>
                     <Button
                       type="submit"
-                      className="w-full py-6 text-base font-bold shadow-lg shadow-primary-500/20"
+                      className="w-full py-6 text-base font-bold shadow-lg shadow-brand-primary/20"
                       isLoading={isLoading}
                     >
                       Sign In
@@ -142,10 +142,10 @@ const Login: React.FC = () => {
                       className="absolute inset-0 flex items-center"
                       aria-hidden="true"
                     >
-                      <div className="w-full border-t border-gray-200"></div>
+                      <div className="w-full border-t border-border-primary"></div>
                     </div>
                     <div className="relative flex justify-center text-sm">
-                      <span className="px-2 bg-white text-gray-500">
+                      <span className="px-2 bg-surface-primary text-text-tertiary">
                         Or continue with
                       </span>
                     </div>
@@ -155,12 +155,12 @@ const Login: React.FC = () => {
                     <SlideIn>
                       <Button
                         variant="outline"
-                        className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                        className="w-full py-4 border-border-primary hover:bg-surface-secondary hover:border-border-secondary"
                         onClick={() => handleSocialLogin('google')}
                         disabled={isLoading}
                       >
-                        <Chrome size={20} className="mr-2 text-gray-700" />
-                        <span className="text-gray-700 font-medium">
+                        <Chrome size={20} className="mr-2 text-text-primary" />
+                        <span className="text-text-primary font-medium">
                           Google
                         </span>
                       </Button>
@@ -168,12 +168,12 @@ const Login: React.FC = () => {
                     <SlideIn>
                       <Button
                         variant="outline"
-                        className="w-full py-4 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                        className="w-full py-4 border-border-primary hover:bg-surface-secondary hover:border-border-secondary"
                         onClick={() => handleSocialLogin('github')}
                         disabled={isLoading}
                       >
-                        <Github size={20} className="mr-2 text-gray-700" />
-                        <span className="text-gray-700 font-medium">
+                        <Github size={20} className="mr-2 text-text-primary" />
+                        <span className="text-text-primary font-medium">
                           GitHub
                         </span>
                       </Button>
@@ -187,12 +187,12 @@ const Login: React.FC = () => {
           <SlideIn
             direction="up"
             delay={0.4}
-            className="mt-8 text-center text-sm text-gray-600"
+            className="mt-8 text-center text-sm text-text-secondary"
           >
             Don&apos;t have an account?{' '}
             <Link
               to="/register"
-              className="font-bold text-primary-600 hover:text-primary-700 transition-colors"
+              className="font-bold text-brand-primary hover:text-brand-primary-dark transition-colors"
             >
               Sign up for free
             </Link>

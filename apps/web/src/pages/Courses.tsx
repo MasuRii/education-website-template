@@ -192,13 +192,13 @@ const Courses: React.FC = () => {
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen py-8">
+    <div className="bg-surface-secondary min-h-screen py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-extrabold text-gray-900 mb-2">
+          <h1 className="text-3xl font-extrabold text-text-primary mb-2">
             Explore Courses
           </h1>
-          <p className="text-gray-600">
+          <p className="text-text-secondary">
             Discover your next favorite course from our extensive library.
           </p>
         </div>
@@ -226,13 +226,13 @@ const Courses: React.FC = () => {
           {/* Course Grid */}
           <div className="flex-1">
             <div className="flex items-center justify-between mb-6">
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-text-tertiary">
                 Showing{' '}
-                <span className="font-bold text-gray-900">
+                <span className="font-bold text-text-primary">
                   {startIndex + 1}-{endIndex}
                 </span>{' '}
                 of{' '}
-                <span className="font-bold text-gray-900">
+                <span className="font-bold text-text-primary">
                   {filteredCourses.length}
                 </span>{' '}
                 courses

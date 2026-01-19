@@ -108,8 +108,8 @@ const MyCourses: React.FC = () => {
     return (
       <PageTransition>
         <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
-          <div className="h-8 w-48 bg-gray-200 animate-pulse rounded mb-4" />
-          <div className="h-4 w-64 bg-gray-200 animate-pulse rounded mb-8" />
+          <div className="h-8 w-48 bg-surface-tertiary animate-pulse rounded mb-4" />
+          <div className="h-4 w-64 bg-surface-tertiary animate-pulse rounded mb-8" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {Array.from({ length: 4 }).map((_, i) => (
               <CourseCardSkeleton key={i} />
@@ -125,8 +125,8 @@ const MyCourses: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
         <StaggerContainer className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
           <SlideIn>
-            <h1 className="text-3xl font-bold text-gray-900">My Learning</h1>
-            <p className="text-gray-600 mt-1">
+            <h1 className="text-3xl font-bold text-text-primary">My Learning</h1>
+            <p className="text-text-secondary mt-1">
               Track your progress and continue where you left off.
             </p>
           </SlideIn>
@@ -209,7 +209,7 @@ const MyCourses: React.FC = () => {
         {/* Certificates Section */}
         {myCourses.some((c) => (courseProgress[c.id] || 0) === 100) && (
           <ScrollTrigger className="mt-20">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="text-2xl font-bold text-text-primary mb-6">
               Your Certificates
             </h2>
             <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -217,21 +217,21 @@ const MyCourses: React.FC = () => {
                 .filter((c) => (courseProgress[c.id] || 0) === 100)
                 .map((course) => (
                   <SlideIn key={`cert-${course.id}`}>
-                    <HoverCard className="p-6 flex items-start gap-4 border-brand-100 bg-brand-50/30">
-                      <div className="p-3 bg-brand-100 text-brand-600 rounded-xl">
+                    <HoverCard className="p-6 flex items-start gap-4 border-brand-primary/20 bg-brand-primary-subtle/30">
+                      <div className="p-3 bg-brand-primary-subtle text-brand-primary rounded-xl">
                         <Award size={24} />
                       </div>
                       <div>
-                        <h3 className="font-bold text-gray-900 mb-1">
+                        <h3 className="font-bold text-text-primary mb-1">
                           {course.title}
                         </h3>
-                        <p className="text-sm text-gray-600 mb-4">
+                        <p className="text-sm text-text-secondary mb-4">
                           Completed on {new Date().toLocaleDateString()}
                         </p>
                         <Button
                           size="sm"
                           variant="outline"
-                          className="bg-white"
+                          className="bg-surface-primary"
                         >
                           Download PDF
                         </Button>
@@ -247,7 +247,7 @@ const MyCourses: React.FC = () => {
         {myCourses.length > 0 && (
           <ScrollTrigger className="mt-20">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900">
+              <h2 className="text-2xl font-bold text-text-primary">
                 Recommended for You
               </h2>
               <Button variant="ghost" onClick={() => navigate('/courses')}>

@@ -19,13 +19,13 @@ const Categories: React.FC = () => {
   }
 
   return (
-    <div className="bg-white min-h-screen py-12">
+    <div className="bg-surface-primary min-h-screen py-12">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-extrabold text-gray-900 sm:text-5xl mb-4">
+          <h1 className="text-4xl font-extrabold text-text-primary sm:text-5xl mb-4">
             Explore Categories
           </h1>
-          <p className="text-xl text-gray-500 max-w-2xl mx-auto">
+          <p className="text-xl text-text-tertiary max-w-2xl mx-auto">
             Discover thousands of courses across diverse topics. Find the
             perfect path for your learning journey.
           </p>
@@ -44,11 +44,11 @@ const Categories: React.FC = () => {
         </div>
 
         {!loading && categories?.length === 0 && (
-          <div className="text-center py-20 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900 mb-2">
+          <div className="text-center py-20 bg-surface-secondary rounded-3xl border-2 border-dashed border-border-primary">
+            <h3 className="text-lg font-medium text-text-primary mb-2">
               No categories found
             </h3>
-            <p className="text-gray-500">
+            <p className="text-text-tertiary">
               We couldn&apos;t find any categories at the moment.
             </p>
           </div>

@@ -83,29 +83,29 @@ const Admin: React.FC = () => {
         label: 'Total Revenue',
         value: formatCurrency(totalRevenue),
         icon: BarChart3,
-        color: 'text-emerald-600',
-        bg: 'bg-emerald-50',
+        color: 'text-success-dark',
+        bg: 'bg-success-light',
       },
       {
         label: 'Total Users',
         value: totalUsers,
         icon: Users,
-        color: 'text-blue-600',
-        bg: 'bg-blue-50',
+        color: 'text-info-dark',
+        bg: 'bg-info-light',
       },
       {
         label: 'Active Courses',
         value: totalCourses,
         icon: BookOpen,
-        color: 'text-indigo-600',
-        bg: 'bg-indigo-50',
+        color: 'text-brand-primary',
+        bg: 'bg-brand-primary-subtle',
       },
       {
         label: 'Total Enrollments',
         value: totalEnrollments,
         icon: LayoutDashboard,
-        color: 'text-amber-600',
-        bg: 'bg-amber-50',
+        color: 'text-warning-dark',
+        bg: 'bg-warning-light',
       },
     ];
   }, [courses, allUsers]);
@@ -130,9 +130,9 @@ const Admin: React.FC = () => {
   if (!currentUser || currentUser.role !== 'admin') {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-        <Settings className="w-16 h-16 text-gray-400 mb-4" />
-        <h2 className="text-2xl font-bold text-gray-900">Access Denied</h2>
-        <p className="text-gray-600 mt-2 max-w-md">
+        <Settings className="w-16 h-16 text-text-tertiary mb-4" />
+        <h2 className="text-2xl font-bold text-text-primary">Access Denied</h2>
+        <p className="text-text-secondary mt-2 max-w-md">
           This area is restricted to administrators only. If you believe this is
           an error, please contact support.
         </p>
@@ -147,8 +147,8 @@ const Admin: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Admin Panel</h1>
-          <p className="text-gray-600">Platform management and analytics</p>
+          <h1 className="text-3xl font-bold text-text-primary">Admin Panel</h1>
+          <p className="text-text-secondary">Platform management and analytics</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm">
@@ -181,15 +181,15 @@ const Admin: React.FC = () => {
             {stats.map((stat, index) => (
               <Card
                 key={index}
-                className="border-none shadow-sm ring-1 ring-gray-200"
+                className="border-none shadow-sm ring-1 ring-border-primary"
               >
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-500">
+                      <p className="text-sm font-medium text-text-tertiary">
                         {stat.label}
                       </p>
-                      <p className="text-2xl font-bold text-gray-900 mt-1">
+                      <p className="text-2xl font-bold text-text-primary mt-1">
                         {stat.value}
                       </p>
                     </div>
@@ -214,7 +214,7 @@ const Admin: React.FC = () => {
                   {courses.slice(0, 5).map((course) => (
                     <div
                       key={course.id}
-                      className="flex items-center justify-between py-2 border-b last:border-0"
+                      className="flex items-center justify-between py-2 border-b border-border-primary last:border-0"
                     >
                       <div className="flex items-center gap-3">
                         <img
@@ -226,7 +226,7 @@ const Admin: React.FC = () => {
                           <p className="font-semibold text-sm line-clamp-1">
                             {course.title}
                           </p>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-text-tertiary">
                             {course.enrollmentCount} enrollments
                           </p>
                         </div>
@@ -251,7 +251,7 @@ const Admin: React.FC = () => {
                   {allUsers.slice(0, 5).map((u) => (
                     <div
                       key={u.id}
-                      className="flex items-center justify-between py-2 border-b last:border-0"
+                      className="flex items-center justify-between py-2 border-b border-border-primary last:border-0"
                     >
                       <div className="flex items-center gap-3">
                         <img
@@ -261,10 +261,10 @@ const Admin: React.FC = () => {
                         />
                         <div>
                           <p className="font-semibold text-sm">{u.name}</p>
-                          <p className="text-xs text-gray-500">{u.email}</p>
+                          <p className="text-xs text-text-tertiary">{u.email}</p>
                         </div>
                       </div>
-                      <p className="text-xs text-gray-400 font-mono uppercase">
+                      <p className="text-xs text-text-tertiary font-mono uppercase">
                         {u.role}
                       </p>
                     </div>
@@ -280,7 +280,7 @@ const Admin: React.FC = () => {
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
               <CardTitle>Platform Courses</CardTitle>
               <div className="relative w-64">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-text-tertiary" />
                 <Input
                   className="pl-8"
                   placeholder="Search courses..."
@@ -297,7 +297,7 @@ const Admin: React.FC = () => {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm text-left">
-                    <thead className="text-xs text-gray-700 uppercase bg-gray-50">
+                    <thead className="text-xs text-text-secondary uppercase bg-surface-secondary">
                       <tr>
                         <th className="px-6 py-3">Course</th>
                         <th className="px-6 py-3">Instructor</th>
@@ -308,21 +308,21 @@ const Admin: React.FC = () => {
                         <th className="px-6 py-3 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-border-primary">
                       {filteredCourses.slice(0, 10).map((course) => (
                         <tr
                           key={course.id}
-                          className="hover:bg-gray-50 transition-colors"
+                          className="hover:bg-surface-secondary transition-colors"
                         >
                           <td className="px-6 py-4">
-                            <div className="font-semibold text-gray-900 line-clamp-1">
+                            <div className="font-semibold text-text-primary line-clamp-1">
                               {course.title}
                             </div>
-                            <div className="text-xs text-gray-500 font-mono">
+                            <div className="text-xs text-text-tertiary font-mono">
                               {course.id.split('-')[0]}...
                             </div>
                           </td>
-                          <td className="px-6 py-4 text-gray-600">
+                          <td className="px-6 py-4 text-text-secondary">
                             {course.instructorId.split('-')[0]}...
                           </td>
                           <td className="px-6 py-4">
@@ -330,10 +330,10 @@ const Admin: React.FC = () => {
                               {course.level}
                             </Badge>
                           </td>
-                          <td className="px-6 py-4 font-medium">
+                          <td className="px-6 py-4 font-medium text-text-primary">
                             {formatCurrency(course.price)}
                           </td>
-                          <td className="px-6 py-4">
+                          <td className="px-6 py-4 text-text-secondary">
                             {course.enrollmentCount.toLocaleString()}
                           </td>
                           <td className="px-6 py-4">
@@ -347,7 +347,7 @@ const Admin: React.FC = () => {
                           </td>
                           <td className="px-6 py-4 text-right">
                             <Button variant="ghost" size="sm">
-                              <MoreVertical className="w-4 h-4" />
+                              <MoreVertical className="w-4 h-4 text-text-tertiary" />
                             </Button>
                           </td>
                         </tr>
@@ -365,7 +365,7 @@ const Admin: React.FC = () => {
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
               <CardTitle>User Directory</CardTitle>
               <div className="relative w-64">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-text-tertiary" />
                 <Input
                   className="pl-8"
                   placeholder="Search users..."
@@ -382,7 +382,7 @@ const Admin: React.FC = () => {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm text-left">
-                    <thead className="text-xs text-gray-700 uppercase bg-gray-50">
+                    <thead className="text-xs text-text-secondary uppercase bg-surface-secondary">
                       <tr>
                         <th className="px-6 py-3">User</th>
                         <th className="px-6 py-3">Role</th>
@@ -391,11 +391,11 @@ const Admin: React.FC = () => {
                         <th className="px-6 py-3 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-border-primary">
                       {filteredUsers.slice(0, 10).map((u) => (
                         <tr
                           key={u.id}
-                          className="hover:bg-gray-50 transition-colors"
+                          className="hover:bg-surface-secondary transition-colors"
                         >
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
@@ -405,10 +405,10 @@ const Admin: React.FC = () => {
                                 className="w-8 h-8 rounded-full"
                               />
                               <div>
-                                <div className="font-semibold text-gray-900">
+                                <div className="font-semibold text-text-primary">
                                   {u.name}
                                 </div>
-                                <div className="text-xs text-gray-500">
+                                <div className="text-xs text-text-tertiary">
                                   {u.email}
                                 </div>
                               </div>
@@ -428,15 +428,15 @@ const Admin: React.FC = () => {
                               {u.role}
                             </Badge>
                           </td>
-                          <td className="px-6 py-4">
+                          <td className="px-6 py-4 text-text-secondary">
                             {u.enrolledCourses.length} Courses
                           </td>
-                          <td className="px-6 py-4 text-gray-500">
+                          <td className="px-6 py-4 text-text-tertiary">
                             {u.createdAt ? formatDate(u.createdAt) : 'N/A'}
                           </td>
                           <td className="px-6 py-4 text-right">
                             <Button variant="ghost" size="sm">
-                              <MoreVertical className="w-4 h-4" />
+                              <MoreVertical className="w-4 h-4 text-text-tertiary" />
                             </Button>
                           </td>
                         </tr>
@@ -452,23 +452,23 @@ const Admin: React.FC = () => {
         <TabsContent value="analytics">
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-20 text-center">
-              <BarChart3 className="w-16 h-16 text-gray-300 mb-4" />
-              <h3 className="text-xl font-bold text-gray-900">
+              <BarChart3 className="w-16 h-16 text-text-tertiary mb-4" />
+              <h3 className="text-xl font-bold text-text-primary">
                 Advanced Analytics
               </h3>
-              <p className="text-gray-500 max-w-sm mt-2">
+              <p className="text-text-secondary max-w-sm mt-2">
                 Detailed platform performance metrics, revenue growth charts,
                 and student engagement data will appear here.
               </p>
               <div className="mt-8 flex gap-4">
-                <div className="w-32 h-40 bg-gray-50 rounded-lg flex items-end p-2 gap-1">
-                  <div className="w-1/4 bg-primary-200 h-1/2 rounded-t-sm"></div>
-                  <div className="w-1/4 bg-primary-300 h-3/4 rounded-t-sm"></div>
-                  <div className="w-1/4 bg-primary-400 h-2/3 rounded-t-sm"></div>
-                  <div className="w-1/4 bg-primary-500 h-full rounded-t-sm"></div>
+                <div className="w-32 h-40 bg-surface-secondary rounded-lg flex items-end p-2 gap-1">
+                  <div className="w-1/4 bg-brand-primary/20 h-1/2 rounded-t-sm"></div>
+                  <div className="w-1/4 bg-brand-primary/40 h-3/4 rounded-t-sm"></div>
+                  <div className="w-1/4 bg-brand-primary/60 h-2/3 rounded-t-sm"></div>
+                  <div className="w-1/4 bg-brand-primary h-full rounded-t-sm"></div>
                 </div>
-                <div className="w-32 h-40 bg-gray-50 rounded-lg flex items-center justify-center p-4">
-                  <div className="w-full h-full rounded-full border-[12px] border-primary-100 border-t-primary-500"></div>
+                <div className="w-32 h-40 bg-surface-secondary rounded-lg flex items-center justify-center p-4">
+                  <div className="w-full h-full rounded-full border-[12px] border-brand-primary/10 border-t-brand-primary"></div>
                 </div>
               </div>
             </CardContent>

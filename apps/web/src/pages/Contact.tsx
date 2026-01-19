@@ -46,8 +46,8 @@ const Contact: React.FC = () => {
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Contact Us</h1>
-          <p className="text-lg text-gray-600">
+          <h1 className="text-4xl font-bold text-text-primary mb-4">Contact Us</h1>
+          <p className="text-lg text-text-secondary">
             Have questions? We&apos;re here to help. Reach out to us anytime.
           </p>
         </div>
@@ -64,34 +64,34 @@ const Contact: React.FC = () => {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="bg-primary/10 p-3 rounded-lg text-primary">
+                  <div className="bg-brand-primary/10 p-3 rounded-lg text-brand-primary">
                     <Mail className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900">Email</p>
-                    <p className="text-gray-600">support@edutech.com</p>
-                    <p className="text-gray-600">info@edutech.com</p>
+                    <p className="font-semibold text-text-primary">Email</p>
+                    <p className="text-text-secondary">support@edutech.com</p>
+                    <p className="text-text-secondary">info@edutech.com</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="bg-primary/10 p-3 rounded-lg text-primary">
+                  <div className="bg-brand-primary/10 p-3 rounded-lg text-brand-primary">
                     <Phone className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900">Phone</p>
-                    <p className="text-gray-600">+1 (555) 000-0000</p>
-                    <p className="text-gray-600">+1 (555) 111-1111</p>
+                    <p className="font-semibold text-text-primary">Phone</p>
+                    <p className="text-text-secondary">+1 (555) 000-0000</p>
+                    <p className="text-text-secondary">+1 (555) 111-1111</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="bg-primary/10 p-3 rounded-lg text-primary">
+                  <div className="bg-brand-primary/10 p-3 rounded-lg text-brand-primary">
                     <MapPin className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900">Office</p>
-                    <p className="text-gray-600">
+                    <p className="font-semibold text-text-primary">Office</p>
+                    <p className="text-text-secondary">
                       123 Education Way
                       <br />
                       Knowledge City, ED 12345
@@ -108,7 +108,7 @@ const Contact: React.FC = () => {
                 <CardTitle>Office Hours</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-text-secondary">
                   <li className="flex justify-between">
                     <span>Monday - Friday</span>
                     <span>9:00 AM - 6:00 PM</span>

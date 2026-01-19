@@ -28,10 +28,10 @@ const companies = [
 
 const TrustedBy: React.FC = () => {
   return (
-    <section className="py-12 bg-white border-b border-gray-100">
+    <section className="py-12 bg-surface-primary border-b border-border-primary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollTrigger animation="fade">
-          <p className="text-center text-sm font-semibold text-gray-500 uppercase tracking-wider mb-8">
+          <p className="text-center text-sm font-semibold text-text-tertiary uppercase tracking-wider mb-8">
             Trusted by leading companies worldwide
           </p>
         </ScrollTrigger>

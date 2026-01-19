@@ -17,29 +17,29 @@ const features = [
     title: 'Expert Instructors',
     description:
       'Learn from industry professionals and educators who bring real-world experience to your screen.',
-    icon: <Users className="w-8 h-8 text-primary-600" />,
-    color: 'bg-primary-50',
+    icon: <Users className="w-8 h-8 text-brand-primary" />,
+    color: 'bg-brand-primary-subtle',
   },
   {
     title: 'Lifetime Access',
     description:
       'Enroll once and access your courses anytime, anywhere. Your learning never expires.',
-    icon: <ShieldCheck className="w-8 h-8 text-secondary-600" />,
-    color: 'bg-secondary-50',
+    icon: <ShieldCheck className="w-8 h-8 text-brand-secondary" />,
+    color: 'bg-brand-secondary-subtle',
   },
   {
     title: 'Recognized Certificates',
     description:
       'Earn certificates of completion to showcase your achievements and enhance your professional profile.',
-    icon: <GraduationCap className="w-8 h-8 text-green-600" />,
-    color: 'bg-green-50',
+    icon: <GraduationCap className="w-8 h-8 text-success-dark" />,
+    color: 'bg-success-light',
   },
   {
     title: 'Flexible Learning',
     description:
       'Study at your own pace with a mix of video lessons, practical assignments, and interactive quizzes.',
-    icon: <BookOpen className="w-8 h-8 text-blue-600" />,
-    color: 'bg-blue-50',
+    icon: <BookOpen className="w-8 h-8 text-info-dark" />,
+    color: 'bg-info-light',
   },
 ];
 
@@ -54,21 +54,21 @@ const iconVariants: Variants = {
 
 const Features: React.FC = () => {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-surface-primary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <ScrollTrigger animation="fade">
-            <h2 className="text-base font-semibold text-primary-600 tracking-wide uppercase">
+            <h2 className="text-base font-semibold text-brand-primary tracking-wide uppercase">
               Why Choose Us
             </h2>
           </ScrollTrigger>
           <ScrollTrigger animation="fade" delay={0.1}>
-            <p className="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+            <p className="mt-2 text-3xl font-extrabold text-text-primary sm:text-4xl">
               Everything you need to succeed
             </p>
           </ScrollTrigger>
           <ScrollTrigger animation="fade" delay={0.2}>
-            <p className="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+            <p className="mt-4 max-w-2xl text-xl text-text-tertiary mx-auto">
               Our platform is designed to provide you with the best learning
               experience, combining quality content with flexible accessibility.
             </p>

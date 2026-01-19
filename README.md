@@ -42,6 +42,17 @@ bun run build
 - `scripts/`: Data generation and validation scripts
 - `public/data/`: Static JSON datasets
 
+## 🎨 Design System
+
+The project features a comprehensive design system focused on professional adult education.
+
+- **Tokens**: Semantic color palette and typography scale defined in `apps/web/src/theme/tokens.css`.
+- **Components**: 20+ reusable UI components (Button, Card, Modal, Toast, etc.) in `apps/web/src/components/UI/`.
+- **Animations**: Performance-conscious micro-interactions powered by **Framer Motion**.
+- **Accessibility**: Built-in support for reduced motion, keyboard navigation, and ARIA standards.
+
+For detailed documentation, see [docs/design-system.md](docs/design-system.md).
+
 ## 📖 Architecture Decisions
 
 - **ADR-001: Frontend-Only Mock Implementation**: Uses client-side fetching from static JSON files and `localStorage` for session-like persistence.

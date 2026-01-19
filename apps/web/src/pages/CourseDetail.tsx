@@ -70,15 +70,23 @@ const CourseDetail: React.FC = () => {
   const inCart = isInCart(id || '');
 
   useEffect(() => {
+    let isMounted = true;
+
     if (course?.instructorId) {
       const getInstructor = async () => {
         try {
           const data = await fetchInstructorById(course.instructorId);
-          setInstructor(data);
+          if (isMounted) {
+            setInstructor(data);
+          }
         } catch (err) {
-          console.error('Failed to fetch instructor:', err);
+          if (isMounted) {
+            console.error('Failed to fetch instructor:', err);
+          }
         } finally {
-          setInstructorLoading(false);
+          if (isMounted) {
+            setInstructorLoading(false);
+          }
         }
       };
       getInstructor();
@@ -88,13 +96,21 @@ const CourseDetail: React.FC = () => {
       const getReviews = async () => {
         try {
           const data = await fetchReviewsByCourse(id);
-          setReviews(data);
+          if (isMounted) {
+            setReviews(data);
+          }
         } catch (err) {
-          console.error('Failed to fetch reviews:', err);
+          if (isMounted) {
+            console.error('Failed to fetch reviews:', err);
+          }
         }
       };
       getReviews();
     }
+
+    return () => {
+      isMounted = false;
+    };
   }, [course?.instructorId, id]);
 
   const handleEnroll = () => {

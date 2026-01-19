@@ -18,23 +18,34 @@ const RelatedCourses: React.FC<RelatedCoursesProps> = ({
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let isMounted = true;
     const getRelatedCourses = async () => {
       try {
         const allCourses = await fetchCourses();
-        const related = allCourses
-          .filter(
-            (c) => c.categoryId === categoryId && c.id !== currentCourseId
-          )
-          .slice(0, 4);
-        setCourses(related);
+        if (isMounted) {
+          const related = allCourses
+            .filter(
+              (c) => c.categoryId === categoryId && c.id !== currentCourseId
+            )
+            .slice(0, 4);
+          setCourses(related);
+        }
       } catch (error) {
-        console.error('Failed to fetch related courses:', error);
+        if (isMounted) {
+          console.error('Failed to fetch related courses:', error);
+        }
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
     getRelatedCourses();
+
+    return () => {
+      isMounted = false;
+    };
   }, [currentCourseId, categoryId]);
 
   if (loading) {

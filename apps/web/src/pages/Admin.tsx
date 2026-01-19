@@ -43,6 +43,8 @@ const Admin: React.FC = () => {
   const [activeTab, setActiveTab] = useState('overview');
 
   useEffect(() => {
+    let isMounted = true;
+
     if (courses.length === 0) {
       loadCourses();
     }
@@ -51,15 +53,25 @@ const Admin: React.FC = () => {
       setUsersLoading(true);
       try {
         const users = await fetchUsers();
-        setAllUsers(users);
+        if (isMounted) {
+          setAllUsers(users);
+        }
       } catch (error) {
-        console.error('Failed to load users:', error);
+        if (isMounted) {
+          console.error('Failed to load users:', error);
+        }
       } finally {
-        setUsersLoading(false);
+        if (isMounted) {
+          setUsersLoading(false);
+        }
       }
     };
 
     loadAllUsers();
+
+    return () => {
+      isMounted = false;
+    };
   }, [courses.length, loadCourses]);
 
   // Derived statistics

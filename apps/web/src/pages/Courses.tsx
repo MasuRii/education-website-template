@@ -37,12 +37,26 @@ const Courses: React.FC = () => {
   const [currentSort, setCurrentSort] = useState('popular');
 
   useEffect(() => {
+    let isMounted = true;
     loadCourses();
+
     const getCategories = async () => {
-      const data = await fetchCategories();
-      setCategories(data);
+      try {
+        const data = await fetchCategories();
+        if (isMounted) {
+          setCategories(data);
+        }
+      } catch (err) {
+        if (isMounted) {
+          console.error('Failed to fetch categories:', err);
+        }
+      }
     };
     getCategories();
+
+    return () => {
+      isMounted = false;
+    };
   }, [loadCourses]);
 
   // Sync categoryId from URL to store

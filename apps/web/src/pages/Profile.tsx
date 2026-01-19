@@ -26,7 +26,9 @@ import {
   Button, 
   Card,
   CourseCardSkeleton,
+  CoursesIllustration,
   EmptyState,
+  GeneralIllustration,
   HoverCard,
   Input, 
   Spinner, 
@@ -62,7 +64,7 @@ const Profile: React.FC = () => {
     return (
       <PageTransition className="max-w-7xl mx-auto px-4 py-16">
         <EmptyState
-          icon={<UserIcon />}
+          illustration={<GeneralIllustration />}
           title="Profile"
           description="Please log in to view and manage your profile settings."
           action={
@@ -231,7 +233,7 @@ const Profile: React.FC = () => {
                       </StaggerContainer>
                     ) : (
                       <EmptyState
-                        icon={<BookOpen />}
+                        illustration={<CoursesIllustration />}
                         title="No courses yet"
                         description="Start your learning journey by exploring our courses."
                         action={
@@ -242,6 +244,7 @@ const Profile: React.FC = () => {
                         className="p-12 border-dashed border-2"
                       />
                     )}
+
                   </div>
                 </FadeIn>
               </TabsContent>
@@ -276,12 +279,13 @@ const Profile: React.FC = () => {
                       </StaggerContainer>
                     ) : (
                       <EmptyState
-                        icon={<Award />}
+                        illustration={<GeneralIllustration />}
                         title="No certificates yet"
                         description="Complete a course 100% to earn your first certificate."
                         className="p-12 border-dashed border-2"
                       />
                     )}
+
                   </div>
                 </FadeIn>
               </TabsContent>

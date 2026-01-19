@@ -15,7 +15,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ScrollTrigger, slideUp,StaggerContainer } from '../animations';
 import { CurriculumList, InstructorCard, RelatedCourses, ReviewList, VideoPlayer } from '../components/Features';
 import PageTransition from '../components/Layout/PageTransition';
-import { Badge, Button, Card, CourseDetailSkeleton, EmptyState, Modal, ModalContent, ModalHeader, ModalTitle, Skeleton } from '../components/UI';
+import { Badge, Button, Card, CourseDetailSkeleton, EmptyState, GeneralIllustration, Modal, ModalContent, ModalHeader, ModalTitle, Skeleton } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { fetchReviewsByCourse } from '../services/reviewService';
@@ -90,7 +90,7 @@ const CourseDetail: React.FC = () => {
     return (
       <PageTransition className="max-w-7xl mx-auto px-4 py-24">
         <EmptyState
-          icon={<Layout />}
+          illustration={<GeneralIllustration />}
           title="Course not found"
           description="The course you are looking for does not exist or has been removed."
           action={

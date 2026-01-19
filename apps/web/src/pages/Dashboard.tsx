@@ -27,7 +27,9 @@ import {
   CardHeader, 
   CardTitle,
   CourseCardSkeleton,
+  CoursesIllustration,
   EmptyState,
+  GeneralIllustration,
   HoverCard,
   Progress 
 } from '../components/UI';
@@ -113,7 +115,7 @@ const Dashboard: React.FC = () => {
     return (
       <PageTransition className="flex items-center justify-center min-h-[60vh]">
         <EmptyState
-          icon={<GraduationCap />}
+          illustration={<GeneralIllustration />}
           title="Please Log In"
           description="Access your student dashboard to track your progress and manage your courses."
           action={
@@ -265,7 +267,7 @@ const Dashboard: React.FC = () => {
               </StaggerContainer>
             ) : (
               <EmptyState
-                icon={<GraduationCap />}
+                illustration={<CoursesIllustration />}
                 title="No courses enrolled"
                 description="You haven't enrolled in any courses yet. Start exploring our catalog to find your next favorite course!"
                 className="min-h-[300px] bg-neutral-50/50 rounded-2xl border border-dashed border-neutral-200"

@@ -1,12 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ShoppingBag, ShoppingCart as CartIcon, Tag } from 'lucide-react';
+import { ArrowLeft, ShoppingBag, Tag } from 'lucide-react';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { slideInRight, slideUp, staggerContainer } from '../animations/variants';
 import { CartItem } from '../components/Features';
 import PageTransition from '../components/Layout/PageTransition';
-import { Badge, Button, Card, EmptyState, Input } from '../components/UI';
+import { Badge, Button, Card, CartIllustration, EmptyState, Input } from '../components/UI';
 import { useCartStore, useUserStore } from '../store';
 import { formatCurrency } from '../utils/formatters';
 
@@ -68,7 +68,7 @@ const Cart: React.FC = () => {
       <PageTransition>
         <div className="container mx-auto px-4 py-16">
           <EmptyState
-            icon={<CartIcon />}
+            illustration={<CartIllustration />}
             title="Your cart is empty"
             description="Looks like you haven't added any courses to your cart yet. Start browsing our catalog to find your next favorite course!"
             action={

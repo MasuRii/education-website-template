@@ -1,12 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle, ChevronLeft, ChevronRight, Circle, Layout, Menu, X } from 'lucide-react';
+import { CheckCircle, ChevronLeft, ChevronRight, Circle, Menu, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import { SlideIn, StaggerContainer } from '../animations';
 import { LessonSidebar, Notes, VideoPlayer } from '../components/Features';
 import { PageTransition } from '../components/Layout';
-import { Button, EmptyState, Spinner } from '../components/UI';
+import { Button, EmptyState, GeneralIllustration, Spinner } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { useProgressStore } from '../store/useProgressStore';
@@ -62,7 +62,7 @@ const Learning: React.FC = () => {
     return (
       <PageTransition className="flex h-[80vh] items-center justify-center p-4">
         <EmptyState
-          icon={<Layout />}
+          illustration={<GeneralIllustration />}
           title="Course not found"
           description="We couldn't find the course or lessons you're looking for."
           action={

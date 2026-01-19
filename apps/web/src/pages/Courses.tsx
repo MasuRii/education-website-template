@@ -1,11 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Search } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { CourseCard, FilterBar, SearchBar } from '../components/Features';
 import { FilterState as FilterBarState } from '../components/Features/FilterBar';
-import { Button,CourseCardSkeleton, EmptyState, Pagination } from '../components/UI';
+import { Button,CourseCardSkeleton, EmptyState, Pagination, SearchIllustration } from '../components/UI';
 import { usePagination } from '../hooks';
 import { fetchCategories } from '../services/categoryService';
 import { useCourseStore } from '../store';
@@ -243,7 +242,7 @@ const Courses: React.FC = () => {
               </>
             ) : (
               <EmptyState
-                icon={<Search />}
+                illustration={<SearchIllustration />}
                 title="No courses found"
                 description="We couldn't find any courses matching your current filters. Try adjusting your search or filters to find what you're looking for."
                 action={

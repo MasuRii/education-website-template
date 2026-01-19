@@ -1,12 +1,12 @@
 import { AnimatePresence, motion, Variants } from 'framer-motion';
-import { Award, Search } from 'lucide-react';
+import { Award } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { ScrollTrigger,SlideIn, StaggerContainer } from '../animations';
 import { CourseCard, SearchBar } from '../components/Features';
 import PageTransition from '../components/Layout/PageTransition';
-import { Button, CourseCardSkeleton, EmptyState, HoverCard, Tabs, TabsContent, TabsList, TabsTrigger } from '../components/UI';
+import { Button, CourseCardSkeleton, CoursesIllustration, EmptyState, GeneralIllustration, HoverCard, SearchIllustration, Tabs, TabsContent, TabsList, TabsTrigger } from '../components/UI';
 import { useCourses } from '../hooks/useCourses';
 import { useProgressStore } from '../store/useProgressStore';
 import { useUserStore } from '../store/useUserStore';
@@ -58,6 +58,7 @@ const MyCourses: React.FC = () => {
       <PageTransition>
         <div className="max-w-7xl mx-auto px-4 py-16 text-center">
           <EmptyState
+            illustration={<GeneralIllustration />}
             title="Your Courses"
             description="Please log in to see your enrolled courses and track your progress."
             action={
@@ -70,6 +71,7 @@ const MyCourses: React.FC = () => {
       </PageTransition>
     );
   }
+
 
   if (coursesLoading) {
     return (
@@ -141,7 +143,7 @@ const MyCourses: React.FC = () => {
               ) : (
                 <EmptyState
                   key="empty-state"
-                  icon={<Search />}
+                  illustration={searchQuery ? <SearchIllustration /> : <CoursesIllustration />}
                   title={searchQuery ? 'No matching courses' : 'No courses found'}
                   description={
                     searchQuery 
@@ -157,6 +159,7 @@ const MyCourses: React.FC = () => {
                   }
                 />
               )}
+
             </AnimatePresence>
           </TabsContent>
         </Tabs>

@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { MessageSquare, ThumbsUp } from 'lucide-react';
+import { ThumbsUp } from 'lucide-react';
 import React, { useState } from 'react';
 
 import { slideUp,StaggerContainer } from '../../animations';
 import { staggerItem } from '../../theme/animations';
 import { Review, User } from '../../types';
-import { Avatar, Button, EmptyState, Rating } from '../UI';
+import { Avatar, Button, EmptyState, GeneralIllustration, Rating } from '../UI';
 
 interface ReviewListProps {
   /**
@@ -44,7 +44,7 @@ const ReviewList: React.FC<ReviewListProps> = ({ reviews, users }) => {
       <EmptyState
         title="No reviews yet"
         description="Be the first to share your thoughts about this course."
-        icon={<MessageSquare />}
+        illustration={<GeneralIllustration />}
       />
     );
   }

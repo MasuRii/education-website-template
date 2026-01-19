@@ -35,9 +35,14 @@ const TrustedBy: React.FC = () => {
             Trusted by leading companies worldwide
           </p>
         </ScrollTrigger>
-        <StaggerContainer className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-300">
+        <StaggerContainer className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
           {companies.map((company) => (
-            <ScrollTrigger key={company.name} animation="fade">
+            <ScrollTrigger
+              key={company.name}
+              animation="fade"
+              whileHover={{ scale: 1.1, filter: 'grayscale(0)', opacity: 1 }}
+              className="opacity-50 grayscale transition-all duration-300 cursor-pointer"
+            >
               <img
                 src={company.logo}
                 alt={company.name}

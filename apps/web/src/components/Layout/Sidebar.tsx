@@ -11,6 +11,7 @@ import {
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 
+import { cn } from '../../utils/cn';
 import { SearchBar } from '../Features';
 import { ThemeToggle } from '../UI';
 
@@ -36,28 +37,32 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = React.memo(
   function Sidebar({ isOpen, onClose }) {
     return (
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            key="sidebar-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm lg:hidden"
-            onClick={onClose}
-          />
-        )}
-        {isOpen && (
-          <motion.aside
-            key="sidebar-content"
-            initial={{ x: '-100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '-100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-surface-primary shadow-xl lg:hidden"
-          >
-            <div className="flex h-16 items-center justify-between border-b border-border-primary px-6">
+      <>
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              key="sidebar-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm lg:hidden"
+              onClick={onClose}
+            />
+          )}
+        </AnimatePresence>
+        <motion.aside
+          key="sidebar-content"
+          initial={false}
+          animate={{ x: isOpen ? 0 : '-100%' }}
+          transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+          aria-hidden={!isOpen}
+          className={cn(
+            'fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-surface-primary shadow-xl lg:hidden',
+            !isOpen && 'pointer-events-none'
+          )}
+        >
+          <div className="flex h-16 items-center justify-between border-b border-border-primary px-6">
               <NavLink
                 to="/"
                 className="flex items-center gap-2"
@@ -142,10 +147,9 @@ const Sidebar: React.FC<SidebarProps> = React.memo(
               </div>
             </div>
           </motion.aside>
-        )}
-      </AnimatePresence>
-    );
-  }
-);
+        </>
+      );
+    }
+  );
 
 export default Sidebar;

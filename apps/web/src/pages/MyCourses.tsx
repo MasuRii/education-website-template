@@ -166,7 +166,7 @@ const MyCourses: React.FC = () => {
             <TabsTrigger value="completed">Completed</TabsTrigger>
           </TabsList>
 
-          <TabsContent value={activeTab}>
+          <TabsContent value={activeTab} forceMount>
             <AnimatePresence mode="wait">
               {filteredCourses.length > 0 ? (
                 <motion.div

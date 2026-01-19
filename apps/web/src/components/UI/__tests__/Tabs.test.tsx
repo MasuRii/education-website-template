@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import React, { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../Tabs';
@@ -163,5 +164,49 @@ describe('Tabs Component', () => {
     expect(document.querySelector('.custom-list')).toBeInTheDocument();
     expect(document.querySelector('.custom-trigger')).toBeInTheDocument();
     expect(document.querySelector('.custom-content')).toBeInTheDocument();
+  });
+
+  it('preserves state when forceMount is true', async () => {
+    const TestComponent = () => {
+      const [count, setCount] = useState(0);
+      return (
+        <div>
+          <span data-testid="count">{count}</span>
+          <button onClick={() => setCount(count + 1)}>Increment</button>
+        </div>
+      );
+    };
+
+    render(
+      <Tabs defaultValue="tab1">
+        <TabsList>
+          <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+          <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+        </TabsList>
+        <TabsContent value="tab1" forceMount>
+          <TestComponent />
+        </TabsContent>
+        <TabsContent value="tab2">Content 2</TabsContent>
+      </Tabs>
+    );
+
+    // Increment count in Tab 1
+    fireEvent.click(screen.getByText('Increment'));
+    expect(screen.getByTestId('count')).toHaveTextContent('1');
+
+    // Switch to Tab 2
+    fireEvent.click(screen.getByRole('tab', { name: 'Tab 2' }));
+    await waitFor(() => {
+      expect(screen.getByText('Content 2')).toBeInTheDocument();
+    });
+
+    // Tab 1 content should still be in DOM because of forceMount
+    expect(screen.getByTestId('count')).toBeInTheDocument();
+
+    // Switch back to Tab 1
+    fireEvent.click(screen.getByRole('tab', { name: 'Tab 1' }));
+    await waitFor(() => {
+      expect(screen.getByTestId('count')).toHaveTextContent('1');
+    });
   });
 });

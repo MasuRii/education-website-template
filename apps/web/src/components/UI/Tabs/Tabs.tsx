@@ -177,22 +177,49 @@ export interface TabsContentProps {
   value: string;
   children: React.ReactNode;
   className?: string;
+  forceMount?: boolean;
 }
 
 export const TabsContent: React.FC<TabsContentProps> = ({
   value,
   children,
   className,
+  forceMount = false,
 }) => {
   const context = useContext(TabsContext);
   if (!context) throw new Error('TabsContent must be used within Tabs');
 
   const triggerId = `${context.baseId}-trigger-${value}`;
   const contentId = `${context.baseId}-content-${value}`;
+  const isActive = context.value === value;
+
+  if (forceMount) {
+    return (
+      <motion.div
+        id={contentId}
+        role="tabpanel"
+        aria-labelledby={triggerId}
+        animate={{
+          opacity: isActive ? 1 : 0,
+          y: isActive ? 0 : 8,
+        }}
+        style={{
+          display: isActive ? 'block' : 'none',
+        }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        className={cn(
+          'flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2',
+          className
+        )}
+      >
+        {children}
+      </motion.div>
+    );
+  }
 
   return (
     <AnimatePresence mode="wait">
-      {context.value === value && (
+      {isActive && (
         <motion.div
           key={value}
           id={contentId}

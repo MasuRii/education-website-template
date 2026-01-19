@@ -188,7 +188,7 @@ const Admin: React.FC = () => {
           <TabsTrigger value="analytics">Analytics</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="overview">
+        <TabsContent value="overview" forceMount>
           {/* Stats Grid */}
           <ErrorBoundary>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -290,7 +290,7 @@ const Admin: React.FC = () => {
           </div>
         </TabsContent>
 
-        <TabsContent value="courses">
+        <TabsContent value="courses" forceMount>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
               <CardTitle>Platform Courses</CardTitle>
@@ -377,7 +377,7 @@ const Admin: React.FC = () => {
           </Card>
         </TabsContent>
 
-        <TabsContent value="users">
+        <TabsContent value="users" forceMount>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
               <CardTitle>User Directory</CardTitle>

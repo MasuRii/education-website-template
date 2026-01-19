@@ -1,6 +1,7 @@
 import { HTMLMotionProps, motion, TargetAndTransition } from 'framer-motion';
 import React from 'react';
 
+import { useWillChange } from './useWillChange';
 import { fadeIn } from './variants';
 
 interface FadeInProps extends HTMLMotionProps<'div'> {
@@ -19,18 +20,22 @@ export const FadeIn: React.FC<FadeInProps> = ({
   transition,
   ...props
 }) => {
+  const { onAnimationStart, onAnimationComplete, style: willChangeStyle } = useWillChange('opacity');
+
   return (
     <motion.div
       variants={fadeIn}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
+      onAnimationStart={onAnimationStart}
+      onAnimationComplete={onAnimationComplete}
       transition={{
         ...((fadeIn.visible as TargetAndTransition)?.transition || {}),
         delay,
         ...transition,
       }}
-      style={{ overflowAnchor: 'none', ...props.style }}
+      style={{ overflowAnchor: 'none', ...willChangeStyle, ...props.style }}
       {...props}
     >
       {children}

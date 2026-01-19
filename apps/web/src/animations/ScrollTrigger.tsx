@@ -6,6 +6,7 @@ import {
 } from 'framer-motion';
 import React from 'react';
 
+import { useWillChange } from './useWillChange';
 import {
   fadeIn,
   scaleIn,
@@ -68,18 +69,22 @@ export const ScrollTrigger: React.FC<ScrollTriggerProps> = ({
     selectedVariants = fadeIn;
   }
 
+  const { onAnimationStart, onAnimationComplete, style: willChangeStyle } = useWillChange();
+
   return (
     <motion.div
       variants={selectedVariants}
       initial="hidden"
       whileInView="visible"
       viewport={{ once, amount }}
+      onAnimationStart={onAnimationStart}
+      onAnimationComplete={onAnimationComplete}
       transition={{
         delay,
         ...(duration ? { duration } : {}),
         ...transition,
       }}
-      style={{ overflowAnchor: 'none', ...props.style }}
+      style={{ overflowAnchor: 'none', ...willChangeStyle, ...props.style }}
       {...props}
     >
       {children}

@@ -6,6 +6,7 @@ import {
 } from 'framer-motion';
 import React from 'react';
 
+import { useWillChange } from './useWillChange';
 import {
   fadeIn,
   slideInDown,
@@ -43,6 +44,7 @@ export const SlideIn: React.FC<SlideInProps> = ({
   const shouldReduceMotion = useReducedMotion();
   const variants = shouldReduceMotion ? fadeIn : variantsMap[direction];
   const variantVisible = variants.visible as TargetAndTransition;
+  const { onAnimationStart, onAnimationComplete, style: willChangeStyle } = useWillChange();
 
   return (
     <motion.div
@@ -50,12 +52,14 @@ export const SlideIn: React.FC<SlideInProps> = ({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
+      onAnimationStart={onAnimationStart}
+      onAnimationComplete={onAnimationComplete}
       transition={{
         ...(variantVisible?.transition || {}),
         delay,
         ...transition,
       }}
-      style={{ overflowAnchor: 'none', ...props.style }}
+      style={{ overflowAnchor: 'none', ...willChangeStyle, ...props.style }}
       {...props}
     >
       {children}

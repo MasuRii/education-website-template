@@ -1,6 +1,7 @@
 import { HTMLMotionProps, motion, TargetAndTransition } from 'framer-motion';
 import React from 'react';
 
+import { useWillChange } from './useWillChange';
 import { staggerContainer } from './variants';
 
 interface StaggerContainerProps extends HTMLMotionProps<'div'> {
@@ -16,12 +17,16 @@ export const StaggerContainer: React.FC<StaggerContainerProps> = ({
   transition,
   ...props
 }) => {
+  const { onAnimationStart, onAnimationComplete, style: willChangeStyle } = useWillChange('opacity');
+
   return (
     <motion.div
       variants={staggerContainer}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
+      onAnimationStart={onAnimationStart}
+      onAnimationComplete={onAnimationComplete}
       transition={{
         ...((staggerContainer.visible as TargetAndTransition)?.transition ||
           {}),
@@ -29,7 +34,7 @@ export const StaggerContainer: React.FC<StaggerContainerProps> = ({
         delayChildren: delay,
         ...transition,
       }}
-      style={{ overflowAnchor: 'none', ...props.style }}
+      style={{ overflowAnchor: 'none', ...willChangeStyle, ...props.style }}
       {...props}
     >
       {children}

@@ -6,4 +6,5 @@ export * from './ScrollTrigger';
 export * from './Shimmer';
 export * from './SlideIn';
 export * from './StaggerContainer';
+export * from './useWillChange';
 export * from './variants';

@@ -6,6 +6,8 @@ import {
 } from 'framer-motion';
 import React from 'react';
 
+import { useWillChange } from './useWillChange';
+
 /**
  * Page transition variants for use with AnimatePresence
  * Provides a subtle slide and fade effect
@@ -139,12 +141,17 @@ export const PresenceChild: React.FC<PresenceChildProps> = ({
     variants = variant;
   }
 
+  const { onAnimationStart, onAnimationComplete, style: willChangeStyle } = useWillChange();
+
   return (
     <motion.div
       initial="initial"
       animate="animate"
       exit="exit"
       variants={variants}
+      onAnimationStart={onAnimationStart}
+      onAnimationComplete={onAnimationComplete}
+      style={{ ...willChangeStyle, ...props.style }}
       {...props}
     >
       {children}

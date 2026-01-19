@@ -186,11 +186,28 @@ describe('CourseDetail Page', () => {
     expect(screen.getByTestId('course-detail-skeleton')).toBeInTheDocument();
   });
 
-  it('shows error state when course not found', () => {
+  it('shows error state when course fetch fails', () => {
     (useCourse as any).mockReturnValue({
       course: null,
       loading: false,
-      error: new Error('Not found'),
+      error: new Error('Failed to fetch'),
+    });
+
+    render(
+      <MemoryRouter>
+        <CourseDetail />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Failed to load course details')).toBeInTheDocument();
+    expect(screen.getByText('Failed to fetch')).toBeInTheDocument();
+  });
+
+  it('shows empty state when course is not found', () => {
+    (useCourse as any).mockReturnValue({
+      course: null,
+      loading: false,
+      error: null,
     });
 
     render(

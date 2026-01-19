@@ -16,6 +16,7 @@ import { PageTransition } from '../components/Layout';
 import {
   Button,
   EmptyState,
+  ErrorAlert,
   GeneralIllustration,
   Spinner,
 } from '../components/UI';
@@ -29,8 +30,8 @@ const Learning: React.FC = () => {
   const lessonId = searchParams.get('lesson');
   const navigate = useNavigate();
 
-  const { course, loading: courseLoading } = useCourse(id);
-  const { lessons, loading: lessonsLoading } = useLessons(id);
+  const { course, loading: courseLoading, error: courseError, refetch: refetchCourse } = useCourse(id);
+  const { lessons, loading: lessonsLoading, error: lessonsError, refetch: refetchLessons } = useLessons(id);
 
   const {
     markLessonComplete,
@@ -67,6 +68,21 @@ const Learning: React.FC = () => {
       setSearchParams({ lesson: lessons[0]!.id });
     }
   }, [id, lessonId, lastAccessedLesson, lessons, setSearchParams]);
+
+  if (courseError || lessonsError) {
+    return (
+      <PageTransition className="flex h-[80vh] items-center justify-center p-4">
+        <ErrorAlert
+          title="Failed to load lesson content"
+          message={courseError?.message || lessonsError?.message}
+          onRetry={() => {
+            if (courseError) refetchCourse();
+            if (lessonsError) refetchLessons();
+          }}
+        />
+      </PageTransition>
+    );
+  }
 
   if (courseLoading || lessonsLoading) {
     return (

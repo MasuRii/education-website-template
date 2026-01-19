@@ -27,6 +27,7 @@ import {
   Card,
   CourseDetailSkeleton,
   EmptyState,
+  ErrorAlert,
   GeneralIllustration,
   Modal,
   ModalContent,
@@ -47,7 +48,7 @@ const CourseDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { addToast } = useToast();
-  const { course, loading: courseLoading, error: courseError } = useCourse(id);
+  const { course, loading: courseLoading, error: courseError, refetch: refetchCourse } = useCourse(id);
   const { lessons } = useLessons(id);
 
   const previewLesson = lessons[0];
@@ -116,7 +117,19 @@ const CourseDetail: React.FC = () => {
     return <CourseDetailSkeleton />;
   }
 
-  if (courseError || !course) {
+  if (courseError) {
+    return (
+      <PageTransition className="max-w-7xl mx-auto px-4 py-24">
+        <ErrorAlert
+          title="Failed to load course details"
+          message={courseError.message}
+          onRetry={refetchCourse}
+        />
+      </PageTransition>
+    );
+  }
+
+  if (!course) {
     return (
       <PageTransition className="max-w-7xl mx-auto px-4 py-24">
         <EmptyState

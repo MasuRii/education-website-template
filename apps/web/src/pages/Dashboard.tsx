@@ -30,6 +30,7 @@ import {
   CourseCardSkeleton,
   CoursesIllustration,
   EmptyState,
+  ErrorAlert,
   GeneralIllustration,
   HoverCard,
   Progress,
@@ -44,7 +45,12 @@ import { formatDuration } from '../utils';
  */
 const Dashboard: React.FC = () => {
   const { user, enrolledCourses, completedCourses } = useUserStore();
-  const { courses, isLoading: coursesLoading, loadCourses } = useCourseStore();
+  const {
+    courses,
+    isLoading: coursesLoading,
+    loadCourses,
+    error: coursesError,
+  } = useCourseStore();
   const { courseProgress, lastAccessedLesson } = useProgressStore();
 
   useEffect(() => {
@@ -268,7 +274,13 @@ const Dashboard: React.FC = () => {
                 See All
               </Link>
             </div>
-            {coursesLoading ? (
+            {coursesError ? (
+              <ErrorAlert
+                message={coursesError}
+                onRetry={loadCourses}
+                className="mb-6"
+              />
+            ) : coursesLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {Array.from({ length: 2 }).map((_, i) => (
                   <CourseCardSkeleton key={i} />

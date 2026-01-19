@@ -8,6 +8,7 @@ import {
   Button,
   CourseCardSkeleton,
   EmptyState,
+  ErrorAlert,
   Pagination,
   SearchIllustration,
 } from '../components/UI';
@@ -30,6 +31,7 @@ const Courses: React.FC = () => {
     setSearchQuery,
     filters,
     setFilters,
+    error,
   } = useCourseStore();
 
   const [currentSort, setCurrentSort] = useState('popular');
@@ -237,7 +239,15 @@ const Courses: React.FC = () => {
               </p>
             </div>
 
-            {isLoading ? (
+            {error ? (
+              <div className="mb-8">
+                <ErrorAlert
+                  message={error}
+                  onRetry={loadCourses}
+                  title="Failed to load courses"
+                />
+              </div>
+            ) : isLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <CourseCardSkeleton key={i} />

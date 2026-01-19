@@ -11,6 +11,7 @@ import {
   CourseCardSkeleton,
   CoursesIllustration,
   EmptyState,
+  ErrorAlert,
   GeneralIllustration,
   HoverCard,
   SearchIllustration,
@@ -26,7 +27,7 @@ import { fadeIn } from '../theme/animations';
 
 const MyCourses: React.FC = () => {
   const navigate = useNavigate();
-  const { courses, loading: coursesLoading } = useCourses();
+  const { courses, loading: coursesLoading, error: coursesError, refetch: refetchCourses } = useCourses();
   const { enrolledCourses, isAuthenticated } = useUserStore();
   const { courseProgress } = useProgressStore();
 
@@ -78,6 +79,20 @@ const MyCourses: React.FC = () => {
                 Log In Now
               </Button>
             }
+          />
+        </div>
+      </PageTransition>
+    );
+  }
+
+  if (coursesError) {
+    return (
+      <PageTransition>
+        <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
+          <ErrorAlert
+            title="Failed to load your courses"
+            message={coursesError.message}
+            onRetry={refetchCourses}
           />
         </div>
       </PageTransition>

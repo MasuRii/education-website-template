@@ -17,6 +17,7 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  ErrorBoundary,
   Input,
   Spinner,
   Tabs,
@@ -189,30 +190,32 @@ const Admin: React.FC = () => {
 
         <TabsContent value="overview">
           {/* Stats Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            {stats.map((stat) => (
-              <Card
-                key={stat.label}
-                className="border-none shadow-sm ring-1 ring-border-primary"
-              >
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-medium text-text-tertiary">
-                        {stat.label}
-                      </p>
-                      <p className="text-2xl font-bold text-text-primary mt-1">
-                        {stat.value}
-                      </p>
+          <ErrorBoundary>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+              {stats.map((stat) => (
+                <Card
+                  key={stat.label}
+                  className="border-none shadow-sm ring-1 ring-border-primary"
+                >
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-text-tertiary">
+                          {stat.label}
+                        </p>
+                        <p className="text-2xl font-bold text-text-primary mt-1">
+                          {stat.value}
+                        </p>
+                      </div>
+                      <div className={`${stat.bg} p-3 rounded-xl`}>
+                        <stat.icon className={`w-6 h-6 ${stat.color}`} />
+                      </div>
                     </div>
-                    <div className={`${stat.bg} p-3 rounded-xl`}>
-                      <stat.icon className={`w-6 h-6 ${stat.color}`} />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </ErrorBoundary>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <Card>
@@ -307,66 +310,68 @@ const Admin: React.FC = () => {
                   <Spinner />
                 </div>
               ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm text-left">
-                    <thead className="text-xs text-text-secondary uppercase bg-surface-secondary">
-                      <tr>
-                        <th className="px-6 py-3">Course</th>
-                        <th className="px-6 py-3">Instructor</th>
-                        <th className="px-6 py-3">Level</th>
-                        <th className="px-6 py-3">Price</th>
-                        <th className="px-6 py-3">Enrollments</th>
-                        <th className="px-6 py-3">Status</th>
-                        <th className="px-6 py-3 text-right">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border-primary">
-                      {filteredCourses.slice(0, 10).map((course) => (
-                        <tr
-                          key={course.id}
-                          className="hover:bg-surface-secondary transition-colors"
-                        >
-                          <td className="px-6 py-4">
-                            <div className="font-semibold text-text-primary line-clamp-1">
-                              {course.title}
-                            </div>
-                            <div className="text-xs text-text-tertiary font-mono">
-                              {course.id.split('-')[0]}...
-                            </div>
-                          </td>
-                          <td className="px-6 py-4 text-text-secondary">
-                            {course.instructorId.split('-')[0]}...
-                          </td>
-                          <td className="px-6 py-4">
-                            <Badge variant="secondary" className="capitalize">
-                              {course.level}
-                            </Badge>
-                          </td>
-                          <td className="px-6 py-4 font-medium text-text-primary">
-                            {formatCurrency(course.price)}
-                          </td>
-                          <td className="px-6 py-4 text-text-secondary">
-                            {course.enrollmentCount.toLocaleString()}
-                          </td>
-                          <td className="px-6 py-4">
-                            <Badge
-                              variant={
-                                course.isPublished ? 'success' : 'secondary'
-                              }
-                            >
-                              {course.isPublished ? 'Published' : 'Draft'}
-                            </Badge>
-                          </td>
-                          <td className="px-6 py-4 text-right">
-                            <Button variant="ghost" size="sm">
-                              <MoreVertical className="w-4 h-4 text-text-tertiary" />
-                            </Button>
-                          </td>
+                <ErrorBoundary>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm text-left">
+                      <thead className="text-xs text-text-secondary uppercase bg-surface-secondary">
+                        <tr>
+                          <th className="px-6 py-3">Course</th>
+                          <th className="px-6 py-3">Instructor</th>
+                          <th className="px-6 py-3">Level</th>
+                          <th className="px-6 py-3">Price</th>
+                          <th className="px-6 py-3">Enrollments</th>
+                          <th className="px-6 py-3">Status</th>
+                          <th className="px-6 py-3 text-right">Actions</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-border-primary">
+                        {filteredCourses.slice(0, 10).map((course) => (
+                          <tr
+                            key={course.id}
+                            className="hover:bg-surface-secondary transition-colors"
+                          >
+                            <td className="px-6 py-4">
+                              <div className="font-semibold text-text-primary line-clamp-1">
+                                {course.title}
+                              </div>
+                              <div className="text-xs text-text-tertiary font-mono">
+                                {course.id.split('-')[0]}...
+                              </div>
+                            </td>
+                            <td className="px-6 py-4 text-text-secondary">
+                              {course.instructorId.split('-')[0]}...
+                            </td>
+                            <td className="px-6 py-4">
+                              <Badge variant="secondary" className="capitalize">
+                                {course.level}
+                              </Badge>
+                            </td>
+                            <td className="px-6 py-4 font-medium text-text-primary">
+                              {formatCurrency(course.price)}
+                            </td>
+                            <td className="px-6 py-4 text-text-secondary">
+                              {course.enrollmentCount.toLocaleString()}
+                            </td>
+                            <td className="px-6 py-4">
+                              <Badge
+                                variant={
+                                  course.isPublished ? 'success' : 'secondary'
+                                }
+                              >
+                                {course.isPublished ? 'Published' : 'Draft'}
+                              </Badge>
+                            </td>
+                            <td className="px-6 py-4 text-right">
+                              <Button variant="ghost" size="sm">
+                                <MoreVertical className="w-4 h-4 text-text-tertiary" />
+                              </Button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </ErrorBoundary>
               )}
             </CardContent>
           </Card>
@@ -392,70 +397,72 @@ const Admin: React.FC = () => {
                   <Spinner />
                 </div>
               ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm text-left">
-                    <thead className="text-xs text-text-secondary uppercase bg-surface-secondary">
-                      <tr>
-                        <th className="px-6 py-3">User</th>
-                        <th className="px-6 py-3">Role</th>
-                        <th className="px-6 py-3">Enrolled</th>
-                        <th className="px-6 py-3">Joined</th>
-                        <th className="px-6 py-3 text-right">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border-primary">
-                      {filteredUsers.slice(0, 10).map((u) => (
-                        <tr
-                          key={u.id}
-                          className="hover:bg-surface-secondary transition-colors"
-                        >
-                          <td className="px-6 py-4">
-                            <div className="flex items-center gap-3">
-                              <img
-                                src={u.avatar}
-                                alt=""
-                                className="w-8 h-8 rounded-full"
-                              />
-                              <div>
-                                <div className="font-semibold text-text-primary">
-                                  {u.name}
-                                </div>
-                                <div className="text-xs text-text-tertiary">
-                                  {u.email}
+                <ErrorBoundary>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm text-left">
+                      <thead className="text-xs text-text-secondary uppercase bg-surface-secondary">
+                        <tr>
+                          <th className="px-6 py-3">User</th>
+                          <th className="px-6 py-3">Role</th>
+                          <th className="px-6 py-3">Enrolled</th>
+                          <th className="px-6 py-3">Joined</th>
+                          <th className="px-6 py-3 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border-primary">
+                        {filteredUsers.slice(0, 10).map((u) => (
+                          <tr
+                            key={u.id}
+                            className="hover:bg-surface-secondary transition-colors"
+                          >
+                            <td className="px-6 py-4">
+                              <div className="flex items-center gap-3">
+                                <img
+                                  src={u.avatar}
+                                  alt=""
+                                  className="w-8 h-8 rounded-full"
+                                />
+                                <div>
+                                  <div className="font-semibold text-text-primary">
+                                    {u.name}
+                                  </div>
+                                  <div className="text-xs text-text-tertiary">
+                                    {u.email}
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          </td>
-                          <td className="px-6 py-4">
-                            <Badge
-                              variant={
-                                u.role === 'admin'
-                                  ? 'warning'
-                                  : u.role === 'instructor'
-                                    ? 'primary'
-                                    : 'secondary'
-                              }
-                              className="capitalize"
-                            >
-                              {u.role}
-                            </Badge>
-                          </td>
-                          <td className="px-6 py-4 text-text-secondary">
-                            {u.enrolledCourses.length} Courses
-                          </td>
-                          <td className="px-6 py-4 text-text-tertiary">
-                            {u.createdAt ? formatDate(u.createdAt) : 'N/A'}
-                          </td>
-                          <td className="px-6 py-4 text-right">
-                            <Button variant="ghost" size="sm">
-                              <MoreVertical className="w-4 h-4 text-text-tertiary" />
-                            </Button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                            </td>
+                            <td className="px-6 py-4">
+                              <Badge
+                                variant={
+                                  u.role === 'admin'
+                                    ? 'warning'
+                                    : u.role === 'instructor'
+                                      ? 'primary'
+                                      : 'secondary'
+                                }
+                                className="capitalize"
+                              >
+                                {u.role}
+                              </Badge>
+                            </td>
+                            <td className="px-6 py-4 text-text-secondary">
+                              {u.enrolledCourses.length} Courses
+                            </td>
+                            <td className="px-6 py-4 text-text-tertiary">
+                              {u.createdAt ? formatDate(u.createdAt) : 'N/A'}
+                            </td>
+                            <td className="px-6 py-4 text-right">
+                              <Button variant="ghost" size="sm">
+                                <MoreVertical className="w-4 h-4 text-text-tertiary" />
+                              </Button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </ErrorBoundary>
               )}
             </CardContent>
           </Card>

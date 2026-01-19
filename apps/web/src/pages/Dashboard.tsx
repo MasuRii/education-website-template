@@ -31,6 +31,7 @@ import {
   CoursesIllustration,
   EmptyState,
   ErrorAlert,
+  ErrorBoundary,
   GeneralIllustration,
   HoverCard,
   Progress,
@@ -169,36 +170,38 @@ const Dashboard: React.FC = () => {
       </StaggerContainer>
 
       {/* Stats Grid */}
-      <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        {stats.map((stat) => (
-          <SlideIn key={stat.label}>
-            <HoverCard className="border-none shadow-sm ring-1 ring-border-primary">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-text-secondary">
-                      {stat.label}
-                    </p>
-                    <div className="text-2xl font-bold text-text-primary mt-1">
-                      {typeof stat.value === 'number' ? (
-                        <CountUp to={stat.value} />
-                      ) : (
-                        <>
-                          <CountUp to={parseInt(stat.value)} />
-                          {stat.value.toString().replace(/[0-9]/g, '')}
-                        </>
-                      )}
+      <ErrorBoundary>
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          {stats.map((stat) => (
+            <SlideIn key={stat.label}>
+              <HoverCard className="border-none shadow-sm ring-1 ring-border-primary">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-text-secondary">
+                        {stat.label}
+                      </p>
+                      <div className="text-2xl font-bold text-text-primary mt-1">
+                        {typeof stat.value === 'number' ? (
+                          <CountUp to={stat.value} />
+                        ) : (
+                          <>
+                            <CountUp to={parseInt(stat.value)} />
+                            {stat.value.toString().replace(/[0-9]/g, '')}
+                          </>
+                        )}
+                      </div>
+                    </div>
+                    <div className={`${stat.bg} p-3 rounded-xl`}>
+                      <stat.icon className={`w-6 h-6 ${stat.color}`} />
                     </div>
                   </div>
-                  <div className={`${stat.bg} p-3 rounded-xl`}>
-                    <stat.icon className={`w-6 h-6 ${stat.color}`} />
-                  </div>
-                </div>
-              </CardContent>
-            </HoverCard>
-          </SlideIn>
-        ))}
-      </StaggerContainer>
+                </CardContent>
+              </HoverCard>
+            </SlideIn>
+          ))}
+        </StaggerContainer>
+      </ErrorBoundary>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Content Column */}
@@ -217,47 +220,49 @@ const Dashboard: React.FC = () => {
                   Resume <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-              <Card className="overflow-hidden border-none shadow-md ring-1 ring-border-primary bg-gradient-to-br from-surface-primary to-surface-secondary">
-                <div className="flex flex-col md:flex-row">
-                  <div className="md:w-1/3 aspect-video md:aspect-auto overflow-hidden">
-                    <motion.img
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.4 }}
-                      src={continueLearningCourse.thumbnail}
-                      alt={continueLearningCourse.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <CardContent className="p-6 flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Badge variant="secondary" className="capitalize">
-                        {continueLearningCourse.level}
-                      </Badge>
-                      <span className="text-xs text-text-tertiary flex items-center gap-1">
-                        <Clock className="w-3 h-3" />{' '}
-                        {formatDuration(continueLearningCourse.duration)}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-bold text-text-primary mb-2 line-clamp-1">
-                      {continueLearningCourse.title}
-                    </h3>
-                    <div className="mb-4">
-                      <Progress
-                        value={courseProgress[continueLearningCourse.id] || 0}
-                        size="sm"
-                        label="Progress"
-                        showValue
-                        variant="primary"
+              <ErrorBoundary>
+                <Card className="overflow-hidden border-none shadow-md ring-1 ring-border-primary bg-gradient-to-br from-surface-primary to-surface-secondary">
+                  <div className="flex flex-col md:flex-row">
+                    <div className="md:w-1/3 aspect-video md:aspect-auto overflow-hidden">
+                      <motion.img
+                        whileHover={{ scale: 1.05 }}
+                        transition={{ duration: 0.4 }}
+                        src={continueLearningCourse.thumbnail}
+                        alt={continueLearningCourse.title}
+                        className="w-full h-full object-cover"
                       />
                     </div>
-                    <Link to={`/courses/${continueLearningCourse.id}/learn`}>
-                      <Button className="w-full sm:w-auto">
-                        Continue to Next Lesson
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </div>
-              </Card>
+                    <CardContent className="p-6 flex-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Badge variant="secondary" className="capitalize">
+                          {continueLearningCourse.level}
+                        </Badge>
+                        <span className="text-xs text-text-tertiary flex items-center gap-1">
+                          <Clock className="w-3 h-3" />{' '}
+                          {formatDuration(continueLearningCourse.duration)}
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-bold text-text-primary mb-2 line-clamp-1">
+                        {continueLearningCourse.title}
+                      </h3>
+                      <div className="mb-4">
+                        <Progress
+                          value={courseProgress[continueLearningCourse.id] || 0}
+                          size="sm"
+                          label="Progress"
+                          showValue
+                          variant="primary"
+                        />
+                      </div>
+                      <Link to={`/courses/${continueLearningCourse.id}/learn`}>
+                        <Button className="w-full sm:w-auto">
+                          Continue to Next Lesson
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </div>
+                </Card>
+              </ErrorBoundary>
             </ScrollTrigger>
           )}
 
@@ -287,13 +292,15 @@ const Dashboard: React.FC = () => {
                 ))}
               </div>
             ) : enrolledCoursesData.length > 0 ? (
-              <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {enrolledCoursesData.slice(0, 4).map((course: Course) => (
-                  <SlideIn key={course.id}>
-                    <CourseCard course={course} />
-                  </SlideIn>
-                ))}
-              </StaggerContainer>
+              <ErrorBoundary>
+                <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {enrolledCoursesData.slice(0, 4).map((course: Course) => (
+                    <SlideIn key={course.id}>
+                      <CourseCard course={course} />
+                    </SlideIn>
+                  ))}
+                </StaggerContainer>
+              </ErrorBoundary>
             ) : (
               <EmptyState
                 illustration={<CoursesIllustration />}
@@ -407,48 +414,50 @@ const Dashboard: React.FC = () => {
 
           {/* Recently Viewed / Recommended placeholder */}
           <ScrollTrigger animation="slideRight" delay={0.2}>
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">Recommended for You</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {courses.slice(10, 13).map((course: Course) => (
-                  <Link
-                    key={course.id}
-                    to={`/courses/${course.id}`}
-                    className="group block"
-                  >
-                    <div className="flex gap-3">
-                      <img
-                        src={course.thumbnail}
-                        alt={course.title}
-                        className="w-16 h-12 object-cover rounded-md shadow-sm"
-                      />
-                      <div>
-                        <h4 className="text-sm font-bold text-text-primary group-hover:text-brand-primary transition-colors line-clamp-1">
-                          {course.title}
-                        </h4>
-                        <div className="flex items-center gap-1 mt-1">
-                          <Badge
-                            variant="outline"
-                            className="text-[10px] px-1 py-0 h-4 border-border-primary text-text-tertiary"
-                          >
-                            {course.level}
-                          </Badge>
+            <ErrorBoundary>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Recommended for You</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {courses.slice(10, 13).map((course: Course) => (
+                    <Link
+                      key={course.id}
+                      to={`/courses/${course.id}`}
+                      className="group block"
+                    >
+                      <div className="flex gap-3">
+                        <img
+                          src={course.thumbnail}
+                          alt={course.title}
+                          className="w-16 h-12 object-cover rounded-md shadow-sm"
+                        />
+                        <div>
+                          <h4 className="text-sm font-bold text-text-primary group-hover:text-brand-primary transition-colors line-clamp-1">
+                            {course.title}
+                          </h4>
+                          <div className="flex items-center gap-1 mt-1">
+                            <Badge
+                              variant="outline"
+                              className="text-[10px] px-1 py-0 h-4 border-border-primary text-text-tertiary"
+                            >
+                              {course.level}
+                            </Badge>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    </Link>
+                  ))}
+                </CardContent>
+                <CardFooter className="pt-0">
+                  <Link to="/courses" className="w-full">
+                    <Button variant="outline" size="sm" className="w-full">
+                      Explore More
+                    </Button>
                   </Link>
-                ))}
-              </CardContent>
-              <CardFooter className="pt-0">
-                <Link to="/courses" className="w-full">
-                  <Button variant="outline" size="sm" className="w-full">
-                    Explore More
-                  </Button>
-                </Link>
-              </CardFooter>
-            </Card>
+                </CardFooter>
+              </Card>
+            </ErrorBoundary>
           </ScrollTrigger>
         </div>
       </div>

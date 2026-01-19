@@ -28,6 +28,7 @@ import {
   CourseDetailSkeleton,
   EmptyState,
   ErrorAlert,
+  ErrorBoundary,
   GeneralIllustration,
   Modal,
   ModalContent,
@@ -376,12 +377,14 @@ const CourseDetail: React.FC = () => {
                       </button>
                     </div>
                     <div className="p-4">
-                      <CurriculumList
-                        courseId={course.id}
-                        lessons={lessons}
-                        isLocked={!isEnrolled}
-                        onLessonClick={handleLessonClick}
-                      />
+                      <ErrorBoundary>
+                        <CurriculumList
+                          courseId={course.id}
+                          lessons={lessons}
+                          isLocked={!isEnrolled}
+                          onLessonClick={handleLessonClick}
+                        />
+                      </ErrorBoundary>
                     </div>
                   </div>
                 </section>
@@ -396,7 +399,9 @@ const CourseDetail: React.FC = () => {
                   {instructorLoading ? (
                     <Skeleton className="h-48 w-full" />
                   ) : instructor ? (
-                    <InstructorCard instructor={instructor} />
+                    <ErrorBoundary>
+                      <InstructorCard instructor={instructor} />
+                    </ErrorBoundary>
                   ) : (
                     <p className="text-text-tertiary">
                       Instructor information unavailable.
@@ -417,17 +422,21 @@ const CourseDetail: React.FC = () => {
                       {course.rating} Course Rating
                     </div>
                   </div>
-                  <ReviewList reviews={reviews} />
+                  <ErrorBoundary>
+                    <ReviewList reviews={reviews} />
+                  </ErrorBoundary>
                 </section>
               </ScrollTrigger>
 
               {/* Related Courses */}
               <ScrollTrigger animation="fade">
                 <section className="pt-12 border-t border-border-primary">
-                  <RelatedCourses
-                    currentCourseId={course.id}
-                    categoryId={course.categoryId}
-                  />
+                  <ErrorBoundary>
+                    <RelatedCourses
+                      currentCourseId={course.id}
+                      categoryId={course.categoryId}
+                    />
+                  </ErrorBoundary>
                 </section>
               </ScrollTrigger>
             </div>

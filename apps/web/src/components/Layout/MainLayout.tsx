@@ -2,6 +2,7 @@ import { AnimatePresence } from 'framer-motion';
 import React, { useState } from 'react';
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 
+import { ErrorBoundary } from '../UI';
 import Footer from './Footer';
 import Header from './Header';
 import PageTransition from './PageTransition';
@@ -23,7 +24,9 @@ const MainLayout: React.FC = () => {
       <main className="flex-1">
         <AnimatePresence mode="wait">
           <PageTransition key={location.pathname}>
-            <Outlet />
+            <ErrorBoundary>
+              <Outlet />
+            </ErrorBoundary>
           </PageTransition>
         </AnimatePresence>
       </main>

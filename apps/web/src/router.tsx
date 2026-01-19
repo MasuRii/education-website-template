@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 
 import MainLayout from './components/Layout/MainLayout';
+import { HydrateFallback } from './components/UI';
 
 // Placeholder components for routes that don't have pages yet
 const Placeholder = ({ title }: { title: string }) => (
@@ -15,6 +16,7 @@ export const router = createBrowserRouter(
     {
       path: '/',
       element: <MainLayout />,
+      hydrateFallbackElement: <HydrateFallback />,
       children: [
         {
           index: true,

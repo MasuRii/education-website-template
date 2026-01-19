@@ -9,6 +9,15 @@ export const fadeIn: Variants = {
     opacity: 1,
     transition: { duration: 0.3 },
   },
+  initial: { opacity: 0 },
+  animate: {
+    opacity: 1,
+    transition: { duration: 0.3 },
+  },
+  exit: {
+    opacity: 0,
+    transition: { duration: 0.2 },
+  },
 };
 
 export const fadeOut: Variants = {
@@ -16,6 +25,15 @@ export const fadeOut: Variants = {
   visible: {
     opacity: 0,
     transition: { duration: 0.3 },
+  },
+  initial: { opacity: 1 },
+  animate: {
+    opacity: 0,
+    transition: { duration: 0.3 },
+  },
+  exit: {
+    opacity: 0,
+    transition: { duration: 0.2 },
   },
 };
 
@@ -28,6 +46,17 @@ export const slideInUp: Variants = {
     y: 0,
     opacity: 1,
     transition: { duration: 0.4, ease: 'easeOut' },
+  },
+  initial: { y: 20, opacity: 0 },
+  animate: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.4, ease: 'easeOut' },
+  },
+  exit: {
+    y: 20,
+    opacity: 0,
+    transition: { duration: 0.3, ease: 'easeIn' },
   },
 };
 
@@ -43,6 +72,17 @@ export const slideInDown: Variants = {
     opacity: 1,
     transition: { duration: 0.4, ease: 'easeOut' },
   },
+  initial: { y: -20, opacity: 0 },
+  animate: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.4, ease: 'easeOut' },
+  },
+  exit: {
+    y: -20,
+    opacity: 0,
+    transition: { duration: 0.3, ease: 'easeIn' },
+  },
 };
 
 export const slideInLeft: Variants = {
@@ -52,6 +92,17 @@ export const slideInLeft: Variants = {
     opacity: 1,
     transition: { duration: 0.4, ease: 'easeOut' },
   },
+  initial: { x: -20, opacity: 0 },
+  animate: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: 0.4, ease: 'easeOut' },
+  },
+  exit: {
+    x: -20,
+    opacity: 0,
+    transition: { duration: 0.3, ease: 'easeIn' },
+  },
 };
 
 export const slideInRight: Variants = {
@@ -60,6 +111,17 @@ export const slideInRight: Variants = {
     x: 0,
     opacity: 1,
     transition: { duration: 0.4, ease: 'easeOut' },
+  },
+  initial: { x: 20, opacity: 0 },
+  animate: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: 0.4, ease: 'easeOut' },
+  },
+  exit: {
+    x: 20,
+    opacity: 0,
+    transition: { duration: 0.3, ease: 'easeIn' },
   },
 };
 
@@ -73,6 +135,17 @@ export const scaleIn: Variants = {
     opacity: 1,
     transition: { duration: 0.3, ease: [0.34, 1.56, 0.64, 1] },
   },
+  initial: { scale: 0.95, opacity: 0 },
+  animate: {
+    scale: 1,
+    opacity: 1,
+    transition: { duration: 0.3, ease: [0.34, 1.56, 0.64, 1] },
+  },
+  exit: {
+    scale: 0.95,
+    opacity: 0,
+    transition: { duration: 0.2, ease: 'easeIn' },
+  },
 };
 
 export const scaleOut: Variants = {
@@ -81,6 +154,17 @@ export const scaleOut: Variants = {
     scale: 0.95,
     opacity: 0,
     transition: { duration: 0.3, ease: 'easeIn' },
+  },
+  initial: { scale: 1, opacity: 1 },
+  animate: {
+    scale: 0.95,
+    opacity: 0,
+    transition: { duration: 0.3, ease: 'easeIn' },
+  },
+  exit: {
+    scale: 0.9,
+    opacity: 0,
+    transition: { duration: 0.2 },
   },
 };
 
@@ -94,6 +178,19 @@ export const rotateIn: Variants = {
     opacity: 1,
     scale: 1,
     transition: { duration: 0.4, ease: 'easeOut' },
+  },
+  initial: { rotate: -10, opacity: 0, scale: 0.9 },
+  animate: {
+    rotate: 0,
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.4, ease: 'easeOut' },
+  },
+  exit: {
+    rotate: 10,
+    opacity: 0,
+    scale: 0.9,
+    transition: { duration: 0.3, ease: 'easeIn' },
   },
 };
 

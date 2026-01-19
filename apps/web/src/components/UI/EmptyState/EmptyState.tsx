@@ -27,8 +27,9 @@ const EmptyState: React.FC<EmptyStateProps> = ({
 
   return (
     <motion.div
-      initial="hidden"
-      animate="visible"
+      initial="initial"
+      animate="animate"
+      exit="exit"
       variants={fadeIn as Variants}
       className={cn(
         'flex min-h-[400px] flex-col items-center justify-center p-8 text-center',

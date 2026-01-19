@@ -254,57 +254,79 @@ const Courses: React.FC = () => {
               </p>
             </div>
 
-            {error ? (
-              <div className="mb-8">
-                <ErrorAlert
-                  message={error}
-                  onRetry={loadCourses}
-                  title="Failed to load courses"
-                />
-              </div>
-            ) : isLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <CourseCardSkeleton key={i} />
-                ))}
-              </div>
-            ) : filteredCourses.length > 0 ? (
-              <>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={currentPage}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                    className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-12"
-                  >
-                    {paginatedCourses.map((course) => (
-                      <CourseCard key={course.id} course={course} />
-                    ))}
-                  </motion.div>
-                </AnimatePresence>
+            <AnimatePresence mode="wait">
+              {error ? (
+                <motion.div
+                  key="error"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="mb-8"
+                >
+                  <ErrorAlert
+                    message={error}
+                    onRetry={loadCourses}
+                    title="Failed to load courses"
+                  />
+                </motion.div>
+              ) : isLoading ? (
+                <motion.div
+                  key="loading"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
+                >
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <CourseCardSkeleton key={i} />
+                  ))}
+                </motion.div>
+              ) : filteredCourses.length > 0 ? (
+                <motion.div key="results" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentPage}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.2 }}
+                      className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-12"
+                    >
+                      {paginatedCourses.map((course) => (
+                        <CourseCard key={course.id} course={course} />
+                      ))}
+                    </motion.div>
+                  </AnimatePresence>
 
-                <Pagination
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  onPageChange={setPage}
-                  className="mt-8"
-                />
-              </>
-            ) : (
-              <EmptyState
-                illustration={<SearchIllustration />}
-                title="No courses found"
-                headingLevel="h2"
-                description="We couldn't find any courses matching your current filters. Try adjusting your search or filters to find what you're looking for."
-                action={
-                  <Button onClick={handleClearFilters} variant="outline">
-                    Clear all filters
-                  </Button>
-                }
-              />
-            )}
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={setPage}
+                    className="mt-8"
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="empty"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                >
+                  <EmptyState
+                    illustration={<SearchIllustration />}
+                    title="No courses found"
+                    headingLevel="h2"
+                    description="We couldn't find any courses matching your current filters. Try adjusting your search or filters to find what you're looking for."
+                    action={
+                      <Button onClick={handleClearFilters} variant="outline">
+                        Clear all filters
+                      </Button>
+                    }
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+
           </div>
         </div>
       </div>

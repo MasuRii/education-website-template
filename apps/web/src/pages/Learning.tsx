@@ -1,14 +1,18 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle, ChevronLeft, ChevronRight, Circle, Menu, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
+import { SlideIn, StaggerContainer } from '../animations';
 import { LessonSidebar, Notes, VideoPlayer } from '../components/Features';
+import { PageTransition } from '../components/Layout';
 import { Button, Spinner } from '../components/UI';
 import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { useProgressStore } from '../store/useProgressStore';
 
 const Learning: React.FC = () => {
+
   const { id } = useParams<{ id: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const lessonId = searchParams.get('lesson');
@@ -92,109 +96,127 @@ const Learning: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-64px)] overflow-hidden">
-      {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-white border-b lg:px-6 shrink-0">
-        <div className="flex items-center gap-4">
-          <Button 
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="lg:hidden"
-            aria-label={isSidebarOpen ? 'Close sidebar' : 'Open sidebar'}
-          >
-            {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
-          </Button>
-          <h1 className="text-lg font-semibold truncate max-w-[200px] md:max-w-md">
-            {course.title}
-          </h1>
-        </div>
-        <div className="flex items-center gap-2">
-            <button
-                onClick={() => navigate(`/courses/${id}`)}
-                className="text-sm font-medium text-gray-600 hover:text-gray-900"
+    <PageTransition>
+      <div className="flex flex-col h-[calc(100vh-64px)] overflow-hidden">
+        {/* Header */}
+        <div className="flex items-center justify-between px-4 py-3 bg-white border-b lg:px-6 shrink-0 z-10">
+          <div className="flex items-center gap-4">
+            <Button 
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              className="lg:hidden"
+              aria-label={isSidebarOpen ? 'Close sidebar' : 'Open sidebar'}
             >
-                Back to Detail
-            </button>
-        </div>
-      </div>
-
-      <div className="flex flex-1 overflow-hidden relative">
-        {/* Main Content */}
-        <div className="flex-1 overflow-y-auto bg-gray-50">
-          <div className="max-w-5xl p-4 mx-auto md:p-8">
-            {currentLesson?.type === 'video' ? (
-              <div className="mb-6 aspect-video bg-black rounded-xl overflow-hidden shadow-lg">
-                <VideoPlayer url={currentLesson.videoUrl} />
-              </div>
-            ) : null}
-
-            <div className="p-6 bg-white border rounded-xl shadow-sm">
-              <div className="flex flex-col justify-between gap-4 mb-6 md:flex-row md:items-center">
-                <h2 className="text-2xl font-bold">{currentLesson?.title}</h2>
-                <Button
-                    variant={id && currentLesson && isLessonCompleted(id, currentLesson.id) ? 'success' : 'outline'}
-                    onClick={handleToggleComplete}
-                    leftIcon={id && currentLesson && isLessonCompleted(id, currentLesson.id) ? <CheckCircle size={18} /> : <Circle size={18} />}
-                >
-                    {id && currentLesson && isLessonCompleted(id, currentLesson.id) ? 'Completed' : 'Mark as Complete'}
-                </Button>
-              </div>
-
-              <div 
-                className="prose prose-blue max-w-none"
-                dangerouslySetInnerHTML={{ __html: currentLesson?.content || '' }}
-              />
-            </div>
-
-            {/* Notes Section */}
-            {id && currentLesson && (
-              <Notes courseId={id} lessonId={currentLesson.id} />
-            )}
-
-            {/* Navigation Buttons */}
-            <div className="flex items-center justify-between mt-8">
+              {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
+            </Button>
+            <h1 className="text-lg font-semibold truncate max-w-[200px] md:max-w-md">
+              {course.title}
+            </h1>
+          </div>
+          <div className="flex items-center gap-2">
               <Button
-                variant="outline"
-                onClick={handlePrev}
-                disabled={!prevLesson}
-                leftIcon={<ChevronLeft size={20} />}
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => navigate(`/courses/${id}`)}
+                  className="text-gray-600 hover:text-gray-900"
               >
-                Previous
+                  Back to Detail
               </Button>
-              <Button
-                onClick={handleNext}
-                disabled={!nextLesson}
-                rightIcon={<ChevronRight size={20} />}
-              >
-                Next Lesson
-              </Button>
-            </div>
           </div>
         </div>
 
-        {/* Sidebar Overlay for Mobile */}
-        {isSidebarOpen && (
-            <div 
-                className="fixed inset-0 bg-black/50 z-10 lg:hidden"
-                onClick={() => setIsSidebarOpen(false)}
-            />
-        )}
+        <div className="flex flex-1 overflow-hidden relative">
+          {/* Main Content */}
+          <div className="flex-1 overflow-y-auto bg-gray-50 scroll-smooth">
+            <StaggerContainer className="max-w-5xl p-4 mx-auto md:p-8">
+              {currentLesson?.type === 'video' ? (
+                <SlideIn direction="up">
+                  <div className="mb-6 aspect-video bg-black rounded-xl overflow-hidden shadow-lg">
+                    <VideoPlayer url={currentLesson.videoUrl} />
+                  </div>
+                </SlideIn>
+              ) : null}
 
-        {/* Sidebar */}
-        <LessonSidebar
-          courseId={id || ''}
-          lessons={lessons}
-          currentLessonId={currentLesson?.id}
-          isOpen={isSidebarOpen}
-          onSelectLesson={(lessonId) => {
-            setSearchParams({ lesson: lessonId });
-            if (window.innerWidth < 1024) setIsSidebarOpen(false);
-          }}
-        />
+              <SlideIn direction="up">
+                <div className="p-6 bg-white border rounded-xl shadow-sm">
+                  <div className="flex flex-col justify-between gap-4 mb-6 md:flex-row md:items-center">
+                    <h2 className="text-2xl font-bold">{currentLesson?.title}</h2>
+                    <Button
+                        variant={id && currentLesson && isLessonCompleted(id, currentLesson.id) ? 'success' : 'outline'}
+                        onClick={handleToggleComplete}
+                        leftIcon={id && currentLesson && isLessonCompleted(id, currentLesson.id) ? <CheckCircle size={18} /> : <Circle size={18} />}
+                    >
+                        {id && currentLesson && isLessonCompleted(id, currentLesson.id) ? 'Completed' : 'Mark as Complete'}
+                    </Button>
+                  </div>
+
+                  <div 
+                    className="prose prose-blue max-w-none"
+                    dangerouslySetInnerHTML={{ __html: currentLesson?.content || '' }}
+                  />
+                </div>
+              </SlideIn>
+
+              {/* Notes Section */}
+              {id && currentLesson && (
+                <SlideIn direction="up">
+                  <Notes courseId={id} lessonId={currentLesson.id} />
+                </SlideIn>
+              )}
+
+              {/* Navigation Buttons */}
+              <SlideIn direction="up">
+                <div className="flex items-center justify-between mt-8">
+                  <Button
+                    variant="outline"
+                    onClick={handlePrev}
+                    disabled={!prevLesson}
+                    leftIcon={<ChevronLeft size={20} />}
+                  >
+                    Previous
+                  </Button>
+                  <Button
+                    onClick={handleNext}
+                    disabled={!nextLesson}
+                    rightIcon={<ChevronRight size={20} />}
+                  >
+                    Next Lesson
+                  </Button>
+                </div>
+              </SlideIn>
+            </StaggerContainer>
+          </div>
+
+          {/* Sidebar Overlay for Mobile */}
+          <AnimatePresence>
+            {isSidebarOpen && (
+                <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="fixed inset-0 bg-black/50 z-20 lg:hidden"
+                    onClick={() => setIsSidebarOpen(false)}
+                />
+            )}
+          </AnimatePresence>
+
+          {/* Sidebar */}
+          <LessonSidebar
+            courseId={id || ''}
+            lessons={lessons}
+            currentLessonId={currentLesson?.id}
+            isOpen={isSidebarOpen}
+            onSelectLesson={(lessonId) => {
+              setSearchParams({ lesson: lessonId });
+              if (window.innerWidth < 1024) setIsSidebarOpen(false);
+            }}
+          />
+        </div>
       </div>
-    </div>
+    </PageTransition>
   );
+
 };
 
 export default Learning;

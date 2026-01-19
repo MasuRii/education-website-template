@@ -1,6 +1,8 @@
-import React from 'react';
+import { motion } from 'framer-motion';
+import React, { useState } from 'react';
 
 import { cn } from '../../utils/cn';
+import { Spinner } from '../UI';
 
 interface VideoPlayerProps {
   url: string;
@@ -16,6 +18,8 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({
   title,
   className,
 }) => {
+  const [isLoaded, setIsLoaded] = useState(false);
+
   /**
    * Transforms a standard YouTube URL into an embed URL if necessary.
    */
@@ -48,16 +52,27 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({
   }
 
   return (
-    <div className={cn('relative w-full overflow-hidden rounded-xl bg-black shadow-lg', className)}>
-      <div className="aspect-video w-full">
+    <div className={cn('relative w-full overflow-hidden rounded-xl bg-black shadow-lg group', className)}>
+      {!isLoaded && (
+        <div className="absolute inset-0 flex items-center justify-center bg-gray-900 z-10">
+          <Spinner size="lg" variant="primary" />
+        </div>
+      )}
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: isLoaded ? 1 : 0 }}
+        transition={{ duration: 0.5 }}
+        className="aspect-video w-full"
+      >
         <iframe
           src={embedUrl}
           title={title || 'Video player'}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
+          onLoad={() => setIsLoaded(true)}
           className="h-full w-full border-0"
         />
-      </div>
+      </motion.div>
     </div>
   );
 };

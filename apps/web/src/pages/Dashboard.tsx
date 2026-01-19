@@ -85,29 +85,29 @@ const Dashboard: React.FC = () => {
         label: 'Enrolled Courses',
         value: totalEnrolled,
         icon: BookOpen,
-        color: 'text-blue-600',
-        bg: 'bg-blue-50',
+        color: 'text-info-dark',
+        bg: 'bg-info-light',
       },
       {
         label: 'In Progress',
         value: inProgress,
         icon: Clock,
-        color: 'text-amber-600',
-        bg: 'bg-amber-50',
+        color: 'text-warning-dark',
+        bg: 'bg-warning-light',
       },
       {
         label: 'Completed',
         value: totalCompleted,
         icon: CheckCircle,
-        color: 'text-emerald-600',
-        bg: 'bg-emerald-50',
+        color: 'text-success-dark',
+        bg: 'bg-success-light',
       },
       {
         label: 'Avg. Progress',
         value: `${averageProgress}%`,
         icon: TrendingUp,
-        color: 'text-indigo-600',
-        bg: 'bg-indigo-50',
+        color: 'text-brand-secondary-dark',
+        bg: 'bg-brand-secondary-subtle',
       },
     ];
   }, [enrolledCourses, completedCourses, courseProgress]);
@@ -146,13 +146,13 @@ const Dashboard: React.FC = () => {
       {/* Header */}
       <StaggerContainer className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <SlideIn>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <LayoutDashboard className="w-6 h-6 text-brand-500" />
+          <h1 className="text-2xl font-bold text-text-primary flex items-center gap-2">
+            <LayoutDashboard className="w-6 h-6 text-brand-primary" />
             Dashboard
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-text-secondary mt-1">
             Welcome back,{' '}
-            <span className="font-semibold text-gray-900">{user.name}</span>!
+            <span className="font-semibold text-text-primary">{user.name}</span>!
             Ready to continue your learning journey?
           </p>
         </SlideIn>
@@ -172,7 +172,7 @@ const Dashboard: React.FC = () => {
       <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {stats.map((stat, index) => (
           <SlideIn key={index}>
-            <HoverCard className="border-none shadow-sm ring-1 ring-neutral-200">
+            <HoverCard className="border-none shadow-sm ring-1 ring-border-primary">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
@@ -207,7 +207,7 @@ const Dashboard: React.FC = () => {
           {continueLearningCourse && (
             <ScrollTrigger animation="slideUp">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-bold text-gray-900">
+                <h2 className="text-xl font-bold text-text-primary">
                   Continue Learning
                 </h2>
                 <Link
@@ -217,7 +217,7 @@ const Dashboard: React.FC = () => {
                   Resume <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-              <Card className="overflow-hidden border-none shadow-md ring-1 ring-neutral-200 bg-gradient-to-br from-white to-neutral-50">
+              <Card className="overflow-hidden border-none shadow-md ring-1 ring-border-primary bg-gradient-to-br from-surface-primary to-surface-secondary">
                 <div className="flex flex-col md:flex-row">
                   <div className="md:w-1/3 aspect-video md:aspect-auto overflow-hidden">
                     <motion.img
@@ -264,7 +264,7 @@ const Dashboard: React.FC = () => {
           {/* Recent Enrolled Courses */}
           <ScrollTrigger animation="slideUp" delay={0.1}>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold text-gray-900">
+              <h2 className="text-xl font-bold text-text-primary">
                 Recently Enrolled
               </h2>
               <Link
@@ -299,7 +299,7 @@ const Dashboard: React.FC = () => {
                 illustration={<CoursesIllustration />}
                 title="No courses enrolled"
                 description="You haven't enrolled in any courses yet. Start exploring our catalog to find your next favorite course!"
-                className="min-h-[300px] bg-neutral-50/50 rounded-2xl border border-dashed border-neutral-200"
+                className="min-h-[300px] bg-surface-secondary/50 rounded-2xl border border-dashed border-border-primary"
                 action={
                   <Link to="/courses">
                     <Button variant="outline" size="sm">
@@ -431,7 +431,7 @@ const Dashboard: React.FC = () => {
                         <div className="flex items-center gap-1 mt-1">
                           <Badge
                             variant="outline"
-                            className="text-[10px] px-1 py-0 h-4 border-neutral-200 text-text-tertiary"
+                            className="text-[10px] px-1 py-0 h-4 border-border-primary text-text-tertiary"
                           >
                             {course.level}
                           </Badge>

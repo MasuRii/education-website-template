@@ -107,22 +107,22 @@ const CourseCard: React.FC<CourseCardProps> = ({
         <div className="flex flex-col flex-1">
           <CardContent className="flex-1 p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-primary uppercase tracking-wider">
+              <span className="text-xs font-medium text-brand-primary uppercase tracking-wider">
                 {course.tags[0] || 'Course'}
               </span>
-              <div className="text-lg font-bold text-gray-900">
+              <div className="text-lg font-bold text-text-primary">
                 {course.price === 0 ? 'Free' : formatPrice(course.price)}
               </div>
             </div>
             <Link to={`/courses/${course.id}`}>
-              <h3 className="line-clamp-2 text-lg font-bold text-gray-900 hover:text-primary transition-colors mb-2">
+              <h3 className="line-clamp-2 text-lg font-bold text-text-primary hover:text-brand-primary transition-colors mb-2">
                 {course.title}
               </h3>
             </Link>
-            <p className="line-clamp-2 text-sm text-gray-500 mb-4">
+            <p className="line-clamp-2 text-sm text-text-tertiary mb-4">
               {course.description}
             </p>
-            <div className="flex items-center gap-4 text-xs text-gray-500">
+            <div className="flex items-center gap-4 text-xs text-text-tertiary">
               <div className="flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{formatDuration(course.duration)}</span>
@@ -137,7 +137,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
           <CardFooter className="p-4 pt-0 border-t border-gray-50 flex justify-end">
             <Link
               to={`/courses/${course.id}`}
-              className="text-sm font-semibold text-primary hover:underline"
+              className="text-sm font-semibold text-brand-primary hover:underline"
             >
               View Details
             </Link>
@@ -194,19 +194,19 @@ const CourseCard: React.FC<CourseCardProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className="text-[10px] font-bold text-primary uppercase tracking-widest"
+            className="text-[10px] font-bold text-brand-primary uppercase tracking-widest"
           >
             {course.tags[0] || 'Course'}
           </motion.span>
         </div>
         <Link to={`/courses/${course.id}`}>
-          <h3 className="line-clamp-2 text-base font-bold text-gray-900 group-hover:text-primary transition-colors mb-2 min-h-[3rem]">
+          <h3 className="line-clamp-2 text-base font-bold text-text-primary group-hover:text-brand-primary transition-colors mb-2 min-h-[3rem]">
             {course.title}
           </h3>
         </Link>
         <div className="flex items-center gap-2 mb-4">
           <Rating rating={course.rating} size="sm" showText />
-          <span className="text-xs text-gray-400">
+          <span className="text-xs text-text-tertiary">
             ({course.reviewCount.toLocaleString()})
           </span>
         </div>
@@ -221,14 +221,14 @@ const CourseCard: React.FC<CourseCardProps> = ({
               />
               <Link
                 to={`/courses/${course.id}/learn`}
-                className="block w-full text-center py-2 text-sm font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-colors"
+                className="block w-full text-center py-2 text-sm font-semibold text-white bg-brand-primary rounded-lg hover:bg-brand-primary/90 transition-colors"
               >
                 Continue Learning
               </Link>
             </div>
           ) : (
             <>
-              <div className="flex items-center gap-3 text-xs text-gray-500">
+              <div className="flex items-center gap-3 text-xs text-text-tertiary">
                 <div className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{formatDuration(course.duration)}</span>
@@ -238,7 +238,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
                   <span>{course.enrollmentCount.toLocaleString()}</span>
                 </div>
               </div>
-              <div className="text-lg font-bold text-gray-900">
+              <div className="text-lg font-bold text-text-primary">
                 {course.price === 0 ? 'Free' : formatPrice(course.price)}
               </div>
             </>

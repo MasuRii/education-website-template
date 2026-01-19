@@ -116,7 +116,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
                 </Link>
                 <Link
                   to="/register"
-                  className="rounded-md bg-brand-primary px-4 py-2 text-sm font-medium text-white hover:bg-brand-primary/90 transition-colors shadow-sm"
+                  className="rounded-md bg-brand-primary px-4 py-2 text-sm font-medium text-text-inverse hover:bg-brand-primary/90 transition-colors shadow-sm"
                 >
                   Sign up
                 </Link>

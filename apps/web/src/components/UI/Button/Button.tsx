@@ -11,18 +11,18 @@ import { cn } from '../../../utils/cn';
 import Spinner from '../Spinner';
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-md font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center rounded-md font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        primary: 'bg-brand-500 text-white hover:bg-brand-600 shadow-sm',
+        primary: 'bg-brand-primary text-text-inverse hover:bg-brand-primary-dark shadow-sm',
         secondary:
-          'bg-secondary-500 text-white hover:bg-secondary-600 shadow-sm',
+          'bg-brand-secondary text-text-inverse hover:bg-brand-secondary-dark shadow-sm',
         outline:
-          'border border-neutral-200 bg-surface-primary hover:bg-neutral-50 text-text-primary',
-        ghost: 'bg-transparent hover:bg-neutral-100 text-text-secondary',
-        danger: 'bg-error text-white hover:bg-error-dark shadow-sm',
-        success: 'bg-success text-white hover:bg-success-dark shadow-sm',
+          'border border-border-primary bg-surface-primary hover:bg-surface-secondary text-text-primary',
+        ghost: 'bg-transparent hover:bg-surface-tertiary text-text-secondary',
+        danger: 'bg-error text-text-inverse hover:bg-error-dark shadow-sm',
+        success: 'bg-success text-text-inverse hover:bg-success-dark shadow-sm',
       },
       size: {
         xs: 'h-7 px-2 text-[10px]',

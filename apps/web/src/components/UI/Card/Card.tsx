@@ -10,12 +10,12 @@ export const cardVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-white border-neutral-200 text-neutral-950 shadow-sm',
+        default: 'bg-surface-primary border-border-primary text-text-primary shadow-sm',
         glass:
-          'bg-white/70 backdrop-blur-md border-white/20 text-neutral-950 shadow-md',
-        elevated: 'bg-white border-transparent text-neutral-950 shadow-lg',
+          'bg-surface-primary/70 backdrop-blur-md border-surface-primary/20 text-text-primary shadow-md',
+        elevated: 'bg-surface-primary border-transparent text-text-primary shadow-lg',
         outlined:
-          'bg-transparent border-neutral-300 text-neutral-950 shadow-none',
+          'bg-transparent border-border-secondary text-text-primary shadow-none',
       },
       hover: {
         true: 'hover:shadow-md hover:-translate-y-1 hover:scale-[1.02]',
@@ -68,7 +68,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      'font-display font-semibold leading-tight tracking-tight text-xl text-neutral-900',
+      'font-display font-semibold leading-tight tracking-tight text-xl text-text-primary',
       className
     )}
     {...props}
@@ -82,7 +82,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-sm text-neutral-500 leading-relaxed', className)}
+    className={cn('text-sm text-text-tertiary leading-relaxed', className)}
     {...props}
   />
 ));

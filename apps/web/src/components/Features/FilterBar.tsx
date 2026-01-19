@@ -100,7 +100,7 @@ const FilterBar: React.FC<FilterBarProps> = ({
       animate="visible"
       className={cn('space-y-4', className)}
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-100 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-primary pb-4">
         <div className="flex items-center gap-4">
           <Button
             variant="outline"
@@ -268,7 +268,7 @@ const FilterBar: React.FC<FilterBarProps> = ({
             transition={{ duration: 0.3, ease: 'easeInOut' }}
             className="lg:hidden overflow-hidden"
           >
-            <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-100 space-y-6 mb-4 shadow-inner">
+            <div className="p-4 bg-surface-secondary rounded-xl border border-border-primary space-y-6 mb-4 shadow-inner">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-text-primary">Filters</h3>
                 <Button
@@ -347,7 +347,7 @@ const FilterBar: React.FC<FilterBarProps> = ({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-neutral-200 flex gap-4">
+              <div className="pt-4 border-t border-border-primary flex gap-4">
                 <Button
                   className="flex-1 shadow-sm"
                   onClick={() => setIsMobileFiltersOpen(false)}

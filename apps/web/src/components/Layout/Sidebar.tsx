@@ -115,7 +115,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 <NavLink
                   to="/register"
                   onClick={onClose}
-                  className="block w-full rounded-md bg-brand-primary py-2 text-center text-sm font-medium text-white hover:bg-brand-primary/90 transition-colors shadow-sm"
+                  className="block w-full rounded-md bg-brand-primary py-2 text-center text-sm font-medium text-text-inverse hover:bg-brand-primary/90 transition-colors shadow-sm"
                 >
                   Sign up
                 </NavLink>

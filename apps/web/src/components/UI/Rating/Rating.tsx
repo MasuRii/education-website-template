@@ -63,18 +63,35 @@ export const Rating: React.FC<RatingProps> = ({
     }
   };
 
-  const handleClick = (index: number, event: React.MouseEvent) => {
+  const handleClick = (index: number, event: React.MouseEvent | React.KeyboardEvent) => {
     if (readOnly || !onChange) return;
 
     let newValue = index + 1;
-    if (precision === 0.5) {
-      const rect = event.currentTarget.getBoundingClientRect();
+    if (precision === 0.5 && 'clientX' in event) {
+      const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
       const x = event.clientX - rect.left;
       if (x < rect.width / 2) {
         newValue = index + 0.5;
       }
     }
     onChange(newValue);
+  };
+
+  const handleKeyDown = (index: number, event: React.KeyboardEvent) => {
+    if (readOnly || !onChange) return;
+
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handleClick(index, event);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      const nextValue = Math.min(maxRating, rating + precision);
+      onChange(nextValue);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      const prevValue = Math.max(0, rating - precision);
+      onChange(prevValue);
+    }
   };
 
   const handleMouseLeave = () => {
@@ -95,6 +112,7 @@ export const Rating: React.FC<RatingProps> = ({
         )}
         onMouseMove={(e) => handleMouseMove(index, e)}
         onClick={(e) => handleClick(index, e)}
+        onKeyDown={(e) => handleKeyDown(index, e)}
         tabIndex={readOnly ? -1 : 0}
         role={readOnly ? undefined : 'button'}
         aria-label={readOnly ? undefined : `Rate ${index + 1} stars`}

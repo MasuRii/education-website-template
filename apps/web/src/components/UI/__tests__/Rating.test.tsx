@@ -168,5 +168,35 @@ describe('Rating', () => {
         container.querySelector('[role="button"]')
       ).not.toBeInTheDocument();
     });
+
+    it('handles keyboard interaction (Enter/Space)', () => {
+      const onChange = vi.fn();
+      render(<Rating rating={0} readOnly={false} onChange={onChange} />);
+
+      const stars = screen.getAllByRole('button');
+      const targetStar = stars[2];
+      if (!targetStar) throw new Error('Target star not found');
+
+      fireEvent.keyDown(targetStar, { key: 'Enter' });
+      expect(onChange).toHaveBeenCalledWith(3);
+
+      fireEvent.keyDown(targetStar, { key: ' ', code: 'Space' });
+      expect(onChange).toHaveBeenCalledWith(3);
+    });
+
+    it('handles arrow key navigation', () => {
+      const onChange = vi.fn();
+      render(<Rating rating={3} readOnly={false} onChange={onChange} />);
+
+      const stars = screen.getAllByRole('button');
+      const targetStar = stars[2];
+      if (!targetStar) throw new Error('Target star not found');
+
+      fireEvent.keyDown(targetStar, { key: 'ArrowRight' });
+      expect(onChange).toHaveBeenCalledWith(4);
+
+      fireEvent.keyDown(targetStar, { key: 'ArrowLeft' });
+      expect(onChange).toHaveBeenCalledWith(2);
+    });
   });
 });

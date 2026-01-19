@@ -23,11 +23,13 @@ This report documents findings from the diagnostic analysis phase of the project
 
 ## 3. Rendering Stability (High Priority)
 
-### 3.1 Zustand Store Anti-Patterns
-- **Findings:** Widespread use of store destructuring (e.g., `const { data, action } = useStore()`) identified in components. This causes unnecessary re-renders when unrelated parts of the state change.
-- **Action Items:**
-  - `useCourseStore.ts`: `loadCourseById` lacks a loading guard, potentially causing race conditions.
-  - `useCartStore.ts` / `useProgressStore.ts`: Updates are non-atomic.
+### 3.1 Zustand Store Audit (Completed)
+- **Findings:**
+  - `useCourseStore.ts`: `loadCourseById` lacked a loading guard, potentially causing race conditions when rapid navigation occurred. (FIXED)
+  - `useCartStore.ts`: `addToCart` used non-atomic updates by reading state with `get()` and then setting it. (FIXED)
+  - `useProgressStore.ts`: `markLessonComplete` and `markLessonIncomplete` used non-atomic updates. (FIXED)
+  - `useUserStore.ts`: `login`, `loginWithSocial`, and `register` lacked loading guards. (FIXED)
+- **Widespread Anti-Pattern:** Store destructuring (e.g., `const { data, action } = useStore()`) is prevalent in components, which causes unnecessary re-renders. This will be addressed in Task 4.1.4 and 4.2.2.
 
 ### 3.2 List Rendering & Memoization
 - **Findings:** Multiple components use array indices as keys in `.map()` calls, which can cause rendering bugs and performance issues when lists are updated.

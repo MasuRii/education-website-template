@@ -80,6 +80,8 @@ export const useCourseStore = create<CourseState>((set, get) => ({
   },
 
   loadCourseById: async (id: string) => {
+    if (get().isLoading && get().selectedCourse?.id === id) return;
+
     set({ isLoading: true, error: null });
     try {
       const course = await fetchCourseById(id);

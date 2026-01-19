@@ -42,50 +42,52 @@ export const useProgressStore = create<ProgressState>()(
 
       // Actions
       markLessonComplete: (courseId, lessonId, totalLessons) => {
-        const { completedLessons, courseProgress } = get();
-        const courseLessons = completedLessons[courseId] || [];
+        set((state) => {
+          const courseLessons = state.completedLessons[courseId] || [];
 
-        if (courseLessons.includes(lessonId)) return;
+          if (courseLessons.includes(lessonId)) return state;
 
-        const newCourseLessons = [...courseLessons, lessonId];
-        const newProgress =
-          totalLessons > 0
-            ? Math.round((newCourseLessons.length / totalLessons) * 100)
-            : 0;
+          const newCourseLessons = [...courseLessons, lessonId];
+          const newProgress =
+            totalLessons > 0
+              ? Math.round((newCourseLessons.length / totalLessons) * 100)
+              : 0;
 
-        set({
-          completedLessons: {
-            ...completedLessons,
-            [courseId]: newCourseLessons,
-          },
-          courseProgress: {
-            ...courseProgress,
-            [courseId]: newProgress,
-          },
+          return {
+            completedLessons: {
+              ...state.completedLessons,
+              [courseId]: newCourseLessons,
+            },
+            courseProgress: {
+              ...state.courseProgress,
+              [courseId]: newProgress,
+            },
+          };
         });
       },
 
       markLessonIncomplete: (courseId, lessonId, totalLessons) => {
-        const { completedLessons, courseProgress } = get();
-        const courseLessons = completedLessons[courseId] || [];
+        set((state) => {
+          const courseLessons = state.completedLessons[courseId] || [];
 
-        if (!courseLessons.includes(lessonId)) return;
+          if (!courseLessons.includes(lessonId)) return state;
 
-        const newCourseLessons = courseLessons.filter((id) => id !== lessonId);
-        const newProgress =
-          totalLessons > 0
-            ? Math.round((newCourseLessons.length / totalLessons) * 100)
-            : 0;
+          const newCourseLessons = courseLessons.filter((id) => id !== lessonId);
+          const newProgress =
+            totalLessons > 0
+              ? Math.round((newCourseLessons.length / totalLessons) * 100)
+              : 0;
 
-        set({
-          completedLessons: {
-            ...completedLessons,
-            [courseId]: newCourseLessons,
-          },
-          courseProgress: {
-            ...courseProgress,
-            [courseId]: newProgress,
-          },
+          return {
+            completedLessons: {
+              ...state.completedLessons,
+              [courseId]: newCourseLessons,
+            },
+            courseProgress: {
+              ...state.courseProgress,
+              [courseId]: newProgress,
+            },
+          };
         });
       },
 

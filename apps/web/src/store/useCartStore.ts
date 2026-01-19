@@ -28,12 +28,14 @@ export const useCartStore = create<CartState>()(
 
       // Actions
       addToCart: (course) => {
-        const { items } = get();
-        const isAlreadyInCart = items.some((item) => item.id === course.id);
+        set((state) => {
+          const isAlreadyInCart = state.items.some((item) => item.id === course.id);
 
-        if (!isAlreadyInCart) {
-          set({ items: [...items, course] });
-        }
+          if (!isAlreadyInCart) {
+            return { items: [...state.items, course] };
+          }
+          return state;
+        });
       },
 
       removeFromCart: (courseId) => {

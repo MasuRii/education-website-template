@@ -40,6 +40,7 @@ export const useUserStore = create<UserState>()(
 
       // Actions
       login: async (email, _password) => {
+        if (get().isLoading) return;
         set({ isLoading: true, error: null });
         try {
           // Mock login: simulates a successful login
@@ -68,6 +69,7 @@ export const useUserStore = create<UserState>()(
         }
       },
       loginWithSocial: async (provider) => {
+        if (get().isLoading) return;
         set({ isLoading: true, error: null });
         try {
           // Mock social login
@@ -99,6 +101,7 @@ export const useUserStore = create<UserState>()(
       },
 
       register: async (name, email, _password) => {
+        if (get().isLoading) return;
         set({ isLoading: true, error: null });
         try {
           // Mock registration: simulates a successful registration

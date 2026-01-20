@@ -83,6 +83,12 @@
 - Summary: Migrated Toast component for notifications. Created Toast.tsx (React) and integrated with toastStack Nano Store. Added ToastContainer to BaseLayout.astro for global notification support. Created TestToastTrigger in about.astro for manual verification. Installed class-variance-authority dependency.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/components/ui/Toast.tsx, apps/astro-web/src/layouts/BaseLayout.astro, apps/astro-web/src/pages/about.astro, apps/astro-web/src/components/TestToast.tsx, apps/astro-web/package.json
 
+## Iteration 16 - 2026-01-21T03:30:00.000Z
+- Task ID: 2.2.5
+- Status transition: pending → active → done
+- Summary: Migrated remaining UI components (Badge, ProgressBar, Input, Avatar, Tabs) to Astro. Implemented Tabs using a client-side script for interactivity across slots. Created sub-components for Tabs (List, Trigger, Content). Updated about.astro with a comprehensive component showcase for manual verification. Updated AGENTS.md with migration best practices.
+- Files modified: prd.json, progress.txt, AGENTS.md, apps/astro-web/src/components/ui/Badge.astro, apps/astro-web/src/components/ui/ProgressBar.astro, apps/astro-web/src/components/ui/Input.astro, apps/astro-web/src/components/ui/Avatar.astro, apps/astro-web/src/components/ui/AvatarGroup.astro, apps/astro-web/src/components/ui/Tabs.astro, apps/astro-web/src/components/ui/TabsList.astro, apps/astro-web/src/components/ui/TabsTrigger.astro, apps/astro-web/src/components/ui/TabsContent.astro, apps/astro-web/src/pages/about.astro
+
 
 
 

@@ -210,8 +210,8 @@
       "steps": ["Create src/components/ui/Badge.astro", "Create src/components/ui/ProgressBar.astro", "Create src/components/ui/Input.astro", "Create src/components/ui/Avatar.astro", "Create src/components/ui/Tabs.astro"],
       "effort": "M",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "2.3.1",

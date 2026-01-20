@@ -22,6 +22,9 @@ This file contains critical operational details that AI agents should know when 
 - Use React islands (@astrojs/react) for components requiring complex state or animations (e.g., Framer Motion).
 - Migrated UI components are located in `apps/astro-web/src/components/ui/`.
 - Sub-components (e.g., CardHeader) are implemented as separate Astro components.
+- When migrating interactive components to Astro, use client-side scripts for simple state management (e.g., Tabs) or React islands for complex animations.
+- Import `HTMLAttributes` from `astro/types` for prop definitions in Astro components.
+- Use `class:list` or `cn` utility for conditional classes in Astro components.
 
 ### Architecture Notes
 - State management uses Nano Stores for cross-component communication (theme, modals).

@@ -1,0 +1,22 @@
+---
+import { cn } from '../../utils/cn';
+
+interface Props {
+  class?: string;
+  orientation?: 'horizontal' | 'vertical';
+}
+
+const { class: className, orientation = 'horizontal' } = Astro.props;
+---
+
+<div
+  role="tablist"
+  aria-orientation={orientation}
+  class={cn(
+    'inline-flex items-center justify-center rounded-lg bg-surface-secondary p-1 text-text-tertiary',
+    orientation === 'horizontal' ? 'flex-row w-full sm:w-auto' : 'flex-col h-full items-stretch',
+    className
+  )}
+>
+  <slot />
+</div>

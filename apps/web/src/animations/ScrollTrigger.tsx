@@ -32,6 +32,8 @@ interface ScrollTriggerProps extends HTMLMotionProps<'div'> {
   duration?: number;
   once?: boolean;
   amount?: 'some' | 'all' | number;
+  /** Whether this animation is part of a staggered group. If true, it won't trigger its own viewport animation. */
+  inGroup?: boolean;
 }
 
 const animationMap: Record<ScrollAnimationType, Variants> = {
@@ -56,6 +58,7 @@ export const ScrollTrigger: React.FC<ScrollTriggerProps> = ({
   duration,
   once = true,
   amount = 0.2,
+  inGroup = false,
   transition,
   ...props
 }) => {
@@ -74,9 +77,9 @@ export const ScrollTrigger: React.FC<ScrollTriggerProps> = ({
   return (
     <motion.div
       variants={selectedVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, amount }}
+      initial={inGroup ? undefined : 'hidden'}
+      whileInView={inGroup ? undefined : 'visible'}
+      viewport={inGroup ? undefined : { once, amount }}
       onAnimationStart={onAnimationStart}
       onAnimationComplete={onAnimationComplete}
       transition={{

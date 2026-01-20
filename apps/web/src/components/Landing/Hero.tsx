@@ -1,3 +1,4 @@
+import { useReducedMotion } from 'framer-motion';
 import { ArrowRight, PlayCircle } from 'lucide-react';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -6,12 +7,14 @@ import { ScrollTrigger } from '../../animations/ScrollTrigger';
 import Button from '../UI/Button';
 
 const Hero: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section className="relative bg-brand-primary overflow-hidden">
       {/* Enhanced Background Gradients and Mesh Pattern */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-br from-brand-primary via-brand-primary to-brand-secondary/30 opacity-90" />
-        <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[40rem] h-[40rem] bg-brand-primary-light rounded-full blur-[120px] opacity-40 animate-pulse" />
+        <div className={`absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[40rem] h-[40rem] bg-brand-primary-light rounded-full blur-[120px] opacity-40 ${shouldReduceMotion ? '' : 'animate-pulse'}`} />
         <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-[35rem] h-[35rem] bg-brand-secondary rounded-full blur-[100px] opacity-30" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60rem] h-[60rem] bg-brand-primary-dark/20 rounded-full blur-[150px] opacity-20" />
       </div>

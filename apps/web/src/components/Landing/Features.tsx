@@ -77,7 +77,7 @@ const Features: React.FC = () => {
 
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((feature) => (
-            <ScrollTrigger key={feature.title} animation="slideUp">
+            <ScrollTrigger key={feature.title} animation="slideUp" inGroup>
               <Card
                 className="border-none shadow-none hover:shadow-xl transition-shadow duration-300 h-full group"
                 whileHover="hover"

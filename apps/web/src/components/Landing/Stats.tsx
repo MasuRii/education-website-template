@@ -46,6 +46,7 @@ const Stats: React.FC = () => {
             <ScrollTrigger
               key={stat.label}
               animation="slideUp"
+              inGroup
               className="bg-surface-primary p-8 rounded-2xl shadow-sm border border-border-primary flex flex-col items-center text-center transition-transform hover:-translate-y-1 duration-300"
             >
               <div className="p-3 bg-surface-secondary rounded-xl mb-4">{stat.icon}</div>

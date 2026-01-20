@@ -7,6 +7,8 @@ import { fadeIn } from './variants';
 interface FadeInProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;
   delay?: number;
+  /** Whether this animation is part of a staggered group. If true, it won't trigger its own viewport animation. */
+  inGroup?: boolean;
 }
 
 /**
@@ -17,6 +19,7 @@ interface FadeInProps extends HTMLMotionProps<'div'> {
 export const FadeIn: React.FC<FadeInProps> = ({
   children,
   delay = 0,
+  inGroup = false,
   transition,
   ...props
 }) => {
@@ -25,9 +28,9 @@ export const FadeIn: React.FC<FadeInProps> = ({
   return (
     <motion.div
       variants={fadeIn}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
+      initial={inGroup ? undefined : 'hidden'}
+      whileInView={inGroup ? undefined : 'visible'}
+      viewport={inGroup ? undefined : { once: true }}
       onAnimationStart={onAnimationStart}
       onAnimationComplete={onAnimationComplete}
       transition={{

@@ -21,6 +21,8 @@ interface SlideInProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;
   direction?: Direction;
   delay?: number;
+  /** Whether this animation is part of a staggered group. If true, it won't trigger its own viewport animation. */
+  inGroup?: boolean;
 }
 
 const variantsMap = {
@@ -38,6 +40,7 @@ export const SlideIn: React.FC<SlideInProps> = ({
   children,
   direction = 'up',
   delay = 0,
+  inGroup = false,
   transition,
   ...props
 }) => {
@@ -49,9 +52,9 @@ export const SlideIn: React.FC<SlideInProps> = ({
   return (
     <motion.div
       variants={variants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
+      initial={inGroup ? undefined : 'hidden'}
+      whileInView={inGroup ? undefined : 'visible'}
+      viewport={inGroup ? undefined : { once: true }}
       onAnimationStart={onAnimationStart}
       onAnimationComplete={onAnimationComplete}
       transition={{

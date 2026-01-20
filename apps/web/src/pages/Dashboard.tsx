@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
@@ -57,6 +57,8 @@ const Dashboard: React.FC = () => {
 
   const courseProgress = useProgressStore((s) => s.courseProgress);
   const lastAccessedLesson = useProgressStore((s) => s.lastAccessedLesson);
+
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (coursesInitialized && courses.length === 0) {
@@ -190,7 +192,7 @@ const Dashboard: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Header */}
       <StaggerContainer className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <SlideIn>
+        <SlideIn inGroup>
           <h1 className="text-2xl font-bold text-text-primary flex items-center gap-2">
             <LayoutDashboard className="w-6 h-6 text-brand-primary" />
             Dashboard
@@ -201,7 +203,7 @@ const Dashboard: React.FC = () => {
             Ready to continue your learning journey?
           </p>
         </SlideIn>
-        <SlideIn direction="left" className="flex gap-2">
+        <SlideIn direction="left" inGroup className="flex gap-2">
           <Link to="/courses">
             <Button variant="outline" size="sm">
               Browse Courses
@@ -217,7 +219,7 @@ const Dashboard: React.FC = () => {
       <ErrorBoundary>
         <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {stats.map((stat) => (
-            <SlideIn key={stat.label}>
+            <SlideIn key={stat.label} inGroup>
               <HoverCard className="border-none shadow-sm ring-1 ring-border-primary">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
@@ -341,7 +343,7 @@ const Dashboard: React.FC = () => {
               <ErrorBoundary>
                 <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {enrolledCoursesData.slice(0, 4).map((course: Course) => (
-                    <SlideIn key={course.id}>
+                    <SlideIn key={course.id} inGroup>
                       <CourseCard course={course} />
                     </SlideIn>
                   ))}
@@ -429,18 +431,20 @@ const Dashboard: React.FC = () => {
           {/* Achievement/Badge Card Placeholder */}
           <ScrollTrigger animation="slideRight" delay={0.1}>
             <Card className="bg-brand-primary text-white border-none overflow-hidden relative">
-              <motion.div
-                animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [0.3, 0.5, 0.3],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-                className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-brand-primary-light rounded-full blur-2xl"
-              />
+              {!shouldReduceMotion && (
+                <motion.div
+                  animate={{
+                    scale: [1, 1.2, 1],
+                    opacity: [0.3, 0.5, 0.3],
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-brand-primary-light rounded-full blur-2xl"
+                />
+              )}
               <CardContent className="p-6 relative z-10">
                 <GraduationCap className="w-10 h-10 mb-3 text-white" />
                 <h3 className="text-lg font-bold mb-1 text-white">

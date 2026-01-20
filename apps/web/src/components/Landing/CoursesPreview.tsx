@@ -58,7 +58,7 @@ const CoursesPreview: React.FC = () => {
                 <CourseCardSkeleton key={index} />
               ))
             : featuredCourses.map((course) => (
-                <ScrollTrigger key={course.id} animation="slideUp">
+                <ScrollTrigger key={course.id} animation="slideUp" inGroup>
                   <CourseCard course={course} />
                 </ScrollTrigger>
               ))}

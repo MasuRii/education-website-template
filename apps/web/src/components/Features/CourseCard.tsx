@@ -83,9 +83,6 @@ const CourseCard: React.FC<CourseCardProps> = React.memo(
           <Badge
             variant={levelColorMap[course.level]}
             className="absolute left-2 top-2 capitalize shadow-sm"
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.1 }}
           >
             {course.level}
           </Badge>
@@ -167,9 +164,6 @@ const CourseCard: React.FC<CourseCardProps> = React.memo(
         <Badge
           variant={levelColorMap[course.level]}
           className="absolute left-2 top-2 capitalize shadow-sm"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2 }}
         >
           {course.level}
         </Badge>
@@ -190,14 +184,9 @@ const CourseCard: React.FC<CourseCardProps> = React.memo(
       </Link>
       <CardContent className="flex-1 p-4">
         <div className="mb-2">
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="text-[10px] font-bold text-brand-primary uppercase tracking-widest"
-          >
+          <span className="text-[10px] font-bold text-brand-primary uppercase tracking-widest">
             {course.tags[0] || 'Course'}
-          </motion.span>
+          </span>
         </div>
         <Link to={`/courses/${course.id}`}>
           <h3 className="line-clamp-2 text-base font-bold text-text-primary group-hover:text-brand-primary transition-colors mb-2 min-h-[3rem]">

@@ -1,0 +1,507 @@
+{
+  "metadata": {
+    "generated": true,
+    "generator": "ralph-plan-command",
+    "createdAt": "2026-01-20T00:00:00.000Z",
+    "title": "Fix: Education Website Template - 10 Critical Issues",
+    "summary": "Fix 10 distinct issues: (1) animations causing element rendering issues via whileInView, (2) button/element contrast in light/dark modes, (3) categories lacking course preview, (4) course filter stuck due to URL sync, (5) ratings showing raw decimals in CourseDetail, (6) related courses card misalignment, (7) missing demo modal on some action buttons, (8) missing creator attribution, (9) progress bar using non-existent bg-primary-600, (10) no feedback on lesson/course completion.",
+    "assumptions": [
+      "Animation issue is caused by whileInView with viewport once:true on SlideIn, FadeIn, StaggerContainer, and ScrollTrigger - may hide elements on fast scrolling/navigation",
+      "Button contrast issue affects ghost and outline variants - verified tokens are correct but may need additional review of Badge and other UI elements",
+      "Categories page should redirect to courses with categoryId filter (already works) - user may want course preview on category cards themselves",
+      "Filter stuck issue relates to state synchronization between useCourseStore and URL params - handleClearFilters may not reset URL params properly",
+      "Rating decimal issue confirmed in CourseDetail.tsx lines 230 and 421 where course.rating is displayed raw without formatting",
+      "Card misalignment is in CourseCard and RelatedCourses components - need consistent flex/grid alignment",
+      "Demo modal is already on external links in Footer - need to check other pages and action buttons",
+      "Creator attribution should be added to footer bottom section with ExternalLink to https://github.com/MasuRii",
+      "Progress bar uses bg-primary-600 which does not exist in theme - should use bg-brand-primary or Tailwind primary color",
+      "Completion feedback should use Toast notifications with special celebration for 100% completion"
+    ],
+    "approach": "Fix each issue systematically with verification: (1) Review and simplify viewport-triggered animations, (2) Audit all Button/Badge variants for contrast, (3) Enhance CategoryCard to show course count/preview, (4) Fix filter URL sync and add proper cleanup, (5) Add formatRating and update CourseDetail.tsx lines 230/421, (6) Refactor CourseCard/RelatedCourses layout, (7) Audit all pages for non-intercepted links/buttons, (8) Add GitHub attribution to footer, (9) Fix ProgressBar colorClassName to use valid Tailwind class, (10) Add toast notifications in Learning.tsx handleToggleComplete.",
+    "risks": [
+      {
+        "risk": "Animation changes might affect scroll-based reveal effects across all pages",
+        "likelihood": "Medium",
+        "impact": "Medium",
+        "mitigation": "Test each page after changes; keep whileInView but fix the disappearing behavior"
+      },
+      {
+        "risk": "Button/element color changes might break existing visual design",
+        "likelihood": "Low",
+        "impact": "Low",
+        "mitigation": "Test both light and dark modes thoroughly after changes"
+      },
+      {
+        "risk": "Filter fix might have race conditions with React effects",
+        "likelihood": "Medium",
+        "impact": "Low",
+        "mitigation": "Review all useEffect dependencies and URL sync logic"
+      },
+      {
+        "risk": "Progress bar fix might affect other components using ProgressBar",
+        "likelihood": "Low",
+        "impact": "Medium",
+        "mitigation": "Search for all ProgressBar usages and verify after fix"
+      },
+      {
+        "risk": "Pre-commit hooks may fail on formatting or linting",
+        "likelihood": "Medium",
+        "impact": "Low",
+        "mitigation": "Run bun run lint and bun run typecheck before each commit"
+      }
+    ],
+    "estimatedEffort": "2-3 days",
+    "totalTasks": 29
+  },
+  "items": [
+    {
+      "id": "1.1.1",
+      "category": "impl",
+      "description": "Fix animation rendering in SlideIn.tsx - prevent elements from disappearing",
+      "steps": [
+        "Open apps/web/src/animations/SlideIn.tsx",
+        "Analyze whileInView with viewport once:true at lines 55-57",
+        "Consider using animate instead of whileInView to prevent hide-on-scroll issues",
+        "Alternative: Add viewport margin to trigger animations earlier",
+        "Test navigation between pages to verify elements remain visible after scrolling"
+      ],
+      "effort": "S",
+      "risk": "M",
+      "passes": false,
+      "status": "actionable"
+    },
+    {
+      "id": "1.1.2",
+      "category": "impl",
+      "description": "Fix animation rendering in FadeIn.tsx - prevent elements from disappearing",
+      "steps": [
+        "Open apps/web/src/animations/FadeIn.tsx",
+        "Analyze whileInView with viewport once:true at lines 31-33",
+        "Apply same fix pattern as SlideIn.tsx",
+        "Verify fade animations work during page navigation without disappearing"
+      ],
+      "effort": "S",
+      "risk": "M",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "1.1.3",
+      "category": "impl",
+      "description": "Fix animation rendering in StaggerContainer.tsx - prevent child disappearance",
+      "steps": [
+        "Open apps/web/src/animations/StaggerContainer.tsx",
+        "Analyze whileInView with viewport once:true at lines 26-27",
+        "Apply same fix pattern as other animation components",
+        "Ensure staggered children animate properly without disappearing"
+      ],
+      "effort": "S",
+      "risk": "M",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "1.1.4",
+      "category": "impl",
+      "description": "Fix animation rendering in ScrollTrigger.tsx - prevent elements from disappearing",
+      "steps": [
+        "Open apps/web/src/animations/ScrollTrigger.tsx",
+        "Analyze whileInView with viewport configuration at lines 80-82",
+        "Apply same fix pattern - consider larger amount value or viewport margin",
+        "Test on CourseDetail page which heavily uses ScrollTrigger"
+      ],
+      "effort": "S",
+      "risk": "M",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "2.1.1",
+      "category": "impl",
+      "description": "Audit and fix button/element contrast issues in light/dark mode",
+      "steps": [
+        "Open apps/web/src/components/UI/Button/Button.tsx",
+        "Review all variant classes for proper semantic token usage",
+        "ghost variant uses text-text-secondary - verify contrast in dark mode",
+        "outline variant uses text-text-primary - verify against bg-surface-primary",
+        "Test all button variants in both themes"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "2.1.2",
+      "category": "impl",
+      "description": "Audit Badge and other UI components for contrast issues",
+      "steps": [
+        "Open apps/web/src/components/UI/Badge/Badge.tsx",
+        "Review variant classes for proper contrast in both themes",
+        "Check apps/web/src/components/Features/FilterBar.tsx Badge usage",
+        "Verify contrast meets WCAG AA standards (4.5:1 for normal text)"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "2.1.3",
+      "category": "impl",
+      "description": "Fix RelatedCourses.tsx header color for dark mode",
+      "steps": [
+        "Open apps/web/src/components/Features/RelatedCourses.tsx",
+        "Line 54 and 70 use text-gray-900 which is not theme-aware",
+        "Change to text-text-primary for proper dark mode support",
+        "Verify header is readable in both light and dark modes"
+      ],
+      "effort": "XS",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "3.1.1",
+      "category": "impl",
+      "description": "Enhance CategoryCard to show course count for consistency",
+      "steps": [
+        "Open apps/web/src/components/Features/CategoryCard.tsx",
+        "Add course count display similar to how courses show enrollment count",
+        "Use category.courseCount if available, or fetch count from courses data",
+        "Ensure consistent styling with CourseCard"
+      ],
+      "effort": "M",
+      "risk": "M",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "4.1.1",
+      "category": "impl",
+      "description": "Fix course filter clearing - ensure URL params are properly reset",
+      "steps": [
+        "Open apps/web/src/pages/Courses.tsx",
+        "Review handleClearFilters at lines 187-197",
+        "Add explicit URL parameter cleanup using setSearchParams",
+        "Ensure searchParams.delete('categoryId') is called when clearing",
+        "Test: apply filters, click clear, verify URL has no categoryId param"
+      ],
+      "effort": "M",
+      "risk": "M",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "4.1.2",
+      "category": "impl",
+      "description": "Review and fix filter URL sync effects for race conditions",
+      "steps": [
+        "Open apps/web/src/pages/Courses.tsx",
+        "Review useEffect at lines 63-68 (categoryId from URL to store)",
+        "Review useEffect at lines 70-93 (store categoryId to URL)",
+        "Ensure no infinite loops or race conditions between effects",
+        "Test: rapidly toggle filters and verify no stuck states"
+      ],
+      "effort": "M",
+      "risk": "M",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "5.1.1",
+      "category": "impl",
+      "description": "Add formatRating utility function",
+      "steps": [
+        "Open apps/web/src/utils/formatters.ts",
+        "Add formatRating function that returns number.toFixed(2)",
+        "Handle edge cases: null, undefined, NaN values",
+        "Export function for use across components"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "5.1.2",
+      "category": "impl",
+      "description": "Fix rating display in CourseDetail.tsx",
+      "steps": [
+        "Open apps/web/src/pages/CourseDetail.tsx",
+        "Import formatRating from utils/formatters",
+        "Line 230: Change {course.rating} to {formatRating(course.rating)}",
+        "Line 421: Change {course.rating} to {formatRating(course.rating)}",
+        "Verify '4.805158298823178' now displays as '4.81'"
+      ],
+      "effort": "XS",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "6.1.1",
+      "category": "impl",
+      "description": "Refactor CourseCard layout for consistent alignment",
+      "steps": [
+        "Open apps/web/src/components/Features/CourseCard.tsx",
+        "Review flex layout in CardContent (lines 199-250)",
+        "Ensure rating, price, and metadata are consistently aligned",
+        "Add min-height or flex-grow to prevent content shifting",
+        "Test with courses of varying title lengths"
+      ],
+      "effort": "M",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "6.1.2",
+      "category": "impl",
+      "description": "Fix RelatedCourses grid layout for proper card alignment",
+      "steps": [
+        "Open apps/web/src/components/Features/RelatedCourses.tsx",
+        "Review grid layout at line 71: grid-cols-1 md:grid-cols-2 lg:grid-cols-4",
+        "Ensure CourseCard components have consistent height",
+        "Consider using CSS Grid auto-rows or flex with stretch"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "7.1.1",
+      "category": "impl",
+      "description": "Audit all pages for buttons/links missing demo modal",
+      "steps": [
+        "Grep for anchor tags and buttons that trigger external actions",
+        "Check CourseDetail.tsx lines 544-549: Gift this course and Apply Coupon buttons",
+        "Ensure action buttons show demo modal or appropriate feedback",
+        "Add onClick handlers that call useDemoModalStore.openModal"
+      ],
+      "effort": "M",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "8.1.1",
+      "category": "impl",
+      "description": "Add creator attribution to footer",
+      "steps": [
+        "Open apps/web/src/components/Layout/Footer.tsx",
+        "Add attribution in the bottom section after 'Built with React, Vite, and TailwindCSS'",
+        "Add: 'Created by ' with ExternalLink to https://github.com/MasuRii",
+        "Style consistently with existing footer text"
+      ],
+      "effort": "XS",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "9.1.1",
+      "category": "impl",
+      "description": "Fix ProgressBar colorClassName to use valid Tailwind class",
+      "steps": [
+        "Open apps/web/src/components/Features/ProgressBar.tsx",
+        "Line 22: Change colorClassName = 'bg-primary-600' to 'bg-brand-primary'",
+        "bg-primary-600 is not defined in Tailwind config - bg-brand-primary uses theme token",
+        "Verify progress bar displays correctly with new color"
+      ],
+      "effort": "XS",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "9.1.2",
+      "category": "impl",
+      "description": "Fix TopLoadingBar colorClassName to use valid Tailwind class",
+      "steps": [
+        "Open apps/web/src/components/Layout/TopLoadingBar.tsx",
+        "Line 45: Change bg-primary-600 to bg-brand-primary",
+        "Remove shadow with invalid CSS variable reference",
+        "Test loading bar appears correctly during page transitions"
+      ],
+      "effort": "XS",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "9.1.3",
+      "category": "impl",
+      "description": "Verify progress bar data flow from store to component",
+      "steps": [
+        "Open apps/web/src/pages/Profile.tsx",
+        "Review courseProgress usage at line 276",
+        "Verify useProgressStore.courseProgress is correctly retrieved",
+        "Test: mark lessons complete, navigate to profile, verify progress shows"
+      ],
+      "effort": "S",
+      "risk": "M",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "10.1.1",
+      "category": "impl",
+      "description": "Add lesson completion toast notification",
+      "steps": [
+        "Open apps/web/src/pages/Learning.tsx",
+        "Import useToast hook (already imported at line 39)",
+        "In handleToggleComplete (lines 144-148), add toast after markLessonComplete",
+        "Show 'Lesson marked as complete!' or 'Lesson marked as incomplete!' based on state",
+        "Use addToast with 'success' variant"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "10.1.2",
+      "category": "impl",
+      "description": "Add course completion celebration feedback",
+      "steps": [
+        "Open apps/web/src/pages/Learning.tsx",
+        "After markLessonComplete, check if all lessons are now complete",
+        "Calculate: completedLessons.length === lessons.length",
+        "Show special toast: 'Congratulations! You completed the course!'",
+        "Consider adding confetti animation or modal for extra feedback"
+      ],
+      "effort": "M",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "11.1.1",
+      "category": "impl",
+      "description": "Add formatRating unit tests",
+      "steps": [
+        "Open apps/web/src/utils/__tests__/formatters.test.ts",
+        "Add describe block for formatRating",
+        "Test: formatRating(4.805158298823178) === '4.81'",
+        "Test: formatRating(5) === '5.00'",
+        "Test: formatRating(0) === '0.00'",
+        "Test edge cases: null, undefined, NaN return appropriate fallback"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "12.1.1",
+      "category": "test",
+      "description": "Run typecheck to verify all changes compile",
+      "steps": [
+        "Run: bun run typecheck",
+        "Fix any TypeScript errors introduced by changes",
+        "Verify all component props are correctly typed",
+        "Ensure no implicit any or missing imports"
+      ],
+      "effort": "XS",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "12.1.2",
+      "category": "test",
+      "description": "Run linting to verify code quality",
+      "steps": [
+        "Run: bun run lint",
+        "Fix any linting errors or warnings",
+        "Ensure consistent code style across modified files",
+        "Check for unused imports and variables"
+      ],
+      "effort": "XS",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "12.1.3",
+      "category": "test",
+      "description": "Run unit tests to verify no regressions",
+      "steps": [
+        "Run: bun test",
+        "Fix any failing tests",
+        "Verify new formatRating tests pass",
+        "Ensure animation component tests still pass"
+      ],
+      "effort": "XS",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "13.1.1",
+      "category": "test",
+      "description": "Manual verification - animations on all pages",
+      "steps": [
+        "Start dev server: bun run dev",
+        "Navigate through: Landing, Courses, CourseDetail, Categories, Profile, Cart, Learning",
+        "Scroll up and down on each page",
+        "Verify no elements disappear after scrolling past them",
+        "Verify animations still trigger on first view"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "13.1.2",
+      "category": "test",
+      "description": "Manual verification - light/dark mode contrast",
+      "steps": [
+        "Toggle to light mode, verify all buttons readable",
+        "Toggle to dark mode, verify all buttons readable",
+        "Check: ghost buttons, outline buttons, Badge components",
+        "Check: ProgressBar visibility, Rating stars visibility"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "13.1.3",
+      "category": "test",
+      "description": "Manual verification - progress and completion flow",
+      "steps": [
+        "Navigate to a course and click Enroll",
+        "Go to Learning page, mark lessons as complete",
+        "Verify toast notification appears for each completion",
+        "Verify progress bar updates in Learning sidebar",
+        "Complete all lessons, verify celebration toast appears",
+        "Navigate to Profile, verify progress shows correctly"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    },
+    {
+      "id": "14.1.1",
+      "category": "cleanup",
+      "description": "Final verification and commit",
+      "steps": [
+        "Run full validation: bun run typecheck && bun run lint && bun test",
+        "Verify all 10 issues are resolved",
+        "Stage all changes: git add .",
+        "Commit with descriptive message (pre-commit hooks will run)",
+        "If hooks fail, fix issues and retry commit"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "pending"
+    }
+  ]
+}

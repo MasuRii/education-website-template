@@ -250,8 +250,8 @@
       "steps": ["Create src/pages/courses/index.astro", "Implement course grid with filtering", "Add search functionality", "Add category filters", "Implement pagination if needed", "Test course display and filtering"],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.1.3",

@@ -1,6 +1,9 @@
 ---
 import { TestModalTrigger } from '../components/TestModal';
 import { TestToastTrigger } from '../components/TestToast';
+import Avatar from '../components/ui/Avatar.astro';
+import AvatarGroup from '../components/ui/AvatarGroup.astro';
+import Badge from '../components/ui/Badge.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
 import CardContent from '../components/ui/CardContent.astro';
@@ -8,7 +11,14 @@ import CardDescription from '../components/ui/CardDescription.astro';
 import CardFooter from '../components/ui/CardFooter.astro';
 import CardHeader from '../components/ui/CardHeader.astro';
 import CardTitle from '../components/ui/CardTitle.astro';
+import Input from '../components/ui/Input.astro';
+import ProgressBar from '../components/ui/ProgressBar.astro';
+import Tabs from '../components/ui/Tabs.astro';
+import TabsContent from '../components/ui/TabsContent.astro';
+import TabsList from '../components/ui/TabsList.astro';
+import TabsTrigger from '../components/ui/TabsTrigger.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
 ---
 
 <BaseLayout title="About Us - EduPlatform">
@@ -89,6 +99,95 @@ import BaseLayout from '../layouts/BaseLayout.astro';
          <Button variant="outline" isDemo>Schedule a Visit</Button>
       </div>
     </Card>
+
+    <div class="mt-24">
+      <h2 class="text-3xl font-display font-bold text-text-primary mb-12 text-center">UI Component Showcase</h2>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Badges & Progress -->
+        <div class="space-y-12">
+          <div class="space-y-4">
+            <h3 class="text-xl font-bold text-text-primary border-b border-border-primary pb-2">Badges</h3>
+            <div class="flex flex-wrap gap-3">
+              <Badge variant="default">Default</Badge>
+              <Badge variant="primary">Primary</Badge>
+              <Badge variant="secondary">Secondary</Badge>
+              <Badge variant="success">Success</Badge>
+              <Badge variant="warning">Warning</Badge>
+              <Badge variant="error">Error</Badge>
+              <Badge variant="outline">Outline</Badge>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <Badge variant="primary" size="sm" showDot>Small</Badge>
+              <Badge variant="primary" size="md" showDot>Medium</Badge>
+              <Badge variant="primary" size="lg" showDot>Large</Badge>
+              <Badge variant="secondary" pill={false}>Square</Badge>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <h3 class="text-xl font-bold text-text-primary border-b border-border-primary pb-2">Progress Bars</h3>
+            <ProgressBar value={45} label="Course Progress" showValue />
+            <ProgressBar value={75} variant="success" size="sm" label="Success Variant" />
+            <ProgressBar value={60} variant="warning" size="lg" striped animated label="Animated Striped" />
+          </div>
+
+          <div class="space-y-6">
+            <h3 class="text-xl font-bold text-text-primary border-b border-border-primary pb-2">Avatars</h3>
+            <div class="flex flex-wrap items-end gap-6">
+              <Avatar size="xs" initials="JD" />
+              <Avatar size="sm" initials="JD" status="online" />
+              <Avatar size="md" src="https://i.pravatar.cc/150?u=1" status="away" />
+              <Avatar size="lg" src="https://i.pravatar.cc/150?u=2" status="busy" />
+              <Avatar size="xl" variant="rounded" src="https://i.pravatar.cc/150?u=3" />
+            </div>
+            <AvatarGroup>
+              <Avatar src="https://i.pravatar.cc/150?u=10" />
+              <Avatar src="https://i.pravatar.cc/150?u=11" />
+              <Avatar src="https://i.pravatar.cc/150?u=12" />
+              <Avatar src="https://i.pravatar.cc/150?u=13" />
+              <div class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-neutral-200 text-neutral-600 border-2 border-white dark:border-neutral-900 text-sm font-medium">+3</div>
+            </AvatarGroup>
+          </div>
+        </div>
+
+        <!-- Forms & Tabs -->
+        <div class="space-y-12">
+          <div class="space-y-6">
+            <h3 class="text-xl font-bold text-text-primary border-b border-border-primary pb-2">Inputs</h3>
+            <Input label="Standard Input" placeholder="Enter your name" />
+            <Input label="Floating Label" labelVariant="floating" placeholder=" " />
+            <Input label="Error State" error="This field is required" value="Invalid input" />
+            <Input label="With Icon" leftIcon>
+              <svg slot="left-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </Input>
+          </div>
+
+          <div class="space-y-6">
+            <h3 class="text-xl font-bold text-text-primary border-b border-border-primary pb-2">Tabs</h3>
+            <Tabs defaultValue="overview">
+              <TabsList>
+                <TabsTrigger value="overview">Overview</TabsTrigger>
+                <TabsTrigger value="curriculum">Curriculum</TabsTrigger>
+                <TabsTrigger value="reviews">Reviews</TabsTrigger>
+              </TabsList>
+              <TabsContent value="overview" class="p-4 bg-surface-secondary rounded-lg">
+                <p class="text-text-secondary">This is the overview content. It explains what the course is about.</p>
+              </TabsContent>
+              <TabsContent value="curriculum" class="p-4 bg-surface-secondary rounded-lg">
+                <p class="text-text-secondary">This is the curriculum content. It lists all the lessons.</p>
+              </TabsContent>
+              <TabsContent value="reviews" class="p-4 bg-surface-secondary rounded-lg">
+                <p class="text-text-secondary">This is the reviews content. Students love this course!</p>
+              </TabsContent>
+            </Tabs>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 </BaseLayout>
+
 

@@ -1,0 +1,26 @@
+---
+import { cn } from '../../utils/cn';
+
+interface Props {
+  value: string;
+  class?: string;
+  disabled?: boolean;
+  orientation?: 'horizontal' | 'vertical';
+}
+
+const { value, class: className, disabled = false, orientation = 'horizontal' } = Astro.props;
+---
+
+<button
+  type="button"
+  role="tab"
+  data-tabs-trigger={value}
+  disabled={disabled}
+  class={cn(
+    'relative inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 z-10',
+    orientation === 'horizontal' ? 'w-full sm:w-auto min-w-[80px]' : 'w-full justify-start',
+    className
+  )}
+>
+  <slot />
+</button>

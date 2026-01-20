@@ -1,5 +1,5 @@
 ---
-
+import '../styles/global.css';
 ---
 
 <html lang="en">
@@ -8,9 +8,22 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>Education Website - Astro</title>
 	</head>
-	<body>
-		<h1>Astro</h1>
+	<body className="bg-surface-primary text-text-primary font-sans">
+		<main className="min-h-screen flex flex-col items-center justify-center p-4">
+			<h1 className="text-5xl font-display font-bold text-brand-primary mb-4">Astro + Education</h1>
+			<p className="text-xl text-text-secondary max-w-md text-center">
+				This is a migrated page using design tokens and Tailwind CSS v4.
+			</p>
+			<div className="mt-8 flex gap-4">
+				<button className="px-6 py-2 bg-brand-primary text-white rounded-md shadow-md hover:bg-brand-primary-dark transition-colors">
+					Primary Action
+				</button>
+				<button className="px-6 py-2 bg-brand-secondary text-white rounded-md shadow-md hover:bg-brand-secondary-dark transition-colors">
+					Secondary Action
+				</button>
+			</div>
+		</main>
 	</body>
 </html>

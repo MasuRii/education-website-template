@@ -160,7 +160,13 @@ const Footer: React.FC = () => {
           <div className="mt-12 border-t border-neutral-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
             <p>© {currentYear} EduPlatform Template. All rights reserved.</p>
             <p className="text-neutral-500">
-              Built with React, Vite, and TailwindCSS.
+              Built with React, Vite, and TailwindCSS. Created by{' '}
+              <ExternalLink
+                href="https://github.com/MasuRii"
+                className="text-neutral-400 hover:text-brand-primary transition-colors font-medium"
+              >
+                MasuRii
+              </ExternalLink>
             </p>
           </div>
         </FadeIn>

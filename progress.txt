@@ -1,3 +1,9 @@
+## Iteration 16 - 2026-01-21T14:00:00.000Z
+- Task: 8.1.1
+- Summary: Added creator attribution to the footer. Included "Created by MasuRii" with an ExternalLink to the author's GitHub profile, styled consistently with the existing footer text.
+- Files: apps/web/src/components/Layout/Footer.tsx
+- Status: pending -> active -> done
+
 ## Iteration 15 - 2026-01-21T13:00:00.000Z
 - Task: 7.1.1
 - Summary: Audited pages and added demo modal to non-functional buttons/links. Updated CourseDetail (Gift/Coupon), Login (Forgot password), Hero (Watch Demo), and Footer (Subscribe) to show the DemoModal instead of 404s or doing nothing.

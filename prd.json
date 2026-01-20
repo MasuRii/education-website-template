@@ -297,8 +297,8 @@
       ],
       "effort": "XS",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "9.1.1",

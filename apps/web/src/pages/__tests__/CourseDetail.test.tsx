@@ -43,9 +43,15 @@ vi.mock('../../store', () => {
     enrollInCourse: vi.fn(),
     isAuthenticated: true,
   };
+  const demoModalStore = {
+    openModal: vi.fn(),
+    closeModal: vi.fn(),
+    isOpen: false,
+  };
   return {
-    useCartStore: vi.fn((fn) => (fn ? fn(cartStore) : cartStore)),
-    useUserStore: vi.fn((fn) => (fn ? fn(userStore) : userStore)),
+    useCartStore: vi.fn((fn: any) => (fn ? fn(cartStore) : cartStore)),
+    useUserStore: vi.fn((fn: any) => (fn ? fn(userStore) : userStore)),
+    useDemoModalStore: vi.fn((fn: any) => (fn ? fn(demoModalStore) : demoModalStore)),
   };
 });
 

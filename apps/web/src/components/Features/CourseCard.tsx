@@ -109,7 +109,7 @@ const CourseCard: React.FC<CourseCardProps> = React.memo(
           </div>
         </Link>
         <div className="flex flex-col flex-1">
-          <CardContent className="flex-1 p-4">
+          <CardContent className="flex-1 p-4 flex flex-col">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-medium text-brand-primary uppercase tracking-wider">
                 {course.tags[0] || 'Course'}
@@ -126,7 +126,7 @@ const CourseCard: React.FC<CourseCardProps> = React.memo(
             <p className="line-clamp-2 text-sm text-text-tertiary mb-4">
               {course.description}
             </p>
-            <div className="flex items-center gap-4 text-xs text-text-tertiary">
+            <div className="flex items-center gap-4 text-xs text-text-tertiary mt-auto">
               <div className="flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{formatDuration(course.duration)}</span>
@@ -196,7 +196,7 @@ const CourseCard: React.FC<CourseCardProps> = React.memo(
           </Button>
         </div>
       </Link>
-      <CardContent className="flex-1 p-4">
+      <CardContent className="flex-1 p-4 flex flex-col">
         <div className="mb-2">
           <span className="text-[10px] font-bold text-brand-primary uppercase tracking-widest">
             {course.tags[0] || 'Course'}

@@ -1,3 +1,9 @@
+## Iteration 13 - 2026-01-21T11:00:00.000Z
+- Task: 6.1.1
+- Summary: Refactored CourseCard layout for consistent alignment. Added flex-col to CardContent and mt-auto to metadata sections in both horizontal and vertical variants to ensure alignment regardless of title or description length.
+- Files: apps/web/src/components/Features/CourseCard.tsx
+- Status: pending -> active -> done
+
 ## Iteration 12 - 2026-01-21T10:00:00.000Z
 - Task: 5.1.2
 - Summary: Updated CourseDetail.tsx to use formatRating utility for displaying course ratings. This ensures consistent decimal formatting (2 decimal places) for rating displays.

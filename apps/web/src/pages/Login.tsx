@@ -5,13 +5,14 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FadeIn, SlideIn, StaggerContainer } from '../animations';
 import { Alert, Button, Card, Input } from '../components/UI';
 import { useToast } from '../context/ToastContext';
-import { useUserStore } from '../store/useUserStore';
+import { useDemoModalStore, useUserStore } from '../store';
 import { isRequired, isValidEmail } from '../utils/validators';
 
 const Login: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { login, loginWithSocial, isLoading, error, setError } = useUserStore();
+  const { openModal } = useDemoModalStore();
   const { addToast } = useToast();
 
   const [email, setEmail] = useState('');
@@ -104,13 +105,19 @@ const Login: React.FC = () => {
                 <SlideIn className="mb-6">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between ml-1">
-                      <Link
-                        to="/forgot-password"
-                        title="Forgot Password"
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openModal({
+                            title: 'Forgot Password',
+                            message:
+                              'The password recovery system is not available in this demo environment. In a full production application, this would allow users to reset their password via email.',
+                          })
+                        }
                         className="text-xs font-medium text-brand-primary hover:text-brand-primary-dark transition-colors ml-auto"
                       >
                         Forgot password?
-                      </Link>
+                      </button>
                     </div>
                     <Input
                       label="Password"

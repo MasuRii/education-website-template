@@ -4,10 +4,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 import { ScrollTrigger } from '../../animations/ScrollTrigger';
+import { useDemoModalStore } from '../../store';
 import Button from '../UI/Button';
 
 const Hero: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
+  const { openModal } = useDemoModalStore();
 
   return (
     <section className="relative bg-brand-primary overflow-hidden">
@@ -52,6 +54,13 @@ const Hero: React.FC = () => {
               <Button
                 variant="outline"
                 size="lg"
+                onClick={() =>
+                  openModal({
+                    title: 'Watch Demo',
+                    message:
+                      'The platform demo video is not available in this template. In a full production application, this would open a video player showing the platform features in action.',
+                  })
+                }
                 className="w-full sm:w-auto border-white text-white hover:bg-white/10 font-bold"
                 leftIcon={<PlayCircle className="w-5 h-5" />}
               >

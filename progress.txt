@@ -1,3 +1,9 @@
+## Iteration 15 - 2026-01-21T13:00:00.000Z
+- Task: 7.1.1
+- Summary: Audited pages and added demo modal to non-functional buttons/links. Updated CourseDetail (Gift/Coupon), Login (Forgot password), Hero (Watch Demo), and Footer (Subscribe) to show the DemoModal instead of 404s or doing nothing.
+- Files: apps/web/src/pages/CourseDetail.tsx, apps/web/src/pages/Login.tsx, apps/web/src/components/Landing/Hero.tsx, apps/web/src/components/Layout/Footer.tsx
+- Status: pending -> active -> done
+
 ## Iteration 14 - 2026-01-21T12:00:00.000Z
 - Task: 6.1.2
 - Summary: Fixed RelatedCourses grid layout and other CourseCard grids for proper alignment. Added items-stretch to grid containers across multiple pages (Courses, Dashboard, Profile, MyCourses, CoursesPreview) to ensure cards in the same row have consistent height.

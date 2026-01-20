@@ -41,7 +41,7 @@ import { useCourse } from '../hooks/useCourse';
 import { useLessons } from '../hooks/useLessons';
 import { fetchReviewsByCourse } from '../services/reviewService';
 import { fetchInstructorById } from '../services/userService';
-import { useCartStore, useUserStore } from '../store';
+import { useCartStore, useDemoModalStore, useUserStore } from '../store';
 import { Instructor, Lesson, Review } from '../types';
 import { formatDuration, formatRating } from '../utils/formatters';
 
@@ -66,6 +66,7 @@ const CourseDetail: React.FC = () => {
 
   const { addToCart, isInCart } = useCartStore();
   const { enrolledCourses, enrollInCourse, isAuthenticated } = useUserStore();
+  const { openModal } = useDemoModalStore();
 
   const isEnrolled = enrolledCourses.includes(id || '');
   const inCart = isInCart(id || '');
@@ -541,10 +542,28 @@ const CourseDetail: React.FC = () => {
                       >
                         Share
                       </ExternalLink>
-                      <button className="text-sm font-bold text-text-primary hover:text-brand-primary transition-colors">
+                      <button
+                        onClick={() =>
+                          openModal({
+                            title: 'Gift Course',
+                            message:
+                              'The gifting feature is not available in this demo environment. In a full production application, this would allow you to purchase this course for someone else.',
+                          })
+                        }
+                        className="text-sm font-bold text-text-primary hover:text-brand-primary transition-colors"
+                      >
                         Gift this course
                       </button>
-                      <button className="text-sm font-bold text-text-primary hover:text-brand-primary transition-colors">
+                      <button
+                        onClick={() =>
+                          openModal({
+                            title: 'Apply Coupon',
+                            message:
+                              'The coupon system is not available in this demo environment. In a full production application, this would allow you to apply discount codes to your purchase.',
+                          })
+                        }
+                        className="text-sm font-bold text-text-primary hover:text-brand-primary transition-colors"
+                      >
                         Apply Coupon
                       </button>
                     </div>

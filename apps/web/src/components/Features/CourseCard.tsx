@@ -72,15 +72,22 @@ const CourseCard: React.FC<CourseCardProps> = React.memo(
           to={`/courses/${course.id}`}
           className="relative w-1/3 min-w-[200px] shrink-0 overflow-hidden"
         >
-          <motion.img
-            src={course.thumbnail}
-            alt={course.title}
-            className="h-full w-full object-cover"
-            whileHover={shouldReduceMotion ? {} : { scale: 1.1 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            loading="lazy"
-          />
+          {course.thumbnail ? (
+            <motion.img
+              src={course.thumbnail}
+              alt={course.title}
+              className="h-full w-full object-cover"
+              whileHover={shouldReduceMotion ? {} : { scale: 1.1 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+              loading="lazy"
+            />
+          ) : (
+            <div className="h-full w-full bg-surface-secondary flex items-center justify-center">
+              <span className="text-text-tertiary text-xs">No image</span>
+            </div>
+          )}
           <Badge
+
             variant={levelColorMap[course.level]}
             className="absolute left-2 top-2 capitalize shadow-sm"
           >
@@ -153,15 +160,22 @@ const CourseCard: React.FC<CourseCardProps> = React.memo(
         to={`/courses/${course.id}`}
         className="relative aspect-video overflow-hidden"
       >
-        <motion.img
-          src={course.thumbnail}
-          alt={course.title}
-          className="h-full w-full object-cover"
-          whileHover={shouldReduceMotion ? {} : { scale: 1.1 }}
-          transition={{ duration: 0.3, ease: 'easeOut' }}
-          loading="lazy"
-        />
+        {course.thumbnail ? (
+          <motion.img
+            src={course.thumbnail}
+            alt={course.title}
+            className="h-full w-full object-cover"
+            whileHover={shouldReduceMotion ? {} : { scale: 1.1 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            loading="lazy"
+          />
+        ) : (
+          <div className="h-full w-full bg-surface-secondary flex items-center justify-center">
+            <span className="text-text-tertiary text-xs">No image</span>
+          </div>
+        )}
         <Badge
+
           variant={levelColorMap[course.level]}
           className="absolute left-2 top-2 capitalize shadow-sm"
         >

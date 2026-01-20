@@ -59,6 +59,20 @@ describe('formatters', () => {
         /18\.\s*Januar\s*2026/
       );
     });
+
+    it('handles null and undefined', () => {
+      expect(formatDate(null as any)).toBe('Invalid Date');
+      expect(formatDate(undefined as any)).toBe('Invalid Date');
+    });
+
+    it('handles invalid date strings', () => {
+      expect(formatDate('invalid-date')).toBe('invalid-date');
+    });
+
+    it('handles non-date and non-string types', () => {
+      expect(formatDate(123 as any)).toBe('Invalid Date');
+      expect(formatDate({} as any)).toBe('Invalid Date');
+    });
   });
 
   describe('formatNumber', () => {

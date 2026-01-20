@@ -56,13 +56,17 @@ export const formatDuration = (minutes: number): string => {
  * @returns The formatted date string.
  */
 export const formatDate = (
-  date: Date | string,
+  date: Date | string | null | undefined,
   locale: string = 'en-US'
 ): string => {
   try {
+    if (!date) {
+      return 'Invalid Date';
+    }
+
     const dateObj = typeof date === 'string' ? new Date(date) : date;
 
-    if (isNaN(dateObj.getTime())) {
+    if (!(dateObj instanceof Date) || isNaN(dateObj.getTime())) {
       throw new Error('Invalid date');
     }
 

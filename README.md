@@ -53,6 +53,14 @@ The project features a comprehensive design system focused on professional adult
 
 For detailed documentation, see [docs/design-system.md](docs/design-system.md).
 
+## 🌗 Theming
+
+The project features a full light/dark mode system:
+- **Toggle**: Integrated `ThemeToggle` component in the main header.
+- **Persistence**: Theme preference is automatically saved to `localStorage`.
+- **System Sync**: Respects system-level theme preferences on initial load and in real-time.
+- **Implementation**: Uses CSS custom properties (semantic tokens) for seamless transitions.
+
 ## 📖 Architecture Decisions
 
 - **ADR-001: Frontend-Only Mock Implementation**: Uses client-side fetching from static JSON files and `localStorage` for session-like persistence.

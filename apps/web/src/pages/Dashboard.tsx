@@ -446,7 +446,7 @@ const Dashboard: React.FC = () => {
                 <h3 className="text-lg font-bold mb-1 text-white">
                   Weekly Goal
                 </h3>
-                <p className="text-brand-primary-subtle text-sm mb-4">
+                <p className="text-white/80 text-sm mb-4">
                   You&apos;ve completed 2/5 lessons this week. Keep it up!
                 </p>
                 <Progress

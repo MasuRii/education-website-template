@@ -27,7 +27,7 @@ const Hero: React.FC = () => {
           </ScrollTrigger>
 
           <ScrollTrigger animation="slideUp" delay={0.1}>
-            <p className="text-lg sm:text-xl text-brand-primary-subtle mb-8 max-w-2xl mx-auto lg:mx-0">
+            <p className="text-lg sm:text-xl text-white/90 mb-8 max-w-2xl mx-auto lg:mx-0">
               Access thousands of courses from top industry experts and leading
               universities. Start your journey today and transform your career
               with flexible, high-quality education.
@@ -58,7 +58,7 @@ const Hero: React.FC = () => {
           </ScrollTrigger>
 
           <ScrollTrigger animation="fade" delay={0.4}>
-            <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-brand-primary-subtle text-sm font-medium">
+            <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-white/80 text-sm font-medium">
               <div className="flex items-center gap-2">
                 <div className="flex -space-x-2">
                   {[1, 2, 3, 4].map((i) => (

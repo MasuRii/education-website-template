@@ -214,7 +214,7 @@ const CourseDetail: React.FC = () => {
                 </ScrollTrigger>
 
                 <ScrollTrigger animation="slideUp" delay={0.2}>
-                  <p className="text-lg text-text-tertiary max-w-2xl opacity-90">
+                  <p className="text-lg text-text-inverse max-w-2xl opacity-90">
                     {course.description}
                   </p>
                 </ScrollTrigger>
@@ -229,13 +229,13 @@ const CourseDetail: React.FC = () => {
                     <span className="font-bold text-text-inverse text-base">
                       {course.rating}
                     </span>
-                    <span className="text-text-tertiary opacity-80">
+                    <span className="text-text-inverse opacity-80">
                       ({course.reviewCount.toLocaleString()} reviews)
                     </span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Users className="w-5 h-5 text-text-tertiary" />
-                    <span>
+                    <Users className="w-5 h-5 text-text-inverse opacity-80" />
+                    <span className="text-text-inverse opacity-80">
                       {course.enrollmentCount.toLocaleString()} students
                       enrolled
                     </span>
@@ -245,7 +245,7 @@ const CourseDetail: React.FC = () => {
                 <ScrollTrigger
                   animation="fade"
                   delay={0.4}
-                  className="flex flex-wrap items-center gap-6 text-sm text-text-tertiary"
+                  className="flex flex-wrap items-center gap-6 text-sm text-text-inverse opacity-80"
                 >
                   <div className="flex items-center gap-2">
                     <BadgeCheck className="w-5 h-5 text-brand-primary-light" />

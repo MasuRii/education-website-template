@@ -131,4 +131,31 @@ describe('DemoModal', () => {
     const description = screen.getByText('This is a demo message.');
     expect(dialog.getAttribute('aria-describedby')).toBe(description.id);
   });
+
+  it('handles extremely long content gracefully', () => {
+    const longTitle = 'A'.repeat(100);
+    const longMessage = 'B'.repeat(1000);
+    const longLink = 'https://' + 'C'.repeat(500) + '.com';
+
+    render(
+      <DemoModal
+        {...defaultProps}
+        title={longTitle}
+        message={longMessage}
+        linkUrl={longLink}
+      />
+    );
+
+    // Verify all content is present in the DOM
+    expect(screen.getByText(longTitle)).toBeInTheDocument();
+    expect(screen.getByText(longMessage)).toBeInTheDocument();
+    expect(screen.getByText(longLink)).toBeInTheDocument();
+
+    // Verify visual truncation/breaking via classes
+    const titleElement = screen.getByText(longTitle);
+    expect(titleElement).toHaveClass('truncate');
+
+    const linkElement = screen.getByText(longLink);
+    expect(linkElement).toHaveClass('break-all');
+  });
 });

@@ -150,7 +150,7 @@ const MyCourses: React.FC = () => {
             >
               <div className="h-8 w-48 bg-surface-tertiary animate-pulse rounded mb-4" />
               <div className="h-4 w-64 bg-surface-tertiary animate-pulse rounded mb-8" />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
                 {Array.from({ length: 4 }).map((_, i) => (
                   <CourseCardSkeleton key={i} />
                 ))}
@@ -260,7 +260,7 @@ const MyCourses: React.FC = () => {
                   <h2 className="text-2xl font-bold text-text-primary mb-6">
                     Your Certificates
                   </h2>
-                  <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                     {myCourses
                       .filter((c) => (courseProgress[c.id] || 0) === 100)
                       .map((course) => (
@@ -302,7 +302,7 @@ const MyCourses: React.FC = () => {
                       View All
                     </Button>
                   </div>
-                  <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 opacity-80">
+                  <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch opacity-80">
                     {courses
                       .filter((c) => !enrolledCourses.includes(c.id))
                       .slice(0, 4)

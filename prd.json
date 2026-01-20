@@ -190,8 +190,8 @@
       "steps": ["Create src/components/ui/Modal.tsx (React for animations)", "Use @astrojs/react for client-side island", "Implement open/close animations with Framer Motion", "Add backdrop, close button, focus trap", "Test modal interactions"],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "2.2.4",

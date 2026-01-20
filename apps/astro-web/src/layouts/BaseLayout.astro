@@ -3,6 +3,7 @@ import '../styles/global.css';
 
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { GlobalDemoModal } from '../components/ui/DemoModal';
 
 interface Props {
   title?: string;
@@ -98,6 +99,7 @@ const {
     </script>
   </head>
   <body class="bg-surface-primary text-text-primary font-sans min-h-screen flex flex-col">
+    <GlobalDemoModal client:load />
     <Header />
     <main class="flex-grow">
       <slot />

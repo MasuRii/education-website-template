@@ -70,5 +70,11 @@
 - Summary: Migrated Card component to Astro. Created Card.astro with variants (default, glass, elevated, outlined), hover effects, and horizontal/vertical layout support. Created sub-components: CardHeader, CardTitle, CardDescription, CardContent, and CardFooter. Updated about.astro to demonstrate and test the new Card components in various configurations.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/components/ui/Card.astro, apps/astro-web/src/components/ui/CardHeader.astro, apps/astro-web/src/components/ui/CardTitle.astro, apps/astro-web/src/components/ui/CardDescription.astro, apps/astro-web/src/components/ui/CardContent.astro, apps/astro-web/src/components/ui/CardFooter.astro, apps/astro-web/src/pages/about.astro
 
+## Iteration 13 - 2026-01-21T02:51:29.000Z
+- Task ID: 2.2.3
+- Status transition: pending → active → done
+- Summary: Migrated Modal component with Framer Motion animations. Created Modal.tsx (React), GlobalDemoModal.tsx (React), and a React version of Button.tsx. Integrated GlobalDemoModal into BaseLayout.astro to handle demo triggers globally. Added a TestModalTrigger to about.astro for manual verification of modal functionality. Implemented cn utility with clsx and tailwind-merge.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/components/ui/Modal.tsx, apps/astro-web/src/components/ui/DemoModal.tsx, apps/astro-web/src/components/ui/Button.tsx, apps/astro-web/src/utils/cn.ts, apps/astro-web/src/layouts/BaseLayout.astro, apps/astro-web/src/pages/about.astro, apps/astro-web/src/components/TestModal.tsx, apps/astro-web/package.json
+
 
 

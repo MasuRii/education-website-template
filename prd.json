@@ -341,9 +341,9 @@
         "Test: mark lessons complete, navigate to profile, verify progress shows"
       ],
       "effort": "S",
-      "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "risk": "L",
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "10.1.1",

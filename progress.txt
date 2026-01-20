@@ -1,3 +1,9 @@
+## Iteration 11 - 2026-01-20T17:45:00.000Z
+- Task: 5.1.1
+- Summary: Added formatRating utility function to handle decimal formatting and edge cases for rating displays.
+- Files: apps/web/src/utils/formatters.ts
+- Status: pending -> active -> done
+
 ## Iteration 10 - 2026-01-20T17:30:00.000Z
 - Task: 4.1.2
 - Summary: Reviewed and fixed filter URL sync effects in Courses.tsx. Optimized useEffect hooks to use targeted dependencies (categoryIdParam) and handle null values correctly for bidirectional synchronization between store and URL. Verified with typecheck and unit tests.

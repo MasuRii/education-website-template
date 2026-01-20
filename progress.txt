@@ -9,3 +9,10 @@
 - Summary: Audited and fixed contrast issues in Badge, Tabs, Rating, and Input components. Updated dark-theme.css to include semantic color overrides for dark mode to ensure proper contrast. Refactored components to use theme-aware semantic tokens instead of hardcoded or non-theme Tailwind classes.
 - Files: apps/web/src/theme/dark-theme.css, apps/web/src/components/UI/Badge/Badge.tsx, apps/web/src/components/UI/Tabs/Tabs.tsx, apps/web/src/components/UI/Rating/Rating.tsx, apps/web/src/components/UI/Input/Input.tsx
 - Status: pending -> active -> done
+
+## Iteration 7 - 2026-01-20T16:00:00.000Z
+- Task: 2.1.3
+- Summary: Fixed RelatedCourses.tsx header color for dark mode by replacing text-gray-900 with text-text-primary.
+- Files: apps/web/src/components/Features/RelatedCourses.tsx
+- Status: pending -> active -> done
+

@@ -21,3 +21,9 @@
 - Summary: Fixed animation rendering in StaggerContainer.tsx by making viewport trigger more robust (amount: 0, margin: '50px') to prevent elements from disappearing on fast scroll/navigation.
 - Files: apps/web/src/animations/StaggerContainer.tsx
 - Status: pending -> active -> done
+
+## Iteration 4 - 2026-01-20T14:30:00.000Z
+- Task: 1.1.4
+- Summary: Fixed animation rendering in ScrollTrigger.tsx by making viewport trigger more robust (amount: 0, margin: '50px') to prevent elements from disappearing on fast scroll/navigation.
+- Files: apps/web/src/animations/ScrollTrigger.tsx
+- Status: pending -> active -> done

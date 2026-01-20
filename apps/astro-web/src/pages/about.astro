@@ -1,4 +1,5 @@
 ---
+import { TestModalTrigger } from '../components/TestModal';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
 import CardContent from '../components/ui/CardContent.astro';
@@ -11,7 +12,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="About Us - EduPlatform">
   <section class="max-w-6xl mx-auto py-16 px-6">
-    <h1 class="text-4xl font-display font-bold text-text-primary mb-8">About EduPlatform</h1>
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-4xl font-display font-bold text-text-primary">About EduPlatform</h1>
+      <TestModalTrigger client:load />
+    </div>
     <div class="prose prose-lg text-text-secondary mb-16">
       <p>
         EduPlatform is dedicated to providing world-class education accessible to everyone. 

@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import React, { useEffect, useId } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 
 import Button from './Button';
 import { Modal, ModalContent, ModalFooter, ModalHeader, ModalTitle } from './Modal';
@@ -14,7 +14,7 @@ interface DemoModalProps {
 
 /**
  * DemoModal component to intercept and explain external links in the demo environment.
- * Includes focus trap and accessible ARIA attributes.
+ * Includes focus trap, return focus management, and accessible ARIA attributes.
  */
 const DemoModal: React.FC<DemoModalProps> = ({
   isOpen,
@@ -25,10 +25,21 @@ const DemoModal: React.FC<DemoModalProps> = ({
 }) => {
   const id = useId();
   const descriptionId = `demo-modal-description-${id}`;
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  // Simple focus trap and initial focus management
+  // Focus management: Trap focus, set initial focus, and return focus on close
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      // Return focus to trigger element when closing
+      if (previousFocusRef.current) {
+        previousFocusRef.current.focus();
+        previousFocusRef.current = null;
+      }
+      return;
+    }
+
+    // Capture currently focused element before opening
+    previousFocusRef.current = document.activeElement as HTMLElement;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return;
@@ -38,7 +49,7 @@ const DemoModal: React.FC<DemoModalProps> = ({
 
       // Select all potentially focusable elements
       const focusableSelector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-      const focusableElements = modalElement.querySelectorAll<HTMLElement>(focusableSelector);
+      const focusableElements = Array.from(modalElement.querySelectorAll<HTMLElement>(focusableSelector));
 
       if (focusableElements.length === 0) return;
 

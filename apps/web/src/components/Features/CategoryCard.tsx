@@ -18,9 +18,10 @@ import {
   Smartphone,
   Terminal,
 } from 'lucide-react';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 
+import { useCourseStore } from '../../store';
 import { Category } from '../../types';
 import { cn } from '../../utils/cn';
 import { Card, CardContent } from '../UI/Card';
@@ -73,39 +74,46 @@ const colorMap: Record<string, string> = {
 const CategoryCard: React.FC<CategoryCardProps> = React.memo(
   function CategoryCard({ category, className }) {
     const IconComponent = iconMap[category.icon] || Code;
+    const colorClasses = colorMap[category.color] || colorMap.blue;
+    const courses = useCourseStore((state) => state.courses);
 
-  const colorClasses = colorMap[category.color] || colorMap.blue;
+    const displayCount = useMemo(() => {
+      if (category.courseCount > 0) return category.courseCount;
+      return courses.filter((c) => c.categoryId === category.id).length;
+    }, [category.courseCount, category.id, courses]);
 
-  return (
-    <Link to={`/courses?categoryId=${category.id}`} className="block h-full">
-      <Card
-        className={cn(
-          'group hover:shadow-lg transition-all duration-300 border-transparent hover:border-primary/10 overflow-hidden h-full',
-          className
-        )}
-      >
-        <CardContent className="p-6 flex flex-col items-center text-center h-full">
-          <div
-            className={cn(
-              'w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300',
-              colorClasses
-            )}
-          >
-            <IconComponent className="w-8 h-8" />
-          </div>
-          <h3 className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors mb-2">
-            {category.name}
-          </h3>
-          <p className="text-sm text-gray-500 line-clamp-2 mb-4">
-            {category.description}
-          </p>
-          <div className="mt-auto pt-4 border-t border-gray-50 w-full text-xs font-medium text-gray-400 group-hover:text-primary transition-colors">
-            {category.courseCount} Courses
-          </div>
-        </CardContent>
-      </Card>
-    </Link>
-  );
-});
+    return (
+      <Link to={`/courses?categoryId=${category.id}`} className="block h-full">
+        <Card
+          className={cn(
+            'group hover:shadow-lg transition-all duration-300 border-transparent hover:border-brand-primary/10 overflow-hidden h-full',
+            className
+          )}
+        >
+          <CardContent className="p-6 flex flex-col items-center text-center h-full">
+            <div
+              className={cn(
+                'w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300',
+                colorClasses
+              )}
+            >
+              <IconComponent className="w-8 h-8" />
+            </div>
+            <h3 className="text-lg font-bold text-text-primary group-hover:text-brand-primary transition-colors mb-2">
+              {category.name}
+            </h3>
+            <p className="text-sm text-text-tertiary line-clamp-2 mb-4">
+              {category.description}
+            </p>
+            <div className="mt-auto pt-4 border-t border-border-primary/50 w-full flex items-center justify-center gap-1.5 text-xs font-medium text-text-tertiary group-hover:text-brand-primary transition-colors">
+              <Book className="w-3.5 h-3.5" />
+              <span>{displayCount.toLocaleString()} Courses</span>
+            </div>
+          </CardContent>
+        </Card>
+      </Link>
+    );
+  }
+);
 
 export default CategoryCard;

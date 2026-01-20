@@ -16,3 +16,9 @@
 - Files: apps/web/src/components/Features/RelatedCourses.tsx
 - Status: pending -> active -> done
 
+## Iteration 8 - 2026-01-20T16:30:00.000Z
+- Task: 3.1.1
+- Summary: Enhanced CategoryCard component with theme-aware tokens and dynamic course count calculation. Added Book icon to the course count section and ensured consistent styling with CourseCard.
+- Files: apps/web/src/components/Features/CategoryCard.tsx
+- Status: active -> done
+

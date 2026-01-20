@@ -110,4 +110,40 @@ describe('Theme Integration', () => {
       expect(screen.getByRole('button', { name: /switch to dark theme/i })).toBeInTheDocument();
     });
   });
+
+  describe('6.5.4 Rapid Theme Toggling', () => {
+    it('should handle rapid toggling without crashing and end in the correct state', async () => {
+      const user = userEvent.setup();
+      
+      render(
+        <ThemeProvider>
+          <ThemeToggle />
+        </ThemeProvider>
+      );
+
+      const toggle = screen.getByRole('button');
+      
+      // Initial state is light (from beforeEach)
+      expect(useThemeStore.getState().theme).toBe('light');
+
+      // Toggle rapidly 10 times
+      for (let i = 0; i < 10; i++) {
+        await user.click(toggle);
+      }
+
+      // 10 toggles from light should result in light (light -> dark -> light -> ...)
+      // 1: dark, 2: light, 3: dark, 4: light, 5: dark, 6: light, 7: dark, 8: light, 9: dark, 10: light
+      expect(useThemeStore.getState().theme).toBe('light');
+      await waitFor(() => {
+        expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+      });
+
+      // Toggle one more time to be sure
+      await user.click(toggle);
+      expect(useThemeStore.getState().theme).toBe('dark');
+      await waitFor(() => {
+        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+      });
+    });
+  });
 });

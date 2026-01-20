@@ -1,29 +1,5 @@
-# Ralph Progress
-
-## Iteration 0 - Initialized 2026-01-20T13:37:00.524Z
-- Plan: prd.json
-- Notes: Initialized via ralph init.
-
-## Iteration 1 - 2026-01-20T13:45:00.000Z
-- Task: 1.1.1
-- Summary: Fixed animation rendering in SlideIn.tsx by making viewport trigger more robust (amount: 0, margin: '50px') to prevent elements from disappearing on fast scroll/navigation.
-- Files: apps/web/src/animations/SlideIn.tsx
-- Status: actionable -> active -> done
-
-## Iteration 2 - 2026-01-20T14:00:00.000Z
-- Task: 1.1.2
-- Summary: Fixed animation rendering in FadeIn.tsx by making viewport trigger more robust (amount: 0, margin: '50px') to prevent elements from disappearing on fast scroll/navigation.
-- Files: apps/web/src/animations/FadeIn.tsx
-- Status: actionable -> active -> done
-
-## Iteration 3 - 2026-01-20T14:15:00.000Z
-- Task: 1.1.3
-- Summary: Fixed animation rendering in StaggerContainer.tsx by making viewport trigger more robust (amount: 0, margin: '50px') to prevent elements from disappearing on fast scroll/navigation.
-- Files: apps/web/src/animations/StaggerContainer.tsx
-- Status: pending -> active -> done
-
-## Iteration 4 - 2026-01-20T14:30:00.000Z
-- Task: 1.1.4
-- Summary: Fixed animation rendering in ScrollTrigger.tsx by making viewport trigger more robust (amount: 0, margin: '50px') to prevent elements from disappearing on fast scroll/navigation.
-- Files: apps/web/src/animations/ScrollTrigger.tsx
+## Iteration 5 - 2026-01-20T15:00:00.000Z
+- Task: 2.1.1
+- Summary: Audited and fixed button contrast issues. Updated Button.tsx to use text-white for brand/solid variants and improved outline/ghost variants. Fixed text-text-inverse usage on brand backgrounds in Header, Sidebar, and Profile components to ensure readability in dark mode.
+- Files: apps/web/src/components/UI/Button/Button.tsx, apps/web/src/components/Layout/Header.tsx, apps/web/src/components/Layout/Sidebar.tsx, apps/web/src/pages/Profile.tsx
 - Status: pending -> active -> done

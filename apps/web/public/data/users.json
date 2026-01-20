@@ -3,946 +3,856 @@
     "id": "user-1",
     "email": "alice.johnson@example.com",
     "name": "Alice Johnson",
-    "avatar": "https://i.pravatar.cc/150?u=user-1",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "admin",
     "enrolledCourses": [
-      "bc2f1680-4a7c-44f1-849f-eef2c9f8f4d1",
-      "5d0d8dd7-4bab-40aa-adde-54f7a95cfa13",
-      "ce65cc10-431c-480a-996d-4a903b1d64a2"
+      "54276d0d-f0cc-42de-82da-78c89e15e3a1",
+      "034d3269-96b0-4e3e-9409-ef4294452c87",
+      "98468f7b-1fc5-4b6e-b3e9-c5f6495cde2a"
     ],
-    "completedCourses": [
-      "bc2f1680-4a7c-44f1-849f-eef2c9f8f4d1",
-      "5d0d8dd7-4bab-40aa-adde-54f7a95cfa13"
-    ],
-    "createdAt": "2025-10-24T01:25:04.372Z"
+    "completedCourses": [],
+    "createdAt": "2025-04-21T18:21:16.972Z"
   },
   {
     "id": "user-2",
     "email": "bob.smith@example.com",
     "name": "Bob Smith",
-    "avatar": "https://i.pravatar.cc/150?u=user-2",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "instructor",
     "enrolledCourses": [
-      "47806998-3ff1-4ffa-a93b-3e74acf76e4a",
-      "3c1336b0-96ce-4b7e-9cc8-854b768656d9"
+      "47bc19cd-4607-4234-a8cd-bc71324fe70f",
+      "e356b318-76b2-4bb8-ad48-65ef9799493d"
     ],
-    "completedCourses": [
-      "47806998-3ff1-4ffa-a93b-3e74acf76e4a"
-    ],
-    "createdAt": "2025-09-02T07:09:17.633Z"
+    "completedCourses": [],
+    "createdAt": "2025-05-12T20:34:51.830Z"
   },
   {
     "id": "user-3",
     "email": "charlie.brown@example.com",
     "name": "Charlie Brown",
-    "avatar": "https://i.pravatar.cc/150?u=user-3",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "instructor",
     "enrolledCourses": [
-      "ffb21064-2f3d-4559-9931-ea59c84c87ce",
-      "403748a6-6469-4c7f-b17a-aeef8c6765bc",
-      "e84ab711-b3da-483b-9d1d-fccdf128d480",
-      "9be03345-d0a9-4f69-9ec1-abed8188b82b"
+      "3d07ae4a-b75d-4995-8f5f-51862c9d2496",
+      "75ef4fcb-47ff-4893-a327-2437ea5c37b3"
     ],
-    "completedCourses": [
-      "ffb21064-2f3d-4559-9931-ea59c84c87ce",
-      "9be03345-d0a9-4f69-9ec1-abed8188b82b"
-    ],
-    "createdAt": "2026-01-09T16:10:47.716Z"
+    "completedCourses": [],
+    "createdAt": "2025-10-10T15:01:46.785Z"
   },
   {
     "id": "user-4",
     "email": "diana.prince@example.com",
     "name": "Diana Prince",
-    "avatar": "https://i.pravatar.cc/150?u=user-4",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "instructor",
     "enrolledCourses": [
-      "aa95fd23-7ab7-4a11-8483-356e8d180a98",
-      "edaa2171-c68e-431e-8ff8-8850f9b49784",
-      "8d67e261-15df-4309-b132-5d95a7aad579"
+      "802ceb62-a5e0-47aa-a125-7b72a85125ae",
+      "4a4221ea-e742-429d-9098-c655301e1ae8",
+      "e17ed563-e31a-4737-8ee9-c9a38839e521",
+      "61b5b675-e1c7-40ef-9aa8-cbb22b031a28",
+      "76cf8980-6da6-4b18-849f-b6e75d22721d"
     ],
     "completedCourses": [
-      "8d67e261-15df-4309-b132-5d95a7aad579"
+      "802ceb62-a5e0-47aa-a125-7b72a85125ae",
+      "61b5b675-e1c7-40ef-9aa8-cbb22b031a28"
     ],
-    "createdAt": "2025-04-22T17:14:49.914Z"
+    "createdAt": "2025-05-02T22:14:11.890Z"
   },
   {
     "id": "user-5",
     "email": "edward.norton@example.com",
     "name": "Edward Norton",
-    "avatar": "https://i.pravatar.cc/150?u=user-5",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "instructor",
     "enrolledCourses": [
-      "aa95fd23-7ab7-4a11-8483-356e8d180a98",
-      "1b1beff7-827d-4fa6-a192-4a31201c5ddf",
-      "e00bf7b4-cbed-4fd3-97d7-6793c363754e",
-      "ab2a9bde-0fb0-4438-95c9-d546fa86beea",
-      "892a345a-a476-4b99-8824-5776fb54810e"
+      "95c84203-be63-448f-a473-96953911472b",
+      "c4cd58f5-6fa0-44fb-9f23-a76f5f4824cc",
+      "a163efd3-b7a1-4a67-80f4-888ce6d39238",
+      "35109777-ca35-4125-8eed-60bd53a90ff8",
+      "4a4221ea-e742-429d-9098-c655301e1ae8"
     ],
     "completedCourses": [
-      "e00bf7b4-cbed-4fd3-97d7-6793c363754e"
+      "95c84203-be63-448f-a473-96953911472b",
+      "4a4221ea-e742-429d-9098-c655301e1ae8"
     ],
-    "createdAt": "2026-01-09T06:33:58.623Z"
+    "createdAt": "2025-10-05T02:01:14.096Z"
   },
   {
     "id": "user-6",
     "email": "fiona.gallagher@example.com",
     "name": "Fiona Gallagher",
-    "avatar": "https://i.pravatar.cc/150?u=user-6",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "instructor",
-    "enrolledCourses": [
-      "a0ed94bd-327d-4d2e-bb29-71b10dc2f3ae",
-      "442e38f5-962d-456c-952a-f6538ecf6cd7"
-    ],
-    "completedCourses": [
-      "a0ed94bd-327d-4d2e-bb29-71b10dc2f3ae"
-    ],
-    "createdAt": "2025-08-12T15:35:32.538Z"
+    "enrolledCourses": [],
+    "completedCourses": [],
+    "createdAt": "2025-08-27T19:51:37.385Z"
   },
   {
     "id": "user-7",
     "email": "george.costanza@example.com",
     "name": "George Costanza",
-    "avatar": "https://i.pravatar.cc/150?u=user-7",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "instructor",
-    "enrolledCourses": [
-      "833b8773-7fa2-47d6-80c4-c29da8210fb1",
-      "081be8e5-0a2c-47d6-a565-ec911af6585a",
-      "3411b3c0-aa9a-49a0-bc67-668a73870a88"
-    ],
+    "enrolledCourses": [],
     "completedCourses": [],
-    "createdAt": "2025-03-27T17:56:08.083Z"
+    "createdAt": "2025-03-23T02:22:24.219Z"
   },
   {
     "id": "user-8",
     "email": "hannah.abbott@example.com",
     "name": "Hannah Abbott",
-    "avatar": "https://i.pravatar.cc/150?u=user-8",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "instructor",
-    "enrolledCourses": [
-      "47806998-3ff1-4ffa-a93b-3e74acf76e4a",
-      "a5d82000-c9a3-4c75-ae56-e233186cfbfd",
-      "49a91145-1248-4f0a-af24-82f65fb1b333"
-    ],
-    "completedCourses": [
-      "47806998-3ff1-4ffa-a93b-3e74acf76e4a",
-      "a5d82000-c9a3-4c75-ae56-e233186cfbfd",
-      "49a91145-1248-4f0a-af24-82f65fb1b333"
-    ],
-    "createdAt": "2025-07-12T20:37:20.122Z"
+    "enrolledCourses": [],
+    "completedCourses": [],
+    "createdAt": "2025-07-01T07:45:21.458Z"
   },
   {
     "id": "user-9",
     "email": "ian.mckellen@example.com",
     "name": "Ian McKellen",
-    "avatar": "https://i.pravatar.cc/150?u=user-9",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "instructor",
     "enrolledCourses": [],
     "completedCourses": [],
-    "createdAt": "2025-12-22T17:29:57.898Z"
+    "createdAt": "2025-09-30T22:26:11.174Z"
   },
   {
     "id": "user-10",
     "email": "julia.roberts@example.com",
     "name": "Julia Roberts",
-    "avatar": "https://i.pravatar.cc/150?u=user-10",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "instructor",
     "enrolledCourses": [
-      "72eecfc9-3587-4458-b455-fdbf0681e64a",
-      "8d09a884-a5cb-4b99-9844-3d98fcb35599"
+      "771c1fa4-860e-477b-a8f7-a7d809a528c1",
+      "63c690ad-cac7-493a-9a25-aac3bc6e22b0",
+      "e4a058f9-227d-4b12-a10b-ea33262d606c",
+      "4889f430-e8b3-4d44-a50b-84a789736d18"
     ],
     "completedCourses": [
-      "72eecfc9-3587-4458-b455-fdbf0681e64a",
-      "8d09a884-a5cb-4b99-9844-3d98fcb35599"
+      "771c1fa4-860e-477b-a8f7-a7d809a528c1",
+      "4889f430-e8b3-4d44-a50b-84a789736d18"
     ],
-    "createdAt": "2025-11-16T11:36:46.232Z"
+    "createdAt": "2025-12-31T18:57:20.434Z"
   },
   {
     "id": "user-11",
     "email": "kevin.hart@example.com",
     "name": "Kevin Hart",
-    "avatar": "https://i.pravatar.cc/150?u=user-11",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "6694fe29-02a4-471b-8010-0e7ed43c863d",
-      "d6b9d490-4971-48af-9f91-d2d7b9d95333",
-      "ca1dfcc0-6cd9-4c35-9fad-ee6195e5824c"
-    ],
-    "completedCourses": [
-      "6694fe29-02a4-471b-8010-0e7ed43c863d"
-    ],
-    "createdAt": "2025-04-07T16:42:34.203Z"
+    "enrolledCourses": [],
+    "completedCourses": [],
+    "createdAt": "2025-02-23T14:20:19.052Z"
   },
   {
     "id": "user-12",
     "email": "luna.lovegood@example.com",
     "name": "Luna Lovegood",
-    "avatar": "https://i.pravatar.cc/150?u=user-12",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "d29a46e2-d02f-4978-b9a8-d681d5ab7bf3",
-      "98f144c0-c8e9-4e86-b62a-83d4caad81d7",
-      "07ae6491-59a8-45d7-b597-3835b865d182",
-      "684a65f7-c8d0-4637-935c-480a0745326f"
-    ],
-    "completedCourses": [
-      "684a65f7-c8d0-4637-935c-480a0745326f"
-    ],
-    "createdAt": "2025-05-11T13:04:59.999Z"
+    "enrolledCourses": [],
+    "completedCourses": [],
+    "createdAt": "2025-05-11T09:57:43.798Z"
   },
   {
     "id": "user-13",
     "email": "michael.scott@example.com",
     "name": "Michael Scott",
-    "avatar": "https://i.pravatar.cc/150?u=user-13",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
-    "enrolledCourses": [],
-    "completedCourses": [],
-    "createdAt": "2025-12-28T10:45:56.957Z"
+    "enrolledCourses": [
+      "8c985493-df63-4087-84ef-1c78ce88004a",
+      "680ec829-0067-44cc-bb06-4d6c0933a86e",
+      "7ca2ba7e-f0b3-4b14-8f9c-006f33affcce",
+      "44974c9d-e813-4f76-b20f-28f8a02859fb",
+      "2b56041b-17bc-4e66-ae52-1cbda01c4bb2"
+    ],
+    "completedCourses": [
+      "2b56041b-17bc-4e66-ae52-1cbda01c4bb2"
+    ],
+    "createdAt": "2025-04-15T05:31:37.366Z"
   },
   {
     "id": "user-14",
     "email": "nora.jones@example.com",
     "name": "Nora Jones",
-    "avatar": "https://i.pravatar.cc/150?u=user-14",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
     "enrolledCourses": [
-      "53234570-4d7c-42f9-bcc6-d6e3b37f738b",
-      "47f86447-c6d1-41c9-8e93-db14ed3700f8",
-      "468c0cc3-0579-40b3-8a49-4d36f654cf57",
-      "08ba9c20-bef4-4b3d-8492-79e2164c4a9e",
-      "b2bf5b64-d88b-4b05-83cf-e746733dd215"
+      "261c3c0d-c924-49e5-a843-d2db6bf51a42",
+      "070033c5-d1cc-409a-a8c9-c3e3dc199d84",
+      "bccd4ac7-3740-4c27-aa05-2f7e4563b3f4",
+      "0ef5b05f-b4a7-4105-9cd6-de5c2a7ccc81",
+      "9f90f192-a38c-45c9-a622-e80d0f188d22"
     ],
     "completedCourses": [
-      "47f86447-c6d1-41c9-8e93-db14ed3700f8",
-      "468c0cc3-0579-40b3-8a49-4d36f654cf57",
-      "b2bf5b64-d88b-4b05-83cf-e746733dd215"
+      "0ef5b05f-b4a7-4105-9cd6-de5c2a7ccc81",
+      "9f90f192-a38c-45c9-a622-e80d0f188d22"
     ],
-    "createdAt": "2025-01-18T16:38:04.186Z"
+    "createdAt": "2025-03-30T01:55:50.033Z"
   },
   {
     "id": "user-15",
     "email": "oscar.wilde@example.com",
     "name": "Oscar Wilde",
-    "avatar": "https://i.pravatar.cc/150?u=user-15",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
     "enrolledCourses": [
-      "9518d3ab-d8ff-4027-bfd8-86000c9c665b",
-      "bc2f1680-4a7c-44f1-849f-eef2c9f8f4d1",
-      "6f000353-c8eb-451e-a6d2-0081abc38e29",
-      "5d2614eb-e662-4688-9392-287f7ad5ae36"
+      "caa8ce22-0ce1-4317-b1f5-f84813aa679e",
+      "aca48e39-cba6-436a-b8be-f4d4c3695a25",
+      "20d27fa0-b65c-44b6-8c56-f2f8a4c40996",
+      "a07f9771-1e50-43f9-8202-6995a99c771b"
     ],
     "completedCourses": [
-      "9518d3ab-d8ff-4027-bfd8-86000c9c665b",
-      "5d2614eb-e662-4688-9392-287f7ad5ae36"
+      "aca48e39-cba6-436a-b8be-f4d4c3695a25"
     ],
-    "createdAt": "2025-02-20T15:36:33.318Z"
+    "createdAt": "2025-11-27T15:53:25.879Z"
   },
   {
     "id": "user-16",
     "email": "peter.parker@example.com",
     "name": "Peter Parker",
-    "avatar": "https://i.pravatar.cc/150?u=user-16",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
     "enrolledCourses": [
-      "c4ebc674-e9dc-4d9e-946c-f47f53378c7b",
-      "b7f742c1-f6c3-418f-abf2-60254562635b",
-      "5b850ed3-cff6-4ef4-be01-b41e59e20557"
+      "7eae9f49-c231-460a-b42a-fa1d13ed284c",
+      "deec40a8-3514-486d-8b7b-81d7efaf6712",
+      "5b114b8e-467c-415d-ac4b-040306cd1cf4",
+      "e888b087-55e1-4105-b5d8-2a754bb29ae9"
     ],
     "completedCourses": [
-      "c4ebc674-e9dc-4d9e-946c-f47f53378c7b",
-      "5b850ed3-cff6-4ef4-be01-b41e59e20557"
+      "5b114b8e-467c-415d-ac4b-040306cd1cf4",
+      "e888b087-55e1-4105-b5d8-2a754bb29ae9"
     ],
-    "createdAt": "2025-05-31T15:06:29.648Z"
+    "createdAt": "2025-07-19T16:28:20.897Z"
   },
   {
     "id": "user-17",
     "email": "quentin.tarantino@example.com",
     "name": "Quentin Tarantino",
-    "avatar": "https://i.pravatar.cc/150?u=user-17",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "833b8773-7fa2-47d6-80c4-c29da8210fb1",
-      "d6231d40-9035-4c1c-894d-10ca3e4c2cf4",
-      "d29a46e2-d02f-4978-b9a8-d681d5ab7bf3",
-      "27dedd63-c1f3-4e03-a338-375225e547bc",
-      "0359d641-4175-4e76-9463-d7e670828c14"
-    ],
-    "completedCourses": [
-      "d6231d40-9035-4c1c-894d-10ca3e4c2cf4",
-      "27dedd63-c1f3-4e03-a338-375225e547bc",
-      "0359d641-4175-4e76-9463-d7e670828c14"
-    ],
-    "createdAt": "2025-06-19T10:38:00.058Z"
+    "enrolledCourses": [],
+    "completedCourses": [],
+    "createdAt": "2025-03-30T03:18:27.749Z"
   },
   {
     "id": "user-18",
     "email": "rachel.green@example.com",
     "name": "Rachel Green",
-    "avatar": "https://i.pravatar.cc/150?u=user-18",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
     "enrolledCourses": [
-      "5123de8d-e57d-4aa0-8fa9-2539bd1af30a",
-      "3deda75c-5195-4e7f-aeed-63bf97ec04fa",
-      "3a8134c3-de58-4a38-a454-328f645aa988",
-      "b9f30f3c-000f-4b34-80bb-d1dc2741ff23"
+      "fa33e060-59f9-4a43-90e9-1624ea464b97",
+      "fb23077d-5c7b-4c72-a413-f1534aac82c7",
+      "1a4618dc-5324-4fbc-bf0c-516bd35408d9"
     ],
     "completedCourses": [
-      "b9f30f3c-000f-4b34-80bb-d1dc2741ff23"
+      "fb23077d-5c7b-4c72-a413-f1534aac82c7",
+      "1a4618dc-5324-4fbc-bf0c-516bd35408d9"
     ],
-    "createdAt": "2025-02-13T10:07:59.370Z"
+    "createdAt": "2025-06-30T17:10:36.476Z"
   },
   {
     "id": "user-19",
     "email": "steve.rogers@example.com",
     "name": "Steve Rogers",
-    "avatar": "https://i.pravatar.cc/150?u=user-19",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
     "enrolledCourses": [
-      "3b553777-998f-4d58-931d-d8ae7b7cff77",
-      "a0ed94bd-327d-4d2e-bb29-71b10dc2f3ae",
-      "955b574e-9451-4e54-b10e-f62511be0487",
-      "ce22323f-da13-4bae-958b-2fd0ba97c45d"
+      "dc13904e-7b65-43b3-97bd-7afe56796e55"
     ],
     "completedCourses": [
-      "3b553777-998f-4d58-931d-d8ae7b7cff77",
-      "a0ed94bd-327d-4d2e-bb29-71b10dc2f3ae"
+      "dc13904e-7b65-43b3-97bd-7afe56796e55"
     ],
-    "createdAt": "2025-05-03T08:35:59.512Z"
+    "createdAt": "2025-09-14T08:50:19.791Z"
   },
   {
     "id": "user-20",
     "email": "tina.fey@example.com",
     "name": "Tina Fey",
-    "avatar": "https://i.pravatar.cc/150?u=user-20",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
     "enrolledCourses": [
-      "042fc346-5e72-4379-a5e0-942d683adf4a",
-      "9be03345-d0a9-4f69-9ec1-abed8188b82b",
-      "fab08ba7-610f-4df5-a456-eba38b686616"
+      "a19aeced-db7e-4a92-883c-5745f83ba45d",
+      "8dcef306-c7e6-429f-9e6d-4bd1d6edf908",
+      "4376b598-5c56-4c1a-9e34-382047b1468a",
+      "c4cd58f5-6fa0-44fb-9f23-a76f5f4824cc",
+      "dbf8b409-6a4f-4df1-86d1-413cf3e9d63b"
     ],
-    "completedCourses": [
-      "fab08ba7-610f-4df5-a456-eba38b686616"
-    ],
-    "createdAt": "2025-11-15T01:00:14.941Z"
+    "completedCourses": [],
+    "createdAt": "2025-06-10T01:40:05.486Z"
   },
   {
     "id": "user-21",
     "email": "ursula.corbero@example.com",
     "name": "Ursula Corbero",
-    "avatar": "https://i.pravatar.cc/150?u=user-21",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
     "enrolledCourses": [
-      "bb933c7a-f878-4dc5-8740-035cebe90476",
-      "0970856b-d669-4c16-85d0-e87b73fee52c",
-      "2911e86c-d0ef-40dd-9047-b219ef97dcbb"
+      "e356b318-76b2-4bb8-ad48-65ef9799493d",
+      "7ca2ba7e-f0b3-4b14-8f9c-006f33affcce"
     ],
-    "completedCourses": [
-      "2911e86c-d0ef-40dd-9047-b219ef97dcbb"
-    ],
-    "createdAt": "2025-04-19T16:46:36.813Z"
+    "completedCourses": [],
+    "createdAt": "2025-05-06T21:33:19.852Z"
   },
   {
     "id": "user-22",
     "email": "victor.hugo@example.com",
     "name": "Victor Hugo",
-    "avatar": "https://i.pravatar.cc/150?u=user-22",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
     "enrolledCourses": [
-      "b70da9b7-9d3f-4a45-8d9b-32e5230570ab",
-      "54745fbd-e831-4325-bdb8-4cc5b756fb83"
+      "2b00de4a-65a8-4e89-8a93-9a65364c11f4",
+      "3cec4e70-c920-4183-a988-e6c3c49f16a2",
+      "680ec829-0067-44cc-bb06-4d6c0933a86e"
     ],
-    "completedCourses": [],
-    "createdAt": "2025-05-27T16:47:58.481Z"
+    "completedCourses": [
+      "3cec4e70-c920-4183-a988-e6c3c49f16a2",
+      "680ec829-0067-44cc-bb06-4d6c0933a86e"
+    ],
+    "createdAt": "2025-10-30T17:06:37.322Z"
   },
   {
     "id": "user-23",
     "email": "wendy.darling@example.com",
     "name": "Wendy Darling",
-    "avatar": "https://i.pravatar.cc/150?u=user-23",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "a0ed94bd-327d-4d2e-bb29-71b10dc2f3ae",
-      "5af33d0d-86c1-4de8-b8e4-78ce2d18063c",
-      "baf13bbf-478a-4667-b2d9-b43b211d1e0e",
-      "98f144c0-c8e9-4e86-b62a-83d4caad81d7",
-      "3e10f1d9-2e79-4d6e-9f89-5a8b9af7e5d0"
-    ],
-    "completedCourses": [
-      "5af33d0d-86c1-4de8-b8e4-78ce2d18063c",
-      "3e10f1d9-2e79-4d6e-9f89-5a8b9af7e5d0"
-    ],
-    "createdAt": "2025-08-03T17:32:23.050Z"
+    "enrolledCourses": [],
+    "completedCourses": [],
+    "createdAt": "2025-04-29T02:08:38.776Z"
   },
   {
     "id": "user-24",
     "email": "xavier.woods@example.com",
     "name": "Xavier Woods",
-    "avatar": "https://i.pravatar.cc/150?u=user-24",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "ed923c31-cceb-4128-b60b-2f92b4e9e268",
-      "ebd02c60-ade9-4710-9d1e-449e20e4f1a8",
-      "ca6ad41e-2137-48fd-8c24-82da777d3dd4"
-    ],
-    "completedCourses": [
-      "ed923c31-cceb-4128-b60b-2f92b4e9e268"
-    ],
-    "createdAt": "2025-07-20T03:03:31.363Z"
+    "enrolledCourses": [],
+    "completedCourses": [],
+    "createdAt": "2025-05-18T21:08:26.838Z"
   },
   {
     "id": "user-25",
     "email": "yara.shahidi@example.com",
     "name": "Yara Shahidi",
-    "avatar": "https://i.pravatar.cc/150?u=user-25",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
     "enrolledCourses": [
-      "e42d9cb3-7b93-479a-95c2-49e61a65074c",
-      "6f825245-e7b7-4df1-bbc5-4bc9311a55e1",
-      "604180f5-6062-414c-b486-4e74844d9a0b",
-      "ca6ad41e-2137-48fd-8c24-82da777d3dd4",
-      "ce723e2f-6a57-4356-aa3c-fe4d246ee146"
+      "25aabf49-ff5c-4d77-a5a7-41b6e2cd401a",
+      "6488ae9b-df42-42eb-83c5-2122650994f9"
     ],
-    "completedCourses": [
-      "6f825245-e7b7-4df1-bbc5-4bc9311a55e1",
-      "ca6ad41e-2137-48fd-8c24-82da777d3dd4",
-      "ce723e2f-6a57-4356-aa3c-fe4d246ee146"
-    ],
-    "createdAt": "2025-04-12T10:00:35.049Z"
+    "completedCourses": [],
+    "createdAt": "2025-02-10T05:25:09.029Z"
   },
   {
     "id": "user-26",
     "email": "zoe.kravitz@example.com",
     "name": "Zoe Kravitz",
-    "avatar": "https://i.pravatar.cc/150?u=user-26",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
     "enrolledCourses": [
-      "98f92ef5-1960-4152-a4b8-39af0becd02b"
+      "fb23077d-5c7b-4c72-a413-f1534aac82c7",
+      "30f06380-c410-46f1-b123-d0789ba9fff6",
+      "9f809018-d044-4e0e-99bd-d19cc817cb67",
+      "0ef5b05f-b4a7-4105-9cd6-de5c2a7ccc81"
     ],
     "completedCourses": [
-      "98f92ef5-1960-4152-a4b8-39af0becd02b"
+      "fb23077d-5c7b-4c72-a413-f1534aac82c7"
     ],
-    "createdAt": "2025-03-13T13:26:41.369Z"
+    "createdAt": "2025-04-07T19:58:32.812Z"
   },
   {
     "id": "user-27",
     "email": "arthur.morgan@example.com",
     "name": "Arthur Morgan",
-    "avatar": "https://i.pravatar.cc/150?u=user-27",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
     "enrolledCourses": [
-      "471437d8-8b9d-4b61-835f-5ce4eae65a8a",
-      "72eecfc9-3587-4458-b455-fdbf0681e64a",
-      "d6231d40-9035-4c1c-894d-10ca3e4c2cf4",
-      "3a8134c3-de58-4a38-a454-328f645aa988"
+      "53697b8d-be1d-4161-bba1-675326a73a58",
+      "16f5cb9f-6dd8-4ab2-aeb2-f315b3b2bc08",
+      "822040ea-1cd8-421a-8bd7-357a721e6595"
     ],
     "completedCourses": [
-      "471437d8-8b9d-4b61-835f-5ce4eae65a8a",
-      "d6231d40-9035-4c1c-894d-10ca3e4c2cf4",
-      "3a8134c3-de58-4a38-a454-328f645aa988"
+      "16f5cb9f-6dd8-4ab2-aeb2-f315b3b2bc08",
+      "822040ea-1cd8-421a-8bd7-357a721e6595"
     ],
-    "createdAt": "2025-03-30T09:28:18.650Z"
+    "createdAt": "2025-11-02T17:39:08.272Z"
   },
   {
     "id": "user-28",
     "email": "bill.gates@example.com",
     "name": "Bill Gates",
-    "avatar": "https://i.pravatar.cc/150?u=user-28",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
     "enrolledCourses": [
-      "8fff0257-cf28-411b-97c8-aa36c493396f",
-      "8d09a884-a5cb-4b99-9844-3d98fcb35599",
-      "343b0e9f-f2c4-46b5-8f7c-a4e20f35807d",
-      "798e7f9e-553b-40b2-9abe-070647235fed"
+      "98468f7b-1fc5-4b6e-b3e9-c5f6495cde2a",
+      "288678f6-534e-4974-8876-74a473763a53"
     ],
-    "completedCourses": [
-      "343b0e9f-f2c4-46b5-8f7c-a4e20f35807d",
-      "798e7f9e-553b-40b2-9abe-070647235fed"
-    ],
-    "createdAt": "2025-08-22T09:42:38.024Z"
+    "completedCourses": [],
+    "createdAt": "2025-03-12T22:47:43.476Z"
   },
   {
     "id": "user-29",
     "email": "catherine.zeta-jones@example.com",
     "name": "Catherine Zeta-Jones",
-    "avatar": "https://i.pravatar.cc/150?u=user-29",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
     "enrolledCourses": [
-      "1b1beff7-827d-4fa6-a192-4a31201c5ddf",
-      "3fb8d42e-23a0-4a6b-b335-58e18e8cfdb4",
-      "704c5a38-5265-4504-bd84-9161b0767ffb"
+      "90ae0396-49a0-4367-b1d8-f83e7dc968c9"
     ],
-    "completedCourses": [
-      "1b1beff7-827d-4fa6-a192-4a31201c5ddf"
-    ],
-    "createdAt": "2025-01-25T06:19:13.019Z"
+    "completedCourses": [],
+    "createdAt": "2025-12-28T20:28:50.217Z"
   },
   {
     "id": "user-30",
     "email": "donald.glover@example.com",
     "name": "Donald Glover",
-    "avatar": "https://i.pravatar.cc/150?u=user-30",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
     "enrolledCourses": [
-      "4ade3cb2-f364-4e14-b3bb-2c74f3b9f496",
-      "81a64ceb-d193-4492-a92f-28584fb9a8ac",
-      "41664e64-b980-45de-8bb1-3e07587e2b88",
-      "24e33401-0e50-42f9-a9de-2595bc13f95c",
-      "8ac70765-2028-4619-8c9c-1447123b1b24"
+      "35109777-ca35-4125-8eed-60bd53a90ff8",
+      "1a4618dc-5324-4fbc-bf0c-516bd35408d9",
+      "a8cad8d6-8fed-4eae-9600-756defcae704"
     ],
-    "completedCourses": [
-      "81a64ceb-d193-4492-a92f-28584fb9a8ac",
-      "41664e64-b980-45de-8bb1-3e07587e2b88",
-      "24e33401-0e50-42f9-a9de-2595bc13f95c"
-    ],
-    "createdAt": "2025-11-13T21:09:40.219Z"
+    "completedCourses": [],
+    "createdAt": "2025-08-11T21:06:16.939Z"
   },
   {
     "id": "user-31",
     "email": "emma.watson@example.com",
     "name": "Emma Watson",
-    "avatar": "https://i.pravatar.cc/150?u=user-31",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
-    "enrolledCourses": [],
-    "completedCourses": [],
-    "createdAt": "2025-02-18T21:17:30.326Z"
+    "enrolledCourses": [
+      "9cc4a8f2-af8e-45c9-8eb6-f4d13886ca7b",
+      "da0c17df-c3f7-4e72-b51c-53742583bb48",
+      "35109777-ca35-4125-8eed-60bd53a90ff8"
+    ],
+    "completedCourses": [
+      "9cc4a8f2-af8e-45c9-8eb6-f4d13886ca7b"
+    ],
+    "createdAt": "2025-12-31T02:13:09.783Z"
   },
   {
     "id": "user-32",
     "email": "franklin.roosevelt@example.com",
     "name": "Franklin Roosevelt",
-    "avatar": "https://i.pravatar.cc/150?u=user-32",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
     "enrolledCourses": [
-      "5ad5ea71-a6d3-4038-ab5f-bd88b64869e2",
-      "e00bf7b4-cbed-4fd3-97d7-6793c363754e"
+      "a06e43c6-14f5-4128-9c07-c5f993a5c952",
+      "ac839fc3-c9bd-41be-be9f-e5322e1a3466"
     ],
-    "completedCourses": [
-      "5ad5ea71-a6d3-4038-ab5f-bd88b64869e2",
-      "e00bf7b4-cbed-4fd3-97d7-6793c363754e"
-    ],
-    "createdAt": "2025-04-23T10:04:49.293Z"
+    "completedCourses": [],
+    "createdAt": "2025-11-18T19:08:30.645Z"
   },
   {
     "id": "user-33",
     "email": "grace.hopper@example.com",
     "name": "Grace Hopper",
-    "avatar": "https://i.pravatar.cc/150?u=user-33",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
     "enrolledCourses": [
-      "4ade3cb2-f364-4e14-b3bb-2c74f3b9f496",
-      "4eadc419-0de0-4e5a-b6f9-6c7744e54489"
+      "015a104e-2084-4111-b22d-d54f8de23a2e"
     ],
     "completedCourses": [],
-    "createdAt": "2025-02-10T18:43:56.966Z"
+    "createdAt": "2025-06-17T12:04:36.827Z"
   },
   {
     "id": "user-34",
     "email": "harry.potter@example.com",
     "name": "Harry Potter",
-    "avatar": "https://i.pravatar.cc/150?u=user-34",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
     "enrolledCourses": [
-      "6f825245-e7b7-4df1-bbc5-4bc9311a55e1",
-      "72fecb1c-eaf9-4bc8-8525-ce8e6096b273",
-      "3babad84-b979-47a4-8299-5204fcb3eda0",
-      "58e3f333-033a-4e7b-877c-ac048b44283a",
-      "f4b3597c-f606-4401-8f28-19a308ef7650"
+      "f548dccd-a272-44c5-9c8b-4a8a9f124c9b",
+      "25aabf49-ff5c-4d77-a5a7-41b6e2cd401a",
+      "75ef4fcb-47ff-4893-a327-2437ea5c37b3",
+      "a6a841b7-5631-4233-a872-8e3ace6b7bc5"
     ],
     "completedCourses": [
-      "6f825245-e7b7-4df1-bbc5-4bc9311a55e1"
+      "f548dccd-a272-44c5-9c8b-4a8a9f124c9b",
+      "25aabf49-ff5c-4d77-a5a7-41b6e2cd401a"
     ],
-    "createdAt": "2025-08-03T07:00:47.518Z"
+    "createdAt": "2025-02-18T01:45:33.458Z"
   },
   {
     "id": "user-35",
     "email": "isaac.newton@example.com",
     "name": "Isaac Newton",
-    "avatar": "https://i.pravatar.cc/150?u=user-35",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
     "enrolledCourses": [
-      "8d09a884-a5cb-4b99-9844-3d98fcb35599",
-      "8e096ac0-c65f-4dbb-ac76-de6dc4ddb91e",
-      "3713dfb8-a28b-498e-820e-43e23cf06af3",
-      "e6acab87-ad79-4596-999d-2b8278a47f2b",
-      "61269dd0-173d-4203-8022-a642105f1300"
+      "8c985493-df63-4087-84ef-1c78ce88004a",
+      "e1dd6f24-1cea-4e33-8fed-f90d8b48d4a8",
+      "f6c8afa5-8380-47a0-a17c-d1481bd3344e",
+      "44adb224-8b3f-4ef8-847f-082c98203a33",
+      "8b70aec6-ce73-49ab-9ed6-8b1bed2b5b06"
     ],
     "completedCourses": [
-      "e6acab87-ad79-4596-999d-2b8278a47f2b"
+      "e1dd6f24-1cea-4e33-8fed-f90d8b48d4a8",
+      "f6c8afa5-8380-47a0-a17c-d1481bd3344e",
+      "44adb224-8b3f-4ef8-847f-082c98203a33"
     ],
-    "createdAt": "2025-09-20T06:34:55.290Z"
+    "createdAt": "2025-07-19T17:00:42.262Z"
   },
   {
     "id": "user-36",
     "email": "jack.sparrow@example.com",
     "name": "Jack Sparrow",
-    "avatar": "https://i.pravatar.cc/150?u=user-36",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
     "enrolledCourses": [
-      "ebd02c60-ade9-4710-9d1e-449e20e4f1a8",
-      "ce723e2f-6a57-4356-aa3c-fe4d246ee146",
-      "4ade3cb2-f364-4e14-b3bb-2c74f3b9f496",
-      "5cb2ee1c-8f9c-42fc-b709-aa59251aa7e2"
+      "d339f0d2-1c96-4deb-9b6d-1813a8041587",
+      "a1590751-0485-4437-b1dc-3cd50669e29b",
+      "92edccf6-17f6-48da-a4ba-efcfe05df95c",
+      "8933d05b-f0cc-4d5a-813c-62aa45a37675",
+      "f20397ff-2460-4578-97fd-83eb7f3f2c76"
     ],
     "completedCourses": [
-      "ebd02c60-ade9-4710-9d1e-449e20e4f1a8",
-      "ce723e2f-6a57-4356-aa3c-fe4d246ee146"
+      "92edccf6-17f6-48da-a4ba-efcfe05df95c",
+      "8933d05b-f0cc-4d5a-813c-62aa45a37675"
     ],
-    "createdAt": "2025-02-15T07:36:55.127Z"
+    "createdAt": "2025-04-13T17:43:01.021Z"
   },
   {
     "id": "user-37",
     "email": "katherine.johnson@example.com",
     "name": "Katherine Johnson",
-    "avatar": "https://i.pravatar.cc/150?u=user-37",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
     "enrolledCourses": [
-      "5018a7ea-4a41-47c8-b407-908b676794e8",
-      "54745fbd-e831-4325-bdb8-4cc5b756fb83",
-      "49a91145-1248-4f0a-af24-82f65fb1b333",
-      "e1ae2fc2-a636-478b-89ee-10e36509f982"
+      "070033c5-d1cc-409a-a8c9-c3e3dc199d84",
+      "cc3edf09-c1b4-4025-ba83-15ad65aa9d22",
+      "9c345395-b660-4b0e-a8b7-2ec6defbd114",
+      "771c1fa4-860e-477b-a8f7-a7d809a528c1",
+      "ca7d075d-614d-4351-af1b-91159d1db6cc"
     ],
     "completedCourses": [
-      "54745fbd-e831-4325-bdb8-4cc5b756fb83"
+      "771c1fa4-860e-477b-a8f7-a7d809a528c1"
     ],
-    "createdAt": "2025-11-20T16:59:42.902Z"
+    "createdAt": "2025-06-16T11:44:55.662Z"
   },
   {
     "id": "user-38",
     "email": "leonardo.dicaprio@example.com",
     "name": "Leonardo DiCaprio",
-    "avatar": "https://i.pravatar.cc/150?u=user-38",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
     "enrolledCourses": [
-      "9eee9ab7-4ba4-4385-8d7e-b2b0565b94b2"
+      "7eae9f49-c231-460a-b42a-fa1d13ed284c",
+      "caa8ce22-0ce1-4317-b1f5-f84813aa679e",
+      "f6c8afa5-8380-47a0-a17c-d1481bd3344e"
     ],
     "completedCourses": [
-      "9eee9ab7-4ba4-4385-8d7e-b2b0565b94b2"
+      "caa8ce22-0ce1-4317-b1f5-f84813aa679e",
+      "f6c8afa5-8380-47a0-a17c-d1481bd3344e"
     ],
-    "createdAt": "2025-09-17T20:45:36.605Z"
+    "createdAt": "2025-03-20T17:44:20.162Z"
   },
   {
     "id": "user-39",
     "email": "marie.curie@example.com",
     "name": "Marie Curie",
-    "avatar": "https://i.pravatar.cc/150?u=user-39",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
     "enrolledCourses": [
-      "ce22323f-da13-4bae-958b-2fd0ba97c45d",
-      "98f92ef5-1960-4152-a4b8-39af0becd02b"
+      "8dcef306-c7e6-429f-9e6d-4bd1d6edf908",
+      "8be16153-5984-4d67-9d2d-8dc96a0162db"
     ],
     "completedCourses": [],
-    "createdAt": "2025-09-13T12:34:29.042Z"
+    "createdAt": "2025-12-28T05:26:37.475Z"
   },
   {
     "id": "user-40",
     "email": "nelson.mandela@example.com",
     "name": "Nelson Mandela",
-    "avatar": "https://i.pravatar.cc/150?u=user-40",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "4527da47-aeb1-4d30-afc0-9617dd8e6425",
-      "39c6ab1d-381a-48d8-9159-9299e552f347"
-    ],
+    "enrolledCourses": [],
     "completedCourses": [],
-    "createdAt": "2025-03-25T03:10:27.653Z"
+    "createdAt": "2025-11-14T19:47:48.881Z"
   },
   {
     "id": "user-41",
     "email": "oprah.winfrey@example.com",
     "name": "Oprah Winfrey",
-    "avatar": "https://i.pravatar.cc/150?u=user-41",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
     "enrolledCourses": [
-      "9e42cabb-2769-4f62-9b1e-245ac23fd8b6"
+      "53697b8d-be1d-4161-bba1-675326a73a58",
+      "ac839fc3-c9bd-41be-be9f-e5322e1a3466",
+      "a92a1430-4d9c-47d5-87ac-0f450104fa26"
     ],
     "completedCourses": [
-      "9e42cabb-2769-4f62-9b1e-245ac23fd8b6"
+      "ac839fc3-c9bd-41be-be9f-e5322e1a3466",
+      "a92a1430-4d9c-47d5-87ac-0f450104fa26"
     ],
-    "createdAt": "2025-07-05T18:32:57.275Z"
+    "createdAt": "2025-04-21T17:44:07.137Z"
   },
   {
     "id": "user-42",
     "email": "pablo.picasso@example.com",
     "name": "Pablo Picasso",
-    "avatar": "https://i.pravatar.cc/150?u=user-42",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "467cd169-b287-48a4-b7d0-e50e40b7e415",
-      "abed552a-3c85-45b1-866a-ed44f0907931",
-      "e6584685-8384-4cc5-be24-36d1b08a3064"
-    ],
-    "completedCourses": [
-      "467cd169-b287-48a4-b7d0-e50e40b7e415",
-      "abed552a-3c85-45b1-866a-ed44f0907931",
-      "e6584685-8384-4cc5-be24-36d1b08a3064"
-    ],
-    "createdAt": "2025-06-01T11:37:09.536Z"
+    "enrolledCourses": [],
+    "completedCourses": [],
+    "createdAt": "2025-05-06T21:48:56.241Z"
   },
   {
     "id": "user-43",
     "email": "queen.elizabeth@example.com",
     "name": "Queen Elizabeth",
-    "avatar": "https://i.pravatar.cc/150?u=user-43",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
     "enrolledCourses": [
-      "edaa2171-c68e-431e-8ff8-8850f9b49784"
+      "61b5b675-e1c7-40ef-9aa8-cbb22b031a28",
+      "b77cd5f4-f7e7-4fdd-942c-1dd316978ebf"
     ],
     "completedCourses": [],
-    "createdAt": "2025-08-11T19:41:47.345Z"
+    "createdAt": "2025-03-01T07:29:12.937Z"
   },
   {
     "id": "user-44",
     "email": "rosa.parks@example.com",
     "name": "Rosa Parks",
-    "avatar": "https://i.pravatar.cc/150?u=user-44",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
     "enrolledCourses": [
-      "3babad84-b979-47a4-8299-5204fcb3eda0",
-      "b9f30f3c-000f-4b34-80bb-d1dc2741ff23",
-      "636a16bc-4279-4d6e-8773-7ca915058def"
+      "dbf8b409-6a4f-4df1-86d1-413cf3e9d63b"
     ],
     "completedCourses": [
-      "b9f30f3c-000f-4b34-80bb-d1dc2741ff23",
-      "636a16bc-4279-4d6e-8773-7ca915058def"
+      "dbf8b409-6a4f-4df1-86d1-413cf3e9d63b"
     ],
-    "createdAt": "2025-09-13T01:58:44.752Z"
+    "createdAt": "2025-11-06T15:00:11.169Z"
   },
   {
     "id": "user-45",
     "email": "stephen.hawking@example.com",
     "name": "Stephen Hawking",
-    "avatar": "https://i.pravatar.cc/150?u=user-45",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "b7f742c1-f6c3-418f-abf2-60254562635b",
-      "8d7a3d01-45cc-4b5e-a3bd-2a17aa15f220"
-    ],
+    "enrolledCourses": [],
     "completedCourses": [],
-    "createdAt": "2025-08-06T10:58:18.014Z"
+    "createdAt": "2025-01-31T00:58:44.476Z"
   },
   {
     "id": "user-46",
     "email": "thomas.edison@example.com",
     "name": "Thomas Edison",
-    "avatar": "https://i.pravatar.cc/150?u=user-46",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "3babad84-b979-47a4-8299-5204fcb3eda0",
-      "3fb8d42e-23a0-4a6b-b335-58e18e8cfdb4",
-      "9cbabf6e-4ba9-4620-b3c1-79643ec08a58",
-      "798e7f9e-553b-40b2-9abe-070647235fed",
-      "d7622497-e0ae-4559-81c9-ccd3a055d1b5"
-    ],
+    "enrolledCourses": [],
     "completedCourses": [],
-    "createdAt": "2025-11-07T08:20:54.059Z"
+    "createdAt": "2025-05-05T10:28:01.642Z"
   },
   {
     "id": "user-47",
     "email": "uma.thurman@example.com",
     "name": "Uma Thurman",
-    "avatar": "https://i.pravatar.cc/150?u=user-47",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
     "enrolledCourses": [
-      "36822ee4-4a5e-4ff1-9d87-160e4507fe6f",
-      "fe8b68e9-c212-4e77-8d72-48324d13764e",
-      "b2bf5b64-d88b-4b05-83cf-e746733dd215",
-      "da7edb95-e91e-4924-a05e-60ce3140b54e",
-      "5af33d0d-86c1-4de8-b8e4-78ce2d18063c"
+      "47bc19cd-4607-4234-a8cd-bc71324fe70f",
+      "caa8ce22-0ce1-4317-b1f5-f84813aa679e",
+      "8dcef306-c7e6-429f-9e6d-4bd1d6edf908",
+      "e0ce4711-49a6-4c78-81c2-6c1d4f191798"
     ],
     "completedCourses": [
-      "da7edb95-e91e-4924-a05e-60ce3140b54e",
-      "5af33d0d-86c1-4de8-b8e4-78ce2d18063c"
+      "47bc19cd-4607-4234-a8cd-bc71324fe70f",
+      "8dcef306-c7e6-429f-9e6d-4bd1d6edf908"
     ],
-    "createdAt": "2025-12-05T08:20:19.120Z"
+    "createdAt": "2025-02-15T09:53:01.399Z"
   },
   {
     "id": "user-48",
     "email": "vincent.van.gogh@example.com",
     "name": "Vincent van Gogh",
-    "avatar": "https://i.pravatar.cc/150?u=user-48",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
-    "enrolledCourses": [],
-    "completedCourses": [],
-    "createdAt": "2025-09-21T19:56:36.868Z"
+    "enrolledCourses": [
+      "dc13904e-7b65-43b3-97bd-7afe56796e55"
+    ],
+    "completedCourses": [
+      "dc13904e-7b65-43b3-97bd-7afe56796e55"
+    ],
+    "createdAt": "2025-03-25T01:59:00.247Z"
   },
   {
     "id": "user-49",
     "email": "walt.disney@example.com",
     "name": "Walt Disney",
-    "avatar": "https://i.pravatar.cc/150?u=user-49",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
     "enrolledCourses": [
-      "07b20328-e39d-4c7b-b7ac-144eb070fc27",
-      "a0ed94bd-327d-4d2e-bb29-71b10dc2f3ae",
-      "4f6b0602-fe72-49c0-9d28-3156bbe955d2"
+      "c4cd58f5-6fa0-44fb-9f23-a76f5f4824cc"
     ],
-    "completedCourses": [
-      "07b20328-e39d-4c7b-b7ac-144eb070fc27",
-      "4f6b0602-fe72-49c0-9d28-3156bbe955d2"
-    ],
-    "createdAt": "2025-09-08T12:23:11.669Z"
+    "completedCourses": [],
+    "createdAt": "2025-10-27T07:48:32.630Z"
   },
   {
     "id": "user-50",
     "email": "xavi.hernandez@example.com",
     "name": "Xavi Hernandez",
-    "avatar": "https://i.pravatar.cc/150?u=user-50",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
     "enrolledCourses": [
-      "878ca303-3f4e-4be8-a897-17ecd046d301",
-      "add3ac8f-36be-4e97-aaed-e63dd93a847c",
-      "9cbabf6e-4ba9-4620-b3c1-79643ec08a58",
-      "5cb2ee1c-8f9c-42fc-b709-aa59251aa7e2"
+      "ecb64af8-ea7b-4ca9-a162-0af204ac4dc9",
+      "029949c5-8a81-4b7d-b55f-336d329515bb"
     ],
-    "completedCourses": [
-      "add3ac8f-36be-4e97-aaed-e63dd93a847c"
-    ],
-    "createdAt": "2025-12-01T00:41:51.042Z"
+    "completedCourses": [],
+    "createdAt": "2025-04-21T23:43:09.449Z"
   },
   {
     "id": "user-51",
     "email": "alice.johnson@example.com",
     "name": "Alice Johnson",
-    "avatar": "https://i.pravatar.cc/150?u=user-51",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "187e04d4-fe57-4b72-8615-9e348c9d8f75"
-    ],
+    "enrolledCourses": [],
     "completedCourses": [],
-    "createdAt": "2025-12-24T06:50:10.499Z"
+    "createdAt": "2025-04-17T01:53:44.069Z"
   },
   {
     "id": "user-52",
     "email": "bob.smith@example.com",
     "name": "Bob Smith",
-    "avatar": "https://i.pravatar.cc/150?u=user-52",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
-    "enrolledCourses": [],
-    "completedCourses": [],
-    "createdAt": "2025-08-21T05:26:30.713Z"
+    "enrolledCourses": [
+      "453cc5bf-37d2-4ff6-a63e-0211fcaec900"
+    ],
+    "completedCourses": [
+      "453cc5bf-37d2-4ff6-a63e-0211fcaec900"
+    ],
+    "createdAt": "2025-02-25T20:26:25.027Z"
   },
   {
     "id": "user-53",
     "email": "charlie.brown@example.com",
     "name": "Charlie Brown",
-    "avatar": "https://i.pravatar.cc/150?u=user-53",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
-    "enrolledCourses": [],
-    "completedCourses": [],
-    "createdAt": "2025-11-18T10:58:47.024Z"
+    "enrolledCourses": [
+      "5b114b8e-467c-415d-ac4b-040306cd1cf4",
+      "8dcef306-c7e6-429f-9e6d-4bd1d6edf908",
+      "d4acd91b-1be0-4062-b904-c6a04333a1c5",
+      "87e5d9ed-7d74-4177-a87a-e84dfaa28e6b",
+      "b77cd5f4-f7e7-4fdd-942c-1dd316978ebf"
+    ],
+    "completedCourses": [
+      "5b114b8e-467c-415d-ac4b-040306cd1cf4",
+      "d4acd91b-1be0-4062-b904-c6a04333a1c5",
+      "87e5d9ed-7d74-4177-a87a-e84dfaa28e6b",
+      "b77cd5f4-f7e7-4fdd-942c-1dd316978ebf"
+    ],
+    "createdAt": "2025-12-20T12:59:54.749Z"
   },
   {
     "id": "user-54",
     "email": "diana.prince@example.com",
     "name": "Diana Prince",
-    "avatar": "https://i.pravatar.cc/150?u=user-54",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
     "enrolledCourses": [
-      "9861bf60-41e2-4f42-a8e6-f8e07eea7201",
-      "d8ab2a5e-279f-4ca7-abe2-242467a77adc",
-      "f94ced48-d78c-4b27-9740-04d7301f5f91",
-      "9cbabf6e-4ba9-4620-b3c1-79643ec08a58"
+      "0f1a2d47-5a0c-4897-ac67-91c809389883",
+      "7f226108-7762-434e-bcec-9de24bd30b16",
+      "9f809018-d044-4e0e-99bd-d19cc817cb67",
+      "55522497-4d2c-4362-9c70-3cb542231f73",
+      "fb23077d-5c7b-4c72-a413-f1534aac82c7"
     ],
     "completedCourses": [
-      "d8ab2a5e-279f-4ca7-abe2-242467a77adc",
-      "f94ced48-d78c-4b27-9740-04d7301f5f91",
-      "9cbabf6e-4ba9-4620-b3c1-79643ec08a58"
+      "55522497-4d2c-4362-9c70-3cb542231f73"
     ],
-    "createdAt": "2025-02-19T15:54:51.760Z"
+    "createdAt": "2025-03-26T08:04:37.612Z"
   },
   {
     "id": "user-55",
     "email": "edward.norton@example.com",
     "name": "Edward Norton",
-    "avatar": "https://i.pravatar.cc/150?u=user-55",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
     "enrolledCourses": [
-      "e6acab87-ad79-4596-999d-2b8278a47f2b",
-      "dea94969-5c8c-4f2b-a8d3-3de80936d46c",
-      "581251b2-8719-4237-bde9-0951d98577be",
-      "b7f742c1-f6c3-418f-abf2-60254562635b",
-      "fa6603b2-7723-4f17-8b40-418c2965cef2"
+      "76cf8980-6da6-4b18-849f-b6e75d22721d",
+      "4a4221ea-e742-429d-9098-c655301e1ae8",
+      "f77665c4-c3ff-4d4e-a604-8bb603776476",
+      "015a104e-2084-4111-b22d-d54f8de23a2e",
+      "4376b598-5c56-4c1a-9e34-382047b1468a"
     ],
     "completedCourses": [
-      "b7f742c1-f6c3-418f-abf2-60254562635b",
-      "fa6603b2-7723-4f17-8b40-418c2965cef2"
+      "4a4221ea-e742-429d-9098-c655301e1ae8"
     ],
-    "createdAt": "2025-09-04T06:52:53.371Z"
+    "createdAt": "2025-12-20T15:52:24.958Z"
   },
   {
     "id": "user-56",
     "email": "fiona.gallagher@example.com",
     "name": "Fiona Gallagher",
-    "avatar": "https://i.pravatar.cc/150?u=user-56",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "bd86d759-30f4-4385-8334-3b2f43af7c98",
-      "cc555228-d16d-4a16-a5cb-44730564f9a2",
-      "048f5d2e-98a0-48e0-98ad-e19d79d4e8ec"
-    ],
+    "enrolledCourses": [],
     "completedCourses": [],
-    "createdAt": "2025-04-07T03:27:10.970Z"
+    "createdAt": "2025-12-07T05:37:44.919Z"
   },
   {
     "id": "user-57",
     "email": "george.costanza@example.com",
     "name": "George Costanza",
-    "avatar": "https://i.pravatar.cc/150?u=user-57",
+    "avatar": "/assets/placeholders/avatars/user-1.jpg",
     "role": "student",
     "enrolledCourses": [
-      "add3ac8f-36be-4e97-aaed-e63dd93a847c",
-      "dea94969-5c8c-4f2b-a8d3-3de80936d46c"
+      "d252fb1a-d74f-47e0-a63b-7ccb024416aa",
+      "c5c8e808-2270-4ec0-b525-4b3e53a9e9b9",
+      "9f809018-d044-4e0e-99bd-d19cc817cb67"
     ],
-    "completedCourses": [
-      "dea94969-5c8c-4f2b-a8d3-3de80936d46c"
-    ],
-    "createdAt": "2025-11-06T22:17:57.001Z"
+    "completedCourses": [],
+    "createdAt": "2025-12-07T05:09:03.228Z"
   },
   {
     "id": "user-58",
     "email": "hannah.abbott@example.com",
     "name": "Hannah Abbott",
-    "avatar": "https://i.pravatar.cc/150?u=user-58",
+    "avatar": "/assets/placeholders/avatars/user-2.jpg",
     "role": "student",
-    "enrolledCourses": [],
+    "enrolledCourses": [
+      "dc13904e-7b65-43b3-97bd-7afe56796e55",
+      "caa8ce22-0ce1-4317-b1f5-f84813aa679e",
+      "066a41c3-3369-4920-8d2d-1ab04f8614f6"
+    ],
     "completedCourses": [],
-    "createdAt": "2025-07-22T12:35:54.714Z"
+    "createdAt": "2025-05-25T03:28:58.683Z"
   },
   {
     "id": "user-59",
     "email": "ian.mckellen@example.com",
     "name": "Ian McKellen",
-    "avatar": "https://i.pravatar.cc/150?u=user-59",
+    "avatar": "/assets/placeholders/avatars/user-3.jpg",
     "role": "student",
-    "enrolledCourses": [
-      "5a34709f-0102-4f16-8982-a4701773d277",
-      "61269dd0-173d-4203-8022-a642105f1300",
-      "9eee9ab7-4ba4-4385-8d7e-b2b0565b94b2",
-      "f6a1d407-b70d-4fa7-9730-3b84c3d8287a"
-    ],
-    "completedCourses": [
-      "61269dd0-173d-4203-8022-a642105f1300"
-    ],
-    "createdAt": "2025-09-01T19:37:13.859Z"
+    "enrolledCourses": [],
+    "completedCourses": [],
+    "createdAt": "2025-07-29T02:53:24.770Z"
   },
   {
     "id": "user-60",
     "email": "julia.roberts@example.com",
     "name": "Julia Roberts",
-    "avatar": "https://i.pravatar.cc/150?u=user-60",
+    "avatar": "/assets/placeholders/avatars/user-4.jpg",
     "role": "student",
     "enrolledCourses": [
-      "ca6ad41e-2137-48fd-8c24-82da777d3dd4",
-      "e6acab87-ad79-4596-999d-2b8278a47f2b",
-      "9cbabf6e-4ba9-4620-b3c1-79643ec08a58",
-      "08ba9c20-bef4-4b3d-8492-79e2164c4a9e",
-      "5a34709f-0102-4f16-8982-a4701773d277"
+      "baa221db-c65a-4b71-95fe-2d3dad1ba151",
+      "b355d18b-a6de-4bf0-b934-e7aadf31989e",
+      "7f5da530-4b5d-4e50-968a-9194b95dd51f",
+      "470ef632-2691-4804-8a89-d3add518058b"
     ],
     "completedCourses": [
-      "ca6ad41e-2137-48fd-8c24-82da777d3dd4",
-      "9cbabf6e-4ba9-4620-b3c1-79643ec08a58",
-      "5a34709f-0102-4f16-8982-a4701773d277"
+      "baa221db-c65a-4b71-95fe-2d3dad1ba151",
+      "7f5da530-4b5d-4e50-968a-9194b95dd51f",
+      "470ef632-2691-4804-8a89-d3add518058b"
     ],
-    "createdAt": "2025-11-28T03:23:23.652Z"
+    "createdAt": "2025-07-10T07:08:41.857Z"
   }
 ]

@@ -2,43 +2,45 @@
   {
     "id": "inst-1",
     "name": "Dr. Sarah Chen",
-    "avatar": "https://i.pravatar.cc/150?u=inst-1",
+    "avatar": "/assets/placeholders/avatars/instructor-1.jpg",
     "bio": "Expert in computer science with over 15 years of industry experience.",
     "expertise": [
-      "Software Development"
+      "Software Development",
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-1",
       "twitter": "https://twitter.com/inst-1",
       "youtube": "https://youtube.com/c/inst-1"
     },
-    "courseCount": 6,
-    "studentCount": 735,
-    "rating": 4.4074911228731635,
-    "joinedAt": "2023-10-09T16:47:45.681Z"
+    "courseCount": 7,
+    "studentCount": 507,
+    "rating": 4.320769652129139,
+    "joinedAt": "2024-04-13T09:26:04.188Z"
   },
   {
     "id": "inst-2",
     "name": "Prof. Michael Roberts",
-    "avatar": "https://i.pravatar.cc/150?u=inst-2",
+    "avatar": "/assets/placeholders/avatars/instructor-2.jpg",
     "bio": "Dedicated educator focused on making complex topics accessible to everyone.",
     "expertise": [
-      "Software Development"
+      "Software Development",
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-2",
       "twitter": "https://twitter.com/inst-2",
       "youtube": "https://youtube.com/c/inst-2"
     },
-    "courseCount": 4,
-    "studentCount": 9388,
-    "rating": 4.159078588088921,
-    "joinedAt": "2025-09-06T13:51:42.334Z"
+    "courseCount": 6,
+    "studentCount": 10123,
+    "rating": 4.105827433718281,
+    "joinedAt": "2023-08-20T10:29:24.907Z"
   },
   {
     "id": "inst-3",
     "name": "Elena Rodriguez",
-    "avatar": "https://i.pravatar.cc/150?u=inst-3",
+    "avatar": "/assets/placeholders/avatars/instructor-3.jpg",
     "bio": "Software architect specializing in scalable web applications and cloud infrastructure.",
     "expertise": [
       "Software Development"
@@ -49,34 +51,33 @@
       "youtube": "https://youtube.com/c/inst-3"
     },
     "courseCount": 5,
-    "studentCount": 3271,
-    "rating": 4.178779290492235,
-    "joinedAt": "2023-05-07T13:25:58.236Z"
+    "studentCount": 9275,
+    "rating": 4.796715661616714,
+    "joinedAt": "2025-04-02T17:58:20.642Z"
   },
   {
     "id": "inst-4",
     "name": "David Kim",
-    "avatar": "https://i.pravatar.cc/150?u=inst-4",
+    "avatar": "/assets/placeholders/avatars/instructor-4.jpg",
     "bio": "Data scientist and researcher with a passion for machine learning and AI ethics.",
     "expertise": [
       "Software Development",
-      "Education",
-      "Technology"
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-4",
       "twitter": "https://twitter.com/inst-4",
       "youtube": "https://youtube.com/c/inst-4"
     },
-    "courseCount": 9,
-    "studentCount": 2012,
-    "rating": 4.5760616804591905,
-    "joinedAt": "2025-09-29T16:49:09.450Z"
+    "courseCount": 10,
+    "studentCount": 6268,
+    "rating": 4.109832113061378,
+    "joinedAt": "2025-04-04T06:23:08.393Z"
   },
   {
     "id": "inst-5",
     "name": "Amina Yusuf",
-    "avatar": "https://i.pravatar.cc/150?u=inst-5",
+    "avatar": "/assets/placeholders/avatars/instructor-1.jpg",
     "bio": "Award-winning designer with a track record of creating intuitive user experiences.",
     "expertise": [
       "Software Development"
@@ -86,90 +87,91 @@
       "twitter": "https://twitter.com/inst-5",
       "youtube": "https://youtube.com/c/inst-5"
     },
-    "courseCount": 7,
-    "studentCount": 9644,
-    "rating": 4.340511199601026,
-    "joinedAt": "2025-05-17T23:43:08.921Z"
+    "courseCount": 4,
+    "studentCount": 6442,
+    "rating": 4.667253228892515,
+    "joinedAt": "2025-11-08T17:47:17.332Z"
   },
   {
     "id": "inst-6",
     "name": "James Wilson",
-    "avatar": "https://i.pravatar.cc/150?u=inst-6",
+    "avatar": "/assets/placeholders/avatars/instructor-2.jpg",
     "bio": "Experienced project manager and business consultant for Fortune 500 companies.",
     "expertise": [
       "Software Development",
-      "Education",
-      "Technology"
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-6",
       "twitter": "https://twitter.com/inst-6",
       "youtube": "https://youtube.com/c/inst-6"
     },
-    "courseCount": 11,
-    "studentCount": 9392,
-    "rating": 4.767220765106856,
-    "joinedAt": "2025-03-02T23:32:03.589Z"
+    "courseCount": 10,
+    "studentCount": 3155,
+    "rating": 4.786206262909212,
+    "joinedAt": "2025-05-28T11:18:01.122Z"
   },
   {
     "id": "inst-7",
     "name": "Dr. Maria Garcia",
-    "avatar": "https://i.pravatar.cc/150?u=inst-7",
+    "avatar": "/assets/placeholders/avatars/instructor-3.jpg",
     "bio": "Full-stack developer who loves teaching the latest web technologies.",
     "expertise": [
-      "Software Development"
+      "Software Development",
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-7",
       "twitter": "https://twitter.com/inst-7",
       "youtube": "https://youtube.com/c/inst-7"
     },
-    "courseCount": 6,
-    "studentCount": 4628,
-    "rating": 4.278999621057019,
-    "joinedAt": "2025-12-28T23:17:23.003Z"
+    "courseCount": 9,
+    "studentCount": 4948,
+    "rating": 4.419890650265456,
+    "joinedAt": "2024-08-01T17:12:07.375Z"
   },
   {
     "id": "inst-8",
     "name": "Thomas Anderson",
-    "avatar": "https://i.pravatar.cc/150?u=inst-8",
+    "avatar": "/assets/placeholders/avatars/instructor-4.jpg",
     "bio": "Cybersecurity expert with a focus on ethical hacking and network defense.",
     "expertise": [
-      "Software Development"
+      "Software Development",
+      "Education",
+      "Technology"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-8",
       "twitter": "https://twitter.com/inst-8",
       "youtube": "https://youtube.com/c/inst-8"
     },
-    "courseCount": 6,
-    "studentCount": 5505,
-    "rating": 4.370551374713698,
-    "joinedAt": "2023-10-25T08:04:33.784Z"
+    "courseCount": 7,
+    "studentCount": 1002,
+    "rating": 4.324486983842075,
+    "joinedAt": "2024-08-05T08:47:24.293Z"
   },
   {
     "id": "inst-9",
     "name": "Lisa Zhang",
-    "avatar": "https://i.pravatar.cc/150?u=inst-9",
+    "avatar": "/assets/placeholders/avatars/instructor-1.jpg",
     "bio": "Mobile app developer with millions of downloads across iOS and Android.",
     "expertise": [
-      "Software Development",
-      "Education"
+      "Software Development"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-9",
       "twitter": "https://twitter.com/inst-9",
       "youtube": "https://youtube.com/c/inst-9"
     },
-    "courseCount": 7,
-    "studentCount": 1087,
-    "rating": 4.032863101830369,
-    "joinedAt": "2024-05-03T13:42:12.376Z"
+    "courseCount": 10,
+    "studentCount": 9780,
+    "rating": 4.610344639713903,
+    "joinedAt": "2023-11-16T03:36:11.431Z"
   },
   {
     "id": "inst-10",
     "name": "Robert Miller",
-    "avatar": "https://i.pravatar.cc/150?u=inst-10",
+    "avatar": "/assets/placeholders/avatars/instructor-2.jpg",
     "bio": "Digital marketing strategist with expertise in SEO, SEM, and social media.",
     "expertise": [
       "Software Development"
@@ -180,18 +182,19 @@
       "youtube": "https://youtube.com/c/inst-10"
     },
     "courseCount": 9,
-    "studentCount": 5828,
-    "rating": 4.63438103040751,
-    "joinedAt": "2025-08-02T09:08:31.713Z"
+    "studentCount": 3344,
+    "rating": 4.564517645173618,
+    "joinedAt": "2024-05-17T09:10:13.078Z"
   },
   {
     "id": "inst-11",
     "name": "Sophie Martin",
-    "avatar": "https://i.pravatar.cc/150?u=inst-11",
+    "avatar": "/assets/placeholders/avatars/instructor-3.jpg",
     "bio": "Expert in computer science with over 15 years of industry experience.",
     "expertise": [
       "Software Development",
-      "Education"
+      "Education",
+      "Technology"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-11",
@@ -199,38 +202,36 @@
       "youtube": "https://youtube.com/c/inst-11"
     },
     "courseCount": 7,
-    "studentCount": 3862,
-    "rating": 4.205524649807231,
-    "joinedAt": "2025-07-29T14:00:22.565Z"
+    "studentCount": 9711,
+    "rating": 4.094994744964941,
+    "joinedAt": "2025-10-11T02:05:25.717Z"
   },
   {
     "id": "inst-12",
     "name": "Alexander Brown",
-    "avatar": "https://i.pravatar.cc/150?u=inst-12",
+    "avatar": "/assets/placeholders/avatars/instructor-4.jpg",
     "bio": "Dedicated educator focused on making complex topics accessible to everyone.",
     "expertise": [
-      "Software Development",
-      "Education"
+      "Software Development"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-12",
       "twitter": "https://twitter.com/inst-12",
       "youtube": "https://youtube.com/c/inst-12"
     },
-    "courseCount": 4,
-    "studentCount": 6277,
-    "rating": 4.7149262517225266,
-    "joinedAt": "2024-01-13T02:12:26.309Z"
+    "courseCount": 8,
+    "studentCount": 9222,
+    "rating": 4.383163502380617,
+    "joinedAt": "2024-09-25T10:47:28.866Z"
   },
   {
     "id": "inst-13",
     "name": "Yuki Tanaka",
-    "avatar": "https://i.pravatar.cc/150?u=inst-13",
+    "avatar": "/assets/placeholders/avatars/instructor-1.jpg",
     "bio": "Software architect specializing in scalable web applications and cloud infrastructure.",
     "expertise": [
       "Software Development",
-      "Education",
-      "Technology"
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-13",
@@ -238,71 +239,73 @@
       "youtube": "https://youtube.com/c/inst-13"
     },
     "courseCount": 7,
-    "studentCount": 10071,
-    "rating": 4.467767824473926,
-    "joinedAt": "2023-05-07T06:06:00.969Z"
+    "studentCount": 6806,
+    "rating": 4.661920801747322,
+    "joinedAt": "2024-03-22T16:07:52.141Z"
   },
   {
     "id": "inst-14",
     "name": "Carlos Mendez",
-    "avatar": "https://i.pravatar.cc/150?u=inst-14",
+    "avatar": "/assets/placeholders/avatars/instructor-2.jpg",
     "bio": "Data scientist and researcher with a passion for machine learning and AI ethics.",
     "expertise": [
       "Software Development",
-      "Education",
-      "Technology"
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-14",
       "twitter": "https://twitter.com/inst-14",
       "youtube": "https://youtube.com/c/inst-14"
     },
-    "courseCount": 7,
-    "studentCount": 5804,
-    "rating": 4.012631864805394,
-    "joinedAt": "2026-01-16T14:19:55.608Z"
+    "courseCount": 3,
+    "studentCount": 9985,
+    "rating": 4.9310396916476895,
+    "joinedAt": "2023-05-14T10:46:06.136Z"
   },
   {
     "id": "inst-15",
     "name": "Fatima Al-Sayed",
-    "avatar": "https://i.pravatar.cc/150?u=inst-15",
+    "avatar": "/assets/placeholders/avatars/instructor-3.jpg",
     "bio": "Award-winning designer with a track record of creating intuitive user experiences.",
     "expertise": [
-      "Software Development"
+      "Software Development",
+      "Education",
+      "Technology"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-15",
       "twitter": "https://twitter.com/inst-15",
       "youtube": "https://youtube.com/c/inst-15"
     },
-    "courseCount": 5,
-    "studentCount": 8106,
-    "rating": 4.08605592357447,
-    "joinedAt": "2025-07-20T16:14:18.890Z"
+    "courseCount": 4,
+    "studentCount": 9395,
+    "rating": 4.729180520979485,
+    "joinedAt": "2025-01-15T07:41:10.130Z"
   },
   {
     "id": "inst-16",
     "name": "Erik Lindholm",
-    "avatar": "https://i.pravatar.cc/150?u=inst-16",
+    "avatar": "/assets/placeholders/avatars/instructor-4.jpg",
     "bio": "Experienced project manager and business consultant for Fortune 500 companies.",
     "expertise": [
       "Software Development",
-      "Education"
+      "Education",
+      "Technology"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-16",
       "twitter": "https://twitter.com/inst-16",
       "youtube": "https://youtube.com/c/inst-16"
     },
-    "courseCount": 8,
-    "studentCount": 7471,
-    "rating": 4.078233950858315,
-    "joinedAt": "2023-01-22T01:06:22.869Z"
+    "courseCount": 5,
+    "studentCount": 1907,
+    "rating": 4.081534382016452,
+    "joinedAt": "2023-11-21T09:53:10.411Z"
   },
   {
     "id": "inst-17",
     "name": "Priya Sharma",
-    "avatar": "https://i.pravatar.cc/150?u=inst-17",
+    "avatar": "/assets/placeholders/avatars/instructor-1.jpg",
     "bio": "Full-stack developer who loves teaching the latest web technologies.",
     "expertise": [
       "Software Development",
@@ -315,34 +318,33 @@
       "youtube": "https://youtube.com/c/inst-17"
     },
     "courseCount": 5,
-    "studentCount": 8638,
-    "rating": 4.68475153480926,
-    "joinedAt": "2025-03-04T11:23:52.003Z"
+    "studentCount": 4534,
+    "rating": 4.232218865501716,
+    "joinedAt": "2023-06-05T16:50:31.048Z"
   },
   {
     "id": "inst-18",
     "name": "John Doe",
-    "avatar": "https://i.pravatar.cc/150?u=inst-18",
+    "avatar": "/assets/placeholders/avatars/instructor-2.jpg",
     "bio": "Cybersecurity expert with a focus on ethical hacking and network defense.",
     "expertise": [
       "Software Development",
-      "Education",
-      "Technology"
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-18",
       "twitter": "https://twitter.com/inst-18",
       "youtube": "https://youtube.com/c/inst-18"
     },
-    "courseCount": 5,
-    "studentCount": 8232,
-    "rating": 4.075870451033307,
-    "joinedAt": "2023-08-11T13:52:59.051Z"
+    "courseCount": 7,
+    "studentCount": 6443,
+    "rating": 4.816405287671944,
+    "joinedAt": "2024-02-27T20:37:10.241Z"
   },
   {
     "id": "inst-19",
     "name": "Jane Smith",
-    "avatar": "https://i.pravatar.cc/150?u=inst-19",
+    "avatar": "/assets/placeholders/avatars/instructor-3.jpg",
     "bio": "Mobile app developer with millions of downloads across iOS and Android.",
     "expertise": [
       "Software Development",
@@ -354,15 +356,15 @@
       "twitter": "https://twitter.com/inst-19",
       "youtube": "https://youtube.com/c/inst-19"
     },
-    "courseCount": 2,
-    "studentCount": 5731,
-    "rating": 4.410308573919526,
-    "joinedAt": "2023-05-05T08:50:34.957Z"
+    "courseCount": 7,
+    "studentCount": 3041,
+    "rating": 4.902414417764701,
+    "joinedAt": "2024-05-15T10:56:36.446Z"
   },
   {
     "id": "inst-20",
     "name": "William Turner",
-    "avatar": "https://i.pravatar.cc/150?u=inst-20",
+    "avatar": "/assets/placeholders/avatars/instructor-4.jpg",
     "bio": "Digital marketing strategist with expertise in SEO, SEM, and social media.",
     "expertise": [
       "Software Development"
@@ -372,15 +374,15 @@
       "twitter": "https://twitter.com/inst-20",
       "youtube": "https://youtube.com/c/inst-20"
     },
-    "courseCount": 7,
-    "studentCount": 4287,
-    "rating": 4.824877800280147,
-    "joinedAt": "2025-04-30T16:43:49.121Z"
+    "courseCount": 10,
+    "studentCount": 5233,
+    "rating": 4.756319158145508,
+    "joinedAt": "2024-08-30T04:48:10.316Z"
   },
   {
     "id": "inst-21",
     "name": "Elizabeth Bennet",
-    "avatar": "https://i.pravatar.cc/150?u=inst-21",
+    "avatar": "/assets/placeholders/avatars/instructor-1.jpg",
     "bio": "Expert in computer science with over 15 years of industry experience.",
     "expertise": [
       "Software Development"
@@ -390,15 +392,15 @@
       "twitter": "https://twitter.com/inst-21",
       "youtube": "https://youtube.com/c/inst-21"
     },
-    "courseCount": 7,
-    "studentCount": 7816,
-    "rating": 4.6469792005329555,
-    "joinedAt": "2025-05-08T03:40:50.623Z"
+    "courseCount": 4,
+    "studentCount": 9146,
+    "rating": 4.4023094533348255,
+    "joinedAt": "2025-08-27T14:30:46.872Z"
   },
   {
     "id": "inst-22",
     "name": "Fitzwilliam Darcy",
-    "avatar": "https://i.pravatar.cc/150?u=inst-22",
+    "avatar": "/assets/placeholders/avatars/instructor-2.jpg",
     "bio": "Dedicated educator focused on making complex topics accessible to everyone.",
     "expertise": [
       "Software Development"
@@ -408,53 +410,52 @@
       "twitter": "https://twitter.com/inst-22",
       "youtube": "https://youtube.com/c/inst-22"
     },
-    "courseCount": 6,
-    "studentCount": 7958,
-    "rating": 4.235392666604239,
-    "joinedAt": "2023-12-28T11:00:20.013Z"
+    "courseCount": 3,
+    "studentCount": 6566,
+    "rating": 4.452625305072195,
+    "joinedAt": "2024-02-09T11:43:19.651Z"
   },
   {
     "id": "inst-23",
     "name": "Sherlock Holmes",
-    "avatar": "https://i.pravatar.cc/150?u=inst-23",
+    "avatar": "/assets/placeholders/avatars/instructor-3.jpg",
     "bio": "Software architect specializing in scalable web applications and cloud infrastructure.",
     "expertise": [
-      "Software Development"
+      "Software Development",
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-23",
       "twitter": "https://twitter.com/inst-23",
       "youtube": "https://youtube.com/c/inst-23"
     },
-    "courseCount": 8,
-    "studentCount": 970,
-    "rating": 4.545876808841956,
-    "joinedAt": "2025-10-18T01:50:19.319Z"
+    "courseCount": 6,
+    "studentCount": 2079,
+    "rating": 4.384329385860229,
+    "joinedAt": "2024-06-23T12:08:41.286Z"
   },
   {
     "id": "inst-24",
     "name": "John Watson",
-    "avatar": "https://i.pravatar.cc/150?u=inst-24",
+    "avatar": "/assets/placeholders/avatars/instructor-4.jpg",
     "bio": "Data scientist and researcher with a passion for machine learning and AI ethics.",
     "expertise": [
-      "Software Development",
-      "Education",
-      "Technology"
+      "Software Development"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-24",
       "twitter": "https://twitter.com/inst-24",
       "youtube": "https://youtube.com/c/inst-24"
     },
-    "courseCount": 5,
-    "studentCount": 7381,
-    "rating": 4.32492559650196,
-    "joinedAt": "2023-05-12T20:57:10.416Z"
+    "courseCount": 9,
+    "studentCount": 4399,
+    "rating": 4.214692914287557,
+    "joinedAt": "2024-08-02T15:21:35.691Z"
   },
   {
     "id": "inst-25",
     "name": "Hercule Poirot",
-    "avatar": "https://i.pravatar.cc/150?u=inst-25",
+    "avatar": "/assets/placeholders/avatars/instructor-1.jpg",
     "bio": "Award-winning designer with a track record of creating intuitive user experiences.",
     "expertise": [
       "Software Development"
@@ -464,103 +465,101 @@
       "twitter": "https://twitter.com/inst-25",
       "youtube": "https://youtube.com/c/inst-25"
     },
-    "courseCount": 5,
-    "studentCount": 9547,
-    "rating": 4.099790446331462,
-    "joinedAt": "2023-03-10T15:09:28.605Z"
+    "courseCount": 7,
+    "studentCount": 2250,
+    "rating": 4.905526941686552,
+    "joinedAt": "2025-12-21T18:47:56.385Z"
   },
   {
     "id": "inst-26",
     "name": "Jane Marple",
-    "avatar": "https://i.pravatar.cc/150?u=inst-26",
+    "avatar": "/assets/placeholders/avatars/instructor-2.jpg",
     "bio": "Experienced project manager and business consultant for Fortune 500 companies.",
     "expertise": [
-      "Software Development",
-      "Education"
+      "Software Development"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-26",
       "twitter": "https://twitter.com/inst-26",
       "youtube": "https://youtube.com/c/inst-26"
     },
-    "courseCount": 6,
-    "studentCount": 9283,
-    "rating": 4.157827940356293,
-    "joinedAt": "2023-12-22T21:26:39.932Z"
+    "courseCount": 5,
+    "studentCount": 1847,
+    "rating": 4.4364477095109365,
+    "joinedAt": "2023-03-22T12:57:23.261Z"
   },
   {
     "id": "inst-27",
     "name": "Atticus Finch",
-    "avatar": "https://i.pravatar.cc/150?u=inst-27",
+    "avatar": "/assets/placeholders/avatars/instructor-3.jpg",
     "bio": "Full-stack developer who loves teaching the latest web technologies.",
     "expertise": [
-      "Software Development"
+      "Software Development",
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-27",
       "twitter": "https://twitter.com/inst-27",
       "youtube": "https://youtube.com/c/inst-27"
     },
-    "courseCount": 7,
-    "studentCount": 7475,
-    "rating": 4.3895260804431375,
-    "joinedAt": "2025-08-11T19:00:29.216Z"
+    "courseCount": 6,
+    "studentCount": 8086,
+    "rating": 4.805849548818271,
+    "joinedAt": "2025-07-31T05:21:00.841Z"
   },
   {
     "id": "inst-28",
     "name": "Scout Finch",
-    "avatar": "https://i.pravatar.cc/150?u=inst-28",
+    "avatar": "/assets/placeholders/avatars/instructor-4.jpg",
     "bio": "Cybersecurity expert with a focus on ethical hacking and network defense.",
     "expertise": [
-      "Software Development",
-      "Education"
+      "Software Development"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-28",
       "twitter": "https://twitter.com/inst-28",
       "youtube": "https://youtube.com/c/inst-28"
     },
-    "courseCount": 12,
-    "studentCount": 9382,
-    "rating": 4.7515986469762534,
-    "joinedAt": "2024-01-03T02:39:43.553Z"
+    "courseCount": 5,
+    "studentCount": 9488,
+    "rating": 4.591852460325484,
+    "joinedAt": "2025-04-02T18:21:13.056Z"
   },
   {
     "id": "inst-29",
     "name": "Jay Gatsby",
-    "avatar": "https://i.pravatar.cc/150?u=inst-29",
+    "avatar": "/assets/placeholders/avatars/instructor-1.jpg",
     "bio": "Mobile app developer with millions of downloads across iOS and Android.",
     "expertise": [
-      "Software Development"
+      "Software Development",
+      "Education"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-29",
       "twitter": "https://twitter.com/inst-29",
       "youtube": "https://youtube.com/c/inst-29"
     },
-    "courseCount": 6,
-    "studentCount": 8458,
-    "rating": 4.99592798149626,
-    "joinedAt": "2024-11-04T00:25:11.678Z"
+    "courseCount": 9,
+    "studentCount": 9494,
+    "rating": 4.1001417416928065,
+    "joinedAt": "2024-04-29T08:28:41.614Z"
   },
   {
     "id": "inst-30",
     "name": "Daisy Buchanan",
-    "avatar": "https://i.pravatar.cc/150?u=inst-30",
+    "avatar": "/assets/placeholders/avatars/instructor-2.jpg",
     "bio": "Digital marketing strategist with expertise in SEO, SEM, and social media.",
     "expertise": [
-      "Software Development",
-      "Education",
-      "Technology"
+      "Software Development"
     ],
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/inst-30",
       "twitter": "https://twitter.com/inst-30",
       "youtube": "https://youtube.com/c/inst-30"
     },
-    "courseCount": 11,
-    "studentCount": 527,
-    "rating": 4.3908799208973734,
-    "joinedAt": "2025-01-20T18:48:48.801Z"
+    "courseCount": 6,
+    "studentCount": 7118,
+    "rating": 4.283047411043382,
+    "joinedAt": "2025-02-09T20:30:54.667Z"
   }
 ]

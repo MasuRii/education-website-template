@@ -22,11 +22,12 @@ const OUTPUT_DATA_DIR = join(process.cwd(), 'apps', 'web', 'public', 'data');
 
 // Mock data for missing fields
 const PLACEHOLDER_THUMBNAILS = [
-  'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=60',
-  'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&auto=format&fit=crop&q=60',
-  'https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=800&auto=format&fit=crop&q=60',
-  'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=60',
-  'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=60',
+  '/assets/placeholders/courses/course-1.jpg',
+  '/assets/placeholders/courses/course-2.jpg',
+  '/assets/placeholders/courses/course-3.jpg',
+  '/assets/placeholders/courses/course-4.jpg',
+  '/assets/placeholders/courses/course-5.jpg',
+  '/assets/placeholders/courses/course-6.jpg',
 ];
 
 const SAMPLE_VIDEO_URLS = [
@@ -174,7 +175,7 @@ async function seedInstructors() {
     instructors.push({
       id,
       name: INSTRUCTOR_NAMES[i]!,
-      avatar: `https://i.pravatar.cc/150?u=${id}`,
+      avatar: `/assets/placeholders/avatars/instructor-${(i % 4) + 1}.jpg`,
       bio: INSTRUCTOR_BIOS[i % INSTRUCTOR_BIOS.length]!,
       expertise: ['Software Development', 'Education', 'Technology'].slice(0, Math.floor(Math.random() * 3) + 1),
       socialLinks: {
@@ -327,7 +328,7 @@ async function seedTestimonials(courses: Course[]) {
       userId,
       courseId: course?.id,
       name,
-      avatar: `https://i.pravatar.cc/150?u=${userId}`,
+      avatar: `/assets/placeholders/avatars/user-${(i % 4) + 1}.jpg`,
       role: Math.random() > 0.5 ? 'Student' : 'Professional',
       quote: TESTIMONIAL_QUOTES[Math.floor(Math.random() * TESTIMONIAL_QUOTES.length)]!,
       rating: Math.floor(Math.random() * 2) + 4, // 4 or 5
@@ -384,7 +385,7 @@ async function seedUsers(courses: Course[]) {
       id,
       email,
       name,
-      avatar: `https://i.pravatar.cc/150?u=${id}`,
+      avatar: `/assets/placeholders/avatars/${id.startsWith('inst') ? 'instructor' : 'user'}-${(i % 4) + 1}.jpg`,
       role: i === 0 ? 'admin' : (i < 10 ? 'instructor' : 'student'),
       enrolledCourses,
       completedCourses,

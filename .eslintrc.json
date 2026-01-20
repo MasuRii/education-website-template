@@ -37,7 +37,8 @@
         "plugin:astro/recommended"
       ],
       "rules": {
-        "react/no-unknown-property": "off"
+        "react/no-unknown-property": "off",
+        "react/jsx-key": "off"
       }
     }
   ],

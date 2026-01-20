@@ -52,7 +52,7 @@ const CoursesPreview: React.FC = () => {
           </ScrollTrigger>
         </div>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
           {loading
             ? Array.from({ length: 4 }).map((_, index) => (
                 <CourseCardSkeleton key={index} />

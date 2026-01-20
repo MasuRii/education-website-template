@@ -149,7 +149,7 @@ const Dashboard: React.FC = () => {
             <div className="h-8 w-64 bg-surface-tertiary rounded" />
             <div className="h-4 w-96 bg-surface-tertiary rounded" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="h-32 bg-surface-tertiary rounded-xl" />
             ))}
@@ -157,7 +157,7 @@ const Dashboard: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-8">
               <div className="h-48 bg-surface-tertiary rounded-xl" />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
                 <div className="h-64 bg-surface-tertiary rounded-xl" />
                 <div className="h-64 bg-surface-tertiary rounded-xl" />
               </div>
@@ -332,14 +332,14 @@ const Dashboard: React.FC = () => {
                 className="mb-6"
               />
             ) : coursesLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
                 {Array.from({ length: 2 }).map((_, i) => (
                   <CourseCardSkeleton key={i} />
                 ))}
               </div>
             ) : enrolledCoursesData.length > 0 ? (
               <ErrorBoundary>
-                <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
                   {enrolledCoursesData.slice(0, 4).map((course: Course) => (
                     <SlideIn key={course.id} inGroup>
                       <CourseCard course={course} />

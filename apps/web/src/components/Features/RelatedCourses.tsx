@@ -52,7 +52,7 @@ const RelatedCourses: React.FC<RelatedCoursesProps> = ({
     return (
       <div className="space-y-6">
         <h2 className="text-2xl font-bold text-text-primary">Related Courses</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {[...Array(4)].map((_, i) => (
             <Skeleton key={i} className="h-64 w-full" />
           ))}
@@ -68,7 +68,7 @@ const RelatedCourses: React.FC<RelatedCoursesProps> = ({
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-text-primary">Related Courses</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
         {courses.map((course) => (
           <CourseCard key={course.id} course={course} />
         ))}

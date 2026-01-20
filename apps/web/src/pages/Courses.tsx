@@ -287,7 +287,7 @@ const Courses: React.FC = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
+                  className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch"
                 >
                   {Array.from({ length: 6 }).map((_, i) => (
                     <CourseCardSkeleton key={i} />
@@ -302,7 +302,7 @@ const Courses: React.FC = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-12"
+                      className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-12 items-stretch"
                     >
                       {paginatedCourses.map((course) => (
                         <CourseCard key={course.id} course={course} />

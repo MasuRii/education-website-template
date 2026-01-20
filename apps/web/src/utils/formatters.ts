@@ -100,3 +100,20 @@ export const formatNumber = (num: number, locale: string = 'en-US'): string => {
     return String(num);
   }
 };
+
+/**
+ * Formats a rating number to a fixed decimal string (e.g., 4.805 -> "4.81").
+ *
+ * @param rating - The rating value.
+ * @param decimals - The number of decimals to show (default: 2).
+ * @returns The formatted rating string.
+ */
+export const formatRating = (
+  rating: number | null | undefined,
+  decimals: number = 2
+): string => {
+  if (rating === null || rating === undefined || isNaN(rating)) {
+    return (0).toFixed(decimals);
+  }
+  return rating.toFixed(decimals);
+};

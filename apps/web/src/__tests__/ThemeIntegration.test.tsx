@@ -1,8 +1,10 @@
-import { act, render, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { ThemeProvider } from '../components/Layout/ThemeProvider';
+import ThemeToggle from '../components/UI/ThemeToggle';
 import { useThemeStore } from '../store/useThemeStore';
 
 describe('Theme Integration', () => {
@@ -66,6 +68,46 @@ describe('Theme Integration', () => {
       await waitFor(() => {
         expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
       });
+    });
+  });
+
+  describe('6.3.2 Theme Toggle Re-render', () => {
+    it('should update document theme and components when toggled via ThemeToggle', async () => {
+      const user = userEvent.setup();
+      
+      render(
+        <ThemeProvider>
+          <ThemeToggle />
+          <div data-testid="themed-box" className="bg-surface-primary text-text-primary">
+            Themed Content
+          </div>
+        </ThemeProvider>
+      );
+
+      // 1. Verify initial state (light)
+      expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+      expect(screen.getByRole('button', { name: /switch to dark theme/i })).toBeInTheDocument();
+
+      // 2. Click toggle to switch to dark mode
+      const toggle = screen.getByRole('button');
+      await user.click(toggle);
+
+      // 3. Verify store and document updated
+      expect(useThemeStore.getState().theme).toBe('dark');
+      await waitFor(() => {
+        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+      });
+
+      // 4. Verify component re-rendered with new accessibility labels
+      expect(screen.getByRole('button', { name: /switch to light theme/i })).toBeInTheDocument();
+      
+      // 5. Toggle back to light mode
+      await user.click(toggle);
+      expect(useThemeStore.getState().theme).toBe('light');
+      await waitFor(() => {
+        expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+      });
+      expect(screen.getByRole('button', { name: /switch to dark theme/i })).toBeInTheDocument();
     });
   });
 });

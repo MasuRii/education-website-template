@@ -1,30 +1,5 @@
-## Iteration 5 - 2026-01-20T15:00:00.000Z
-- Task: 2.1.1
-- Summary: Audited and fixed button contrast issues. Updated Button.tsx to use text-white for brand/solid variants and improved outline/ghost variants. Fixed text-text-inverse usage on brand backgrounds in Header, Sidebar, and Profile components to ensure readability in dark mode.
-- Files: apps/web/src/components/UI/Button/Button.tsx, apps/web/src/components/Layout/Header.tsx, apps/web/src/components/Layout/Sidebar.tsx, apps/web/src/pages/Profile.tsx
-- Status: pending -> active -> done
-
-## Iteration 6 - 2026-01-20T15:30:00.000Z
-- Task: 2.1.2
-- Summary: Audited and fixed contrast issues in Badge, Tabs, Rating, and Input components. Updated dark-theme.css to include semantic color overrides for dark mode to ensure proper contrast. Refactored components to use theme-aware semantic tokens instead of hardcoded or non-theme Tailwind classes.
-- Files: apps/web/src/theme/dark-theme.css, apps/web/src/components/UI/Badge/Badge.tsx, apps/web/src/components/UI/Tabs/Tabs.tsx, apps/web/src/components/UI/Rating/Rating.tsx, apps/web/src/components/UI/Input/Input.tsx
-- Status: pending -> active -> done
-
-## Iteration 7 - 2026-01-20T16:00:00.000Z
-- Task: 2.1.3
-- Summary: Fixed RelatedCourses.tsx header color for dark mode by replacing text-gray-900 with text-text-primary.
-- Files: apps/web/src/components/Features/RelatedCourses.tsx
-- Status: pending -> active -> done
-
-## Iteration 8 - 2026-01-20T16:30:00.000Z
-- Task: 3.1.1
-- Summary: Enhanced CategoryCard component with theme-aware tokens and dynamic course count calculation. Added Book icon to the course count section and ensured consistent styling with CourseCard.
-- Files: apps/web/src/components/Features/CategoryCard.tsx
-- Status: active -> done
-
-## Iteration 9 - 2026-01-20T17:00:00.000Z
-- Task: 4.1.1
-- Summary: Fixed course filter clearing by adding explicit URL parameter cleanup. Updated handleClearFilters in Courses.tsx to delete 'categoryId' from searchParams to prevent race conditions with sync effects.
+## Iteration 10 - 2026-01-20T17:30:00.000Z
+- Task: 4.1.2
+- Summary: Reviewed and fixed filter URL sync effects in Courses.tsx. Optimized useEffect hooks to use targeted dependencies (categoryIdParam) and handle null values correctly for bidirectional synchronization between store and URL. Verified with typecheck and unit tests.
 - Files: apps/web/src/pages/Courses.tsx
-- Status: actionable -> active -> done
-
+- Status: pending -> active -> done

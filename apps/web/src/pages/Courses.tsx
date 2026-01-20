@@ -62,35 +62,34 @@ const Courses: React.FC = () => {
 
   // Sync categoryId from URL to store
   useEffect(() => {
-    if (categoryIdParam && categoryIdParam !== filters.categoryId) {
-      setFilters({ categoryId: categoryIdParam });
+    const urlCategoryId = categoryIdParam || null;
+    const storeCategoryId = filters.categoryId || null;
+
+    if (urlCategoryId !== storeCategoryId) {
+      setFilters({ categoryId: urlCategoryId });
     }
   }, [categoryIdParam, filters.categoryId, setFilters]);
 
   // Sync store categoryId back to URL
   useEffect(() => {
-    if (filters.categoryId) {
-      if (searchParams.get('categoryId') !== filters.categoryId) {
-        setSearchParams(
-          (prev) => {
-            const next = new URLSearchParams(prev);
-            next.set('categoryId', filters.categoryId!);
-            return next;
-          },
-          { replace: true }
-        );
-      }
-    } else if (searchParams.has('categoryId')) {
+    const urlCategoryId = categoryIdParam || null;
+    const storeCategoryId = filters.categoryId || null;
+
+    if (storeCategoryId !== urlCategoryId) {
       setSearchParams(
         (prev) => {
           const next = new URLSearchParams(prev);
-          next.delete('categoryId');
+          if (storeCategoryId) {
+            next.set('categoryId', storeCategoryId);
+          } else {
+            next.delete('categoryId');
+          }
           return next;
         },
         { replace: true }
       );
     }
-  }, [filters.categoryId, searchParams, setSearchParams]);
+  }, [filters.categoryId, categoryIdParam, setSearchParams]);
 
   const activeFilters: FilterBarState = useMemo(
     () => ({

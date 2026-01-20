@@ -60,6 +60,7 @@ vi.mock('../store/useCourseStore', () => ({
   useCourseStore: vi.fn(() => ({
     courses: [],
     isLoading: false,
+    initialized: true,
     error: null,
     loadCourses: vi.fn(),
     searchQuery: '',
@@ -88,6 +89,7 @@ vi.mock('../store/useUserStore', () => {
   const mock = {
     user: null,
     login: vi.fn(),
+    hasHydrated: true,
   };
   return {
     useUserStore: vi.fn((fn) => (fn ? fn(mock) : mock)),

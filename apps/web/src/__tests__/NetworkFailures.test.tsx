@@ -38,18 +38,25 @@ vi.mock('../services/lessonService', () => ({
 
 // Mock stores
 vi.mock('../store/useUserStore', () => ({
-  useUserStore: () => ({
-    user: { id: '1', name: 'Test User' },
-    isAuthenticated: true,
-    enrolledCourses: ['1'],
-    completedCourses: [],
+  useUserStore: vi.fn((fn) => {
+    const mock = {
+      user: { id: '1', name: 'Test User' },
+      isAuthenticated: true,
+      enrolledCourses: ['1'],
+      completedCourses: [],
+      hasHydrated: true,
+    };
+    return fn ? fn(mock) : mock;
   }),
 }));
 
 vi.mock('../store/useProgressStore', () => ({
-  useProgressStore: () => ({
-    courseProgress: {},
-    lastAccessedLesson: {},
+  useProgressStore: vi.fn((fn) => {
+    const mock = {
+      courseProgress: {},
+      lastAccessedLesson: {},
+    };
+    return fn ? fn(mock) : mock;
   }),
 }));
 

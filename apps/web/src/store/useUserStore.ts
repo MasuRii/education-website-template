@@ -10,6 +10,7 @@ interface UserState {
   enrolledCourses: string[];
   completedCourses: string[];
   isLoading: boolean;
+  hasHydrated: boolean;
   error: string | null;
 
   // Actions
@@ -20,6 +21,7 @@ interface UserState {
   enrollInCourse: (courseId: string) => void;
   completeCourse: (courseId: string) => void;
   setLoading: (loading: boolean) => void;
+  setHasHydrated: (hasHydrated: boolean) => void;
   setError: (error: string | null) => void;
 }
 
@@ -36,6 +38,7 @@ export const useUserStore = create<UserState>()(
       enrolledCourses: [],
       completedCourses: [],
       isLoading: false,
+      hasHydrated: false,
       error: null,
 
       // Actions
@@ -183,10 +186,16 @@ export const useUserStore = create<UserState>()(
       },
 
       setLoading: (loading) => set({ isLoading: loading }),
+      setHasHydrated: (hasHydrated) => set({ hasHydrated }),
       setError: (error) => set({ error }),
     }),
     {
       name: 'education-website-user-storage',
+      onRehydrateStorage: (state) => {
+        return () => {
+          state.setHasHydrated(true);
+        };
+      },
     }
   )
 );

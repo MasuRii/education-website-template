@@ -92,6 +92,7 @@ vi.mock('../store/useUserStore', () => {
     login: mockLogin,
     loginWithSocial: vi.fn(() => Promise.resolve()),
     isLoading: false,
+    hasHydrated: true,
     error: null,
     setError: vi.fn(),
     isAuthenticated: false,

@@ -44,34 +44,41 @@ import { formatDuration } from '../utils';
  * learning progress, enrolled courses, and statistics.
  */
 const Dashboard: React.FC = () => {
-  const { user, enrolledCourses, completedCourses } = useUserStore();
-  const {
-    courses,
-    isLoading: coursesLoading,
-    loadCourses,
-    error: coursesError,
-  } = useCourseStore();
-  const { courseProgress, lastAccessedLesson } = useProgressStore();
+  const user = useUserStore((s) => s.user);
+  const enrolledCourses = useUserStore((s) => s.enrolledCourses);
+  const completedCourses = useUserStore((s) => s.completedCourses);
+  const hasHydrated = useUserStore((s) => s.hasHydrated);
+
+  const courses = useCourseStore((s) => s.courses) || [];
+  const coursesLoading = useCourseStore((s) => s.isLoading);
+  const coursesInitialized = useCourseStore((s) => s.initialized);
+  const loadCourses = useCourseStore((s) => s.loadCourses);
+  const coursesError = useCourseStore((s) => s.error);
+
+  const courseProgress = useProgressStore((s) => s.courseProgress);
+  const lastAccessedLesson = useProgressStore((s) => s.lastAccessedLesson);
 
   useEffect(() => {
-    if (courses.length === 0) {
+    if (coursesInitialized && courses.length === 0) {
+      loadCourses();
+    } else if (!coursesInitialized && !coursesLoading) {
       loadCourses();
     }
-  }, [courses.length, loadCourses]);
+  }, [courses.length, coursesInitialized, coursesLoading, loadCourses]);
 
   // Derived data
   const enrolledCoursesData = useMemo(() => {
-    return courses.filter((course: Course) =>
-      enrolledCourses.includes(course.id)
+    return (courses || []).filter((course: Course) =>
+      (enrolledCourses || []).includes(course.id)
     );
   }, [courses, enrolledCourses]);
 
   const stats = useMemo(() => {
-    const totalEnrolled = enrolledCourses.length;
-    const totalCompleted = completedCourses.length;
+    const totalEnrolled = enrolledCourses?.length || 0;
+    const totalCompleted = completedCourses?.length || 0;
     const inProgress = totalEnrolled - totalCompleted;
 
-    const progressValues = Object.values(courseProgress) as number[];
+    const progressValues = Object.values(courseProgress || {}) as number[];
     const averageProgress =
       progressValues.length > 0
         ? Math.round(
@@ -116,13 +123,41 @@ const Dashboard: React.FC = () => {
   const continueLearningCourse = useMemo(() => {
     // Sort by last accessed if we had timestamps, for now just pick one with progress < 100
     return enrolledCoursesData
-      .filter((course: Course) => (courseProgress[course.id] || 0) < 100)
+      .filter((course: Course) => (courseProgress?.[course.id] || 0) < 100)
       .sort((a: Course, b: Course) => {
-        const aHasLast = lastAccessedLesson[a.id] ? 1 : 0;
-        const bHasLast = lastAccessedLesson[b.id] ? 1 : 0;
+        const aHasLast = lastAccessedLesson?.[a.id] ? 1 : 0;
+        const bHasLast = lastAccessedLesson?.[b.id] ? 1 : 0;
         return bHasLast - aHasLast;
       })[0];
   }, [enrolledCoursesData, courseProgress, lastAccessedLesson]);
+
+  if (!hasHydrated) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="animate-pulse space-y-8">
+          <div className="space-y-2">
+            <div className="h-8 w-64 bg-surface-tertiary rounded" />
+            <div className="h-4 w-96 bg-surface-tertiary rounded" />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-32 bg-surface-tertiary rounded-xl" />
+            ))}
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2 space-y-8">
+              <div className="h-48 bg-surface-tertiary rounded-xl" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="h-64 bg-surface-tertiary rounded-xl" />
+                <div className="h-64 bg-surface-tertiary rounded-xl" />
+              </div>
+            </div>
+            <div className="h-96 bg-surface-tertiary rounded-xl" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!user) {
     return (
@@ -184,10 +219,12 @@ const Dashboard: React.FC = () => {
                         {typeof stat.value === 'number' ? (
                           <CountUp to={stat.value} />
                         ) : (
-                          <>
-                            <CountUp to={parseInt(stat.value)} />
-                            {stat.value.toString().replace(/[0-9]/g, '')}
-                          </>
+                          <div className="flex items-baseline">
+                            <CountUp to={parseInt(String(stat.value || '0'))} />
+                            <span className="text-sm ml-0.5">
+                              {String(stat.value || '').replace(/[0-9]/g, '')}
+                            </span>
+                          </div>
                         )}
                       </div>
                     </div>

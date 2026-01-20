@@ -26,6 +26,7 @@ const Courses: React.FC = () => {
   const {
     courses,
     isLoading,
+    initialized,
     loadCourses,
     searchQuery,
     setSearchQuery,
@@ -269,7 +270,7 @@ const Courses: React.FC = () => {
                     title="Failed to load courses"
                   />
                 </motion.div>
-              ) : isLoading ? (
+              ) : (isLoading || !initialized) ? (
                 <motion.div
                   key="loading"
                   initial={{ opacity: 0 }}

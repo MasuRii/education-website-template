@@ -129,6 +129,7 @@ describe('Courses Page', () => {
     (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
+      initialized: true,
       loadCourses: mockLoadCourses,
       searchQuery: '',
       setSearchQuery: mockSetSearchQuery,
@@ -162,6 +163,7 @@ describe('Courses Page', () => {
     (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
+      initialized: true,
       loadCourses: mockLoadCourses,
       searchQuery: '',
       setSearchQuery: mockSetSearchQuery,
@@ -183,6 +185,7 @@ describe('Courses Page', () => {
     (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
+      initialized: true,
       loadCourses: mockLoadCourses,
       searchQuery: '',
       setSearchQuery: mockSetSearchQuery,
@@ -204,6 +207,7 @@ describe('Courses Page', () => {
     (useCourseStore as any).mockReturnValue({
       courses: [],
       isLoading: true,
+      initialized: false,
       loadCourses: mockLoadCourses,
       searchQuery: '',
       setSearchQuery: mockSetSearchQuery,
@@ -226,6 +230,7 @@ describe('Courses Page', () => {
     (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
+      initialized: true,
       loadCourses: mockLoadCourses,
       searchQuery: 'React',
       setSearchQuery: mockSetSearchQuery,
@@ -247,6 +252,7 @@ describe('Courses Page', () => {
     (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
+      initialized: true,
       loadCourses: mockLoadCourses,
       searchQuery: 'Non-existent',
       setSearchQuery: mockSetSearchQuery,
@@ -267,6 +273,7 @@ describe('Courses Page', () => {
     (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
+      initialized: true,
       loadCourses: mockLoadCourses,
       searchQuery: 'React',
       setSearchQuery: mockSetSearchQuery,
@@ -288,6 +295,7 @@ describe('Courses Page', () => {
     (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
+      initialized: true,
       loadCourses: mockLoadCourses,
       searchQuery: 'SomethingThatDoesNotExist',
       setSearchQuery: mockSetSearchQuery,
@@ -336,6 +344,7 @@ describe('Courses Page', () => {
     (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
+      initialized: true,
       loadCourses: mockLoadCourses,
       searchQuery: '',
       setSearchQuery: mockSetSearchQuery,
@@ -449,6 +458,7 @@ describe('Courses Page', () => {
     (useCourseStore as any).mockReturnValue({
       courses: mockCourses,
       isLoading: false,
+      initialized: true,
       loadCourses: mockLoadCourses,
       searchQuery: '',
       setSearchQuery: mockSetSearchQuery,

@@ -18,6 +18,7 @@ interface CourseState {
   filters: CourseFilters;
   searchQuery: string;
   isLoading: boolean;
+  initialized: boolean;
   error: string | null;
 
   // Actions
@@ -26,6 +27,7 @@ interface CourseState {
   setFilters: (filters: Partial<CourseFilters>) => void;
   setSearchQuery: (query: string) => void;
   setLoading: (loading: boolean) => void;
+  setInitialized: (initialized: boolean) => void;
   setError: (error: string | null) => void;
 
   // Async Actions
@@ -49,6 +51,7 @@ export const useCourseStore = create<CourseState>((set, get) => ({
   },
   searchQuery: '',
   isLoading: false,
+  initialized: false,
   error: null,
 
   // Actions
@@ -60,6 +63,7 @@ export const useCourseStore = create<CourseState>((set, get) => ({
     })),
   setSearchQuery: (query) => set({ searchQuery: query }),
   setLoading: (loading) => set({ isLoading: loading }),
+  setInitialized: (initialized) => set({ initialized }),
   setError: (error) => set({ error }),
 
   // Async Actions
@@ -69,12 +73,13 @@ export const useCourseStore = create<CourseState>((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const courses = await fetchCourses();
-      set({ courses, isLoading: false });
+      set({ courses, isLoading: false, initialized: true });
     } catch (error) {
       set({
         error:
           error instanceof Error ? error.message : 'Failed to fetch courses',
         isLoading: false,
+        initialized: true,
       });
     }
   },

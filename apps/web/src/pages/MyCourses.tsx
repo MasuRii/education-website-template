@@ -32,7 +32,7 @@ const MyCourses: React.FC = () => {
     error: coursesError,
     refetch: refetchCourses,
   } = useCourses();
-  const { enrolledCourses, isAuthenticated } = useUserStore();
+  const { enrolledCourses, isAuthenticated, hasHydrated } = useUserStore();
   const { courseProgress } = useProgressStore();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -81,6 +81,28 @@ const MyCourses: React.FC = () => {
 
     return result;
   }, [myCourses, searchQuery, activeTab, courseProgress]);
+
+  if (!hasHydrated) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <div className="animate-pulse">
+          <div className="flex justify-between items-center mb-8">
+            <div className="space-y-2">
+              <div className="h-8 w-48 bg-surface-tertiary rounded" />
+              <div className="h-4 w-64 bg-surface-tertiary rounded" />
+            </div>
+            <div className="h-10 w-80 bg-surface-tertiary rounded-lg" />
+          </div>
+          <div className="h-10 w-96 bg-surface-tertiary rounded-lg mb-8" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-64 bg-surface-tertiary rounded-xl" />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">

@@ -80,8 +80,8 @@
       "steps": ["Create new Astro project: npm create astro@latest -- --template minimal", "Add React integration: npx astro add react", "Add Tailwind integration: npx astro add tailwind", "Verify astro.config.mjs has correct settings"],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "1.0.3",
@@ -91,7 +91,7 @@
       "effort": "S",
       "risk": "M",
       "passes": false,
-      "status": "pending"
+      "status": "actionable"
     },
     {
       "id": "1.0.4",

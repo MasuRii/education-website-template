@@ -9,3 +9,10 @@
 - Status transition: actionable → active → done
 - Summary: Verified runtime prerequisites (Bun 1.3.5, Node v24.8.0). Logged versions to versions.txt.
 - Files modified: prd.json, progress.txt, versions.txt
+
+## Iteration 2 - 2026-01-21T01:52:00.000Z
+- Task ID: 1.0.2
+- Status transition: actionable → active → done
+- Summary: Created Astro project structure in apps/astro-web with React and Tailwind integrations. Verified astro.config.mjs. Excluded apps/astro-web from root tsconfig.json to avoid type conflicts.
+- Files modified: prd.json, progress.txt, tsconfig.json, apps/astro-web/*
+

@@ -15,14 +15,14 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-brand-primary text-text-inverse hover:bg-brand-primary-dark shadow-sm',
+        primary: 'bg-brand-primary text-white hover:bg-brand-primary-dark shadow-sm',
         secondary:
-          'bg-brand-secondary text-text-inverse hover:bg-brand-secondary-dark shadow-sm',
+          'bg-brand-secondary text-white hover:bg-brand-secondary-dark shadow-sm',
         outline:
-          'border border-border-primary bg-surface-primary hover:bg-surface-secondary text-text-primary',
-        ghost: 'bg-transparent hover:bg-surface-tertiary text-text-secondary',
-        danger: 'bg-error text-text-inverse hover:bg-error-dark shadow-sm',
-        success: 'bg-success text-text-inverse hover:bg-success-dark shadow-sm',
+          'border border-border-primary bg-transparent hover:bg-surface-secondary text-text-primary',
+        ghost: 'bg-transparent hover:bg-surface-tertiary text-text-primary',
+        danger: 'bg-error text-white hover:bg-error-dark shadow-sm',
+        success: 'bg-success text-white hover:bg-success-dark shadow-sm',
       },
       size: {
         xs: 'h-7 px-2 text-[10px]',

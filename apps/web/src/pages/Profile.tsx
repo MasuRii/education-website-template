@@ -136,7 +136,7 @@ const Profile: React.FC = () => {
                   <Camera size={24} className="text-text-inverse" />
                 </div>
                 <div className="absolute bottom-0 right-0 p-1.5 bg-surface-primary rounded-full shadow-sm border border-border-primary">
-                  <div className="bg-brand-primary p-1 rounded-full text-text-inverse">
+                  <div className="bg-brand-primary p-1 rounded-full text-white">
                     <UserIcon size={12} />
                   </div>
                 </div>

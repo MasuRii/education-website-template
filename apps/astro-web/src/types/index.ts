@@ -81,6 +81,6 @@ export interface Testimonial {
   name: string;
   role: string;
   avatar: string;
-  content: string;
+  quote: string;
   rating: number;
 }

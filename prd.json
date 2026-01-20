@@ -240,8 +240,8 @@
       "steps": ["Create src/pages/index.astro", "Implement Hero section with CTA buttons", "Add Featured Courses section", "Add Categories overview", "Add Testimonials preview section", "Add Newsletter signup form"],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.1.2",

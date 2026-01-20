@@ -95,6 +95,13 @@
 - Summary: Created data fetching utilities for static JSON. Implemented robust fetchData helper in apps/astro-web/src/utils/data.ts that works in both server-side build (FS) and client-side (fetch) environments. Defined TypeScript interfaces for all data types in src/types/index.ts. Added request caching and verified functionality with bun test.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/types/index.ts, apps/astro-web/src/utils/data.ts, apps/astro-web/src/utils/data.test.ts
 
+## Iteration 18 - 2026-01-21T03:31:00.000Z
+- Task ID: 3.1.1
+- Status transition: actionable → active → done
+- Summary: Implemented the Home page (index.astro) with Hero section, Featured Courses, Categories overview, Testimonials preview, and Newsletter signup form. Integrated data fetching from static JSON files and utilized existing UI components (Button, Card, Badge, Avatar). Updated Testimonial interface to match JSON data schema and enhanced Badge component to support standard class prop.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/pages/index.astro, apps/astro-web/src/types/index.ts, apps/astro-web/src/components/ui/Badge.astro
+
+
 
 
 

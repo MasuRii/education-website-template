@@ -1,0 +1,43 @@
+---
+const currentYear = new Date().getFullYear();
+---
+<footer class="bg-surface-secondary border-t border-border-subtle py-12 px-6">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+    <div class="col-span-1 md:col-span-1">
+      <div class="flex items-center gap-2 mb-4">
+        <div class="w-8 h-8 bg-brand-primary rounded-lg flex items-center justify-center text-white font-bold">E</div>
+        <span class="text-xl font-display font-bold text-text-primary">EduPlatform</span>
+      </div>
+      <p class="text-text-secondary text-sm">
+        Providing quality education for everyone, everywhere. Start your learning journey today.
+      </p>
+    </div>
+    <div>
+      <h3 class="font-bold text-text-primary mb-4">Platform</h3>
+      <ul class="space-y-2 text-sm text-text-secondary">
+        <li><a href="/courses" class="hover:text-brand-primary transition-colors">Browse Courses</a></li>
+        <li><a href="/instructors" class="hover:text-brand-primary transition-colors">Instructors</a></li>
+        <li><a href="/pricing" class="hover:text-brand-primary transition-colors">Pricing</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold text-text-primary mb-4">Company</h3>
+      <ul class="space-y-2 text-sm text-text-secondary">
+        <li><a href="/about" class="hover:text-brand-primary transition-colors">About Us</a></li>
+        <li><a href="/contact" class="hover:text-brand-primary transition-colors">Contact</a></li>
+        <li><a href="/faq" class="hover:text-brand-primary transition-colors">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold text-text-primary mb-4">Support</h3>
+      <ul class="space-y-2 text-sm text-text-secondary">
+        <li><a href="#" class="hover:text-brand-primary transition-colors">Help Center</a></li>
+        <li><a href="#" class="hover:text-brand-primary transition-colors">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-brand-primary transition-colors">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-border-subtle text-center text-text-muted text-sm">
+    &copy; {currentYear} EduPlatform. All rights reserved. Built with Astro.
+  </div>
+</footer>

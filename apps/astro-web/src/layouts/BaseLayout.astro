@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = 'EduPlatform - Learn Anything, Anywhere', 
+  description = 'A comprehensive education platform offering high-quality courses for professional and personal development.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+
+    <!-- Theme Initialization Script -->
+    <script is:inline>
+      const getTheme = () => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('education-platform-theme')) {
+          try {
+            const saved = localStorage.getItem('education-platform-theme');
+            const parsed = JSON.parse(saved);
+            if (parsed?.state?.theme) {
+              return parsed.state.theme;
+            }
+          } catch (e) {
+            console.error('Error parsing theme from localStorage', e);
+          }
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      };
+
+      const setTheme = (theme) => {
+        document.documentElement.setAttribute('data-theme', theme);
+        const state = { state: { theme: theme } };
+        localStorage.setItem('education-platform-theme', JSON.stringify(state));
+      };
+
+      const theme = getTheme();
+      setTheme(theme);
+
+      // Listen for theme change events (can be dispatched from any component)
+      window.addEventListener('theme-change', (e) => {
+        setTheme(e.detail.theme);
+      });
+    </script>
+  </head>
+  <body class="bg-surface-primary text-text-primary font-sans min-h-screen flex flex-col">
+    <Header />
+    <main class="flex-grow">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    /* Base styles for smooth transitions */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+</style>

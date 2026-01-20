@@ -1,29 +1,20 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Education Website - Astro</title>
-	</head>
-	<body className="bg-surface-primary text-text-primary font-sans">
-		<main className="min-h-screen flex flex-col items-center justify-center p-4">
-			<h1 className="text-5xl font-display font-bold text-brand-primary mb-4">Astro + Education</h1>
-			<p className="text-xl text-text-secondary max-w-md text-center">
-				This is a migrated page using design tokens and Tailwind CSS v4.
-			</p>
-			<div className="mt-8 flex gap-4">
-				<button className="px-6 py-2 bg-brand-primary text-white rounded-md shadow-md hover:bg-brand-primary-dark transition-colors">
-					Primary Action
-				</button>
-				<button className="px-6 py-2 bg-brand-secondary text-white rounded-md shadow-md hover:bg-brand-secondary-dark transition-colors">
-					Secondary Action
-				</button>
-			</div>
-		</main>
-	</body>
-</html>
+<BaseLayout title="Astro + Education - Home">
+	<section class="min-h-[60vh] flex flex-col items-center justify-center p-4 text-center">
+		<h1 class="text-5xl font-display font-bold text-brand-primary mb-4">Astro + Education</h1>
+		<p class="text-xl text-text-secondary max-w-md">
+			This is a migrated page using design tokens and Tailwind CSS v4, now wrapped in BaseLayout.
+		</p>
+		<div class="mt-8 flex gap-4">
+			<button class="px-6 py-2 bg-brand-primary text-white rounded-md shadow-md hover:bg-brand-primary-dark transition-colors">
+				Primary Action
+			</button>
+			<button class="px-6 py-2 bg-brand-secondary text-white rounded-md shadow-md hover:bg-brand-secondary-dark transition-colors">
+				Secondary Action
+			</button>
+		</div>
+	</section>
+</BaseLayout>

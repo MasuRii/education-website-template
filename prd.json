@@ -67,8 +67,8 @@
       ],
       "effort": "S",
       "risk": "M",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "1.1.2",

@@ -11,6 +11,7 @@ export default defineConfig({
   base: '/education-website-template',
   integrations: [react()],
   vite: {
+    // @ts-ignore
     plugins: [tailwindcss()]
   }
 });

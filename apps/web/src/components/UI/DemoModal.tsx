@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import React, { useEffect } from 'react';
+import React, { useEffect, useId } from 'react';
 
 import Button from './Button';
 import { Modal, ModalContent, ModalFooter, ModalHeader, ModalTitle } from './Modal';
@@ -23,6 +23,9 @@ const DemoModal: React.FC<DemoModalProps> = ({
   message,
   linkUrl,
 }) => {
+  const id = useId();
+  const descriptionId = `demo-modal-description-${id}`;
+
   // Simple focus trap and initial focus management
   useEffect(() => {
     if (!isOpen) return;
@@ -79,7 +82,13 @@ const DemoModal: React.FC<DemoModalProps> = ({
   }, [isOpen]);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="md" className="sm:max-w-[480px]">
+    <Modal 
+      isOpen={isOpen} 
+      onClose={onClose} 
+      size="md" 
+      className="sm:max-w-[480px]"
+      ariaDescribedBy={descriptionId}
+    >
       <ModalHeader onClose={onClose} className="border-b-0 pb-0">
         <ModalTitle className="flex items-center gap-3 text-xl font-bold">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary">
@@ -91,7 +100,7 @@ const DemoModal: React.FC<DemoModalProps> = ({
       
       <ModalContent className="pt-4">
         <div className="space-y-4">
-          <p className="text-text-secondary leading-relaxed">
+          <p id={descriptionId} className="text-text-secondary leading-relaxed">
             {message}
           </p>
           
@@ -108,7 +117,7 @@ const DemoModal: React.FC<DemoModalProps> = ({
             </div>
           )}
           
-          <div className="rounded-xl bg-brand-primary/5 p-4 border border-brand-primary/10">
+          <div role="note" className="rounded-xl bg-brand-primary/5 p-4 border border-brand-primary/10">
             <div className="flex gap-3">
               <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" />
               <p className="text-xs text-text-secondary leading-relaxed">

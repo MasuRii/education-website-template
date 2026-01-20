@@ -9,6 +9,7 @@ export interface ModalProps {
   className?: string;
   size?: ModalSize;
   showCloseButton?: boolean;
+  ariaDescribedBy?: string;
 }
 
 export interface ConfirmDialogProps {

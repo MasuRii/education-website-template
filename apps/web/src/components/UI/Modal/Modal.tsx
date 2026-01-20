@@ -24,6 +24,7 @@ const Modal = ({
   children,
   className,
   size = 'md',
+  ariaDescribedBy,
 }: ModalProps) => {
   const id = useId();
   const titleId = `modal-title-${id}`;
@@ -75,6 +76,7 @@ const Modal = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
+            aria-describedby={ariaDescribedBy}
             tabIndex={-1}
             className={cn(
               'relative z-10 w-full overflow-hidden rounded-xl bg-white shadow-2xl flex flex-col focus:outline-none',

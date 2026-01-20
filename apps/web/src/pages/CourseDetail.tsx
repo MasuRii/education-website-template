@@ -28,6 +28,7 @@ import {
   EmptyState,
   ErrorAlert,
   ErrorBoundary,
+  ExternalLink,
   GeneralIllustration,
   Modal,
   ModalContent,
@@ -534,9 +535,12 @@ const CourseDetail: React.FC = () => {
                     </div>
 
                     <div className="mt-8 pt-8 border-t border-border-secondary flex items-center justify-between">
-                      <button className="text-sm font-bold text-text-primary hover:text-brand-primary transition-colors">
+                      <ExternalLink
+                        href={`https://twitter.com/intent/tweet?text=Check out this course: ${course.title}&url=${window.location.href}`}
+                        className="text-sm font-bold text-text-primary hover:text-brand-primary transition-colors"
+                      >
                         Share
-                      </button>
+                      </ExternalLink>
                       <button className="text-sm font-bold text-text-primary hover:text-brand-primary transition-colors">
                         Gift this course
                       </button>

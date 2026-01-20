@@ -9,6 +9,7 @@ import { cn } from '../../utils/cn';
 import { Avatar } from '../UI/Avatar';
 import Badge from '../UI/Badge';
 import { HoverCard } from '../UI/Card/HoverCard';
+import { ExternalLink } from '../UI/ExternalLink';
 import Rating from '../UI/Rating';
 
 interface InstructorCardProps {
@@ -53,34 +54,34 @@ const InstructorCard: React.FC<InstructorCardProps> = React.memo(
             </div>
             <div className="flex gap-2">
               {instructor.socialLinks.linkedin && (
-                <a
+                <ExternalLink
                   href={instructor.socialLinks.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-text-tertiary hover:text-[#0A66C2] transition-colors"
                 >
                   <Linkedin className="w-4 h-4" />
-                </a>
+                </ExternalLink>
               )}
               {instructor.socialLinks.twitter && (
-                <a
+                <ExternalLink
                   href={instructor.socialLinks.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-text-tertiary hover:text-[#1DA1F2] transition-colors"
                 >
                   <Twitter className="w-4 h-4" />
-                </a>
+                </ExternalLink>
               )}
               {instructor.socialLinks.youtube && (
-                <a
+                <ExternalLink
                   href={instructor.socialLinks.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-text-tertiary hover:text-[#FF0000] transition-colors"
                 >
                   <Youtube className="w-4 h-4" />
-                </a>
+                </ExternalLink>
               )}
             </div>
           </div>
@@ -175,34 +176,34 @@ const InstructorCard: React.FC<InstructorCardProps> = React.memo(
       </div>
       <div className="flex justify-center gap-4">
         {instructor.socialLinks.linkedin && (
-          <a
+          <ExternalLink
             href={instructor.socialLinks.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="text-text-tertiary hover:text-[#0A66C2] transition-colors"
           >
             <Linkedin className="w-5 h-5" />
-          </a>
+          </ExternalLink>
         )}
         {instructor.socialLinks.twitter && (
-          <a
+          <ExternalLink
             href={instructor.socialLinks.twitter}
             target="_blank"
             rel="noopener noreferrer"
             className="text-text-tertiary hover:text-[#1DA1F2] transition-colors"
           >
             <Twitter className="w-5 h-5" />
-          </a>
+          </ExternalLink>
         )}
         {instructor.socialLinks.youtube && (
-          <a
+          <ExternalLink
             href={instructor.socialLinks.youtube}
             target="_blank"
             rel="noopener noreferrer"
             className="text-text-tertiary hover:text-[#FF0000] transition-colors"
           >
             <Youtube className="w-5 h-5" />
-          </a>
+          </ExternalLink>
         )}
       </div>
     </HoverCard>

@@ -3,3 +3,9 @@
 - Summary: Audited and fixed button contrast issues. Updated Button.tsx to use text-white for brand/solid variants and improved outline/ghost variants. Fixed text-text-inverse usage on brand backgrounds in Header, Sidebar, and Profile components to ensure readability in dark mode.
 - Files: apps/web/src/components/UI/Button/Button.tsx, apps/web/src/components/Layout/Header.tsx, apps/web/src/components/Layout/Sidebar.tsx, apps/web/src/pages/Profile.tsx
 - Status: pending -> active -> done
+
+## Iteration 6 - 2026-01-20T15:30:00.000Z
+- Task: 2.1.2
+- Summary: Audited and fixed contrast issues in Badge, Tabs, Rating, and Input components. Updated dark-theme.css to include semantic color overrides for dark mode to ensure proper contrast. Refactored components to use theme-aware semantic tokens instead of hardcoded or non-theme Tailwind classes.
+- Files: apps/web/src/theme/dark-theme.css, apps/web/src/components/UI/Badge/Badge.tsx, apps/web/src/components/UI/Tabs/Tabs.tsx, apps/web/src/components/UI/Rating/Rating.tsx, apps/web/src/components/UI/Input/Input.tsx
+- Status: pending -> active -> done

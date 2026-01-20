@@ -5,7 +5,7 @@ import React, { createContext, useContext, useId, useState } from 'react';
 import { cn } from '../../../utils/cn';
 
 const tabsListVariants = cva(
-  'inline-flex items-center justify-center rounded-lg bg-neutral-100 p-1 text-neutral-500',
+  'inline-flex items-center justify-center rounded-lg bg-surface-secondary p-1 text-text-tertiary',
   {
     variants: {
       orientation: {
@@ -153,18 +153,18 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = ({
       aria-controls={contentId}
       disabled={disabled}
       onClick={() => context.onValueChange(value)}
-      className={cn(
+        className={cn(
         tabsTriggerVariants({ orientation }),
         isActive
-          ? 'text-neutral-900'
-          : 'hover:text-neutral-700 hover:bg-neutral-50/50',
+          ? 'text-text-primary'
+          : 'hover:text-text-secondary hover:bg-surface-primary/50',
         className
       )}
     >
       {isActive && (
         <motion.div
           layoutId="activeTab"
-          className="absolute inset-0 z-0 rounded-md bg-white shadow-sm"
+          className="absolute inset-0 z-0 rounded-md bg-surface-primary shadow-sm"
           transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
         />
       )}

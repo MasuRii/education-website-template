@@ -40,11 +40,19 @@ This report documents findings from the diagnostic analysis phase of the project
 
 ### 4.1 Demo Modal Integration
 - **Findings:** Social media and external links are currently hardcoded as standard `<a>` tags. To maintain a "demo" experience, these should be intercepted to show a `DemoModal`.
-- **Identified Locations:**
-  - `InstructorCard.tsx` (LinkedIn, Twitter, Youtube)
-  - `Footer.tsx` (Facebook, Twitter, Instagram, Linkedin)
-  - `CourseDetail.tsx` (Share buttons)
-  - Data files: `instructors.json`, `coursera-courses.csv`.
+- **Identified Locations for Conversion (TASK-5.3.1):**
+  - `apps/web/src/components/Layout/Footer.tsx`:
+    - Line 50: Social links (Facebook, Twitter, Instagram, Linkedin).
+    - Line 106: Support links (Help Center, FAQ).
+  - `apps/web/src/components/Features/InstructorCard.tsx`:
+    - Lines 56, 66, 77: Instructor social links in horizontal card layout.
+    - Lines 178, 188, 198: Instructor social links in grid card layout.
+  - `apps/web/src/pages/CourseDetail.tsx`:
+    - Line 538: Share button.
+  - **Data Sources with External URLs:**
+    - `apps/web/public/data/instructors.json`: Contains `socialLinks` object for all instructors.
+    - `scripts/data/raw/coursera-courses.csv`: Raw data source with external Coursera links.
+- **External Link Patterns:** Configured in `apps/web/src/constants/links.ts` including social media, course providers, and developer platforms.
 
 ## 5. Layout Components (New)
 

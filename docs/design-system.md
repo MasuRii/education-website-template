@@ -82,7 +82,24 @@ Reusable components are located in `apps/web/src/components/UI/`.
 - **Pagination**: Smooth page switching for large lists.
 - **Progress / CircularProgress**: Visual representation of task completion.
 
----
+## 🌗 Theming
+
+The design system supports a full light and dark mode implementation using CSS custom properties (tokens) and the `data-theme` attribute on the document root.
+
+### Implementation Details
+- **Persistence**: Theme preference is saved to `localStorage` and automatically re-hydrated on page load.
+- **System Sync**: The system respects `prefers-color-scheme` and synchronizes in real-time with OS-level theme changes.
+- **Toggle**: A centralized `ThemeToggle` component (Sun/Moon icons) allows users to manually switch themes.
+- **FOUC Prevention**: Immediate attribute synchronization on store module load and `useLayoutEffect` in the provider ensure a flash-free experience.
+
+### Semantic Overrides
+When `data-theme='dark'` is applied, key semantic tokens are overridden in `apps/web/src/theme/dark-theme.css`:
+
+- **Surfaces**: Shift from light grays to deep charcoal/black (`neutral-950` to `neutral-800`).
+- **Text**: Inverts from dark grays to high-contrast light grays (`neutral-50` to `neutral-400`).
+- **Borders**: Subtler, darker separation using `neutral-800` and `neutral-700`.
+- **Subtle Accents**: Brand and semantic "subtle" colors use deeper, more saturated shades for better visibility on dark surfaces.
+- **Shadows**: Opacity is increased to maintain depth and separation on dark backgrounds.
 
 ## Usage Guidelines
 

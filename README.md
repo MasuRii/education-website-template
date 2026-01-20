@@ -51,8 +51,6 @@ The project features a comprehensive design system focused on professional adult
 - **Animations**: Performance-conscious micro-interactions powered by **Framer Motion**.
 - **Accessibility**: Built-in support for reduced motion, keyboard navigation, and ARIA standards.
 
-For detailed documentation, see [docs/design-system.md](docs/design-system.md).
-
 ## 🌗 Theming
 
 The project features a full light/dark mode system:

@@ -19,7 +19,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
   size = 'md',
   showValue = false,
   className,
-  colorClassName = 'bg-primary-600',
+  colorClassName = 'bg-brand-primary',
 }) => {
   const percentage = Math.min(Math.max(0, (value / max) * 100), 100);
 

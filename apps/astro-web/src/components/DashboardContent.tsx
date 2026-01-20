@@ -26,6 +26,7 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
     role: 'admin',
     enrolledCourses: ['bc2f1680-4a7c-44f1-849f-eef2c9f8f4d1', '5d0d8dd7-4bab-40aa-adde-54f7a95cfa13', 'ce65cc10-431c-480a-996d-4a903b1d64a2'],
     completedCourses: ['bc2f1680-4a7c-44f1-849f-eef2c9f8f4d1', '5d0d8dd7-4bab-40aa-adde-54f7a95cfa13'],
+    wishlist: ['407e32a6-2917-48f5-9302-398284693b27'],
     createdAt: new Date().toISOString(),
   };
 

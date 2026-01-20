@@ -8,6 +8,7 @@ export interface User {
   role: UserRole;
   enrolledCourses: string[];
   completedCourses: string[];
+  wishlist: string[];
   createdAt: string;
 }
 

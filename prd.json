@@ -280,8 +280,8 @@
       "steps": ["Create src/pages/my-courses.astro", "Display enrolled courses list", "Add continue learning buttons", "Show course progress indicators", "Add wishlist section if applicable"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.1.6",

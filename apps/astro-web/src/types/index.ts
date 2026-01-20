@@ -54,6 +54,7 @@ export interface User {
   role: 'student' | 'instructor' | 'admin';
   enrolledCourses: string[];
   completedCourses: string[];
+  wishlist: string[];
   createdAt: string;
 }
 

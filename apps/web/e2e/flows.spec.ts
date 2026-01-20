@@ -46,16 +46,17 @@ test.describe('Key User Flows', () => {
   test('navigating to course detail works', async ({ page }) => {
     await page.goto('/courses');
     
-    // Wait for courses to load
-    const firstCourseCard = page.locator('h3').first();
+    // Wait for courses to load in the results grid
+    const firstCourseCard = page.locator('main .grid h3').first();
     await expect(firstCourseCard).toBeVisible();
     
     const courseTitle = await firstCourseCard.innerText();
     
-    // Click on the course card (the whole card is interactive or has a link)
+    // Click on the course title
     await firstCourseCard.click();
     
     // Verify we are on the detail page
+    await page.waitForURL(/\/courses\/.+/);
     await expect(page).toHaveURL(/\/courses\/.+/);
     
     // Verify the title matches

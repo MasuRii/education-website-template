@@ -130,8 +130,8 @@
       "steps": ["Copy apps/web/src/theme/tokens.css to src/styles/", "Copy global CSS imports to src/styles/global.css", "Verify Tailwind config imports tokens correctly", "Test tokens work in Astro components"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "2.1.2",

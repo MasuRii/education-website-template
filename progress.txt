@@ -34,3 +34,9 @@
 - Summary: Set up pre-commit hooks for Astro project. Created .pre-commit-config.yaml. Updated .husky/pre-commit to include typecheck and lint-staged. Updated root package.json to include .astro files in lint-staged and integrated astro check into the typecheck script. Fixed type errors in astro.config.mjs and src/placeholder.test.ts in apps/astro-web. Installed @astrojs/check, eslint-plugin-astro, and astro-eslint-parser.
 - Files modified: prd.json, progress.txt, .pre-commit-config.yaml, .husky/pre-commit, package.json, apps/astro-web/package.json, apps/astro-web/astro.config.mjs, apps/astro-web/tsconfig.json, .eslintrc.json
 
+## Iteration 7 - 2026-01-21T19:00:00.000Z
+- Task ID: 2.1.1
+- Status transition: actionable → active → done
+- Summary: Migrated global styles and design tokens to Astro. Copied tokens.css and dark-theme.css to apps/astro-web/src/styles/. Updated global.css to import tokens and configured Tailwind v4 theme mapping. Updated index.astro to import global.css and use brand tokens.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/styles/tokens.css, apps/astro-web/src/styles/dark-theme.css, apps/astro-web/src/styles/global.css, apps/astro-web/src/pages/index.astro
+

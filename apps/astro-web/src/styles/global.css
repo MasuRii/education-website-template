@@ -1,1 +1,20 @@
 @import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@theme {
+  --font-sans: var(--font-family-sans);
+  --font-display: var(--font-family-display);
+  
+  --breakpoint-xs: 480px;
+  
+  /* Map custom properties to Tailwind theme if needed, 
+     though v4 picks up --color-* automatically */
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-secondary: var(--color-brand-secondary);
+}

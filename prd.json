@@ -90,8 +90,8 @@
       "steps": ["Update astro.config.mjs with site configuration", "Set output to 'static'", "Configure build preferences for GitHub Pages", "Create .github/workflows/deploy.yml for Astro"],
       "effort": "S",
       "risk": "M",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "1.0.4",

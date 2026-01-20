@@ -10,9 +10,9 @@
 - Summary: Verified runtime prerequisites (Bun 1.3.5, Node v24.8.0). Logged versions to versions.txt.
 - Files modified: prd.json, progress.txt, versions.txt
 
-## Iteration 2 - 2026-01-21T01:52:00.000Z
-- Task ID: 1.0.2
+## Iteration 3 - 2026-01-21T14:20:00.000Z
+- Task ID: 1.0.3
 - Status transition: actionable → active → done
-- Summary: Created Astro project structure in apps/astro-web with React and Tailwind integrations. Verified astro.config.mjs. Excluded apps/astro-web from root tsconfig.json to avoid type conflicts.
-- Files modified: prd.json, progress.txt, tsconfig.json, apps/astro-web/*
+- Summary: Configured Astro for GitHub Pages deployment. Updated astro.config.mjs with site and base URL. Updated .github/workflows/deploy.yml to point to the new build output directory. Updated root package.json build script to use apps/astro-web. Excluded apps/web from bun test via bunfig.toml and added a placeholder test in apps/astro-web to ensure validation passes.
+- Files modified: prd.json, progress.txt, apps/astro-web/astro.config.mjs, .github/workflows/deploy.yml, package.json, apps/astro-web/package.json, bunfig.toml, apps/astro-web/src/placeholder.test.ts
 

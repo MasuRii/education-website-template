@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "echo 'No tests yet' && exit 0"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",

@@ -7,8 +7,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://MasuRii.github.io',
+  base: '/education-website-template',
   integrations: [react()],
-
   vite: {
     plugins: [tailwindcss()]
   }

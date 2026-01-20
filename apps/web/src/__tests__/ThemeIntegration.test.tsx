@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ThemeProvider } from '../components/Layout/ThemeProvider';
 import ThemeToggle from '../components/UI/ThemeToggle';
@@ -144,6 +144,51 @@ describe('Theme Integration', () => {
       await waitFor(() => {
         expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
       });
+    });
+  });
+
+  describe('6.5.7 Empty localStorage', () => {
+    it('should default to system preference when localStorage is empty', async () => {
+      // 1. Mock matchMedia to return dark mode
+      vi.stubGlobal('matchMedia', vi.fn().mockImplementation((query) => ({
+        matches: query === '(prefers-color-scheme: dark)',
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })));
+
+      // 2. Clear localStorage
+      localStorage.clear();
+
+      // 3. Reset modules to force useThemeStore to re-initialize with the new matchMedia mock
+      vi.resetModules();
+      const { useThemeStore: freshStore } = await import('../store/useThemeStore');
+      const { ThemeProvider: FreshThemeProvider } = await import('../components/Layout/ThemeProvider');
+      
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+      // 4. Verify it defaults to dark mode (from matchMedia)
+      expect(freshStore.getState().theme).toBe('dark');
+
+      render(
+        <FreshThemeProvider>
+          <div />
+        </FreshThemeProvider>
+      );
+
+      await waitFor(() => {
+        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+      });
+
+      // 5. Verify no console errors
+      expect(consoleSpy).not.toHaveBeenCalled();
+
+      consoleSpy.mockRestore();
+      vi.unstubAllGlobals();
     });
   });
 });

@@ -1,47 +1,5 @@
-## Iteration 17 - 2026-01-21T15:00:00.000Z
-- Task: 9.1.1
-- Summary: Fixed ProgressBar colorClassName to use a valid Tailwind class. Changed the default bg-primary-600 (which was not defined in the config) to bg-brand-primary, which correctly maps to the brand primary color token. Verified with typecheck and unit tests.
-- Files: apps/web/src/components/Features/ProgressBar.tsx
-- Status: pending -> active -> done
+# Ralph Progress
 
-## Iteration 16 - 2026-01-21T14:00:00.000Z
-- Task: 8.1.1
-- Summary: Added creator attribution to the footer. Included "Created by MasuRii" with an ExternalLink to the author's GitHub profile, styled consistently with the existing footer text.
-- Files: apps/web/src/components/Layout/Footer.tsx
-- Status: pending -> active -> done
-
-## Iteration 15 - 2026-01-21T13:00:00.000Z
-- Task: 7.1.1
-- Summary: Audited pages and added demo modal to non-functional buttons/links. Updated CourseDetail (Gift/Coupon), Login (Forgot password), Hero (Watch Demo), and Footer (Subscribe) to show the DemoModal instead of 404s or doing nothing.
-- Files: apps/web/src/pages/CourseDetail.tsx, apps/web/src/pages/Login.tsx, apps/web/src/components/Landing/Hero.tsx, apps/web/src/components/Layout/Footer.tsx
-- Status: pending -> active -> done
-
-## Iteration 14 - 2026-01-21T12:00:00.000Z
-- Task: 6.1.2
-- Summary: Fixed RelatedCourses grid layout and other CourseCard grids for proper alignment. Added items-stretch to grid containers across multiple pages (Courses, Dashboard, Profile, MyCourses, CoursesPreview) to ensure cards in the same row have consistent height.
-- Files: apps/web/src/components/Features/RelatedCourses.tsx, apps/web/src/pages/Courses.tsx, apps/web/src/components/Landing/CoursesPreview.tsx, apps/web/src/pages/Profile.tsx, apps/web/src/pages/Dashboard.tsx, apps/web/src/pages/MyCourses.tsx
-- Status: pending -> active -> done
-
-## Iteration 13 - 2026-01-21T11:00:00.000Z
-- Task: 6.1.1
-- Summary: Refactored CourseCard layout for consistent alignment. Added flex-col to CardContent and mt-auto to metadata sections in both horizontal and vertical variants to ensure alignment regardless of title or description length.
-- Files: apps/web/src/components/Features/CourseCard.tsx
-- Status: pending -> active -> done
-
-## Iteration 12 - 2026-01-21T10:00:00.000Z
-- Task: 5.1.2
-- Summary: Updated CourseDetail.tsx to use formatRating utility for displaying course ratings. This ensures consistent decimal formatting (2 decimal places) for rating displays.
-- Files: apps/web/src/pages/CourseDetail.tsx
-- Status: pending -> active -> done
-
-## Iteration 11 - 2026-01-20T17:45:00.000Z
-- Task: 5.1.1
-- Summary: Added formatRating utility function to handle decimal formatting and edge cases for rating displays.
-- Files: apps/web/src/utils/formatters.ts
-- Status: pending -> active -> done
-
-## Iteration 10 - 2026-01-20T17:30:00.000Z
-- Task: 4.1.2
-- Summary: Reviewed and fixed filter URL sync effects in Courses.tsx. Optimized useEffect hooks to use targeted dependencies (categoryIdParam) and handle null values correctly for bidirectional synchronization between store and URL. Verified with typecheck and unit tests.
-- Files: apps/web/src/pages/Courses.tsx
-- Status: pending -> active -> done
+## Iteration 0 - Initialized 2026-01-20T17:38:57.704Z
+- Plan: prd.json
+- Notes: Initialized via ralph init.

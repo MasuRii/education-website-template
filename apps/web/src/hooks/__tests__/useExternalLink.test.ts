@@ -56,10 +56,45 @@ describe('useExternalLink', () => {
     it('should return false for empty or undefined URLs', () => {
       const { result } = renderHook(() => useExternalLink());
       expect(result.current.isExternalLink('')).toBe(false);
-      // @ts-expect-error - testing runtime behavior
+      // @ts-expect-error - testing runtime behavior with null
       expect(result.current.isExternalLink(null)).toBe(false);
     });
+
+
+    it('should return true for malformed URLs that throw in URL constructor', () => {
+      const { result } = renderHook(() => useExternalLink());
+      // http://[ is an invalid URL that throws when passed to new URL()
+      expect(result.current.isExternalLink('http://[')).toBe(true);
+    });
+
+    it('should return false for javascript: links', () => {
+      const { result } = renderHook(() => useExternalLink());
+      expect(result.current.isExternalLink('javascript:alert(1)')).toBe(false);
+    });
+
+    it('should return false for mailto: and tel: links', () => {
+      const { result } = renderHook(() => useExternalLink());
+      expect(result.current.isExternalLink('mailto:test@example.com')).toBe(false);
+      expect(result.current.isExternalLink('tel:+123456789')).toBe(false);
+    });
+
+    it('should handle extremely long strings without crashing', () => {
+      const { result } = renderHook(() => useExternalLink());
+      const longString = 'a'.repeat(10000);
+      expect(() => result.current.isExternalLink(longString)).not.toThrow();
+      expect(result.current.isExternalLink(longString)).toBe(false);
+    });
+
+    it('should return false for undefined or non-string inputs at runtime', () => {
+      const { result } = renderHook(() => useExternalLink());
+      // @ts-expect-error - testing runtime robustness with undefined
+      expect(result.current.isExternalLink(undefined)).toBe(false);
+      // @ts-expect-error - testing runtime robustness with object
+      expect(result.current.isExternalLink({})).toBe(false);
+    });
+
   });
+
 
   describe('handleLinkClick', () => {
     it('should intercept external links and open the modal', () => {

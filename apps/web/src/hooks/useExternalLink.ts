@@ -18,9 +18,10 @@ export const useExternalLink = () => {
    * @returns boolean - True if the URL is external.
    */
   const isExternalLink = useCallback((url: string): boolean => {
-    if (!url) return false;
+    if (typeof url !== 'string' || !url) return false;
     
     // Internal links starting with / or # are definitely internal
+
     if (url.startsWith('/') || url.startsWith('#')) return false;
     
     // Check for protocol

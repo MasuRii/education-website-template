@@ -16,3 +16,9 @@
 - Summary: Configured Astro for GitHub Pages deployment. Updated astro.config.mjs with site and base URL. Updated .github/workflows/deploy.yml to point to the new build output directory. Updated root package.json build script to use apps/astro-web. Excluded apps/web from bun test via bunfig.toml and added a placeholder test in apps/astro-web to ensure validation passes.
 - Files modified: prd.json, progress.txt, apps/astro-web/astro.config.mjs, .github/workflows/deploy.yml, package.json, apps/astro-web/package.json, bunfig.toml, apps/astro-web/src/placeholder.test.ts
 
+## Iteration 4 - 2026-01-21T15:30:00.000Z
+- Task ID: 1.0.4
+- Status transition: actionable → active → done
+- Summary: Installed Playwright and configured E2E testing infrastructure. Created root playwright.config.ts targeting the Astro app. Created tests/ directory with a basic smoke test. Added @types/node to root devDependencies.
+- Files modified: prd.json, progress.txt, playwright.config.ts, tests/smoke.spec.ts, package.json, bun.lock
+

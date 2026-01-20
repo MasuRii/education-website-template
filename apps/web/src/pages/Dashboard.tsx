@@ -61,12 +61,10 @@ const Dashboard: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (coursesInitialized && courses.length === 0) {
-      loadCourses();
-    } else if (!coursesInitialized && !coursesLoading) {
+    if (!coursesInitialized && !coursesLoading) {
       loadCourses();
     }
-  }, [courses.length, coursesInitialized, coursesLoading, loadCourses]);
+  }, [coursesInitialized, coursesLoading, loadCourses]);
 
   // Derived data
   const enrolledCoursesData = useMemo(() => {
@@ -470,7 +468,7 @@ const Dashboard: React.FC = () => {
                   <CardTitle className="text-lg">Recommended for You</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {courses.slice(10, 13).map((course: Course) => (
+                  {(courses || []).slice(10, 13).map((course: Course) => (
                     <Link
                       key={course.id}
                       to={`/courses/${course.id}`}

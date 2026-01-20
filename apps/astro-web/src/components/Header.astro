@@ -1,0 +1,66 @@
+---
+---
+<header class="bg-surface-primary border-b border-border-subtle py-4 px-6 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-brand-primary rounded-lg flex items-center justify-center text-white font-bold">E</div>
+      <span class="text-xl font-display font-bold text-text-primary">EduPlatform</span>
+    </div>
+    <nav class="hidden md:flex items-center gap-6">
+      <a href="/" class="text-text-secondary hover:text-brand-primary transition-colors">Home</a>
+      <a href="/courses" class="text-text-secondary hover:text-brand-primary transition-colors">Courses</a>
+      <a href="/about" class="text-text-secondary hover:text-brand-primary transition-colors">About</a>
+      <a href="/contact" class="text-text-secondary hover:text-brand-primary transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <button 
+        id="theme-toggle" 
+        class="w-10 h-10 rounded-full bg-surface-secondary flex items-center justify-center text-text-primary hover:bg-surface-tertiary transition-colors"
+        aria-label="Toggle theme"
+      >
+        <svg id="sun-icon" class="hidden w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <svg id="moon-icon" class="hidden w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+      <a href="/login" class="px-4 py-2 bg-brand-primary text-white rounded-md hover:bg-brand-primary-dark transition-colors">Login</a>
+    </div>
+
+<script>
+  const themeToggle = document.getElementById('theme-toggle');
+  const sunIcon = document.getElementById('sun-icon');
+  const moonIcon = document.getElementById('moon-icon');
+
+  const updateIcons = (theme: string) => {
+    if (theme === 'dark') {
+      sunIcon?.classList.remove('hidden');
+      moonIcon?.classList.add('hidden');
+    } else {
+      sunIcon?.classList.add('hidden');
+      moonIcon?.classList.remove('hidden');
+    }
+  };
+
+  const getTheme = () => {
+    return document.documentElement.getAttribute('data-theme') || 'light';
+  };
+
+  // Initial icon state
+  updateIcons(getTheme());
+
+  themeToggle?.addEventListener('click', () => {
+    const currentTheme = getTheme();
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    // Dispatch custom event that BaseLayout listens to
+    window.dispatchEvent(new CustomEvent('theme-change', { 
+      detail: { theme: newTheme } 
+    }));
+    
+    updateIcons(newTheme);
+  });
+</script>
+  </div>
+</header>

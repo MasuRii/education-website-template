@@ -40,3 +40,10 @@
 - Summary: Migrated global styles and design tokens to Astro. Copied tokens.css and dark-theme.css to apps/astro-web/src/styles/. Updated global.css to import tokens and configured Tailwind v4 theme mapping. Updated index.astro to import global.css and use brand tokens.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/styles/tokens.css, apps/astro-web/src/styles/dark-theme.css, apps/astro-web/src/styles/global.css, apps/astro-web/src/pages/index.astro
 
+## Iteration 8 - 2026-01-21T20:15:00.000Z
+- Task ID: 2.1.2
+- Status transition: actionable → active → done
+- Summary: Created BaseLayout.astro with HTML structure and theme management script. Created Header and Footer component placeholders. Updated index.astro to use BaseLayout and created about.astro for layout testing.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/layouts/BaseLayout.astro, apps/astro-web/src/components/Header.astro, apps/astro-web/src/components/Footer.astro, apps/astro-web/src/pages/index.astro, apps/astro-web/src/pages/about.astro
+
+

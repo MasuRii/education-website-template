@@ -33,8 +33,11 @@
         "parser": "@typescript-eslint/parser",
         "extraFileExtensions": [".astro"]
       },
+      "extends": [
+        "plugin:astro/recommended"
+      ],
       "rules": {
-        // Astro specific rules
+        "react/no-unknown-property": "off"
       }
     }
   ],

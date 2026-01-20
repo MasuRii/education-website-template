@@ -140,8 +140,8 @@
       "steps": ["Create src/layouts/BaseLayout.astro", "Implement HTML structure (head, body, meta tags)", "Include Header and Footer components", "Add theme toggle functionality", "Test layout renders on multiple pages"],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "2.1.3",

@@ -11,6 +11,7 @@ import {
   CoursesIllustration,
   EmptyState,
   ErrorAlert,
+  ErrorBoundary,
   GeneralIllustration,
   HoverCard,
   SearchIllustration,
@@ -106,6 +107,7 @@ const MyCourses: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
+      <ErrorBoundary>
         <AnimatePresence mode="wait">
           {!isAuthenticated ? (
             <motion.div
@@ -315,8 +317,10 @@ const MyCourses: React.FC = () => {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-    );
-  };
+      </ErrorBoundary>
+    </div>
+  );
+};
+
 
 export default MyCourses;

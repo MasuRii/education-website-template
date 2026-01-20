@@ -15,6 +15,7 @@ import {
   Card,
   CartIllustration,
   EmptyState,
+  ErrorBoundary,
   Input,
 } from '../components/UI';
 import { useCartStore, useUserStore } from '../store';
@@ -104,6 +105,7 @@ const Cart: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-8 lg:py-12">
+      <ErrorBoundary>
         <motion.div
           initial="hidden"
           animate="visible"
@@ -277,8 +279,10 @@ const Cart: React.FC = () => {
             </div>
           </div>
         </motion.div>
-      </div>
-    );
-  };
+      </ErrorBoundary>
+    </div>
+  );
+};
+
 
 export default Cart;

@@ -84,50 +84,55 @@ const Admin: React.FC = () => {
 
   // Derived statistics
   const stats = useMemo(() => {
-    const totalCourses = courses.length;
-    const totalUsers = allUsers.length;
+    try {
+      const totalCourses = courses.length;
+      const totalUsers = allUsers.length;
 
-    // Mock revenue calculation
-    const totalRevenue =
-      courses.reduce(
-        (acc, course) => acc + course.price * course.enrollmentCount,
+      // Mock revenue calculation
+      const totalRevenue =
+        courses.reduce(
+          (acc, course) => acc + course.price * course.enrollmentCount,
+          0
+        ) * 0.3; // Assuming 30% platform fee
+      const totalEnrollments = courses.reduce(
+        (acc, course) => acc + course.enrollmentCount,
         0
-      ) * 0.3; // Assuming 30% platform fee
-    const totalEnrollments = courses.reduce(
-      (acc, course) => acc + course.enrollmentCount,
-      0
-    );
+      );
 
-    return [
-      {
-        label: 'Total Revenue',
-        value: formatCurrency(totalRevenue),
-        icon: BarChart3,
-        color: 'text-success-dark',
-        bg: 'bg-success-light',
-      },
-      {
-        label: 'Total Users',
-        value: totalUsers,
-        icon: Users,
-        color: 'text-info-dark',
-        bg: 'bg-info-light',
-      },
-      {
-        label: 'Active Courses',
-        value: totalCourses,
-        icon: BookOpen,
-        color: 'text-brand-primary',
-        bg: 'bg-brand-primary-subtle',
-      },
-      {
-        label: 'Total Enrollments',
-        value: totalEnrollments,
-        icon: LayoutDashboard,
-        color: 'text-warning-dark',
-        bg: 'bg-warning-light',
-      },
-    ];
+      return [
+        {
+          label: 'Total Revenue',
+          value: formatCurrency(totalRevenue),
+          icon: BarChart3,
+          color: 'text-success-dark',
+          bg: 'bg-success-light',
+        },
+        {
+          label: 'Total Users',
+          value: totalUsers,
+          icon: Users,
+          color: 'text-info-dark',
+          bg: 'bg-info-light',
+        },
+        {
+          label: 'Active Courses',
+          value: totalCourses,
+          icon: BookOpen,
+          color: 'text-brand-primary',
+          bg: 'bg-brand-primary-subtle',
+        },
+        {
+          label: 'Total Enrollments',
+          value: totalEnrollments,
+          icon: LayoutDashboard,
+          color: 'text-warning-dark',
+          bg: 'bg-warning-light',
+        },
+      ];
+    } catch (error) {
+      console.error('Error calculating admin stats:', error);
+      return [];
+    }
   }, [courses, allUsers]);
 
   // Filtered lists

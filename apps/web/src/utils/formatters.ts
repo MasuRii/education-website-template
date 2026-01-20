@@ -11,10 +11,15 @@ export const formatCurrency = (
   currency: string = 'USD',
   locale: string = 'en-US'
 ): string => {
-  return new Intl.NumberFormat(locale, {
-    style: 'currency',
-    currency,
-  }).format(amount);
+  try {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+    }).format(amount);
+  } catch (error) {
+    console.error('Error formatting currency:', error);
+    return `${currency} ${amount}`;
+  }
 };
 
 /**
@@ -24,18 +29,23 @@ export const formatCurrency = (
  * @returns The formatted duration string.
  */
 export const formatDuration = (minutes: number): string => {
-  const hours = Math.floor(minutes / 60);
-  const remainingMinutes = minutes % 60;
+  try {
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
 
-  if (hours === 0) {
-    return `${remainingMinutes}m`;
+    if (hours === 0) {
+      return `${remainingMinutes}m`;
+    }
+
+    if (remainingMinutes === 0) {
+      return `${hours}h`;
+    }
+
+    return `${hours}h ${remainingMinutes}m`;
+  } catch (error) {
+    console.error('Error formatting duration:', error);
+    return `${minutes}m`;
   }
-
-  if (remainingMinutes === 0) {
-    return `${hours}h`;
-  }
-
-  return `${hours}h ${remainingMinutes}m`;
 };
 
 /**
@@ -49,12 +59,22 @@ export const formatDate = (
   date: Date | string,
   locale: string = 'en-US'
 ): string => {
-  const dateObj = typeof date === 'string' ? new Date(date) : date;
-  return new Intl.DateTimeFormat(locale, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(dateObj);
+  try {
+    const dateObj = typeof date === 'string' ? new Date(date) : date;
+
+    if (isNaN(dateObj.getTime())) {
+      throw new Error('Invalid date');
+    }
+
+    return new Intl.DateTimeFormat(locale, {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }).format(dateObj);
+  } catch (error) {
+    console.error('Error formatting date:', error);
+    return typeof date === 'string' ? date : 'Invalid Date';
+  }
 };
 
 /**
@@ -65,9 +85,14 @@ export const formatDate = (
  * @returns The formatted compact number string.
  */
 export const formatNumber = (num: number, locale: string = 'en-US'): string => {
-  return new Intl.NumberFormat(locale, {
-    notation: 'compact',
-    compactDisplay: 'short',
-    maximumFractionDigits: 1,
-  }).format(num);
+  try {
+    return new Intl.NumberFormat(locale, {
+      notation: 'compact',
+      compactDisplay: 'short',
+      maximumFractionDigits: 1,
+    }).format(num);
+  } catch (error) {
+    console.error('Error formatting number:', error);
+    return String(num);
+  }
 };

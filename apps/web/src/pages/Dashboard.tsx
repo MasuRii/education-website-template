@@ -74,61 +74,71 @@ const Dashboard: React.FC = () => {
   }, [courses, enrolledCourses]);
 
   const stats = useMemo(() => {
-    const totalEnrolled = enrolledCourses?.length || 0;
-    const totalCompleted = completedCourses?.length || 0;
-    const inProgress = totalEnrolled - totalCompleted;
+    try {
+      const totalEnrolled = enrolledCourses?.length || 0;
+      const totalCompleted = completedCourses?.length || 0;
+      const inProgress = totalEnrolled - totalCompleted;
 
-    const progressValues = Object.values(courseProgress || {}) as number[];
-    const averageProgress =
-      progressValues.length > 0
-        ? Math.round(
-            progressValues.reduce((sum: number, val: number) => sum + val, 0) /
-              progressValues.length
-          )
-        : 0;
+      const progressValues = Object.values(courseProgress || {}) as number[];
+      const averageProgress =
+        progressValues.length > 0
+          ? Math.round(
+              progressValues.reduce((sum: number, val: number) => sum + val, 0) /
+                progressValues.length
+            )
+          : 0;
 
-    return [
-      {
-        label: 'Enrolled Courses',
-        value: totalEnrolled,
-        icon: BookOpen,
-        color: 'text-info-dark',
-        bg: 'bg-info-light',
-      },
-      {
-        label: 'In Progress',
-        value: inProgress,
-        icon: Clock,
-        color: 'text-warning-dark',
-        bg: 'bg-warning-light',
-      },
-      {
-        label: 'Completed',
-        value: totalCompleted,
-        icon: CheckCircle,
-        color: 'text-success-dark',
-        bg: 'bg-success-light',
-      },
-      {
-        label: 'Avg. Progress',
-        value: `${averageProgress}%`,
-        icon: TrendingUp,
-        color: 'text-brand-secondary-dark',
-        bg: 'bg-brand-secondary-subtle',
-      },
-    ];
+      return [
+        {
+          label: 'Enrolled Courses',
+          value: totalEnrolled,
+          icon: BookOpen,
+          color: 'text-info-dark',
+          bg: 'bg-info-light',
+        },
+        {
+          label: 'In Progress',
+          value: inProgress,
+          icon: Clock,
+          color: 'text-warning-dark',
+          bg: 'bg-warning-light',
+        },
+        {
+          label: 'Completed',
+          value: totalCompleted,
+          icon: CheckCircle,
+          color: 'text-success-dark',
+          bg: 'bg-success-light',
+        },
+        {
+          label: 'Avg. Progress',
+          value: `${averageProgress}%`,
+          icon: TrendingUp,
+          color: 'text-brand-secondary-dark',
+          bg: 'bg-brand-secondary-subtle',
+        },
+      ];
+    } catch (error) {
+      console.error('Error calculating dashboard stats:', error);
+      return [];
+    }
   }, [enrolledCourses, completedCourses, courseProgress]);
 
   // Find the most recently accessed course
   const continueLearningCourse = useMemo(() => {
-    // Sort by last accessed if we had timestamps, for now just pick one with progress < 100
-    return enrolledCoursesData
-      .filter((course: Course) => (courseProgress?.[course.id] || 0) < 100)
-      .sort((a: Course, b: Course) => {
-        const aHasLast = lastAccessedLesson?.[a.id] ? 1 : 0;
-        const bHasLast = lastAccessedLesson?.[b.id] ? 1 : 0;
-        return bHasLast - aHasLast;
-      })[0];
+    try {
+      // Sort by last accessed if we had timestamps, for now just pick one with progress < 100
+      return enrolledCoursesData
+        .filter((course: Course) => (courseProgress?.[course.id] || 0) < 100)
+        .sort((a: Course, b: Course) => {
+          const aHasLast = lastAccessedLesson?.[a.id] ? 1 : 0;
+          const bHasLast = lastAccessedLesson?.[b.id] ? 1 : 0;
+          return bHasLast - aHasLast;
+        })[0];
+    } catch (error) {
+      console.error('Error calculating continue learning course:', error);
+      return null;
+    }
   }, [enrolledCoursesData, courseProgress, lastAccessedLesson]);
 
   if (!hasHydrated) {

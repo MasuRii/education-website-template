@@ -84,6 +84,7 @@ const DemoModal: React.FC<DemoModalProps> = ({
         <Button 
           onClick={onClose}
           className="px-6 min-w-[120px]"
+          data-modal-autofocus
         >
           Understood
         </Button>

@@ -115,7 +115,7 @@ describe('DemoModal', () => {
     rerender(<DemoModal {...defaultProps} isOpen={false} />);
 
     // Focus should return to trigger
-    expect(document.activeElement).toBe(trigger);
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
 
     document.body.removeChild(trigger);
   });

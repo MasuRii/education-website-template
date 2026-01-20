@@ -32,16 +32,24 @@ const Modal = ({
   const modalRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
+  const wasOpenRef = useRef(false);
+
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && !wasOpenRef.current) {
       document.body.style.overflow = 'hidden';
-      previousFocusRef.current = document.activeElement as HTMLElement;
-    } else {
+      const activeElement = document.activeElement as HTMLElement;
+      // Only capture if the active element is not the body or the modal itself
+      if (activeElement && activeElement !== document.body) {
+        previousFocusRef.current = activeElement;
+      }
+      wasOpenRef.current = true;
+    } else if (!isOpen && wasOpenRef.current) {
       document.body.style.overflow = 'unset';
       if (previousFocusRef.current) {
         previousFocusRef.current.focus();
         previousFocusRef.current = null;
       }
+      wasOpenRef.current = false;
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -83,13 +91,20 @@ const Modal = ({
       // Set initial focus to the modal container or the first focusable element
       const timerId = setTimeout(() => {
         if (modalRef.current) {
-          const firstFocusable = modalRef.current.querySelector<HTMLElement>(
-            'button:not([disabled]), [href], input:not([disabled])'
-          );
-          if (firstFocusable) {
-            firstFocusable.focus();
+          // Check if there is an element with custom autoFocus first
+          const autoFocusElement = modalRef.current.querySelector<HTMLElement>('[data-modal-autofocus]');
+          
+          if (autoFocusElement) {
+            autoFocusElement.focus();
           } else {
-            modalRef.current.focus();
+            const firstFocusable = modalRef.current.querySelector<HTMLElement>(
+              'button:not([disabled]), [href], input:not([disabled])'
+            );
+            if (firstFocusable) {
+              firstFocusable.focus();
+            } else {
+              modalRef.current.focus();
+            }
           }
         }
       }, 50);

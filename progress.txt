@@ -46,4 +46,9 @@
 - Summary: Created BaseLayout.astro with HTML structure and theme management script. Created Header and Footer component placeholders. Updated index.astro to use BaseLayout and created about.astro for layout testing.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/layouts/BaseLayout.astro, apps/astro-web/src/components/Header.astro, apps/astro-web/src/components/Footer.astro, apps/astro-web/src/pages/index.astro, apps/astro-web/src/pages/about.astro
 
+## Iteration 9 - 2026-01-21T02:37:00.000Z
+- Task ID: 2.1.3
+- Status transition: actionable → active → done
+- Summary: Created Header component with navigation and theme toggle. Implemented ThemeToggle (React island) and MobileMenu (React island) with Framer Motion animations. Set up Nano Stores for theme and demo modal state. Created a reusable Button component. Added demo trigger logic for non-functional elements.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/components/Header.astro, apps/astro-web/src/components/ThemeToggle.tsx, apps/astro-web/src/components/MobileMenu.tsx, apps/astro-web/src/components/ui/Button.astro, apps/astro-web/src/stores/themeStore.ts, apps/astro-web/src/stores/demoModalStore.ts, apps/astro-web/package.json
 

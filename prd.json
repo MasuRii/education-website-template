@@ -150,8 +150,8 @@
       "steps": ["Create src/components/Header.astro with Logo, Navigation links", "Implement ThemeToggle component (React island)", "Add mobile responsive menu", "Add demo modal trigger for non-functional links", "Test header on all page widths"],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "2.1.4",

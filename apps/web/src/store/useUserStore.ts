@@ -53,14 +53,21 @@ export const useUserStore = create<UserState>()(
 
           // Mock login: simulates a successful login
           // In a real application, this would call an API
+          const isAdmin = email === 'alice.johnson@example.com';
           const mockUser: User = {
-            id: 'mock-user-1',
+            id: isAdmin ? 'user-1' : 'mock-user-1',
             email,
-            name: email.split('@')[0] ?? 'User',
-            avatar: `https://ui-avatars.com/api/?name=${email.split('@')[0] ?? 'User'}&background=random`,
-            role: 'student',
-            enrolledCourses: get().enrolledCourses,
-            completedCourses: get().completedCourses,
+            name: isAdmin ? 'Alice Johnson' : (email.split('@')[0] ?? 'User'),
+            avatar: isAdmin 
+              ? 'https://i.pravatar.cc/150?u=user-1'
+              : `https://ui-avatars.com/api/?name=${email.split('@')[0] ?? 'User'}&background=random`,
+            role: isAdmin ? 'admin' : 'student',
+            enrolledCourses: isAdmin 
+              ? ['bc2f1680-4a7c-44f1-849f-eef2c9f8f4d1', '5d0d8dd7-4bab-40aa-adde-54f7a95cfa13', 'ce65cc10-431c-480a-996d-4a903b1d64a2']
+              : get().enrolledCourses,
+            completedCourses: isAdmin
+              ? ['bc2f1680-4a7c-44f1-849f-eef2c9f8f4d1', '5d0d8dd7-4bab-40aa-adde-54f7a95cfa13']
+              : get().completedCourses,
             createdAt: new Date().toISOString(),
           };
 

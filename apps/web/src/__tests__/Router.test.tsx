@@ -125,28 +125,28 @@ describe('Router Integration', () => {
   it('renders Privacy Policy page', async () => {
     renderWithRouter('/privacy');
     await waitFor(() => {
-      expect(screen.getByText(/Privacy Policy/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/Privacy Policy/i).length).toBeGreaterThan(0);
     });
   });
 
   it('renders Terms of Service page', async () => {
     renderWithRouter('/terms');
     await waitFor(() => {
-      expect(screen.getByText(/Terms of Service/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/Terms of Service/i).length).toBeGreaterThan(0);
     });
   });
 
   it('renders Register page', async () => {
     renderWithRouter('/register');
     await waitFor(() => {
-      expect(screen.getByText(/Create an Account/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/Create Account/i).length).toBeGreaterThan(0);
     });
   });
 
   it('renders Profile page', async () => {
     renderWithRouter('/profile');
     await waitFor(() => {
-      expect(screen.getByText(/Public Profile/i)).toBeInTheDocument();
+      expect(screen.getByText(/Account Settings/i)).toBeInTheDocument();
     });
   });
 

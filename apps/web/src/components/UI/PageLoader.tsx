@@ -1,14 +1,18 @@
 import React from 'react';
 
-import Spinner from './Spinner';
+import { Spinner } from './Spinner';
 
+/**
+ * PageLoader component is used as a fallback for lazy-loaded pages.
+ * It is theme-aware and can be positioned within a layout.
+ */
 const PageLoader: React.FC = () => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/80 backdrop-blur-sm">
-      <div className="flex flex-col items-center gap-4">
-        <Spinner size="xl" />
-        <p className="text-lg font-medium text-gray-600 animate-pulse">
-          Loading amazing courses...
+    <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-surface-primary/80 backdrop-blur-sm transition-colors duration-300">
+      <div className="flex flex-col items-center gap-4 text-center">
+        <Spinner size="xl" variant="primary" />
+        <p className="text-lg font-display font-medium text-text-secondary animate-pulse">
+          Loading content...
         </p>
       </div>
     </div>

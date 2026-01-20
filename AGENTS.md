@@ -10,22 +10,22 @@ This file contains critical operational details that AI agents should know when 
 
 <!-- Add project-specific settings, file paths, or configuration notes here -->
 
-- **Package Manager**: <!-- e.g., npm, yarn, pnpm, bun -->
-- **Build Command**: <!-- e.g., npm run build -->
-- **Test Command**: <!-- e.g., npm test -->
-- **Lint Command**: <!-- e.g., npm run lint -->
+- **Package Manager**: Bun
+- **Build Command**: bun run build
+- **Test Command**: bun test
+- **Lint Command**: bun run lint
 
 ## Critical Operational Details
 
-<!-- Document important patterns, conventions, or requirements that AI should follow -->
-
 ### Code Style & Conventions
-- <!-- e.g., Use TypeScript strict mode -->
-- <!-- e.g., Prefer functional components in React -->
+- Use Astro components for static UI elements and layouts.
+- Use React islands (@astrojs/react) for components requiring complex state or animations (e.g., Framer Motion).
+- Migrated UI components are located in `apps/astro-web/src/components/ui/`.
+- Sub-components (e.g., CardHeader) are implemented as separate Astro components.
 
 ### Architecture Notes
-- <!-- e.g., State management approach -->
-- <!-- e.g., API layer patterns -->
+- State management uses Nano Stores for cross-component communication (theme, modals).
+- Design tokens are defined in `tokens.css` and mapped to Tailwind v4 theme.
 
 ### Environment Setup
 - <!-- e.g., Required environment variables -->

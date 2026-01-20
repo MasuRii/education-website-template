@@ -79,7 +79,7 @@ const Modal = ({
             aria-describedby={ariaDescribedBy}
             tabIndex={-1}
             className={cn(
-              'relative z-10 w-full overflow-hidden rounded-xl bg-white shadow-2xl flex flex-col focus:outline-none',
+              'relative z-10 w-full overflow-hidden rounded-xl bg-surface-primary shadow-2xl flex flex-col focus:outline-none',
               sizeClasses[size],
               className
             )}
@@ -115,7 +115,7 @@ const ModalHeader = ({
 }) => (
   <div
     className={cn(
-      'flex items-center justify-between border-b border-neutral-100 px-4 py-4 sm:px-6',
+      'flex items-center justify-between border-b border-border-primary px-4 py-4 sm:px-6',
       className
     )}
     {...props}
@@ -134,7 +134,7 @@ const ModalHeader = ({
         size="icon"
         onClick={onClose}
         aria-label="Close modal"
-        className="ml-auto -mr-2 h-9 w-9 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 rounded-full"
+        className="ml-auto -mr-2 h-9 w-9 text-text-tertiary hover:text-text-primary hover:bg-surface-tertiary rounded-full"
       >
         <X className="h-5 w-5" />
       </Button>
@@ -147,7 +147,7 @@ const ModalTitle = ({
   ...props
 }: React.HTMLAttributes<HTMLHeadingElement>) => (
   <h3
-    className={cn('text-lg font-semibold text-neutral-900', className)}
+    className={cn('text-lg font-semibold text-text-primary', className)}
     {...props}
   />
 );
@@ -168,7 +168,7 @@ const ModalFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'flex items-center justify-end gap-3 border-t border-neutral-100 px-4 py-4 sm:px-6',
+      'flex items-center justify-end gap-3 border-t border-border-primary px-4 py-4 sm:px-6',
       className
     )}
     {...props}

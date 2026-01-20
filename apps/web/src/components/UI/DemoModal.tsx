@@ -102,7 +102,7 @@ const DemoModal: React.FC<DemoModalProps> = ({
     >
       <ModalHeader onClose={onClose} className="border-b-0 pb-0">
         <ModalTitle className="flex items-center gap-3 text-xl font-bold">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-primary-subtle text-brand-primary">
             <ExternalLink className="h-5 w-5" />
           </div>
           <span className="truncate">{title}</span>
@@ -128,7 +128,7 @@ const DemoModal: React.FC<DemoModalProps> = ({
             </div>
           )}
           
-          <div role="note" className="rounded-xl bg-brand-primary/5 p-4 border border-brand-primary/10">
+          <div role="note" className="rounded-xl bg-brand-primary-subtle p-4 border border-brand-primary/10">
             <div className="flex gap-3">
               <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" />
               <p className="text-xs text-text-secondary leading-relaxed">

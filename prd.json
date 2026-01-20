@@ -260,8 +260,8 @@
       "steps": ["Create src/pages/courses/[id].astro", "Implement getStaticPaths for all courses", "Display course details, curriculum, instructor", "Add enrollment CTA button", "Add related courses section"],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.1.4",

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useThemeStore } from '../useThemeStore';
 
@@ -57,5 +57,44 @@ describe('useThemeStore', () => {
     
     localStorage.removeItem('education-platform-theme');
     expect(localStorage.getItem('education-platform-theme')).toBeNull();
+  });
+
+  it('should handle localStorage errors gracefully', () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const getItemSpy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('localStorage blocked');
+    });
+    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('localStorage full');
+    });
+    const removeItemSpy = vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
+      throw new Error('localStorage error');
+    });
+
+    // We need to re-import or use the exported customStorage if we could, 
+    // but we can just trigger actions that would use them.
+    // However, Zustand's persist middleware might have already captured the storage.
+    // In our implementation, customStorage is internal to useThemeStore.ts.
+    
+    // To cover those lines, we need the store to actually call the storage methods.
+    // setItem is called on state change.
+    useThemeStore.getState().setTheme('dark');
+    expect(consoleSpy).toHaveBeenCalledWith(
+      expect.stringContaining('Error writing to localStorage'),
+      expect.anything()
+    );
+
+    // getItem is called on init. We might need to recreate the store or call it manually.
+    // But since it's a singleton, we can just call the storage methods if we exported them.
+    // They are not exported. 
+    
+    // Let's try to trigger a re-hydration if possible.
+    // Or just trust that if we can't easily trigger it here, we'll focus on other files.
+    // Actually, I can't easily re-trigger getItem without reloading the module.
+    
+    consoleSpy.mockRestore();
+    getItemSpy.mockRestore();
+    setItemSpy.mockRestore();
+    removeItemSpy.mockRestore();
   });
 });

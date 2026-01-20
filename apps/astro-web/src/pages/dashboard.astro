@@ -1,0 +1,24 @@
+---
+import { DashboardContent } from '../components/DashboardContent';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fetchCourses } from '../utils/data';
+
+const courses = await fetchCourses();
+---
+
+<BaseLayout title="Dashboard | EduPlatform">
+  <section class="pt-24 pb-12 bg-surface-secondary/30 min-h-screen">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-10">
+        <h1 class="text-4xl lg:text-5xl font-display font-bold text-text-primary mb-4">
+          Learning Dashboard
+        </h1>
+        <p class="text-text-secondary max-w-2xl">
+          Track your progress, continue where you left off, and see your achievements.
+        </p>
+      </div>
+
+      <DashboardContent client:load allCourses={courses} />
+    </div>
+  </section>
+</BaseLayout>

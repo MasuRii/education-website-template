@@ -270,8 +270,8 @@
       "steps": ["Create src/pages/dashboard.astro", "Display enrolled courses progress", "Show completion statistics", "Add recent activity section", "Implement with client-side interactivity for progress tracking"],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.1.5",

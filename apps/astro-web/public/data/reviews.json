@@ -1,0 +1,2252 @@
+[
+  {
+    "id": "b85ae53b-46cb-42a7-8fbb-9a1e6a9b87c0",
+    "userId": "user-41",
+    "courseId": "61b5b675-e1c7-40ef-9aa8-cbb22b031a28",
+    "rating": 4,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 11,
+    "createdAt": "2025-11-06T02:16:12.220Z"
+  },
+  {
+    "id": "e993946c-292b-45c2-8e41-180b3b887031",
+    "userId": "user-35",
+    "courseId": "e1dd6f24-1cea-4e33-8fed-f90d8b48d4a8",
+    "rating": 4,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 48,
+    "createdAt": "2026-01-20T02:47:03.539Z"
+  },
+  {
+    "id": "d14fbb73-9005-47ca-a9a5-cc130c4b3c3e",
+    "userId": "user-8",
+    "courseId": "33e84d91-06ce-473b-9d14-0df0f9442b6e",
+    "rating": 4,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 48,
+    "createdAt": "2025-12-29T20:05:03.916Z"
+  },
+  {
+    "id": "f732df87-7fca-41ce-9d2d-a6a42e3e5a4b",
+    "userId": "user-15",
+    "courseId": "ecb64af8-ea7b-4ca9-a162-0af204ac4dc9",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 17,
+    "createdAt": "2025-11-05T06:25:55.882Z"
+  },
+  {
+    "id": "4c6f9c2f-f7c6-40ea-a6f2-6a15b0a87fcc",
+    "userId": "user-28",
+    "courseId": "e356b318-76b2-4bb8-ad48-65ef9799493d",
+    "rating": 5,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 33,
+    "createdAt": "2025-12-11T11:22:42.132Z"
+  },
+  {
+    "id": "19ab378c-7d1f-4faf-911c-d6be7b19f08a",
+    "userId": "user-26",
+    "courseId": "453cc5bf-37d2-4ff6-a63e-0211fcaec900",
+    "rating": 4,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 27,
+    "createdAt": "2025-12-28T15:53:39.786Z"
+  },
+  {
+    "id": "c62d36b8-4b59-43e0-af76-ef2c9dcd6c6e",
+    "userId": "user-19",
+    "courseId": "d31a042e-65a7-4c3b-8461-4da81b649bba",
+    "rating": 5,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 43,
+    "createdAt": "2025-11-21T19:52:10.015Z"
+  },
+  {
+    "id": "4a037124-17f0-4f60-8749-1466b31ca027",
+    "userId": "user-38",
+    "courseId": "741ec4ca-c58d-4912-9468-501f701373e9",
+    "rating": 5,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 42,
+    "createdAt": "2025-12-07T02:03:26.060Z"
+  },
+  {
+    "id": "a5d6f652-4252-4bc5-899f-1d8af126aa6a",
+    "userId": "user-4",
+    "courseId": "22cc8b5c-ad61-403a-9333-f9b2f445afc1",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 35,
+    "createdAt": "2025-12-11T00:07:45.109Z"
+  },
+  {
+    "id": "0c4e838a-fa97-4c41-8388-1d1d78c78da6",
+    "userId": "user-28",
+    "courseId": "61b5b675-e1c7-40ef-9aa8-cbb22b031a28",
+    "rating": 4,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 12,
+    "createdAt": "2026-01-02T05:30:11.316Z"
+  },
+  {
+    "id": "8762d31b-1a1f-4ab7-8ce5-9e4dc1ce8935",
+    "userId": "user-11",
+    "courseId": "5a89a2bc-5818-45ce-9ca4-44847c66d7b4",
+    "rating": 5,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 44,
+    "createdAt": "2026-01-08T04:43:19.745Z"
+  },
+  {
+    "id": "8acd37be-7ed2-4833-9c9a-0d2eef50042f",
+    "userId": "user-14",
+    "courseId": "b7ff3c10-9e44-4776-8ebd-abc48ac14462",
+    "rating": 5,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 46,
+    "createdAt": "2025-11-07T11:00:29.761Z"
+  },
+  {
+    "id": "fd34ca54-f4f4-4ddc-886f-f2ffd944026d",
+    "userId": "user-40",
+    "courseId": "771c1fa4-860e-477b-a8f7-a7d809a528c1",
+    "rating": 4,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 31,
+    "createdAt": "2025-12-02T04:06:05.186Z"
+  },
+  {
+    "id": "080787b6-c653-4e24-9162-2daabb95121a",
+    "userId": "user-39",
+    "courseId": "868de717-97c0-4780-a244-424fb071c900",
+    "rating": 4,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 48,
+    "createdAt": "2025-10-28T23:45:14.230Z"
+  },
+  {
+    "id": "b41ed79a-7b9b-4e3c-8da5-7c2acddd17bc",
+    "userId": "user-17",
+    "courseId": "dbf8b409-6a4f-4df1-86d1-413cf3e9d63b",
+    "rating": 4,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 14,
+    "createdAt": "2025-12-06T11:51:19.128Z"
+  },
+  {
+    "id": "34e6c1bd-d299-484b-a1f9-295eadfd27b8",
+    "userId": "user-43",
+    "courseId": "0ef5b05f-b4a7-4105-9cd6-de5c2a7ccc81",
+    "rating": 5,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 29,
+    "createdAt": "2025-10-29T02:58:13.535Z"
+  },
+  {
+    "id": "beaaed36-9c99-4d37-a1e4-0276532158a4",
+    "userId": "user-17",
+    "courseId": "0e2368cd-845c-40f9-aa2a-7db4b4ef86d8",
+    "rating": 5,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 17,
+    "createdAt": "2025-12-05T01:25:22.033Z"
+  },
+  {
+    "id": "8904fe82-014b-43b2-bd95-92b259b9abc6",
+    "userId": "user-31",
+    "courseId": "d854235d-8189-4dac-ae8f-0858a0aa0cff",
+    "rating": 5,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 46,
+    "createdAt": "2025-11-12T23:20:46.328Z"
+  },
+  {
+    "id": "65b6166f-721f-4e30-9dc6-9882bd6ddec0",
+    "userId": "user-15",
+    "courseId": "fed2fd21-b952-4b38-9cf7-91daaacd35b6",
+    "rating": 4,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 8,
+    "createdAt": "2026-01-15T09:01:23.870Z"
+  },
+  {
+    "id": "a9df6639-2c10-4650-9b82-8efff7a98e45",
+    "userId": "user-18",
+    "courseId": "e17ed563-e31a-4737-8ee9-c9a38839e521",
+    "rating": 4,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 20,
+    "createdAt": "2025-12-26T23:15:00.732Z"
+  },
+  {
+    "id": "a6a22a81-5898-4e5c-b659-704d56203ebd",
+    "userId": "user-43",
+    "courseId": "fa33e060-59f9-4a43-90e9-1624ea464b97",
+    "rating": 5,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 41,
+    "createdAt": "2025-11-10T12:55:38.169Z"
+  },
+  {
+    "id": "74bd1d11-433f-4f87-bff2-acae6a7ee320",
+    "userId": "user-29",
+    "courseId": "f77665c4-c3ff-4d4e-a604-8bb603776476",
+    "rating": 5,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 21,
+    "createdAt": "2026-01-01T06:43:44.415Z"
+  },
+  {
+    "id": "629af977-4fcc-4b7e-bcfc-07f165a06d9e",
+    "userId": "user-31",
+    "courseId": "55522497-4d2c-4362-9c70-3cb542231f73",
+    "rating": 4,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 15,
+    "createdAt": "2025-12-14T00:37:04.130Z"
+  },
+  {
+    "id": "ebe4758f-8d59-49d6-87b3-9f020d5dc4af",
+    "userId": "user-1",
+    "courseId": "e17ed563-e31a-4737-8ee9-c9a38839e521",
+    "rating": 4,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 0,
+    "createdAt": "2025-11-07T23:53:34.570Z"
+  },
+  {
+    "id": "a39a660d-20cf-4580-a232-5a3ae0b908d6",
+    "userId": "user-35",
+    "courseId": "5b114b8e-467c-415d-ac4b-040306cd1cf4",
+    "rating": 5,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 35,
+    "createdAt": "2025-12-28T03:55:23.636Z"
+  },
+  {
+    "id": "48d52105-59e1-49c6-8b04-f8c170ffc130",
+    "userId": "user-29",
+    "courseId": "c4cd58f5-6fa0-44fb-9f23-a76f5f4824cc",
+    "rating": 4,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 4,
+    "createdAt": "2025-11-05T14:39:03.185Z"
+  },
+  {
+    "id": "8e87cd9f-dc0c-4f61-baa1-09d7bd9bc78b",
+    "userId": "user-43",
+    "courseId": "15c4c993-db01-4e6b-a49f-4d1bfd76def8",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 16,
+    "createdAt": "2026-01-17T23:55:35.243Z"
+  },
+  {
+    "id": "0bcadbdb-d54a-4e1c-9580-7a802800a5a6",
+    "userId": "user-7",
+    "courseId": "9eeb354f-ac81-407b-9970-b0e9d52f7668",
+    "rating": 5,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 46,
+    "createdAt": "2025-12-02T12:54:51.791Z"
+  },
+  {
+    "id": "956e91e7-df10-4b1e-ba4e-97df99fdb9d2",
+    "userId": "user-43",
+    "courseId": "3d6f5f21-b108-45d8-94cc-b568858613d9",
+    "rating": 5,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 0,
+    "createdAt": "2025-11-30T05:25:50.904Z"
+  },
+  {
+    "id": "03da37af-2c03-4829-be8b-d057320e96db",
+    "userId": "user-18",
+    "courseId": "15ea3a39-ee3e-48c3-bd14-724618e84d0c",
+    "rating": 5,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 15,
+    "createdAt": "2025-12-18T00:04:15.523Z"
+  },
+  {
+    "id": "a2bbe82f-108b-44d0-9fdf-7304a7ca98cb",
+    "userId": "user-40",
+    "courseId": "015a104e-2084-4111-b22d-d54f8de23a2e",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 45,
+    "createdAt": "2025-11-15T23:22:18.552Z"
+  },
+  {
+    "id": "d944a97c-8d75-4f02-8612-05c0e3b405c2",
+    "userId": "user-7",
+    "courseId": "8be16153-5984-4d67-9d2d-8dc96a0162db",
+    "rating": 5,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 46,
+    "createdAt": "2025-12-12T03:32:03.611Z"
+  },
+  {
+    "id": "e5dfebd0-fcc2-4746-ab9e-cf55350110e7",
+    "userId": "user-3",
+    "courseId": "f3ec2ffc-4c4a-471b-b889-e05888e55dea",
+    "rating": 5,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 12,
+    "createdAt": "2025-12-02T06:31:46.833Z"
+  },
+  {
+    "id": "921af3db-73e9-498d-842f-748b86947bed",
+    "userId": "user-21",
+    "courseId": "f77665c4-c3ff-4d4e-a604-8bb603776476",
+    "rating": 4,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 31,
+    "createdAt": "2025-12-08T21:52:47.735Z"
+  },
+  {
+    "id": "d23cb29a-f3db-4dc1-9c75-39d73e56d6d1",
+    "userId": "user-5",
+    "courseId": "15ea3a39-ee3e-48c3-bd14-724618e84d0c",
+    "rating": 4,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 35,
+    "createdAt": "2025-10-23T01:15:46.287Z"
+  },
+  {
+    "id": "cc23fa6b-df7d-44d8-ab76-33f0de5a6b4f",
+    "userId": "user-18",
+    "courseId": "fed2fd21-b952-4b38-9cf7-91daaacd35b6",
+    "rating": 4,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 21,
+    "createdAt": "2026-01-13T10:25:04.834Z"
+  },
+  {
+    "id": "e85635f6-5643-4cae-ab9a-55ebbab97b2f",
+    "userId": "user-48",
+    "courseId": "aca48e39-cba6-436a-b8be-f4d4c3695a25",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 49,
+    "createdAt": "2025-12-14T12:17:38.080Z"
+  },
+  {
+    "id": "3e93bbfd-35fc-429d-99b4-bd45501bdc16",
+    "userId": "user-18",
+    "courseId": "97b24d26-daa3-4095-ba54-e37bbee98047",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 3,
+    "createdAt": "2025-12-21T16:17:08.843Z"
+  },
+  {
+    "id": "533a7aa4-818d-461f-81d8-03dedfd64761",
+    "userId": "user-31",
+    "courseId": "5b114b8e-467c-415d-ac4b-040306cd1cf4",
+    "rating": 5,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 6,
+    "createdAt": "2025-11-01T22:20:18.504Z"
+  },
+  {
+    "id": "bfda4eef-9f95-4e8c-b0af-4af6ed1b9da2",
+    "userId": "user-45",
+    "courseId": "452f5371-2336-47f7-88fa-7fc02e4a9eb4",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 11,
+    "createdAt": "2025-11-23T07:59:59.808Z"
+  },
+  {
+    "id": "31f8cd93-4ab7-470c-b97b-f7aad6605318",
+    "userId": "user-14",
+    "courseId": "7f226108-7762-434e-bcec-9de24bd30b16",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 46,
+    "createdAt": "2026-01-20T04:04:52.181Z"
+  },
+  {
+    "id": "7e37e169-c6a3-4778-b036-da80c4c166c1",
+    "userId": "user-34",
+    "courseId": "8b70aec6-ce73-49ab-9ed6-8b1bed2b5b06",
+    "rating": 4,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 25,
+    "createdAt": "2025-11-16T09:57:10.467Z"
+  },
+  {
+    "id": "db1c53c3-c9cb-4fa9-b73c-538f20e8c805",
+    "userId": "user-29",
+    "courseId": "6fac1773-a614-4b96-a7bd-a7ca44360915",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 32,
+    "createdAt": "2025-12-05T08:02:29.687Z"
+  },
+  {
+    "id": "7695fb52-f502-49f2-967a-5a6bfca5fd75",
+    "userId": "user-18",
+    "courseId": "16f5cb9f-6dd8-4ab2-aeb2-f315b3b2bc08",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 28,
+    "createdAt": "2025-11-07T05:14:08.362Z"
+  },
+  {
+    "id": "cc70b88b-ad73-4f99-a736-e8bd5de481a8",
+    "userId": "user-3",
+    "courseId": "c0d0e676-df03-4731-baea-146f2eb813cc",
+    "rating": 5,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 46,
+    "createdAt": "2026-01-10T06:18:19.163Z"
+  },
+  {
+    "id": "3f488616-cd97-456b-aacc-27947634700d",
+    "userId": "user-19",
+    "courseId": "08dfb7d5-f5d8-4aa7-90d8-7c8e009014f0",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 43,
+    "createdAt": "2025-11-23T08:33:16.964Z"
+  },
+  {
+    "id": "f0d23521-e576-48f1-8d46-7b69588984c1",
+    "userId": "user-9",
+    "courseId": "90ae0396-49a0-4367-b1d8-f83e7dc968c9",
+    "rating": 5,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 13,
+    "createdAt": "2026-01-19T02:43:44.858Z"
+  },
+  {
+    "id": "fb3a98a8-d939-4f73-b33f-6420a46a21d7",
+    "userId": "user-14",
+    "courseId": "35109777-ca35-4125-8eed-60bd53a90ff8",
+    "rating": 4,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 14,
+    "createdAt": "2025-11-03T11:16:55.369Z"
+  },
+  {
+    "id": "e01ab5d3-708f-4601-8e0e-2ef8347aa604",
+    "userId": "user-46",
+    "courseId": "caa8ce22-0ce1-4317-b1f5-f84813aa679e",
+    "rating": 5,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 36,
+    "createdAt": "2026-01-08T04:06:40.155Z"
+  },
+  {
+    "id": "523add4d-1e8d-47fc-9838-618fabbfcb2a",
+    "userId": "user-15",
+    "courseId": "25a590dd-8d44-4523-9bd1-50d50da9ebdf",
+    "rating": 4,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 47,
+    "createdAt": "2026-01-18T08:15:19.774Z"
+  },
+  {
+    "id": "4054ef24-1302-4986-a38c-7ae6f9f700a6",
+    "userId": "user-32",
+    "courseId": "08bab814-726d-4870-a39b-707a2b815b89",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 45,
+    "createdAt": "2025-12-04T13:23:40.718Z"
+  },
+  {
+    "id": "ea605ff1-75d3-40bf-aae2-8dbff41fad07",
+    "userId": "user-47",
+    "courseId": "d546a52c-b21b-46a0-aff4-55fa569558b2",
+    "rating": 5,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 1,
+    "createdAt": "2026-01-17T02:53:22.123Z"
+  },
+  {
+    "id": "fde6afd5-71a4-4e5c-88ba-f0a2cb7a7b8d",
+    "userId": "user-48",
+    "courseId": "b7ff3c10-9e44-4776-8ebd-abc48ac14462",
+    "rating": 5,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 29,
+    "createdAt": "2026-01-05T05:28:52.407Z"
+  },
+  {
+    "id": "3bfa5331-099b-407b-be8c-aa4df08446cc",
+    "userId": "user-35",
+    "courseId": "9e677094-49a9-4021-a320-ca451f628a8a",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 14,
+    "createdAt": "2025-11-24T03:52:21.039Z"
+  },
+  {
+    "id": "3e531605-e54b-483b-874c-ddc642cb422a",
+    "userId": "user-44",
+    "courseId": "9c345395-b660-4b0e-a8b7-2ec6defbd114",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 33,
+    "createdAt": "2025-11-11T17:40:31.085Z"
+  },
+  {
+    "id": "df7bf3ec-83ac-45d0-b934-a884702a3ab9",
+    "userId": "user-50",
+    "courseId": "4889f430-e8b3-4d44-a50b-84a789736d18",
+    "rating": 5,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 37,
+    "createdAt": "2025-12-19T17:01:57.116Z"
+  },
+  {
+    "id": "22b0f4db-268b-474e-955d-b26797106744",
+    "userId": "user-36",
+    "courseId": "4beaec99-3f74-4443-a6d0-467bbfddf496",
+    "rating": 5,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 32,
+    "createdAt": "2025-11-25T22:31:16.589Z"
+  },
+  {
+    "id": "a3688382-85df-4b0e-954e-f875db789f2a",
+    "userId": "user-26",
+    "courseId": "47bc19cd-4607-4234-a8cd-bc71324fe70f",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 16,
+    "createdAt": "2025-11-07T17:23:27.015Z"
+  },
+  {
+    "id": "2cf9414b-0ee3-474f-94ef-9eb32925b03d",
+    "userId": "user-50",
+    "courseId": "caa8ce22-0ce1-4317-b1f5-f84813aa679e",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 36,
+    "createdAt": "2025-12-15T03:38:54.512Z"
+  },
+  {
+    "id": "35ea512a-6046-4821-b777-4178a2570b48",
+    "userId": "user-39",
+    "courseId": "1a4618dc-5324-4fbc-bf0c-516bd35408d9",
+    "rating": 4,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 6,
+    "createdAt": "2025-11-11T08:37:21.060Z"
+  },
+  {
+    "id": "6cf5bbeb-c49c-4f68-bf18-d0827cd3948b",
+    "userId": "user-40",
+    "courseId": "da781ae5-d9a6-43a3-acb1-4d537f55b0f8",
+    "rating": 5,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 8,
+    "createdAt": "2025-12-25T12:04:41.499Z"
+  },
+  {
+    "id": "0cdbfd3e-bb4f-4d12-be3e-e9fff2a515af",
+    "userId": "user-8",
+    "courseId": "a19aeced-db7e-4a92-883c-5745f83ba45d",
+    "rating": 5,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 35,
+    "createdAt": "2025-10-25T01:28:59.978Z"
+  },
+  {
+    "id": "1cb88d0d-93e4-48c2-8c28-d915cff62d90",
+    "userId": "user-2",
+    "courseId": "49407760-0b3b-414c-9337-1c8c39bd15bf",
+    "rating": 5,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 9,
+    "createdAt": "2025-11-18T13:44:27.520Z"
+  },
+  {
+    "id": "26bd91da-a26e-4eb3-862b-1f0d48fef73c",
+    "userId": "user-47",
+    "courseId": "596d97c1-c007-4b48-bfdc-c9d9b789c120",
+    "rating": 4,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 1,
+    "createdAt": "2025-11-22T15:38:15.197Z"
+  },
+  {
+    "id": "bdb477bf-e2cd-4427-8599-10e59c304c00",
+    "userId": "user-24",
+    "courseId": "79116a34-09ca-4aec-92c9-525352c28977",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 39,
+    "createdAt": "2025-10-30T05:15:22.849Z"
+  },
+  {
+    "id": "d1b1b766-d892-40c9-af26-492586acdb53",
+    "userId": "user-1",
+    "courseId": "8cec15df-b798-4772-8d7c-2e057d601f76",
+    "rating": 4,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 14,
+    "createdAt": "2025-12-23T21:49:39.468Z"
+  },
+  {
+    "id": "4888f0f5-3518-4c81-b9be-64c22bb2fc29",
+    "userId": "user-39",
+    "courseId": "97b24d26-daa3-4095-ba54-e37bbee98047",
+    "rating": 5,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 3,
+    "createdAt": "2025-12-24T18:21:34.009Z"
+  },
+  {
+    "id": "994d1311-40ba-46ca-a3a7-098609f8d340",
+    "userId": "user-42",
+    "courseId": "da0c17df-c3f7-4e72-b51c-53742583bb48",
+    "rating": 5,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 24,
+    "createdAt": "2025-12-31T07:09:45.565Z"
+  },
+  {
+    "id": "da4bab86-168f-4485-b7e4-2257937da705",
+    "userId": "user-18",
+    "courseId": "e1dd6f24-1cea-4e33-8fed-f90d8b48d4a8",
+    "rating": 4,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 9,
+    "createdAt": "2026-01-13T21:17:50.094Z"
+  },
+  {
+    "id": "133ff51a-e41e-4e69-bb5a-86433c41c68f",
+    "userId": "user-32",
+    "courseId": "452f5371-2336-47f7-88fa-7fc02e4a9eb4",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 40,
+    "createdAt": "2025-12-26T22:20:00.807Z"
+  },
+  {
+    "id": "b0b57510-1174-4b98-a253-5cc77a758c3e",
+    "userId": "user-44",
+    "courseId": "f20397ff-2460-4578-97fd-83eb7f3f2c76",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 0,
+    "createdAt": "2026-01-13T11:20:10.397Z"
+  },
+  {
+    "id": "c2dde8ab-8014-41d1-a82d-9fede6a7b5e8",
+    "userId": "user-23",
+    "courseId": "08bab814-726d-4870-a39b-707a2b815b89",
+    "rating": 5,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 30,
+    "createdAt": "2025-12-29T15:29:02.117Z"
+  },
+  {
+    "id": "1f4b0648-e187-4219-98a8-f0aabd055f09",
+    "userId": "user-22",
+    "courseId": "f20397ff-2460-4578-97fd-83eb7f3f2c76",
+    "rating": 4,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 19,
+    "createdAt": "2025-11-07T13:20:24.148Z"
+  },
+  {
+    "id": "fdf7c8cd-8f89-4dd3-ae57-8795e5f85f1b",
+    "userId": "user-42",
+    "courseId": "aca48e39-cba6-436a-b8be-f4d4c3695a25",
+    "rating": 5,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 35,
+    "createdAt": "2025-11-25T08:53:07.723Z"
+  },
+  {
+    "id": "5fbcd67d-2235-476a-a410-3db4fe92a32c",
+    "userId": "user-2",
+    "courseId": "15c4c993-db01-4e6b-a49f-4d1bfd76def8",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 49,
+    "createdAt": "2025-11-29T08:49:44.663Z"
+  },
+  {
+    "id": "f8959997-8f66-409d-938e-c75bd693e9e5",
+    "userId": "user-31",
+    "courseId": "53697b8d-be1d-4161-bba1-675326a73a58",
+    "rating": 4,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 19,
+    "createdAt": "2025-10-31T08:01:43.733Z"
+  },
+  {
+    "id": "57f3ef9e-1ff3-49c6-a3ce-06d816eac0ba",
+    "userId": "user-21",
+    "courseId": "f20397ff-2460-4578-97fd-83eb7f3f2c76",
+    "rating": 5,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 48,
+    "createdAt": "2025-12-05T19:14:27.839Z"
+  },
+  {
+    "id": "628303ff-e8db-43e0-98a2-a3518930e4b6",
+    "userId": "user-44",
+    "courseId": "2a9ec558-31f8-48bc-b3cb-0962aec80b2c",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 8,
+    "createdAt": "2025-12-25T04:02:46.686Z"
+  },
+  {
+    "id": "6f17c571-86b6-4373-a793-255f6105dd1a",
+    "userId": "user-48",
+    "courseId": "dc935198-3b9b-486c-9f09-f180663c92b8",
+    "rating": 4,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 8,
+    "createdAt": "2025-11-27T05:40:06.807Z"
+  },
+  {
+    "id": "a885e1d9-36e9-4dfa-83a7-563e14428783",
+    "userId": "user-35",
+    "courseId": "8933d05b-f0cc-4d5a-813c-62aa45a37675",
+    "rating": 5,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 5,
+    "createdAt": "2025-12-02T10:59:00.240Z"
+  },
+  {
+    "id": "bb399e74-86af-4ba6-abab-bb6322eff209",
+    "userId": "user-8",
+    "courseId": "4376b598-5c56-4c1a-9e34-382047b1468a",
+    "rating": 4,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 6,
+    "createdAt": "2025-11-12T04:11:54.239Z"
+  },
+  {
+    "id": "b73cbde0-2837-4384-b554-4214e4e38ac9",
+    "userId": "user-28",
+    "courseId": "c8753f30-e294-416c-8556-c87956be57bc",
+    "rating": 5,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 1,
+    "createdAt": "2026-01-19T22:31:07.408Z"
+  },
+  {
+    "id": "b280b946-206f-4498-bd0e-d31c371f6f96",
+    "userId": "user-21",
+    "courseId": "e356b318-76b2-4bb8-ad48-65ef9799493d",
+    "rating": 4,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 11,
+    "createdAt": "2026-01-01T09:53:38.001Z"
+  },
+  {
+    "id": "94fa8d1b-c11b-4f31-a255-9effe7f90fc9",
+    "userId": "user-24",
+    "courseId": "baa221db-c65a-4b71-95fe-2d3dad1ba151",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 24,
+    "createdAt": "2025-11-18T16:38:58.635Z"
+  },
+  {
+    "id": "0cafafc8-b1b6-4409-af33-6925cdcf7651",
+    "userId": "user-43",
+    "courseId": "7ea71380-d985-42db-958e-f3f2a4b5c218",
+    "rating": 5,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 47,
+    "createdAt": "2025-12-18T07:21:30.224Z"
+  },
+  {
+    "id": "edcd9cb3-4f0f-4129-bf8a-81bc62b1c8e0",
+    "userId": "user-47",
+    "courseId": "4beaec99-3f74-4443-a6d0-467bbfddf496",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 27,
+    "createdAt": "2025-11-05T03:52:44.858Z"
+  },
+  {
+    "id": "39f817a2-ac61-4b94-b764-7a3c8925d8c4",
+    "userId": "user-48",
+    "courseId": "2a9ec558-31f8-48bc-b3cb-0962aec80b2c",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 26,
+    "createdAt": "2025-11-24T19:23:48.908Z"
+  },
+  {
+    "id": "cbb81a37-cfa4-49a5-92ff-795edb17a2b9",
+    "userId": "user-6",
+    "courseId": "6fac1773-a614-4b96-a7bd-a7ca44360915",
+    "rating": 4,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 7,
+    "createdAt": "2025-11-12T19:10:46.974Z"
+  },
+  {
+    "id": "f230f475-801d-49dc-b4e4-20803bbefe1e",
+    "userId": "user-34",
+    "courseId": "4a4221ea-e742-429d-9098-c655301e1ae8",
+    "rating": 5,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 38,
+    "createdAt": "2025-12-05T09:51:40.799Z"
+  },
+  {
+    "id": "7a3b1358-02a6-4749-8412-c9e93d47b58b",
+    "userId": "user-47",
+    "courseId": "9c32fe11-c48d-47a5-a5d0-b076a1dcb94a",
+    "rating": 5,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 45,
+    "createdAt": "2025-11-06T03:06:14.772Z"
+  },
+  {
+    "id": "76e7f1e3-cb12-4728-82d9-04e1e2dc46b4",
+    "userId": "user-14",
+    "courseId": "b77cd5f4-f7e7-4fdd-942c-1dd316978ebf",
+    "rating": 4,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 10,
+    "createdAt": "2026-01-18T19:07:43.762Z"
+  },
+  {
+    "id": "c3e53c17-a9d6-4147-9c6d-fab775c8809e",
+    "userId": "user-49",
+    "courseId": "32bb5617-426f-439a-8295-d9a4fd5b5e78",
+    "rating": 5,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 13,
+    "createdAt": "2025-11-06T00:03:36.063Z"
+  },
+  {
+    "id": "567122c5-b58e-4f61-a345-f2c9c3d5dcf2",
+    "userId": "user-48",
+    "courseId": "261c3c0d-c924-49e5-a843-d2db6bf51a42",
+    "rating": 5,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 9,
+    "createdAt": "2026-01-18T04:54:38.940Z"
+  },
+  {
+    "id": "6760bc82-6b12-4427-ad04-ef3425b5d729",
+    "userId": "user-23",
+    "courseId": "3d07ae4a-b75d-4995-8f5f-51862c9d2496",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 49,
+    "createdAt": "2025-10-27T18:51:25.035Z"
+  },
+  {
+    "id": "6c85f3c1-9eef-4c9d-bc3c-0c13d37d6400",
+    "userId": "user-27",
+    "courseId": "5f19971b-2c44-4736-b643-e75c52834676",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 42,
+    "createdAt": "2026-01-15T20:02:14.463Z"
+  },
+  {
+    "id": "ef318e9e-6e83-4504-b503-c4500e90f588",
+    "userId": "user-42",
+    "courseId": "20d27fa0-b65c-44b6-8c56-f2f8a4c40996",
+    "rating": 4,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 11,
+    "createdAt": "2025-11-27T14:08:52.710Z"
+  },
+  {
+    "id": "31f8ab0f-8af7-4929-83b0-5835e55da161",
+    "userId": "user-42",
+    "courseId": "b77cd5f4-f7e7-4fdd-942c-1dd316978ebf",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 36,
+    "createdAt": "2025-10-22T19:52:30.960Z"
+  },
+  {
+    "id": "d8f90de4-824b-48bf-9353-b4fe31dd1312",
+    "userId": "user-31",
+    "courseId": "e888b087-55e1-4105-b5d8-2a754bb29ae9",
+    "rating": 4,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 1,
+    "createdAt": "2025-11-04T15:34:47.984Z"
+  },
+  {
+    "id": "e6f9300e-db99-4052-8a00-54c465181b08",
+    "userId": "user-49",
+    "courseId": "741ec4ca-c58d-4912-9468-501f701373e9",
+    "rating": 4,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 4,
+    "createdAt": "2025-11-22T02:24:47.671Z"
+  },
+  {
+    "id": "5ebb62c5-c456-4366-b793-c51aa75d12ac",
+    "userId": "user-36",
+    "courseId": "ecb64af8-ea7b-4ca9-a162-0af204ac4dc9",
+    "rating": 4,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 30,
+    "createdAt": "2025-11-07T23:24:21.071Z"
+  },
+  {
+    "id": "e2100668-2dfe-4f26-b09d-9b80ff6fe233",
+    "userId": "user-10",
+    "courseId": "a19aeced-db7e-4a92-883c-5745f83ba45d",
+    "rating": 4,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 19,
+    "createdAt": "2025-11-10T18:08:52.776Z"
+  },
+  {
+    "id": "7c2adc77-b6fa-4acb-beb3-549d24d04fcb",
+    "userId": "user-24",
+    "courseId": "7f7a0af3-2167-4c94-b2f8-fb78a9b8f438",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 29,
+    "createdAt": "2025-11-22T19:08:14.970Z"
+  },
+  {
+    "id": "47f93ec2-b5b7-4505-abe4-39f73d1d0e94",
+    "userId": "user-28",
+    "courseId": "eed5e62c-e07e-45de-83c6-655df80d79e1",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 22,
+    "createdAt": "2025-11-30T20:34:44.037Z"
+  },
+  {
+    "id": "b171e6e0-af17-4fa8-a407-50487737552b",
+    "userId": "user-8",
+    "courseId": "b355d18b-a6de-4bf0-b934-e7aadf31989e",
+    "rating": 4,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 4,
+    "createdAt": "2025-12-25T10:34:47.504Z"
+  },
+  {
+    "id": "82816214-cc90-4bfc-97e0-650f6eee8382",
+    "userId": "user-23",
+    "courseId": "44adb224-8b3f-4ef8-847f-082c98203a33",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 27,
+    "createdAt": "2025-12-06T07:35:41.857Z"
+  },
+  {
+    "id": "a7c4063e-4c74-4d3c-bc62-e8b393e434e6",
+    "userId": "user-34",
+    "courseId": "95c84203-be63-448f-a473-96953911472b",
+    "rating": 4,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 4,
+    "createdAt": "2025-12-30T04:24:53.640Z"
+  },
+  {
+    "id": "6ea84ca7-1143-442a-982a-01c8a2571b24",
+    "userId": "user-4",
+    "courseId": "3d71261d-d3b4-4f8a-84a6-c8660e951646",
+    "rating": 5,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 29,
+    "createdAt": "2026-01-19T16:22:05.271Z"
+  },
+  {
+    "id": "98ac2a04-ef0a-41f0-b91d-4be2ee11b0c3",
+    "userId": "user-23",
+    "courseId": "365019ee-603b-49fb-a456-aadeb06650ca",
+    "rating": 5,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 49,
+    "createdAt": "2026-01-14T19:22:03.851Z"
+  },
+  {
+    "id": "3e016091-bd82-4e1e-aa10-80f44ff7eba2",
+    "userId": "user-6",
+    "courseId": "08dfb7d5-f5d8-4aa7-90d8-7c8e009014f0",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 20,
+    "createdAt": "2025-10-26T20:12:02.180Z"
+  },
+  {
+    "id": "154a1e12-db16-49b9-88fd-eb086817f47f",
+    "userId": "user-24",
+    "courseId": "90ae0396-49a0-4367-b1d8-f83e7dc968c9",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 14,
+    "createdAt": "2025-11-07T08:54:05.329Z"
+  },
+  {
+    "id": "ee7ab6b3-d765-463c-a276-e9375fdfcdbe",
+    "userId": "user-9",
+    "courseId": "c5c8e808-2270-4ec0-b525-4b3e53a9e9b9",
+    "rating": 4,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 6,
+    "createdAt": "2025-12-20T09:49:32.012Z"
+  },
+  {
+    "id": "0f3ffe3e-5b9e-4242-8fae-0cd3ca8a55b9",
+    "userId": "user-9",
+    "courseId": "da6a2228-84f1-4216-be1b-819cb88878ae",
+    "rating": 4,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 35,
+    "createdAt": "2026-01-19T12:40:23.247Z"
+  },
+  {
+    "id": "5c28bd71-55d9-42a6-92f0-8ff263bf8081",
+    "userId": "user-37",
+    "courseId": "4beaec99-3f74-4443-a6d0-467bbfddf496",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 41,
+    "createdAt": "2025-12-27T05:43:06.192Z"
+  },
+  {
+    "id": "8a831c36-0f97-4986-ba73-3a2936eaafaf",
+    "userId": "user-26",
+    "courseId": "a7c3f757-10e5-4552-93dd-10725484309e",
+    "rating": 5,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 41,
+    "createdAt": "2026-01-14T04:13:43.157Z"
+  },
+  {
+    "id": "28d9d6b0-e53c-4607-8d86-2d3115586aac",
+    "userId": "user-45",
+    "courseId": "f3ec2ffc-4c4a-471b-b889-e05888e55dea",
+    "rating": 5,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 11,
+    "createdAt": "2025-12-09T07:01:28.555Z"
+  },
+  {
+    "id": "cc1a962a-8151-4894-93e7-bf28bf88cdac",
+    "userId": "user-6",
+    "courseId": "da0c17df-c3f7-4e72-b51c-53742583bb48",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 13,
+    "createdAt": "2025-12-28T11:09:02.429Z"
+  },
+  {
+    "id": "1de78ef7-72a0-4128-96e7-daf7b85feb0c",
+    "userId": "user-35",
+    "courseId": "6fac1773-a614-4b96-a7bd-a7ca44360915",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 24,
+    "createdAt": "2025-11-07T23:08:34.946Z"
+  },
+  {
+    "id": "48dcbe9a-f478-47a5-8f9e-5d7042ca2069",
+    "userId": "user-45",
+    "courseId": "75ef4fcb-47ff-4893-a327-2437ea5c37b3",
+    "rating": 4,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 19,
+    "createdAt": "2025-10-27T11:51:10.551Z"
+  },
+  {
+    "id": "b99a149e-7163-4b4b-a16b-a64864b5f685",
+    "userId": "user-16",
+    "courseId": "9eeb354f-ac81-407b-9970-b0e9d52f7668",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 28,
+    "createdAt": "2025-11-03T19:43:38.260Z"
+  },
+  {
+    "id": "c46fade2-9469-4a80-9c81-f014e4bf2cdd",
+    "userId": "user-1",
+    "courseId": "d854235d-8189-4dac-ae8f-0858a0aa0cff",
+    "rating": 4,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 7,
+    "createdAt": "2026-01-01T16:39:53.198Z"
+  },
+  {
+    "id": "77466857-b1e4-4f4e-9afc-f6294b4dec19",
+    "userId": "user-28",
+    "courseId": "b72f8a77-4f73-44ad-a6af-cccc32421c43",
+    "rating": 5,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 4,
+    "createdAt": "2026-01-03T10:53:24.607Z"
+  },
+  {
+    "id": "a31059ce-d1e2-4cdd-afa6-312079b364b0",
+    "userId": "user-48",
+    "courseId": "08dfb7d5-f5d8-4aa7-90d8-7c8e009014f0",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 13,
+    "createdAt": "2026-01-01T21:40:34.549Z"
+  },
+  {
+    "id": "d777fbd0-0ba2-4f50-9078-e9a19511de00",
+    "userId": "user-12",
+    "courseId": "b8c5b47a-9575-4804-9446-933e9eb7d36a",
+    "rating": 5,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 48,
+    "createdAt": "2025-12-30T08:15:46.307Z"
+  },
+  {
+    "id": "5b50fc2c-21a3-499f-a875-5a944fc9f439",
+    "userId": "user-8",
+    "courseId": "ef856ab1-8514-4cc1-8fa3-a0ca2e9b2227",
+    "rating": 4,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 1,
+    "createdAt": "2025-11-17T13:16:20.981Z"
+  },
+  {
+    "id": "48e66613-38fa-466a-90a9-f8e53ce4e2ab",
+    "userId": "user-5",
+    "courseId": "63c72a9a-c8a6-49b4-83d7-7611fd84885b",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 2,
+    "createdAt": "2025-11-04T13:50:27.247Z"
+  },
+  {
+    "id": "a27e0255-13ab-42eb-af24-fed89857645d",
+    "userId": "user-24",
+    "courseId": "cc3edf09-c1b4-4025-ba83-15ad65aa9d22",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 8,
+    "createdAt": "2025-12-15T12:56:25.029Z"
+  },
+  {
+    "id": "ff170e0f-7f25-456d-9344-908cf0fe15e7",
+    "userId": "user-39",
+    "courseId": "63c72a9a-c8a6-49b4-83d7-7611fd84885b",
+    "rating": 4,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 26,
+    "createdAt": "2025-12-05T09:44:55.626Z"
+  },
+  {
+    "id": "62d9030e-642e-4d54-ba49-6a4ac764fbd3",
+    "userId": "user-38",
+    "courseId": "caa8ce22-0ce1-4317-b1f5-f84813aa679e",
+    "rating": 4,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 20,
+    "createdAt": "2025-12-03T08:27:15.283Z"
+  },
+  {
+    "id": "9d56ba0e-a736-4a48-8057-e19a357ca250",
+    "userId": "user-46",
+    "courseId": "a19aeced-db7e-4a92-883c-5745f83ba45d",
+    "rating": 5,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 3,
+    "createdAt": "2025-11-20T05:51:58.389Z"
+  },
+  {
+    "id": "46d2f202-87f0-4b12-b281-9012fc551cf2",
+    "userId": "user-3",
+    "courseId": "9c32fe11-c48d-47a5-a5d0-b076a1dcb94a",
+    "rating": 4,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 19,
+    "createdAt": "2025-12-11T02:29:20.583Z"
+  },
+  {
+    "id": "db428cf1-fa91-429c-899f-f704cf3fe3d0",
+    "userId": "user-32",
+    "courseId": "04773227-8d0a-4948-b447-25481b8e905a",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 17,
+    "createdAt": "2025-11-20T16:34:26.101Z"
+  },
+  {
+    "id": "4da77168-529f-4fa7-a905-d0678502c072",
+    "userId": "user-8",
+    "courseId": "87e5d9ed-7d74-4177-a87a-e84dfaa28e6b",
+    "rating": 5,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 40,
+    "createdAt": "2025-10-28T06:17:35.230Z"
+  },
+  {
+    "id": "52124047-f96d-4846-8091-110717d6d2a2",
+    "userId": "user-44",
+    "courseId": "baa221db-c65a-4b71-95fe-2d3dad1ba151",
+    "rating": 4,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 31,
+    "createdAt": "2026-01-12T16:33:32.025Z"
+  },
+  {
+    "id": "7a5647c1-f5db-4a5e-bd5e-516d7b327edc",
+    "userId": "user-26",
+    "courseId": "8c985493-df63-4087-84ef-1c78ce88004a",
+    "rating": 5,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 20,
+    "createdAt": "2025-11-14T19:15:45.272Z"
+  },
+  {
+    "id": "974bda1c-1194-462b-b391-7335d043122d",
+    "userId": "user-18",
+    "courseId": "4a7b66b1-621f-4e45-9aae-a123f277ffe4",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 15,
+    "createdAt": "2025-11-08T11:59:53.788Z"
+  },
+  {
+    "id": "86335d00-d759-458b-a8ea-9d825771925b",
+    "userId": "user-31",
+    "courseId": "680ec829-0067-44cc-bb06-4d6c0933a86e",
+    "rating": 4,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 10,
+    "createdAt": "2025-12-13T21:33:08.178Z"
+  },
+  {
+    "id": "262b9a7b-43c4-47bc-86d5-b31d7769428b",
+    "userId": "user-7",
+    "courseId": "066a41c3-3369-4920-8d2d-1ab04f8614f6",
+    "rating": 5,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 32,
+    "createdAt": "2025-12-01T06:59:09.116Z"
+  },
+  {
+    "id": "09b288db-9de9-4550-9056-639757c62d3c",
+    "userId": "user-8",
+    "courseId": "56334529-e602-4e76-ba4f-478075e2610d",
+    "rating": 5,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 11,
+    "createdAt": "2025-11-15T01:45:15.247Z"
+  },
+  {
+    "id": "8da36622-6afd-49bc-a1c2-397c24de317b",
+    "userId": "user-21",
+    "courseId": "12028d61-6e1e-4cd7-a573-4f364d65d866",
+    "rating": 4,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 33,
+    "createdAt": "2025-10-25T01:04:14.470Z"
+  },
+  {
+    "id": "4609f763-484b-4999-be7b-e5dc45ab46ee",
+    "userId": "user-20",
+    "courseId": "ac839fc3-c9bd-41be-be9f-e5322e1a3466",
+    "rating": 4,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 48,
+    "createdAt": "2025-10-23T17:41:35.808Z"
+  },
+  {
+    "id": "c1136e6c-bdf7-4a76-90ba-882c7ae509d3",
+    "userId": "user-35",
+    "courseId": "da0c17df-c3f7-4e72-b51c-53742583bb48",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 45,
+    "createdAt": "2025-11-29T22:19:40.429Z"
+  },
+  {
+    "id": "45830ea0-b99f-4471-ad83-3de54f61db26",
+    "userId": "user-7",
+    "courseId": "25a590dd-8d44-4523-9bd1-50d50da9ebdf",
+    "rating": 5,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 34,
+    "createdAt": "2026-01-07T09:49:14.506Z"
+  },
+  {
+    "id": "64d92f51-3306-4840-87c6-2b570c943bc5",
+    "userId": "user-44",
+    "courseId": "e4a058f9-227d-4b12-a10b-ea33262d606c",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 40,
+    "createdAt": "2025-12-10T10:40:38.905Z"
+  },
+  {
+    "id": "84611a25-28e2-4cd3-9269-881c3b2bc483",
+    "userId": "user-14",
+    "courseId": "ca7d075d-614d-4351-af1b-91159d1db6cc",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 8,
+    "createdAt": "2026-01-17T23:38:59.792Z"
+  },
+  {
+    "id": "d3d5b831-15b6-4abf-a04b-156261cdef87",
+    "userId": "user-13",
+    "courseId": "15c4c993-db01-4e6b-a49f-4d1bfd76def8",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 0,
+    "createdAt": "2025-12-31T17:11:06.900Z"
+  },
+  {
+    "id": "8f46419f-5406-4da3-a6bc-701daf5185dc",
+    "userId": "user-32",
+    "courseId": "76cf8980-6da6-4b18-849f-b6e75d22721d",
+    "rating": 4,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 29,
+    "createdAt": "2025-10-31T14:09:01.245Z"
+  },
+  {
+    "id": "00d52f47-577e-4f34-8131-91a026a70178",
+    "userId": "user-25",
+    "courseId": "2a9ec558-31f8-48bc-b3cb-0962aec80b2c",
+    "rating": 5,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 24,
+    "createdAt": "2025-11-10T18:44:05.777Z"
+  },
+  {
+    "id": "f8f31ac5-4e7b-43b1-aebd-b15d6da2caf3",
+    "userId": "user-30",
+    "courseId": "8c985493-df63-4087-84ef-1c78ce88004a",
+    "rating": 5,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 42,
+    "createdAt": "2026-01-13T06:26:09.405Z"
+  },
+  {
+    "id": "6e975205-6fe5-41c3-91d6-95ab1c756c1d",
+    "userId": "user-25",
+    "courseId": "54276d0d-f0cc-42de-82da-78c89e15e3a1",
+    "rating": 4,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 8,
+    "createdAt": "2025-12-05T16:01:55.254Z"
+  },
+  {
+    "id": "fdef403f-8900-49af-b2c4-459ee8bc6cfc",
+    "userId": "user-16",
+    "courseId": "87e5d9ed-7d74-4177-a87a-e84dfaa28e6b",
+    "rating": 4,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 15,
+    "createdAt": "2025-12-20T22:07:58.749Z"
+  },
+  {
+    "id": "af92b37c-35d7-498e-b9b5-8c2ab704bd8e",
+    "userId": "user-40",
+    "courseId": "2b00de4a-65a8-4e89-8a93-9a65364c11f4",
+    "rating": 5,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 25,
+    "createdAt": "2025-12-28T09:09:38.734Z"
+  },
+  {
+    "id": "8c257a78-86f0-45fb-a745-22d563b35a72",
+    "userId": "user-42",
+    "courseId": "63c690ad-cac7-493a-9a25-aac3bc6e22b0",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 48,
+    "createdAt": "2025-10-22T20:41:05.384Z"
+  },
+  {
+    "id": "35e95afb-3e9d-4b24-b46e-59ff125a6ea2",
+    "userId": "user-1",
+    "courseId": "35109777-ca35-4125-8eed-60bd53a90ff8",
+    "rating": 4,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 49,
+    "createdAt": "2025-11-15T15:36:21.962Z"
+  },
+  {
+    "id": "a5e84a23-8f7d-49e7-b6cb-69b4486ca8ef",
+    "userId": "user-37",
+    "courseId": "2a9ec558-31f8-48bc-b3cb-0962aec80b2c",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 23,
+    "createdAt": "2025-12-19T04:24:22.126Z"
+  },
+  {
+    "id": "e59ae076-c259-47a6-bcf7-7649e8977e85",
+    "userId": "user-28",
+    "courseId": "7f194bb7-94b1-4077-a723-2528dd554b8f",
+    "rating": 5,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 26,
+    "createdAt": "2025-10-29T17:52:51.983Z"
+  },
+  {
+    "id": "a0ff8220-18b7-4df7-9d64-ad6fb460d96a",
+    "userId": "user-44",
+    "courseId": "25a590dd-8d44-4523-9bd1-50d50da9ebdf",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 31,
+    "createdAt": "2026-01-07T21:50:31.720Z"
+  },
+  {
+    "id": "df4a9a87-b069-44fa-a923-8ea7b6ca7939",
+    "userId": "user-35",
+    "courseId": "a6a841b7-5631-4233-a872-8e3ace6b7bc5",
+    "rating": 5,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 7,
+    "createdAt": "2026-01-06T11:43:18.003Z"
+  },
+  {
+    "id": "517f576f-891d-4da6-b7da-06a8df91bca4",
+    "userId": "user-35",
+    "courseId": "f548dccd-a272-44c5-9c8b-4a8a9f124c9b",
+    "rating": 4,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 26,
+    "createdAt": "2025-12-26T10:59:35.731Z"
+  },
+  {
+    "id": "4e95da8f-9da5-492c-a166-6418ac534968",
+    "userId": "user-40",
+    "courseId": "79116a34-09ca-4aec-92c9-525352c28977",
+    "rating": 4,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 10,
+    "createdAt": "2026-01-11T02:35:22.036Z"
+  },
+  {
+    "id": "ea9edcd8-eed7-401c-bb95-2d11027ac7b2",
+    "userId": "user-5",
+    "courseId": "7f5da530-4b5d-4e50-968a-9194b95dd51f",
+    "rating": 4,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 32,
+    "createdAt": "2025-11-20T20:53:01.394Z"
+  },
+  {
+    "id": "e2b9031f-b94d-4680-b1a7-fec17119397d",
+    "userId": "user-31",
+    "courseId": "e888b087-55e1-4105-b5d8-2a754bb29ae9",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 40,
+    "createdAt": "2025-12-31T21:05:43.010Z"
+  },
+  {
+    "id": "f09b5226-c953-422b-9f82-1b73d7a989a0",
+    "userId": "user-1",
+    "courseId": "4376b598-5c56-4c1a-9e34-382047b1468a",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 25,
+    "createdAt": "2026-01-16T08:35:54.272Z"
+  },
+  {
+    "id": "682cba78-4cb3-4fe1-8aa3-6f9b678a5f0c",
+    "userId": "user-50",
+    "courseId": "7eae9f49-c231-460a-b42a-fa1d13ed284c",
+    "rating": 4,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 29,
+    "createdAt": "2025-10-23T23:16:23.606Z"
+  },
+  {
+    "id": "996d833a-97f9-4b91-b739-941dc219180d",
+    "userId": "user-10",
+    "courseId": "015a104e-2084-4111-b22d-d54f8de23a2e",
+    "rating": 5,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 47,
+    "createdAt": "2026-01-09T08:36:41.562Z"
+  },
+  {
+    "id": "b7fcc0e4-c20e-4d95-82d7-a4ba0b0c4434",
+    "userId": "user-27",
+    "courseId": "e17ed563-e31a-4737-8ee9-c9a38839e521",
+    "rating": 4,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 44,
+    "createdAt": "2025-11-26T18:57:30.985Z"
+  },
+  {
+    "id": "33b20a26-54c8-4d61-8dbd-7c42ec331568",
+    "userId": "user-5",
+    "courseId": "8b70aec6-ce73-49ab-9ed6-8b1bed2b5b06",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 27,
+    "createdAt": "2025-10-23T01:30:09.242Z"
+  },
+  {
+    "id": "8e502be4-1774-44e7-9de9-6208065e379b",
+    "userId": "user-26",
+    "courseId": "0ef5b05f-b4a7-4105-9cd6-de5c2a7ccc81",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 7,
+    "createdAt": "2025-12-25T19:21:20.111Z"
+  },
+  {
+    "id": "8c6d3ebd-d49d-41a3-a46e-f75759af7127",
+    "userId": "user-35",
+    "courseId": "b77cd5f4-f7e7-4fdd-942c-1dd316978ebf",
+    "rating": 5,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 6,
+    "createdAt": "2025-12-14T03:11:11.173Z"
+  },
+  {
+    "id": "743db8c0-3d49-4525-9177-0c6aedd8af4f",
+    "userId": "user-7",
+    "courseId": "32bb5617-426f-439a-8295-d9a4fd5b5e78",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 6,
+    "createdAt": "2025-10-27T07:13:16.271Z"
+  },
+  {
+    "id": "83cad50b-2756-4da7-8c4d-0410578e8bf5",
+    "userId": "user-22",
+    "courseId": "c4cd58f5-6fa0-44fb-9f23-a76f5f4824cc",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 27,
+    "createdAt": "2025-12-23T19:26:39.289Z"
+  },
+  {
+    "id": "448f8400-9c77-48a8-90d0-1ab37d32172b",
+    "userId": "user-42",
+    "courseId": "12882a13-d51c-4005-982d-e7b90c389849",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 25,
+    "createdAt": "2026-01-06T20:10:07.116Z"
+  },
+  {
+    "id": "fd6a0e9f-7c6a-4765-b809-f8e486a45837",
+    "userId": "user-29",
+    "courseId": "8cec15df-b798-4772-8d7c-2e057d601f76",
+    "rating": 4,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 24,
+    "createdAt": "2025-11-17T12:59:15.235Z"
+  },
+  {
+    "id": "ffbd8463-95d6-4faf-a0d7-7929b58ecc05",
+    "userId": "user-19",
+    "courseId": "6389f2d9-408b-4aa4-850d-e7d7e9ba5032",
+    "rating": 5,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 31,
+    "createdAt": "2026-01-01T11:18:25.297Z"
+  },
+  {
+    "id": "4c37c096-f905-4805-81b8-3bcdf69323b2",
+    "userId": "user-19",
+    "courseId": "35109777-ca35-4125-8eed-60bd53a90ff8",
+    "rating": 5,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 18,
+    "createdAt": "2025-11-06T05:07:04.485Z"
+  },
+  {
+    "id": "08865ce7-2769-4597-aa07-dbce0082e60f",
+    "userId": "user-46",
+    "courseId": "16f5cb9f-6dd8-4ab2-aeb2-f315b3b2bc08",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 15,
+    "createdAt": "2025-10-29T03:20:01.078Z"
+  },
+  {
+    "id": "3b5b0c11-1cb5-468b-b4a7-779d6f48b38a",
+    "userId": "user-19",
+    "courseId": "42cc2963-9c4b-4917-ba26-e31d8c7d9454",
+    "rating": 4,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 30,
+    "createdAt": "2026-01-14T04:16:12.146Z"
+  },
+  {
+    "id": "a1b207ad-2792-410a-8992-9dc888645861",
+    "userId": "user-21",
+    "courseId": "89cf8a8d-01bc-4f3d-83b5-9361c2ddd559",
+    "rating": 4,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 6,
+    "createdAt": "2025-12-11T00:15:55.939Z"
+  },
+  {
+    "id": "52b6bf45-8c0f-4258-86aa-d33748187219",
+    "userId": "user-2",
+    "courseId": "c0d0e676-df03-4731-baea-146f2eb813cc",
+    "rating": 4,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 31,
+    "createdAt": "2025-11-16T16:47:54.499Z"
+  },
+  {
+    "id": "ea849cfa-de46-4266-88af-bd414b7254ba",
+    "userId": "user-22",
+    "courseId": "9f8e0cf5-547a-42c3-afa5-2748dfe52b76",
+    "rating": 4,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 2,
+    "createdAt": "2025-12-27T21:18:44.829Z"
+  },
+  {
+    "id": "98c4382d-ac78-4688-9fab-f08bd8957cac",
+    "userId": "user-26",
+    "courseId": "caa8ce22-0ce1-4317-b1f5-f84813aa679e",
+    "rating": 4,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 30,
+    "createdAt": "2025-11-14T02:54:55.888Z"
+  },
+  {
+    "id": "4fd19d1c-0c13-404f-9a06-ef8f1a9257d1",
+    "userId": "user-9",
+    "courseId": "e1dd6f24-1cea-4e33-8fed-f90d8b48d4a8",
+    "rating": 5,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 14,
+    "createdAt": "2025-12-20T04:15:57.333Z"
+  },
+  {
+    "id": "c3d5dedc-d474-4735-85e5-a9fcfedb0ef2",
+    "userId": "user-3",
+    "courseId": "42cc2963-9c4b-4917-ba26-e31d8c7d9454",
+    "rating": 4,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 3,
+    "createdAt": "2025-11-16T21:25:19.104Z"
+  },
+  {
+    "id": "69ddaec9-3a75-4c0f-97e8-91d66420c21b",
+    "userId": "user-4",
+    "courseId": "08bab814-726d-4870-a39b-707a2b815b89",
+    "rating": 5,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 12,
+    "createdAt": "2025-12-24T00:31:00.894Z"
+  },
+  {
+    "id": "878c31ba-c8c1-43d5-a8c7-2a89b7fa83be",
+    "userId": "user-15",
+    "courseId": "9cc4a8f2-af8e-45c9-8eb6-f4d13886ca7b",
+    "rating": 5,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 43,
+    "createdAt": "2025-11-04T13:08:49.730Z"
+  },
+  {
+    "id": "0f5d0d2d-ab66-4ee5-9751-8a1f7ddc165b",
+    "userId": "user-9",
+    "courseId": "741ec4ca-c58d-4912-9468-501f701373e9",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 4,
+    "createdAt": "2025-11-23T07:00:41.482Z"
+  },
+  {
+    "id": "04c4cc83-49d9-42a6-8158-de23a23afe64",
+    "userId": "user-17",
+    "courseId": "79d50ac8-78df-40f7-bfd6-a205341c2f36",
+    "rating": 4,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 18,
+    "createdAt": "2026-01-16T17:25:43.278Z"
+  },
+  {
+    "id": "3e5210bd-542e-4ca9-90af-1b8fd56b8085",
+    "userId": "user-2",
+    "courseId": "20d27fa0-b65c-44b6-8c56-f2f8a4c40996",
+    "rating": 5,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 39,
+    "createdAt": "2025-12-18T13:55:35.261Z"
+  },
+  {
+    "id": "22b66a67-2f5f-4b04-80fb-1da211262a97",
+    "userId": "user-35",
+    "courseId": "f20397ff-2460-4578-97fd-83eb7f3f2c76",
+    "rating": 5,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 28,
+    "createdAt": "2026-01-11T10:40:03.434Z"
+  },
+  {
+    "id": "25960df6-6b22-4d06-ab61-e4f2a5257d14",
+    "userId": "user-31",
+    "courseId": "22cc8b5c-ad61-403a-9333-f9b2f445afc1",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 32,
+    "createdAt": "2025-12-05T20:00:06.445Z"
+  },
+  {
+    "id": "26a61a1a-211f-43a2-bce7-fa1b8066f8a6",
+    "userId": "user-13",
+    "courseId": "92edccf6-17f6-48da-a4ba-efcfe05df95c",
+    "rating": 5,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 7,
+    "createdAt": "2025-11-09T20:37:05.283Z"
+  },
+  {
+    "id": "54c80220-24d0-4f52-a88f-c21acf552c50",
+    "userId": "user-2",
+    "courseId": "e4a058f9-227d-4b12-a10b-ea33262d606c",
+    "rating": 5,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 43,
+    "createdAt": "2025-11-05T07:12:15.536Z"
+  },
+  {
+    "id": "2e7f53e5-9d24-4955-a9fe-48273bd666cc",
+    "userId": "user-50",
+    "courseId": "61b5b675-e1c7-40ef-9aa8-cbb22b031a28",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 24,
+    "createdAt": "2025-12-23T06:54:32.938Z"
+  },
+  {
+    "id": "3c21289b-a33a-4f2e-b9e5-9352b5af5c07",
+    "userId": "user-17",
+    "courseId": "029949c5-8a81-4b7d-b55f-336d329515bb",
+    "rating": 4,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 46,
+    "createdAt": "2025-12-13T18:49:56.408Z"
+  },
+  {
+    "id": "100d43fb-d452-4241-b4c1-c6c53d3b2feb",
+    "userId": "user-20",
+    "courseId": "b77cd5f4-f7e7-4fdd-942c-1dd316978ebf",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 23,
+    "createdAt": "2026-01-06T08:44:04.537Z"
+  },
+  {
+    "id": "70be8c8e-bf03-47e3-adf0-0018c6a46790",
+    "userId": "user-40",
+    "courseId": "53697b8d-be1d-4161-bba1-675326a73a58",
+    "rating": 5,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 17,
+    "createdAt": "2025-12-08T01:52:11.365Z"
+  },
+  {
+    "id": "2c1c7399-ed71-4865-bf06-bdceb9e0badf",
+    "userId": "user-10",
+    "courseId": "b8c5b47a-9575-4804-9446-933e9eb7d36a",
+    "rating": 5,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 38,
+    "createdAt": "2025-12-21T12:10:31.948Z"
+  },
+  {
+    "id": "b5b70fb1-ddd7-4fb7-8b9c-324171423cb8",
+    "userId": "user-25",
+    "courseId": "e356b318-76b2-4bb8-ad48-65ef9799493d",
+    "rating": 4,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 26,
+    "createdAt": "2025-12-10T09:18:04.060Z"
+  },
+  {
+    "id": "46311d1f-1432-447e-831f-57e71f8e37b2",
+    "userId": "user-24",
+    "courseId": "25aabf49-ff5c-4d77-a5a7-41b6e2cd401a",
+    "rating": 4,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 45,
+    "createdAt": "2025-11-13T11:33:30.831Z"
+  },
+  {
+    "id": "dcd9a2dc-94af-4b30-a59a-f01fb55035fc",
+    "userId": "user-16",
+    "courseId": "0f1a2d47-5a0c-4897-ac67-91c809389883",
+    "rating": 5,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 3,
+    "createdAt": "2026-01-10T15:04:28.586Z"
+  },
+  {
+    "id": "7950b67f-a5fe-41f2-85e1-1e954bfd030a",
+    "userId": "user-8",
+    "courseId": "868de717-97c0-4780-a244-424fb071c900",
+    "rating": 4,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 36,
+    "createdAt": "2026-01-15T16:46:12.349Z"
+  },
+  {
+    "id": "e3b85715-323f-4fa6-90ca-ce092515622c",
+    "userId": "user-50",
+    "courseId": "79d50ac8-78df-40f7-bfd6-a205341c2f36",
+    "rating": 4,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 32,
+    "createdAt": "2025-12-01T22:24:26.001Z"
+  },
+  {
+    "id": "7e88f56c-fedc-48f5-8550-e2cfcf67aecb",
+    "userId": "user-28",
+    "courseId": "8be16153-5984-4d67-9d2d-8dc96a0162db",
+    "rating": 4,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 15,
+    "createdAt": "2025-10-23T15:34:52.060Z"
+  },
+  {
+    "id": "250df3dc-b35d-4875-9742-14c2630690e2",
+    "userId": "user-13",
+    "courseId": "365019ee-603b-49fb-a456-aadeb06650ca",
+    "rating": 5,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 5,
+    "createdAt": "2025-11-25T00:16:56.790Z"
+  },
+  {
+    "id": "21b0170a-cef6-4a77-9023-0af1139058c9",
+    "userId": "user-27",
+    "courseId": "029949c5-8a81-4b7d-b55f-336d329515bb",
+    "rating": 4,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 3,
+    "createdAt": "2025-10-25T06:16:04.167Z"
+  },
+  {
+    "id": "cebfc547-bca9-43f3-a0ec-e028386ba9f8",
+    "userId": "user-3",
+    "courseId": "7ea71380-d985-42db-958e-f3f2a4b5c218",
+    "rating": 4,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 37,
+    "createdAt": "2026-01-02T20:37:25.977Z"
+  },
+  {
+    "id": "2522d648-b36b-4d9e-8037-1a92f972ffdd",
+    "userId": "user-47",
+    "courseId": "da0c17df-c3f7-4e72-b51c-53742583bb48",
+    "rating": 4,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 19,
+    "createdAt": "2025-12-24T18:10:33.441Z"
+  },
+  {
+    "id": "7f160362-8410-41a2-84d9-0c2274d0d88a",
+    "userId": "user-27",
+    "courseId": "76e4dd71-97c2-4b3d-b9b8-3444e65256f5",
+    "rating": 5,
+    "comment": "Excellent production quality and very clear audio/video.",
+    "helpful": 3,
+    "createdAt": "2025-11-19T09:31:53.997Z"
+  },
+  {
+    "id": "6cbe4039-c36f-48e3-aa28-e51ce3e06104",
+    "userId": "user-12",
+    "courseId": "453cc5bf-37d2-4ff6-a63e-0211fcaec900",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 43,
+    "createdAt": "2025-11-22T12:52:22.184Z"
+  },
+  {
+    "id": "550c9c07-bbbc-41f1-9996-35ec0f4c511c",
+    "userId": "user-7",
+    "courseId": "9f90f192-a38c-45c9-a622-e80d0f188d22",
+    "rating": 4,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 11,
+    "createdAt": "2025-12-26T08:24:58.849Z"
+  },
+  {
+    "id": "8e3bcc6c-b9bd-4abf-bca8-baf7c73b701d",
+    "userId": "user-16",
+    "courseId": "5f19971b-2c44-4736-b643-e75c52834676",
+    "rating": 4,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 36,
+    "createdAt": "2025-10-28T10:33:41.491Z"
+  },
+  {
+    "id": "12b1bdfd-aed3-4046-8fa4-773e86c14dbd",
+    "userId": "user-30",
+    "courseId": "d546a52c-b21b-46a0-aff4-55fa569558b2",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 30,
+    "createdAt": "2026-01-17T11:38:48.834Z"
+  },
+  {
+    "id": "c702fc77-3370-41cb-8546-ce88e074ceda",
+    "userId": "user-16",
+    "courseId": "79116a34-09ca-4aec-92c9-525352c28977",
+    "rating": 5,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 0,
+    "createdAt": "2026-01-11T02:39:06.207Z"
+  },
+  {
+    "id": "4754bf22-9a2b-449f-a1f5-f5b458ae7c25",
+    "userId": "user-50",
+    "courseId": "9f809018-d044-4e0e-99bd-d19cc817cb67",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 30,
+    "createdAt": "2025-10-27T05:45:33.677Z"
+  },
+  {
+    "id": "7cc4e685-846e-450f-9027-2d0305b3ecb2",
+    "userId": "user-22",
+    "courseId": "f20397ff-2460-4578-97fd-83eb7f3f2c76",
+    "rating": 4,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 1,
+    "createdAt": "2025-11-15T07:04:53.637Z"
+  },
+  {
+    "id": "65d8a775-e602-4e78-a17b-21b63d323e91",
+    "userId": "user-2",
+    "courseId": "63c72a9a-c8a6-49b4-83d7-7611fd84885b",
+    "rating": 4,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 35,
+    "createdAt": "2025-10-23T12:44:46.005Z"
+  },
+  {
+    "id": "a694678f-f762-4f81-84d5-fc6022d201e3",
+    "userId": "user-47",
+    "courseId": "a07f9771-1e50-43f9-8202-6995a99c771b",
+    "rating": 4,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 28,
+    "createdAt": "2025-10-24T11:06:01.563Z"
+  },
+  {
+    "id": "d1af80fa-1137-4ad1-9eb8-b7eb5393b3b2",
+    "userId": "user-12",
+    "courseId": "e4a058f9-227d-4b12-a10b-ea33262d606c",
+    "rating": 4,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 19,
+    "createdAt": "2026-01-10T23:34:34.233Z"
+  },
+  {
+    "id": "5082b54c-96c7-4a60-b435-aa59e9052beb",
+    "userId": "user-30",
+    "courseId": "35109777-ca35-4125-8eed-60bd53a90ff8",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 6,
+    "createdAt": "2025-12-13T10:41:57.042Z"
+  },
+  {
+    "id": "31b7abfb-cd64-4f1f-bb68-ce0b045b9cf8",
+    "userId": "user-11",
+    "courseId": "6488ae9b-df42-42eb-83c5-2122650994f9",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 8,
+    "createdAt": "2025-12-19T15:04:35.077Z"
+  },
+  {
+    "id": "8ba9f544-c9ed-443e-a34b-629b017ccf12",
+    "userId": "user-30",
+    "courseId": "a8cad8d6-8fed-4eae-9600-756defcae704",
+    "rating": 5,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 26,
+    "createdAt": "2025-10-28T01:20:55.970Z"
+  },
+  {
+    "id": "0ba20127-fc5e-4bfb-ad70-15bd07e721eb",
+    "userId": "user-6",
+    "courseId": "25a590dd-8d44-4523-9bd1-50d50da9ebdf",
+    "rating": 4,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 30,
+    "createdAt": "2025-10-24T06:43:09.364Z"
+  },
+  {
+    "id": "942cbee0-de5c-4c14-8f15-e3b78572c9b5",
+    "userId": "user-39",
+    "courseId": "b8c5b47a-9575-4804-9446-933e9eb7d36a",
+    "rating": 5,
+    "comment": "Superb teaching style! I understood concepts that were confusing before.",
+    "helpful": 39,
+    "createdAt": "2025-10-29T07:50:03.661Z"
+  },
+  {
+    "id": "18bf0f6e-b832-4047-b1be-f5786614d566",
+    "userId": "user-25",
+    "courseId": "e888b087-55e1-4105-b5d8-2a754bb29ae9",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 17,
+    "createdAt": "2025-12-15T01:30:45.339Z"
+  },
+  {
+    "id": "c3ce6ab3-1b92-4938-9752-0bd9fd4e293e",
+    "userId": "user-41",
+    "courseId": "771c1fa4-860e-477b-a8f7-a7d809a528c1",
+    "rating": 4,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 36,
+    "createdAt": "2026-01-02T23:43:47.273Z"
+  },
+  {
+    "id": "0e683ab8-56aa-4510-8c0f-1775757a255a",
+    "userId": "user-36",
+    "courseId": "d546a52c-b21b-46a0-aff4-55fa569558b2",
+    "rating": 5,
+    "comment": "Perfect for anyone looking to switch careers. Very comprehensive.",
+    "helpful": 10,
+    "createdAt": "2025-12-18T23:05:08.924Z"
+  },
+  {
+    "id": "a1bbbeae-4286-45e7-818f-eaf4a42f9402",
+    "userId": "user-28",
+    "courseId": "453cc5bf-37d2-4ff6-a63e-0211fcaec900",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 15,
+    "createdAt": "2026-01-01T15:52:47.816Z"
+  },
+  {
+    "id": "22180423-967b-4bb9-915e-15b270410102",
+    "userId": "user-31",
+    "courseId": "df8941c0-8ebb-47ec-b5df-bfd43dbeebfd",
+    "rating": 5,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 12,
+    "createdAt": "2025-10-24T15:18:36.373Z"
+  },
+  {
+    "id": "45124792-e1df-4678-8cd5-dd7e9d3de0e1",
+    "userId": "user-32",
+    "courseId": "32bb5617-426f-439a-8295-d9a4fd5b5e78",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 38,
+    "createdAt": "2025-12-08T19:22:11.286Z"
+  },
+  {
+    "id": "6265dedf-6da5-4b12-92e7-693ba196464e",
+    "userId": "user-16",
+    "courseId": "c4cd58f5-6fa0-44fb-9f23-a76f5f4824cc",
+    "rating": 5,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 45,
+    "createdAt": "2026-01-18T04:18:22.569Z"
+  },
+  {
+    "id": "32873b5a-7a26-41c4-a6b3-757239c9285a",
+    "userId": "user-37",
+    "courseId": "7ea71380-d985-42db-958e-f3f2a4b5c218",
+    "rating": 4,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 42,
+    "createdAt": "2025-10-31T07:50:07.103Z"
+  },
+  {
+    "id": "6ec95900-497f-4057-9fde-18497537b8bd",
+    "userId": "user-19",
+    "courseId": "ca7d075d-614d-4351-af1b-91159d1db6cc",
+    "rating": 4,
+    "comment": "Loved the project at the end. It helped me put everything together.",
+    "helpful": 30,
+    "createdAt": "2025-10-30T01:57:43.714Z"
+  },
+  {
+    "id": "ad5d7d58-acc2-4d12-bb04-e4f5946d4b35",
+    "userId": "user-22",
+    "courseId": "35109777-ca35-4125-8eed-60bd53a90ff8",
+    "rating": 4,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 27,
+    "createdAt": "2025-10-22T06:55:51.162Z"
+  },
+  {
+    "id": "7a3a144c-de47-4e7e-bdae-db9fba941ec9",
+    "userId": "user-11",
+    "courseId": "1ce2892d-f5af-48bd-a997-275bd83e034a",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 13,
+    "createdAt": "2025-12-31T22:01:12.407Z"
+  },
+  {
+    "id": "9e7adb5b-a724-49de-a77e-fc60694ac42a",
+    "userId": "user-42",
+    "courseId": "c0d0e676-df03-4731-baea-146f2eb813cc",
+    "rating": 5,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 40,
+    "createdAt": "2025-11-13T05:53:01.742Z"
+  },
+  {
+    "id": "69bacf78-a469-4ace-8c7b-cc2b221fd6e3",
+    "userId": "user-41",
+    "courseId": "fed2fd21-b952-4b38-9cf7-91daaacd35b6",
+    "rating": 4,
+    "comment": "One of the best courses I have ever taken. Highly recommended!",
+    "helpful": 46,
+    "createdAt": "2025-12-12T07:50:20.823Z"
+  },
+  {
+    "id": "e0d783dd-c0a2-49bb-b788-4c7f97324c39",
+    "userId": "user-24",
+    "courseId": "8b70aec6-ce73-49ab-9ed6-8b1bed2b5b06",
+    "rating": 5,
+    "comment": "The instructor is very knowledgeable and explains things very well.",
+    "helpful": 10,
+    "createdAt": "2026-01-09T22:58:12.582Z"
+  },
+  {
+    "id": "8e81acdc-1cb1-4129-ac04-741e5fe31d61",
+    "userId": "user-11",
+    "courseId": "eee662e0-ad19-46c3-bef5-b3a0619e8368",
+    "rating": 4,
+    "comment": "A bit too fast-paced for me, but still very informative.",
+    "helpful": 11,
+    "createdAt": "2025-12-01T07:11:08.206Z"
+  },
+  {
+    "id": "e148878a-0d72-4028-ab37-093af9cac89b",
+    "userId": "user-23",
+    "courseId": "63c690ad-cac7-493a-9a25-aac3bc6e22b0",
+    "rating": 4,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 8,
+    "createdAt": "2025-11-07T20:13:43.474Z"
+  },
+  {
+    "id": "970d4abd-15c8-4483-9503-cf363ed6c695",
+    "userId": "user-45",
+    "courseId": "9f809018-d044-4e0e-99bd-d19cc817cb67",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 16,
+    "createdAt": "2025-11-27T15:47:42.866Z"
+  },
+  {
+    "id": "d1d1afe2-ffd0-40a2-9f8e-2f9d25575b42",
+    "userId": "user-26",
+    "courseId": "070033c5-d1cc-409a-a8c9-c3e3dc199d84",
+    "rating": 5,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 45,
+    "createdAt": "2025-11-22T20:58:55.711Z"
+  },
+  {
+    "id": "865d8a55-c0ed-4176-862f-445359871b08",
+    "userId": "user-17",
+    "courseId": "167a0c82-416d-4177-8db1-4fde36521026",
+    "rating": 4,
+    "comment": "I wish there was more depth in the advanced sections.",
+    "helpful": 35,
+    "createdAt": "2025-10-31T04:11:59.906Z"
+  },
+  {
+    "id": "7cb6d9d0-a6b5-4062-b52f-18a9622563d9",
+    "userId": "user-16",
+    "courseId": "63c690ad-cac7-493a-9a25-aac3bc6e22b0",
+    "rating": 5,
+    "comment": "Great course, but some of the tools used are a bit outdated.",
+    "helpful": 1,
+    "createdAt": "2025-12-19T23:36:36.041Z"
+  },
+  {
+    "id": "f0af22ac-59fd-4967-bab3-d4e2db42d5ab",
+    "userId": "user-33",
+    "courseId": "deec40a8-3514-486d-8b7b-81d7efaf6712",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 46,
+    "createdAt": "2025-11-26T18:14:12.109Z"
+  },
+  {
+    "id": "73207db4-ecf4-441b-8386-c8eec07700fc",
+    "userId": "user-23",
+    "courseId": "caa8ce22-0ce1-4317-b1f5-f84813aa679e",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 18,
+    "createdAt": "2025-12-12T21:05:17.553Z"
+  },
+  {
+    "id": "7f9546ce-44f8-47b5-aef3-5963db7d793f",
+    "userId": "user-10",
+    "courseId": "0e2368cd-845c-40f9-aa2a-7db4b4ef86d8",
+    "rating": 5,
+    "comment": "The content is good, but I wish there were more hands-on exercises.",
+    "helpful": 34,
+    "createdAt": "2025-12-21T04:51:18.734Z"
+  },
+  {
+    "id": "06d11cac-be63-417b-84d4-670a02fe6d9d",
+    "userId": "user-26",
+    "courseId": "7ca2ba7e-f0b3-4b14-8f9c-006f33affcce",
+    "rating": 4,
+    "comment": "Very helpful for beginners. I learned a lot in a short time.",
+    "helpful": 4,
+    "createdAt": "2026-01-03T17:54:29.241Z"
+  },
+  {
+    "id": "3fa47152-d9ce-44cd-94a2-2a09f961358d",
+    "userId": "user-6",
+    "courseId": "ac839fc3-c9bd-41be-be9f-e5322e1a3466",
+    "rating": 4,
+    "comment": "The quizzes were a bit challenging, which is good for learning.",
+    "helpful": 2,
+    "createdAt": "2026-01-11T10:29:41.668Z"
+  },
+  {
+    "id": "40e61572-44a4-4f7f-84f3-5cfca8582350",
+    "userId": "user-15",
+    "courseId": "741ec4ca-c58d-4912-9468-501f701373e9",
+    "rating": 5,
+    "comment": "Absolutely fantastic course! Clear explanations and great examples.",
+    "helpful": 31,
+    "createdAt": "2025-10-26T17:09:25.305Z"
+  },
+  {
+    "id": "26dfc1b7-ca3e-440e-a329-41a3e8a39245",
+    "userId": "user-44",
+    "courseId": "df61f445-0a63-44f4-b896-72b07a4dc678",
+    "rating": 4,
+    "comment": "Practical and easy to follow. Great for building a solid foundation.",
+    "helpful": 36,
+    "createdAt": "2026-01-02T09:12:18.315Z"
+  },
+  {
+    "id": "175abe81-1023-4ee8-8da1-0f27bada24a3",
+    "userId": "user-8",
+    "courseId": "da781ae5-d9a6-43a3-acb1-4d537f55b0f8",
+    "rating": 5,
+    "comment": "Highly relevant to current industry standards. Well worth the price.",
+    "helpful": 36,
+    "createdAt": "2025-10-30T00:31:59.069Z"
+  }
+]

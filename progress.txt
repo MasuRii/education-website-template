@@ -22,3 +22,9 @@
 - Summary: Installed Playwright and configured E2E testing infrastructure. Created root playwright.config.ts targeting the Astro app. Created tests/ directory with a basic smoke test. Added @types/node to root devDependencies.
 - Files modified: prd.json, progress.txt, playwright.config.ts, tests/smoke.spec.ts, package.json, bun.lock
 
+## Iteration 5 - 2026-01-21T16:45:00.000Z
+- Task ID: 1.0.6
+- Status transition: actionable → active → done
+- Summary: Created directory structure for Astro project (src/layouts, src/components) and copied static JSON datasets from apps/web/public/data to apps/astro-web/public/data.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/layouts/, apps/astro-web/src/components/, apps/astro-web/public/data/
+

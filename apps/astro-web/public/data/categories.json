@@ -1,0 +1,155 @@
+[
+  {
+    "id": "web-development",
+    "name": "Web Development",
+    "slug": "web-development",
+    "description": "Learn to build modern websites and web applications using HTML, CSS, JavaScript, and modern frameworks.",
+    "icon": "code",
+    "color": "blue",
+    "courseCount": 0
+  },
+  {
+    "id": "mobile-development",
+    "name": "Mobile Development",
+    "slug": "mobile-development",
+    "description": "Build native and cross-platform mobile apps for iOS and Android.",
+    "icon": "smartphone",
+    "color": "indigo",
+    "courseCount": 0
+  },
+  {
+    "id": "data-science",
+    "name": "Data Science",
+    "slug": "data-science",
+    "description": "Analyze and interpret complex data to help organizations make better decisions.",
+    "icon": "bar-chart",
+    "color": "green",
+    "courseCount": 0
+  },
+  {
+    "id": "machine-learning",
+    "name": "Machine Learning",
+    "slug": "machine-learning",
+    "description": "Explore algorithms and statistical models that computers use to perform tasks without explicit instructions.",
+    "icon": "brain",
+    "color": "purple",
+    "courseCount": 0
+  },
+  {
+    "id": "artificial-intelligence",
+    "name": "Artificial Intelligence",
+    "slug": "artificial-intelligence",
+    "description": "Study the simulation of human intelligence processes by machines, especially computer systems.",
+    "icon": "cpu",
+    "color": "red",
+    "courseCount": 0
+  },
+  {
+    "id": "cloud-computing",
+    "name": "Cloud Computing",
+    "slug": "cloud-computing",
+    "description": "Learn about the on-demand availability of computer system resources, especially data storage and computing power.",
+    "icon": "cloud",
+    "color": "sky",
+    "courseCount": 0
+  },
+  {
+    "id": "devops",
+    "name": "DevOps",
+    "slug": "devops",
+    "description": "Combine software development and IT operations to shorten the systems development life cycle.",
+    "icon": "infinity",
+    "color": "orange",
+    "courseCount": 0
+  },
+  {
+    "id": "cybersecurity",
+    "name": "Cybersecurity",
+    "slug": "cybersecurity",
+    "description": "Protect systems, networks, and programs from digital attacks.",
+    "icon": "shield",
+    "color": "slate",
+    "courseCount": 0
+  },
+  {
+    "id": "database-design",
+    "name": "Database Design",
+    "slug": "database-design",
+    "description": "Learn to organize data according to a database model.",
+    "icon": "database",
+    "color": "yellow",
+    "courseCount": 0
+  },
+  {
+    "id": "programming-languages",
+    "name": "Programming Languages",
+    "slug": "programming-languages",
+    "description": "Master various programming languages like Python, Java, C++, and more.",
+    "icon": "terminal",
+    "color": "emerald",
+    "courseCount": 0
+  },
+  {
+    "id": "software-engineering",
+    "name": "Software Engineering",
+    "slug": "software-engineering",
+    "description": "Apply engineering principles to software development in a systematic method.",
+    "icon": "layers",
+    "color": "cyan",
+    "courseCount": 0
+  },
+  {
+    "id": "game-development",
+    "name": "Game Development",
+    "slug": "game-development",
+    "description": "Create interactive and engaging games for various platforms.",
+    "icon": "gamepad",
+    "color": "rose",
+    "courseCount": 0
+  },
+  {
+    "id": "ui-ux-design",
+    "name": "UI/UX Design",
+    "slug": "ui-ux-design",
+    "description": "Design user-friendly interfaces and enhance user satisfaction by improving usability.",
+    "icon": "layout",
+    "color": "pink",
+    "courseCount": 0
+  },
+  {
+    "id": "digital-marketing",
+    "name": "Digital Marketing",
+    "slug": "digital-marketing",
+    "description": "Promote products or services using digital technologies on the Internet.",
+    "icon": "megaphone",
+    "color": "amber",
+    "courseCount": 0
+  },
+  {
+    "id": "business-management",
+    "name": "Business Management",
+    "slug": "business-management",
+    "description": "Learn the activities associated with running a company, such as controlling, leading, monitoring, organizing, and planning.",
+    "icon": "briefcase",
+    "color": "teal",
+    "courseCount": 0
+  },
+  {
+    "id": "business-finance",
+    "name": "Business Finance",
+    "slug": "business-finance",
+    "description": "Learn about financial planning, investment, and management in a business context.",
+    "icon": "dollar-sign",
+    "color": "lime",
+    "courseCount": 200
+  },
+  {
+    "id": "academic",
+    "name": "Academic",
+    "slug": "academic",
+    "description": "General academic courses covering various subjects.",
+    "icon": "book",
+    "color": "gray",
+    "courseCount": 0
+  }
+]

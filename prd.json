@@ -120,8 +120,8 @@
       "steps": ["Create src/pages/ for routing", "Create src/layouts/ for page layouts", "Create src/components/ for Astro and React components", "Create src/styles/ for global styles", "Copy existing public/data/ to new location"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "2.1.1",

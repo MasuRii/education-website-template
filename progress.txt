@@ -52,3 +52,10 @@
 - Summary: Created Header component with navigation and theme toggle. Implemented ThemeToggle (React island) and MobileMenu (React island) with Framer Motion animations. Set up Nano Stores for theme and demo modal state. Created a reusable Button component. Added demo trigger logic for non-functional elements.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/components/Header.astro, apps/astro-web/src/components/ThemeToggle.tsx, apps/astro-web/src/components/MobileMenu.tsx, apps/astro-web/src/components/ui/Button.astro, apps/astro-web/src/stores/themeStore.ts, apps/astro-web/src/stores/demoModalStore.ts, apps/astro-web/package.json
 
+## Iteration 10 - 2026-01-21T02:45:00.000Z
+- Task ID: 2.1.4
+- Status transition: pending → active → done
+- Summary: Created Footer component with attribution, social links, and newsletter mock. Migrated links and structure from the original React Footer component. Integrated with demoModalStore for the newsletter subscribe button.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/components/Footer.astro
+
+

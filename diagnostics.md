@@ -71,3 +71,34 @@ This report documents findings from the diagnostic analysis phase of the project
 
 ---
 *Report updated for TASK-3.4.1*
+
+## 6. Post-Implementation Audit (TASK-6.6.5)
+
+**Date:** 2026-01-20
+**Status:** Audit Complete
+
+### 6.1 Remaining Console Warnings/Errors
+- **Font Preload 404:** The `<link rel="preload">` in `index.html` for the Inter font uses a hardcoded v13 URL that is now invalid (404). 
+  - **Action:** Remove the hardcoded preload or use a more stable loading strategy.
+- **External Image 404s:** Occasional failures from `images.unsplash.com` and `i.pravatar.cc`.
+  - **Action:** These are external dependencies; recommend using local placeholders for better stability in demo environments.
+- **Theme Persistence Flake:** E2E tests identified a case where `data-theme` was missing on the `/profile` page during rapid navigation/reload.
+  - **Action:** Investigate potential race condition in `ThemeProvider` synchronization logic.
+
+### 6.2 Test-Related Warnings (Vitest)
+- **Framer Motion Variable Animation:** Warnings regarding non-animatable values when animating to `var(--color-*)`.
+  - **Action:** Motion cannot interpolate CSS variables directly in some environments. Consider using hex/rgb values for animations or ensuring the variable is registered with `@property`.
+- **Date Formatting Error:** `TypeError: dateObj.getTime is not a function` in `Notes.tsx`. 
+  - **Action:** Ensure date objects are correctly initialized before being passed to `formatDate`.
+- **Empty Image Source:** `An empty string ("") was passed to the src attribute` in `RelatedCourses.tsx`.
+  - **Action:** Add guards to prevent rendering `<img>` tags with empty sources.
+- **Act Warnings:** Widespread `act(...)` warnings in React 18 tests.
+  - **Action:** Update tests to properly wrap state updates in `act(...)`.
+
+### 6.3 Actionable Follow-ups
+- [ ] Fix broken font preload in `index.html`.
+- [ ] Investigate theme persistence timing on `/profile`.
+- [ ] Replace external placeholder images with local assets for core UI components.
+- [ ] Fix date formatting logic in `Notes.tsx`.
+- [ ] Add guards for empty image sources in `RelatedCourses.tsx`.
+- [ ] Address non-animatable CSS variable warnings in animations.

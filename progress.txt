@@ -3,3 +3,9 @@
 ## Iteration 0 - Initialized 2026-01-20T17:38:57.704Z
 - Plan: prd.json
 - Notes: Initialized via ralph init.
+
+## Iteration 1 - 2026-01-21T00:00:00.000Z
+- Task ID: 1.0.1
+- Status transition: actionable → active → done
+- Summary: Verified runtime prerequisites (Bun 1.3.5, Node v24.8.0). Logged versions to versions.txt.
+- Files modified: prd.json, progress.txt, versions.txt

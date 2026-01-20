@@ -70,8 +70,8 @@
       "steps": ["Check Bun version: bun --version", "Check Node.js version: node --version", "Verify compatibility with Astro latest", "Log versions to versions.txt for CI"],
       "effort": "XS",
       "risk": "L",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "1.0.2",
@@ -81,7 +81,7 @@
       "effort": "M",
       "risk": "M",
       "passes": false,
-      "status": "pending"
+      "status": "actionable"
     },
     {
       "id": "1.0.3",

@@ -200,8 +200,8 @@
       "steps": ["Create src/components/ui/Toast.tsx (React)", "Implement toast queue management", "Add auto-dismiss and manual close", "Add success, error, warning variants", "Test toast display and dismissal"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "2.2.5",

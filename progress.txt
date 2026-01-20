@@ -76,11 +76,12 @@
 - Summary: Migrated Modal component with Framer Motion animations. Created Modal.tsx (React), GlobalDemoModal.tsx (React), and a React version of Button.tsx. Integrated GlobalDemoModal into BaseLayout.astro to handle demo triggers globally. Added a TestModalTrigger to about.astro for manual verification of modal functionality. Implemented cn utility with clsx and tailwind-merge.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/components/ui/Modal.tsx, apps/astro-web/src/components/ui/DemoModal.tsx, apps/astro-web/src/components/ui/Button.tsx, apps/astro-web/src/utils/cn.ts, apps/astro-web/src/layouts/BaseLayout.astro, apps/astro-web/src/pages/about.astro, apps/astro-web/src/components/TestModal.tsx, apps/astro-web/package.json
 
-## Iteration 14 - 2026-01-21T02:58:00.000Z
-- Task ID: 2.3.1
+
+## Iteration 15 - 2026-01-21T03:00:00.000Z
+- Task ID: 2.2.4
 - Status transition: pending → active → done
-- Summary: Migrated all remaining Zustand stores to Nano Stores equivalents. Created userStore, courseStore, cartStore, progressStore, notesStore, and toastStore in apps/astro-web/src/stores/. Implemented persistence for user, cart, progress, and notes stores using @nanostores/persistent. Created necessary TypeScript interfaces for user and course data.
-- Files modified: prd.json, progress.txt, apps/astro-web/src/stores/userStore.ts, apps/astro-web/src/stores/courseStore.ts, apps/astro-web/src/stores/cartStore.ts, apps/astro-web/src/stores/progressStore.ts, apps/astro-web/src/stores/notesStore.ts, apps/astro-web/src/stores/toastStore.ts, apps/astro-web/src/types/user.ts, apps/astro-web/src/types/course.ts, apps/astro-web/package.json
+- Summary: Migrated Toast component for notifications. Created Toast.tsx (React) and integrated with toastStack Nano Store. Added ToastContainer to BaseLayout.astro for global notification support. Created TestToastTrigger in about.astro for manual verification. Installed class-variance-authority dependency.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/components/ui/Toast.tsx, apps/astro-web/src/layouts/BaseLayout.astro, apps/astro-web/src/pages/about.astro, apps/astro-web/src/components/TestToast.tsx, apps/astro-web/package.json
 
 
 

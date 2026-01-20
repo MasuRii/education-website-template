@@ -22,3 +22,9 @@
 - Files: apps/web/src/components/Features/CategoryCard.tsx
 - Status: active -> done
 
+## Iteration 9 - 2026-01-20T17:00:00.000Z
+- Task: 4.1.1
+- Summary: Fixed course filter clearing by adding explicit URL parameter cleanup. Updated handleClearFilters in Courses.tsx to delete 'categoryId' from searchParams to prevent race conditions with sync effects.
+- Files: apps/web/src/pages/Courses.tsx
+- Status: actionable -> active -> done
+

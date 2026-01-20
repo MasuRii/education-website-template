@@ -194,7 +194,19 @@ const Courses: React.FC = () => {
     });
     setSearchQuery('');
     setPage(1);
-  }, [setFilters, setSearchQuery, setPage]);
+
+    // Explicitly clear URL params to prevent race conditions with sync effects
+    if (searchParams.has('categoryId')) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete('categoryId');
+          return next;
+        },
+        { replace: true }
+      );
+    }
+  }, [setFilters, setSearchQuery, setPage, searchParams, setSearchParams]);
 
   const handleSortChange = useCallback((sort: string) => {
     setCurrentSort(sort);

@@ -4,6 +4,7 @@ export * from './Badge';
 export * from './Button';
 export * from './Card';
 export * from './CircularProgress';
+export { default as DemoModal } from './DemoModal';
 export * from './Dropdown';
 export * from './EmptyState';
 export { default as ErrorBoundary } from './ErrorBoundary';

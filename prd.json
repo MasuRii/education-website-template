@@ -180,8 +180,8 @@
       "steps": ["Create src/components/ui/Card.astro", "Implement horizontal and vertical variants", "Add hover effects and micro-interactions", "Support image slots, content slots", "Test card in grid layouts"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "2.2.3",

@@ -64,4 +64,11 @@
 - Summary: Enhanced Button component with loading state support and integrated demo trigger functionality. Moved demo trigger event listeners to BaseLayout.astro for global coverage. Updated Header and Footer to use the new Button component and its isDemo prop.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/components/ui/Button.astro, apps/astro-web/src/layouts/BaseLayout.astro, apps/astro-web/src/components/Header.astro, apps/astro-web/src/components/Footer.astro
 
+## Iteration 12 - 2026-01-21T02:55:00.000Z
+- Task ID: 2.2.2
+- Status transition: pending → active → done
+- Summary: Migrated Card component to Astro. Created Card.astro with variants (default, glass, elevated, outlined), hover effects, and horizontal/vertical layout support. Created sub-components: CardHeader, CardTitle, CardDescription, CardContent, and CardFooter. Updated about.astro to demonstrate and test the new Card components in various configurations.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/components/ui/Card.astro, apps/astro-web/src/components/ui/CardHeader.astro, apps/astro-web/src/components/ui/CardTitle.astro, apps/astro-web/src/components/ui/CardDescription.astro, apps/astro-web/src/components/ui/CardContent.astro, apps/astro-web/src/components/ui/CardFooter.astro, apps/astro-web/src/pages/about.astro
+
+
 

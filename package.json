@@ -12,7 +12,7 @@
     "build": "bun --filter=apps-astro-web run build",
     "test": "bun --filter=apps-astro-web run test",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && bun --filter=apps-astro-web run typecheck",
     "data:fetch": "bun scripts/fetch-datasets.ts",
     "data:seed": "bun scripts/seed-data.ts",
     "data:validate": "bun scripts/validate-data.ts",
@@ -21,7 +21,7 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
+    "*.{js,jsx,ts,tsx,astro}": [
       "eslint --fix"
     ]
   },
@@ -41,8 +41,10 @@
     "@types/node": "^25.0.9",
     "@typescript-eslint/eslint-plugin": "^8.53.0",
     "@typescript-eslint/parser": "^8.53.0",
+    "astro-eslint-parser": "^1.2.2",
     "bun-types": "latest",
     "eslint": "^8.57.1",
+    "eslint-plugin-astro": "^1.5.0",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
@@ -52,6 +54,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@astrojs/check": "^0.9.6",
     "axios": "^1.13.2",
     "csv-parse": "^6.1.0"
   }

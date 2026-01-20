@@ -28,3 +28,9 @@
 - Summary: Created directory structure for Astro project (src/layouts, src/components) and copied static JSON datasets from apps/web/public/data to apps/astro-web/public/data.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/layouts/, apps/astro-web/src/components/, apps/astro-web/public/data/
 
+## Iteration 6 - 2026-01-21T18:10:00.000Z
+- Task ID: 1.0.5
+- Status transition: actionable → active → done
+- Summary: Set up pre-commit hooks for Astro project. Created .pre-commit-config.yaml. Updated .husky/pre-commit to include typecheck and lint-staged. Updated root package.json to include .astro files in lint-staged and integrated astro check into the typecheck script. Fixed type errors in astro.config.mjs and src/placeholder.test.ts in apps/astro-web. Installed @astrojs/check, eslint-plugin-astro, and astro-eslint-parser.
+- Files modified: prd.json, progress.txt, .pre-commit-config.yaml, .husky/pre-commit, package.json, apps/astro-web/package.json, apps/astro-web/astro.config.mjs, apps/astro-web/tsconfig.json, .eslintrc.json
+

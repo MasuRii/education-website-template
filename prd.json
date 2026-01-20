@@ -110,8 +110,8 @@
       "steps": ["Check .pre-commit-config.yaml exists", "Add or update hooks for TypeScript, linting, formatting", "Install hooks: pre-commit install", "Verify on sample file: pre-commit run --all-files"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "1.0.6",

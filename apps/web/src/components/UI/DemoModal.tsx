@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import React, { useEffect, useId, useRef } from 'react';
+import React, { useId } from 'react';
 
 import Button from './Button';
 import { Modal, ModalContent, ModalFooter, ModalHeader, ModalTitle } from './Modal';
@@ -14,7 +14,7 @@ interface DemoModalProps {
 
 /**
  * DemoModal component to intercept and explain external links in the demo environment.
- * Includes focus trap, return focus management, and accessible ARIA attributes.
+ * Accessible modal with focus trap and return focus management provided by base Modal.
  */
 const DemoModal: React.FC<DemoModalProps> = ({
   isOpen,
@@ -25,72 +25,6 @@ const DemoModal: React.FC<DemoModalProps> = ({
 }) => {
   const id = useId();
   const descriptionId = `demo-modal-description-${id}`;
-  const previousFocusRef = useRef<HTMLElement | null>(null);
-
-  // Focus management: Trap focus, set initial focus, and return focus on close
-  useEffect(() => {
-    if (!isOpen) {
-      // Return focus to trigger element when closing
-      if (previousFocusRef.current) {
-        previousFocusRef.current.focus();
-        previousFocusRef.current = null;
-      }
-      return;
-    }
-
-    // Capture currently focused element before opening
-    previousFocusRef.current = document.activeElement as HTMLElement;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Tab') return;
-
-      const modalElement = document.querySelector('[role="dialog"]');
-      if (!modalElement) return;
-
-      // Select all potentially focusable elements
-      const focusableSelector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-      const focusableElements = Array.from(modalElement.querySelectorAll<HTMLElement>(focusableSelector));
-
-      if (focusableElements.length === 0) return;
-
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
-
-      if (!firstElement || !lastElement) return;
-
-      if (e.shiftKey) {
-        if (document.activeElement === firstElement) {
-          lastElement.focus();
-          e.preventDefault();
-        }
-      } else {
-        if (document.activeElement === lastElement) {
-          firstElement.focus();
-          e.preventDefault();
-        }
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
-    // Initial focus: prefer the primary action button ("Understood")
-    const timerId = setTimeout(() => {
-      const modalElement = document.querySelector('[role="dialog"]');
-      if (modalElement) {
-        const buttons = modalElement.querySelectorAll<HTMLElement>('button');
-        // Find the "Understood" button (last one in our footer)
-        const primaryButton = buttons[buttons.length - 1];
-        if (primaryButton) {
-          primaryButton.focus();
-        }
-      }
-    }, 50);
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      clearTimeout(timerId);
-    };
-  }, [isOpen]);
 
   return (
     <Modal 

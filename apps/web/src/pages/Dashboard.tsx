@@ -49,7 +49,7 @@ const Dashboard: React.FC = () => {
   const completedCourses = useUserStore((s) => s.completedCourses);
   const hasHydrated = useUserStore((s) => s.hasHydrated);
 
-  const courses = useCourseStore((s) => s.courses) || [];
+  const courses = useCourseStore((s) => s.courses);
   const coursesLoading = useCourseStore((s) => s.isLoading);
   const coursesInitialized = useCourseStore((s) => s.initialized);
   const loadCourses = useCourseStore((s) => s.loadCourses);

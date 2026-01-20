@@ -8,12 +8,12 @@ import {
   Twitter,
   X,
 } from 'lucide-react';
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useCallback } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 import { cn } from '../../utils/cn';
 import { SearchBar } from '../Features';
-import { ThemeToggle } from '../UI';
+import { ExternalLink, ThemeToggle } from '../UI';
 
 const navLinks = [
   { name: 'Courses', path: '/courses' },
@@ -23,10 +23,10 @@ const navLinks = [
 ];
 
 const socialLinks = [
-  { icon: Facebook, href: '#' },
-  { icon: Twitter, href: '#' },
-  { icon: Instagram, href: '#' },
-  { icon: Linkedin, href: '#' },
+  { name: 'Facebook', icon: Facebook, href: 'https://facebook.com' },
+  { name: 'Twitter', icon: Twitter, href: 'https://twitter.com' },
+  { name: 'Instagram', icon: Instagram, href: 'https://instagram.com' },
+  { name: 'Linkedin', icon: Linkedin, href: 'https://linkedin.com' },
 ];
 
 interface SidebarProps {
@@ -36,6 +36,13 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = React.memo(
   function Sidebar({ isOpen, onClose }) {
+    const navigate = useNavigate();
+
+    const handleSearch = useCallback((query: string) => {
+      onClose();
+      navigate(`/courses?search=${encodeURIComponent(query)}`);
+    }, [navigate, onClose]);
+
     return (
       <>
         <AnimatePresence>
@@ -89,10 +96,7 @@ const Sidebar: React.FC<SidebarProps> = React.memo(
               <div className="px-6 py-4 md:hidden">
                 <SearchBar
                   className="w-full"
-                  onSearch={(query) => {
-                    // Navigate to courses with search
-                    window.location.href = `${import.meta.env.BASE_URL}courses?search=${encodeURIComponent(query)}`;
-                  }}
+                  onSearch={handleSearch}
                 />
               </div>
 
@@ -135,21 +139,21 @@ const Sidebar: React.FC<SidebarProps> = React.memo(
               </div>
 
               <div className="flex justify-center gap-6">
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
+                {socialLinks.map((social) => (
+                  <ExternalLink
+                    key={social.name}
                     href={social.href}
                     className="text-text-tertiary hover:text-brand-primary transition-colors"
                   >
                     <social.icon className="h-5 w-5" />
-                  </a>
+                  </ExternalLink>
                 ))}
               </div>
             </div>
           </motion.aside>
         </>
-      );
-    }
-  );
+    );
+  }
+);
 
 export default Sidebar;

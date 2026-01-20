@@ -58,4 +58,10 @@
 - Summary: Created Footer component with attribution, social links, and newsletter mock. Migrated links and structure from the original React Footer component. Integrated with demoModalStore for the newsletter subscribe button.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/components/Footer.astro
 
+## Iteration 11 - 2026-01-21T02:50:00.000Z
+- Task ID: 2.2.1
+- Status transition: pending → active → done
+- Summary: Enhanced Button component with loading state support and integrated demo trigger functionality. Moved demo trigger event listeners to BaseLayout.astro for global coverage. Updated Header and Footer to use the new Button component and its isDemo prop.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/components/ui/Button.astro, apps/astro-web/src/layouts/BaseLayout.astro, apps/astro-web/src/components/Header.astro, apps/astro-web/src/components/Footer.astro
+
 

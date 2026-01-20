@@ -170,8 +170,8 @@
       "steps": ["Create src/components/ui/Button.astro", "Support all button variants (primary, secondary, outline, ghost)", "Add size variations (sm, md, lg)", "Add loading state support", "Add click handlers for demo modal"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "2.2.2",

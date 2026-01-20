@@ -1,4 +1,6 @@
 ---
+import Button from './ui/Button.astro';
+
 const currentYear = new Date().getFullYear();
 
 const socialLinks = [
@@ -120,12 +122,13 @@ const supportLinks = [
             placeholder="Enter your email"
             class="px-4 py-2.5 bg-surface-primary border border-border-subtle rounded-lg text-text-primary placeholder-text-muted focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary outline-none transition-all text-sm"
           />
-          <button
+          <Button
             type="button"
-            class="demo-trigger w-full px-4 py-2.5 bg-brand-primary text-white font-semibold rounded-lg hover:bg-brand-primary/90 transition-all shadow-lg shadow-brand-primary/20 active:scale-[0.98] text-sm"
+            isDemo
+            class="w-full"
           >
             Subscribe
-          </button>
+          </Button>
         </form>
       </div>
     </div>
@@ -149,17 +152,3 @@ const supportLinks = [
     </div>
   </div>
 </footer>
-
-<script>
-  import { openDemoModal } from '../stores/demoModalStore';
-
-  // Handle newsletter subscription demo
-  const subscribeButtons = document.querySelectorAll('.demo-trigger');
-  subscribeButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      // If it's the newsletter button (within a form), we can show a specific message
-      // Note: Current demoModalStore doesn't support custom content yet, just toggles visibility
-      openDemoModal();
-    });
-  });
-</script>

@@ -44,7 +44,7 @@ const navLinks = [
         <a href="/login" class="text-sm font-medium text-text-secondary hover:text-brand-primary transition-colors">
           Login
         </a>
-        <Button variant="primary" size="sm" class="demo-trigger">
+        <Button variant="primary" size="sm" isDemo>
           Sign Up
         </Button>
       </div>
@@ -57,14 +57,3 @@ const navLinks = [
     </div>
   </div>
 </header>
-
-<script>
-  import { openDemoModal } from '../stores/demoModalStore';
-
-  // Handle demo triggers for non-functional elements
-  document.querySelectorAll('.demo-trigger').forEach(button => {
-    button.addEventListener('click', () => {
-      openDemoModal();
-    });
-  });
-</script>

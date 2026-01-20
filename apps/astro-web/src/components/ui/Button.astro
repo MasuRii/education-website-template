@@ -2,6 +2,8 @@
 interface Props {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'icon';
   size?: 'sm' | 'md' | 'lg' | 'icon';
+  isLoading?: boolean;
+  isDemo?: boolean;
   class?: string;
   id?: string;
   [key: string]: unknown;
@@ -10,12 +12,14 @@ interface Props {
 const { 
   variant = 'primary', 
   size = 'md', 
+  isLoading = false,
+  isDemo = false,
   class: className = '',
   id,
   ...rest 
 } = Astro.props;
 
-const baseStyles = 'inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary disabled:pointer-events-none disabled:opacity-50';
+const baseStyles = 'inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary disabled:pointer-events-none disabled:opacity-50 relative overflow-hidden';
 
 const variants = {
   primary: 'bg-brand-primary text-white shadow hover:bg-brand-primary/90',
@@ -36,10 +40,21 @@ const classes = [
   baseStyles,
   variants[variant],
   sizes[size],
+  isDemo ? 'demo-trigger' : '',
   className
-].join(' ');
+].filter(Boolean).join(' ');
 ---
 
-<button class={classes} id={id} {...rest}>
-  <slot />
+<button class={classes} id={id} disabled={isLoading} {...rest}>
+  {isLoading && (
+    <span class="absolute inset-0 flex items-center justify-center bg-inherit">
+      <svg class="animate-spin h-5 w-5 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    </span>
+  )}
+  <span class={isLoading ? 'opacity-0' : ''}>
+    <slot />
+  </span>
 </button>

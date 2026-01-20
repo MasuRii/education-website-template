@@ -1,3 +1,4 @@
+export { default as DemoModalProvider } from './DemoModalProvider';
 export { default as Footer } from './Footer';
 export { default as Header } from './Header';
 export { default as MainLayout } from './MainLayout';

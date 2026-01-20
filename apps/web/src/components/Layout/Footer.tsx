@@ -14,10 +14,12 @@ import {
   SlideIn,
   StaggerContainer,
 } from '../../animations';
+import { useDemoModalStore } from '../../store';
 import { Button, ExternalLink, Input } from '../UI';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const { openModal } = useDemoModalStore();
 
   return (
     <footer className="bg-neutral-900 text-neutral-400">
@@ -135,7 +137,17 @@ const Footer: React.FC = () => {
                     placeholder="Enter your email"
                     className="bg-neutral-800 border-neutral-700 text-white placeholder-neutral-500 focus:ring-brand-primary"
                   />
-                  <Button variant="primary" className="w-full">
+                  <Button
+                    variant="primary"
+                    className="w-full"
+                    onClick={() =>
+                      openModal({
+                        title: 'Newsletter Subscription',
+                        message:
+                          'The newsletter subscription feature is not available in this demo environment. In a full production application, this would add your email to our mailing list for updates.',
+                      })
+                    }
+                  >
                     Subscribe
                   </Button>
                 </form>

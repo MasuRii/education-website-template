@@ -8,6 +8,7 @@ export { default as DemoModal } from './DemoModal';
 export * from './Dropdown';
 export * from './EmptyState';
 export { default as ErrorBoundary } from './ErrorBoundary';
+export * from './ExternalLink';
 export * from './HydrateFallback';
 export * from './Input';
 export * from './Modal';

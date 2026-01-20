@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { AnimatePresence, motion } from 'framer-motion';
 import React from 'react';
 
+import { useThemeStore } from '../../../store/useThemeStore';
 import { cn } from '../../../utils/cn';
 
 export const inputVariants = cva(
@@ -62,6 +63,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const [hasValue, setHasValue] = React.useState(
       !!props.value || !!props.defaultValue || false
     );
+    const theme = useThemeStore((state) => state.theme);
 
     // Sync hasValue when props.value changes externally
     if (props.value !== undefined && !!props.value !== hasValue) {
@@ -137,11 +139,16 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                   x:
                     isFocused || hasValue ? '12px' : leftIcon ? '36px' : '12px',
                   color: error
-                    ? 'var(--color-error)'
+                    ? '#ef4444' // --color-error
                     : isFocused
-                      ? 'var(--color-brand-primary)'
-                      : 'var(--color-text-tertiary)',
-                  backgroundColor: 'var(--color-surface-primary)',
+                      ? '#2563eb' // --color-brand-primary
+                      : theme === 'dark'
+                        ? '#a3a3a3' // --color-text-tertiary (dark)
+                        : '#737373', // --color-text-tertiary (light)
+                  backgroundColor:
+                    theme === 'dark'
+                      ? '#0a0a0a' // --color-surface-primary (dark)
+                      : '#ffffff', // --color-surface-primary (light)
                   paddingLeft: '4px',
                   paddingRight: '4px',
                 }}

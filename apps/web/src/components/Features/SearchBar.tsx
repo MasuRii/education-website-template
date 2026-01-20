@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X } from 'lucide-react';
 import React from 'react';
 
+import { useThemeStore } from '../../store/useThemeStore';
 import { cn } from '../../utils/cn';
 import { Button } from '../UI';
 import Input from '../UI/Input';
@@ -26,6 +27,7 @@ const SearchBar: React.FC<SearchBarProps> = React.memo(
     const [query, setQuery] = React.useState(value);
     const [isFocused, setIsFocused] = React.useState(false);
     const [prevValue, setPrevValue] = React.useState(value);
+    const theme = useThemeStore((state) => state.theme);
 
     // Sync internal state when external value changes
     if (prevValue !== value) {
@@ -64,8 +66,10 @@ const SearchBar: React.FC<SearchBarProps> = React.memo(
                 animate={{
                   scale: isFocused ? 1.2 : 1,
                   color: isFocused
-                    ? 'var(--color-brand-primary)'
-                    : 'var(--color-text-tertiary)',
+                    ? '#2563eb' // --color-brand-primary
+                    : theme === 'dark'
+                      ? '#a3a3a3' // --color-text-tertiary (dark)
+                      : '#737373', // --color-text-tertiary (light)
                 }}
               >
                 <Search className="h-4 w-4" />

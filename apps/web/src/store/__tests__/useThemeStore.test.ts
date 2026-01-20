@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { useThemeStore } from '../useThemeStore';
+import { initThemeListeners,useThemeStore } from '../useThemeStore';
 
 describe('useThemeStore', () => {
   beforeEach(() => {
@@ -123,5 +123,50 @@ describe('useThemeStore', () => {
     getItemSpy.mockRestore();
     consoleSpy.mockRestore();
     vi.unstubAllGlobals(); // Restore original mocks
+  });
+
+  it('should respond to system preference changes', () => {
+    const setThemeSpy = vi.spyOn(useThemeStore.getState(), 'setTheme');
+    
+    // Mock matchMedia
+    let changeHandler: ((e: any) => void) | null = null;
+    const addEventListenerMock = vi.fn().mockImplementation((event, handler) => {
+      if (event === 'change') {
+        changeHandler = handler;
+      }
+    });
+
+    vi.stubGlobal('matchMedia', vi.fn().mockImplementation((query) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: addEventListenerMock,
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })));
+
+    // Initialize listeners with our mock
+    initThemeListeners();
+
+    expect(addEventListenerMock).toHaveBeenCalledWith('change', expect.any(Function));
+
+    // Simulate system change to dark mode
+    if (changeHandler) {
+      (changeHandler as any)({ matches: true } as MediaQueryListEvent);
+    }
+    expect(setThemeSpy).toHaveBeenCalledWith('dark');
+    expect(useThemeStore.getState().theme).toBe('dark');
+
+    // Simulate system change back to light mode
+    if (changeHandler) {
+      (changeHandler as any)({ matches: false } as MediaQueryListEvent);
+    }
+    expect(setThemeSpy).toHaveBeenCalledWith('light');
+    expect(useThemeStore.getState().theme).toBe('light');
+
+    setThemeSpy.mockRestore();
+    vi.unstubAllGlobals();
   });
 });

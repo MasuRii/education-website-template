@@ -65,4 +65,27 @@ export const useThemeStore = create<ThemeState>()(
   )
 );
 
+/**
+ * Initializes system theme listeners.
+ * Exported for testing purposes.
+ */
+export const initThemeListeners = () => {
+  if (typeof window === 'undefined') return;
+
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  
+  const handleChange = (e: MediaQueryListEvent | MediaQueryList) => {
+    useThemeStore.getState().setTheme(e.matches ? 'dark' : 'light');
+  };
+
+  if (mediaQuery.addEventListener) {
+    mediaQuery.addEventListener('change', handleChange);
+  } else {
+    mediaQuery.addListener(handleChange);
+  }
+};
+
+// Initialize listeners
+initThemeListeners();
+
 export default useThemeStore;

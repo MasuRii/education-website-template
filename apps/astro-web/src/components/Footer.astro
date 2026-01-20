@@ -1,43 +1,165 @@
 ---
 const currentYear = new Date().getFullYear();
+
+const socialLinks = [
+  { 
+    name: 'Facebook', 
+    href: 'https://facebook.com',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>'
+  },
+  { 
+    name: 'Twitter', 
+    href: 'https://twitter.com',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>'
+  },
+  { 
+    name: 'Instagram', 
+    href: 'https://instagram.com',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>'
+  },
+  { 
+    name: 'Linkedin', 
+    href: 'https://linkedin.com',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>'
+  },
+];
+
+const platformLinks = [
+  { label: 'Browse Courses', to: '/courses' },
+  { label: 'Instructors', to: '/instructors' },
+  { label: 'Pricing', to: '/pricing' },
+  { label: 'About Us', to: '/about' },
+];
+
+const supportLinks = [
+  { label: 'Help Center', href: 'https://github.com/MasuRii/education-website-template/issues' },
+  { label: 'Privacy Policy', to: '/privacy' },
+  { label: 'Terms of Service', to: '/terms' },
+  { label: 'FAQ', href: 'https://github.com/MasuRii/education-website-template#readme' },
+];
 ---
-<footer class="bg-surface-secondary border-t border-border-subtle py-12 px-6">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
-    <div class="col-span-1 md:col-span-1">
-      <div class="flex items-center gap-2 mb-4">
-        <div class="w-8 h-8 bg-brand-primary rounded-lg flex items-center justify-center text-white font-bold">E</div>
-        <span class="text-xl font-display font-bold text-text-primary">EduPlatform</span>
+
+<footer class="bg-surface-secondary border-t border-border-subtle pt-16 pb-8 px-6 overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      <!-- Brand and Tagline -->
+      <div class="space-y-6">
+        <a href="/" class="flex items-center gap-2 group w-fit">
+          <div class="p-2 bg-brand-primary/10 rounded-lg group-hover:bg-brand-primary/20 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-primary lucide lucide-graduation-cap"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <span class="text-xl font-display font-bold text-text-primary tracking-tight">
+            EduPlatform
+          </span>
+        </a>
+        <p class="text-text-secondary text-sm leading-relaxed max-w-xs">
+          Empowering learners worldwide with high-quality courses and
+          expert instruction. Join our community and start your learning
+          journey today.
+        </p>
+        <div class="flex gap-4">
+          {socialLinks.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.name}
+              class="p-2.5 bg-surface-primary border border-border-subtle rounded-full text-text-secondary hover:bg-brand-primary hover:text-white hover:border-brand-primary transition-all duration-300 transform hover:-translate-y-1"
+            >
+              <Fragment set:html={social.icon} />
+            </a>
+          ))}
+        </div>
       </div>
-      <p class="text-text-secondary text-sm">
-        Providing quality education for everyone, everywhere. Start your learning journey today.
+
+      <!-- Quick Links -->
+      <div class="space-y-6">
+        <h3 class="text-lg font-bold text-text-primary">Platform</h3>
+        <ul class="space-y-3">
+          {platformLinks.map((link) => (
+            <li>
+              <a
+                href={link.to}
+                class="text-sm text-text-secondary hover:text-brand-primary hover:translate-x-1 inline-block transition-all duration-200"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Support Links -->
+      <div class="space-y-6">
+        <h3 class="text-lg font-bold text-text-primary">Support</h3>
+        <ul class="space-y-3">
+          {supportLinks.map((link) => (
+            <li>
+              <a
+                href={link.to || link.href}
+                target={link.href ? '_blank' : undefined}
+                rel={link.href ? 'noopener noreferrer' : undefined}
+                class="text-sm text-text-secondary hover:text-brand-primary hover:translate-x-1 inline-block transition-all duration-200"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="space-y-6">
+        <h3 class="text-lg font-bold text-text-primary">Stay Updated</h3>
+        <p class="text-sm text-text-secondary">
+          Subscribe to our newsletter for the latest updates and resources.
+        </p>
+        <form class="flex flex-col gap-3" onsubmit="return false;">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="px-4 py-2.5 bg-surface-primary border border-border-subtle rounded-lg text-text-primary placeholder-text-muted focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary outline-none transition-all text-sm"
+          />
+          <button
+            type="button"
+            class="demo-trigger w-full px-4 py-2.5 bg-brand-primary text-white font-semibold rounded-lg hover:bg-brand-primary/90 transition-all shadow-lg shadow-brand-primary/20 active:scale-[0.98] text-sm"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Attribution -->
+    <div class="border-t border-border-subtle pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
+      <p class="text-text-muted">
+        &copy; {currentYear} EduPlatform Template. All rights reserved.
       </p>
+      <div class="flex items-center gap-2 text-text-muted">
+        <span>Built with Astro. Created by</span>
+        <a
+          href="https://github.com/MasuRii"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-text-secondary hover:text-brand-primary transition-colors font-semibold"
+        >
+          MasuRii
+        </a>
+      </div>
     </div>
-    <div>
-      <h3 class="font-bold text-text-primary mb-4">Platform</h3>
-      <ul class="space-y-2 text-sm text-text-secondary">
-        <li><a href="/courses" class="hover:text-brand-primary transition-colors">Browse Courses</a></li>
-        <li><a href="/instructors" class="hover:text-brand-primary transition-colors">Instructors</a></li>
-        <li><a href="/pricing" class="hover:text-brand-primary transition-colors">Pricing</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="font-bold text-text-primary mb-4">Company</h3>
-      <ul class="space-y-2 text-sm text-text-secondary">
-        <li><a href="/about" class="hover:text-brand-primary transition-colors">About Us</a></li>
-        <li><a href="/contact" class="hover:text-brand-primary transition-colors">Contact</a></li>
-        <li><a href="/faq" class="hover:text-brand-primary transition-colors">FAQ</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="font-bold text-text-primary mb-4">Support</h3>
-      <ul class="space-y-2 text-sm text-text-secondary">
-        <li><a href="#" class="hover:text-brand-primary transition-colors">Help Center</a></li>
-        <li><a href="#" class="hover:text-brand-primary transition-colors">Privacy Policy</a></li>
-        <li><a href="#" class="hover:text-brand-primary transition-colors">Terms of Service</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-border-subtle text-center text-text-muted text-sm">
-    &copy; {currentYear} EduPlatform. All rights reserved. Built with Astro.
   </div>
 </footer>
+
+<script>
+  import { openDemoModal } from '../stores/demoModalStore';
+
+  // Handle newsletter subscription demo
+  const subscribeButtons = document.querySelectorAll('.demo-trigger');
+  subscribeButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      // If it's the newsletter button (within a form), we can show a specific message
+      // Note: Current demoModalStore doesn't support custom content yet, just toggles visibility
+      openDemoModal();
+    });
+  });
+</script>

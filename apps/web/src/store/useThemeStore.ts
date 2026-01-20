@@ -39,6 +39,28 @@ const customStorage: StateStorage = {
 };
 
 /**
+ * Helper to get the initial theme from localStorage or system preference.
+ * Used for immediate sync before React hydration.
+ */
+const getInitialTheme = (): Theme => {
+  if (typeof window === 'undefined') return 'light';
+
+  try {
+    const saved = localStorage.getItem('education-platform-theme');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed?.state?.theme) {
+        return parsed.state.theme;
+      }
+    }
+  } catch {
+    // Ignore localStorage errors, fall back to system preference
+  }
+
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
+/**
  * Store for managing the application theme (light/dark mode).
  * Persists the user preference to localStorage with error handling
  * and respects system settings on initial load.
@@ -46,10 +68,8 @@ const customStorage: StateStorage = {
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
-      // Initial theme based on system preference
-      theme: (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) 
-        ? 'dark' 
-        : 'light',
+      // Initial theme
+      theme: getInitialTheme(),
       
       setTheme: (theme) => set({ theme }),
       
@@ -61,6 +81,12 @@ export const useThemeStore = create<ThemeState>()(
     {
       name: 'education-platform-theme',
       storage: createJSONStorage(() => customStorage),
+      onRehydrateStorage: () => (state) => {
+        // Ensure theme is synced immediately after hydration
+        if (state) {
+          document.documentElement.setAttribute('data-theme', state.theme);
+        }
+      },
     }
   )
 );
@@ -87,5 +113,10 @@ export const initThemeListeners = () => {
 
 // Initialize listeners
 initThemeListeners();
+
+// Immediate sync for document attribute to prevent FOUC/flashing
+if (typeof window !== 'undefined') {
+  document.documentElement.setAttribute('data-theme', getInitialTheme());
+}
 
 export default useThemeStore;

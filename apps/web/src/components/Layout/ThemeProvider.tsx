@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useLayoutEffect } from 'react';
 
 import { useThemeStore } from '../../store';
 
@@ -15,8 +15,10 @@ interface ThemeProviderProps {
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const theme = useThemeStore((state) => state.theme);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // Sync theme with document attribute for CSS variable resolution
+    // useLayoutEffect is used to ensure the attribute is set before paint
+    // to prevent theme flashing during rapid navigation or reloads.
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 

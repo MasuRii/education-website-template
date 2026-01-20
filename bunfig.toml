@@ -4,6 +4,6 @@ lockfile = true
 
 [test]
 # the default test runner command
-root = "."
+root = "apps/astro-web"
 
 telemetry = false

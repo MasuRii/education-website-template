@@ -57,7 +57,7 @@ export const ScrollTrigger: React.FC<ScrollTriggerProps> = ({
   delay = 0,
   duration,
   once = true,
-  amount = 0.2,
+  amount = 0,
   inGroup = false,
   transition,
   ...props
@@ -79,7 +79,7 @@ export const ScrollTrigger: React.FC<ScrollTriggerProps> = ({
       variants={selectedVariants}
       initial={inGroup ? undefined : 'hidden'}
       whileInView={inGroup ? undefined : 'visible'}
-      viewport={inGroup ? undefined : { once, amount }}
+      viewport={inGroup ? undefined : { once, amount, margin: '50px' }}
       onAnimationStart={onAnimationStart}
       onAnimationComplete={onAnimationComplete}
       transition={{

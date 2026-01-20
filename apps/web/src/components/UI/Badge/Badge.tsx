@@ -9,14 +9,14 @@ export const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-neutral-100 text-neutral-800',
-        primary: 'bg-brand-50 text-brand-700',
-        secondary: 'bg-secondary-50 text-secondary-700',
+        default: 'bg-surface-tertiary text-text-primary',
+        primary: 'bg-brand-primary-subtle text-brand-primary-dark',
+        secondary: 'bg-brand-secondary-subtle text-brand-secondary-dark',
         success: 'bg-success-light text-success-dark',
         warning: 'bg-warning-light text-warning-dark',
         error: 'bg-error-light text-error-dark',
         danger: 'bg-error-light text-error-dark',
-        outline: 'border border-neutral-200 text-text-secondary bg-transparent',
+        outline: 'border border-border-primary text-text-secondary bg-transparent',
       },
       size: {
         sm: 'px-2 py-0.5 text-[10px]',

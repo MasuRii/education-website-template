@@ -123,7 +123,7 @@ export const Rating: React.FC<RatingProps> = ({
         <Star
           className={cn(
             starSize,
-            'text-gray-300 fill-gray-300 transition-colors duration-200',
+            'text-border-secondary fill-border-secondary transition-colors duration-200',
             starClassName
           )}
         />
@@ -156,7 +156,7 @@ export const Rating: React.FC<RatingProps> = ({
         {[...Array(maxRating)].map((_, i) => renderStar(i))}
       </div>
       {showText && (
-        <span className="text-sm font-medium text-gray-700 ml-1">
+        <span className="text-sm font-medium text-text-secondary ml-1">
           {displayValue.toFixed(precision === 1 ? 0 : 1)}
         </span>
       )}

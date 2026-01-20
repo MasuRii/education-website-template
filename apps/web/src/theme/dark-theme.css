@@ -15,13 +15,19 @@
   --color-border-secondary: #404040;   /* neutral-700 */
 
   /* Brand Subtle Overrides - More saturated for dark mode visibility */
+  --color-brand-primary-dark: #60a5fa;     /* blue-400 */
   --color-brand-primary-subtle: #1e3a8a;   /* blue-900 */
+  --color-brand-secondary-dark: #a78bfa;   /* violet-400 */
   --color-brand-secondary-subtle: #4c1d95; /* violet-900 */
   
   /* Semantic Subtle Overrides - Darker backgrounds for status indicators */
+  --color-success-dark: #34d399;   /* emerald-400 */
   --color-success-light: #064e3b;  /* emerald-900 */
+  --color-warning-dark: #fbbf24;   /* amber-400 */
   --color-warning-light: #78350f;  /* amber-900 */
+  --color-error-dark: #f87171;     /* red-400 */
   --color-error-light: #7f1d1d;    /* red-900 */
+  --color-info-dark: #38bdf8;      /* sky-400 */
   --color-info-light: #0c4a6e;     /* sky-900 */
 
   /* Shadows - Increased opacity for depth on dark surfaces */

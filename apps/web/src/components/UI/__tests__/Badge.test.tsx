@@ -13,7 +13,7 @@ describe('Badge', () => {
   it('applies default classes', () => {
     const { container } = render(<Badge>Default</Badge>);
     const badge = container.firstChild as HTMLElement;
-    expect(badge).toHaveClass('bg-neutral-100');
+    expect(badge).toHaveClass('bg-surface-tertiary');
     expect(badge).toHaveClass('px-2.5');
     expect(badge).toHaveClass('rounded-full');
   });
@@ -22,7 +22,7 @@ describe('Badge', () => {
     const { rerender, container } = render(
       <Badge variant="primary">Primary</Badge>
     );
-    expect(container.firstChild).toHaveClass('bg-brand-50');
+    expect(container.firstChild).toHaveClass('bg-brand-primary-subtle');
 
     rerender(<Badge variant="success">Success</Badge>);
     expect(container.firstChild).toHaveClass('bg-success-light');
@@ -34,7 +34,7 @@ describe('Badge', () => {
     expect(container.firstChild).toHaveClass('bg-error-light');
 
     rerender(<Badge variant="outline">Outline</Badge>);
-    expect(container.firstChild).toHaveClass('border-neutral-200');
+    expect(container.firstChild).toHaveClass('border-border-primary');
   });
 
   it('applies size classes correctly', () => {

@@ -220,8 +220,8 @@
       ],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "5.1.2",
@@ -236,8 +236,8 @@
       ],
       "effort": "XS",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "6.1.1",

@@ -1,3 +1,9 @@
+## Iteration 12 - 2026-01-21T10:00:00.000Z
+- Task: 5.1.2
+- Summary: Updated CourseDetail.tsx to use formatRating utility for displaying course ratings. This ensures consistent decimal formatting (2 decimal places) for rating displays.
+- Files: apps/web/src/pages/CourseDetail.tsx
+- Status: pending -> active -> done
+
 ## Iteration 11 - 2026-01-20T17:45:00.000Z
 - Task: 5.1.1
 - Summary: Added formatRating utility function to handle decimal formatting and edge cases for rating displays.

@@ -43,7 +43,7 @@ import { fetchReviewsByCourse } from '../services/reviewService';
 import { fetchInstructorById } from '../services/userService';
 import { useCartStore, useUserStore } from '../store';
 import { Instructor, Lesson, Review } from '../types';
-import { formatDuration } from '../utils/formatters';
+import { formatDuration, formatRating } from '../utils/formatters';
 
 const CourseDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -227,7 +227,7 @@ const CourseDetail: React.FC = () => {
                   <div className="flex items-center gap-1 text-warning">
                     <Star className="w-5 h-5 fill-current" />
                     <span className="font-bold text-text-inverse text-base">
-                      {course.rating}
+                      {formatRating(course.rating)}
                     </span>
                     <span className="text-text-inverse opacity-80">
                       ({course.reviewCount.toLocaleString()} reviews)
@@ -418,7 +418,7 @@ const CourseDetail: React.FC = () => {
                     </h2>
                     <div className="flex items-center gap-2 bg-warning-light text-warning-dark px-3 py-1 rounded-full text-sm font-bold border border-warning/10">
                       <Star className="w-4 h-4 fill-current" />
-                      {course.rating} Course Rating
+                      {formatRating(course.rating)} Course Rating
                     </div>
                   </div>
                   <ErrorBoundary>

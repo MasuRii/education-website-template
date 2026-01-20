@@ -1,6 +1,8 @@
 import { useCallback } from 'react';
 
+import { EXTERNAL_LINK_PATTERNS } from '../constants';
 import { useDemoModalStore } from '../store/useDemoModalStore';
+
 
 /**
  * Custom hook for handling external links in the demo environment.
@@ -36,20 +38,9 @@ export const useExternalLink = () => {
     }
     
     // Check for common social media and external platforms that might be passed without protocol
-    const externalPatterns = [
-      'twitter.com',
-      'facebook.com',
-      'linkedin.com',
-      'instagram.com',
-      'youtube.com',
-      'github.com',
-      'coursera.org',
-      'udemy.com',
-      'edx.org'
-    ];
-    
-    return externalPatterns.some(pattern => url.toLowerCase().includes(pattern));
+    return EXTERNAL_LINK_PATTERNS.some(pattern => url.toLowerCase().includes(pattern));
   }, []);
+
 
   /**
    * Handles the click event for a link.

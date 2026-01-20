@@ -3,6 +3,7 @@ export * from './useCart';
 export * from './useCourse';
 export * from './useCourses';
 export * from './useDebounce';
+export * from './useExternalLink';
 export * from './useFetch';
 export * from './useLessons';
 export * from './useLocalStorage';

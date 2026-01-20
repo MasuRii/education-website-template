@@ -9,3 +9,9 @@
 - Summary: Fixed animation rendering in SlideIn.tsx by making viewport trigger more robust (amount: 0, margin: '50px') to prevent elements from disappearing on fast scroll/navigation.
 - Files: apps/web/src/animations/SlideIn.tsx
 - Status: actionable -> active -> done
+
+## Iteration 2 - 2026-01-20T14:00:00.000Z
+- Task: 1.1.2
+- Summary: Fixed animation rendering in FadeIn.tsx by making viewport trigger more robust (amount: 0, margin: '50px') to prevent elements from disappearing on fast scroll/navigation.
+- Files: apps/web/src/animations/FadeIn.tsx
+- Status: actionable -> active -> done

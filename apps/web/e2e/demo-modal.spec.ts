@@ -37,7 +37,7 @@ test.describe('Demo Modal Interception (TASK-6.4.2)', () => {
 
   test('should show demo modal for instructor social links', async ({ page }) => {
     // Navigate directly to a course detail page
-    const courseId = '1d8faef5-c80c-46f1-9247-a6e4d3f51c8d';
+    const courseId = '365019ee-603b-49fb-a456-aadeb06650ca';
     await page.goto(`/courses/${courseId}`);
     
     // Wait for the page to load
@@ -66,7 +66,7 @@ test.describe('Demo Modal Interception (TASK-6.4.2)', () => {
   });
 
   test('should show demo modal for share button in course detail', async ({ page }) => {
-    const courseId = '1d8faef5-c80c-46f1-9247-a6e4d3f51c8d';
+    const courseId = '365019ee-603b-49fb-a456-aadeb06650ca';
     await page.goto(`/courses/${courseId}`);
 
     // Wait for the page to load

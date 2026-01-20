@@ -1,19 +1,86 @@
 ---
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import CardContent from '../components/ui/CardContent.astro';
+import CardDescription from '../components/ui/CardDescription.astro';
+import CardFooter from '../components/ui/CardFooter.astro';
+import CardHeader from '../components/ui/CardHeader.astro';
+import CardTitle from '../components/ui/CardTitle.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="About Us - EduPlatform">
-  <section class="max-w-4xl mx-auto py-16 px-6">
+  <section class="max-w-6xl mx-auto py-16 px-6">
     <h1 class="text-4xl font-display font-bold text-text-primary mb-8">About EduPlatform</h1>
-    <div class="prose prose-lg text-text-secondary">
+    <div class="prose prose-lg text-text-secondary mb-16">
       <p>
         EduPlatform is dedicated to providing world-class education accessible to everyone. 
         Our mission is to empower individuals through high-quality, practical learning experiences.
       </p>
-      <p class="mt-4">
-        Founded in 2024, we have grown to host hundreds of courses across various disciplines, 
-        from software engineering to digital marketing and leadership.
-      </p>
     </div>
+
+    <h2 class="text-2xl font-display font-bold text-text-primary mb-8 text-center">Our Core Values</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+      <Card hover>
+        <CardHeader>
+          <CardTitle>Global Access</CardTitle>
+          <CardDescription>Learn from anywhere in the world.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p class="text-text-secondary">Our platform is designed to work seamlessly on any device, ensuring you can learn whenever you have a moment.</p>
+        </CardContent>
+        <CardFooter>
+          <Button variant="ghost" size="sm" isDemo>Learn More</Button>
+        </CardFooter>
+      </Card>
+
+      <Card variant="glass" hover>
+        <CardHeader>
+          <CardTitle>Expert Instructors</CardTitle>
+          <CardDescription>Industry professionals at your service.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p class="text-text-secondary">Courses are designed and taught by experts with years of real-world experience in their fields.</p>
+        </CardContent>
+        <CardFooter>
+          <Button variant="ghost" size="sm" isDemo>Meet Team</Button>
+        </CardFooter>
+      </Card>
+
+      <Card variant="elevated" hover>
+        <CardHeader>
+          <CardTitle>Practical Learning</CardTitle>
+          <CardDescription>Build real projects as you learn.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p class="text-text-secondary">We focus on hands-on skills that you can immediately apply to your career or personal projects.</p>
+        </CardContent>
+        <CardFooter>
+          <Button variant="ghost" size="sm" isDemo>See Curriculum</Button>
+        </CardFooter>
+      </Card>
+    </div>
+
+    <h2 class="text-2xl font-display font-bold text-text-primary mb-8 text-center">Featured Spotlight</h2>
+    <Card horizontal class="items-center" hover>
+      <div class="w-1/3 bg-brand-primary/10 h-64 flex items-center justify-center shrink-0 border-r border-border-primary">
+         <div class="text-brand-primary text-center p-4">
+           <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+           </svg>
+           <span class="font-bold block">Campus HQ</span>
+         </div>
+      </div>
+      <div class="flex-1 p-8">
+         <CardTitle class="text-2xl mb-2">Our Physical Presence</CardTitle>
+         <CardDescription class="text-base mb-4">While we are digital first, we maintain hubs for collaboration.</CardDescription>
+         <p class="text-text-secondary mb-6">
+           Our main headquarters in Tech City serves as the heart of our operations, where our team of developers, 
+           curriculum designers, and support staff work together to build the future of education.
+         </p>
+         <Button variant="outline" isDemo>Schedule a Visit</Button>
+      </div>
+    </Card>
   </section>
 </BaseLayout>
+

@@ -415,8 +415,8 @@
       ],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "7.1",

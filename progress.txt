@@ -126,3 +126,11 @@
 - Files modified: apps/astro-web/src/components/badge/AchievementBadge.tsx, apps/astro-web/src/components/badge/AchievementBadgeCollection.tsx, apps/astro-web/src/components/DashboardContent.tsx, prd.json, progress.txt
 - Status transition: actionable -> active -> done
 
+## Iteration 22 - 2026-01-22
+- Task ID: 6.3
+- Description: Implement certificate verification page
+- What changed: Created a comprehensive certificate verification system. Implemented `CertificateVerifier.tsx` React component with ID search, automated URL-based verification, and success/error states. Enhanced `Card.tsx` with header/title/description components. Created `verify.astro` page with dynamic breadcrumbs and verification details. Added Playwright tests for valid/invalid ID scenarios.
+- Files modified: apps/astro-web/src/components/certificate/CertificateVerifier.tsx, apps/astro-web/src/components/ui/Card.tsx, apps/astro-web/src/pages/certificate/verify.astro, tests/certificate.spec.ts, tests/smoke.spec.ts, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
+

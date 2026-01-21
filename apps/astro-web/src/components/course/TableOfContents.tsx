@@ -124,6 +124,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                       key={lesson.id}
                       onClick={() => onLessonSelect?.(lesson.id)}
                       onKeyDown={(e) => handleLessonKeyDown(e, lesson.id)}
+                      aria-current={currentLessonId === lesson.id ? 'step' : undefined}
                       className={cn(
                         'flex items-center gap-4 p-4 pl-6 hover:bg-surface-secondary/50 transition-all text-left group border-b border-border-subtle last:border-0',
                         currentLessonId === lesson.id && 'bg-brand-primary/5 border-l-4 border-l-brand-primary pl-5'

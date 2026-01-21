@@ -181,6 +181,8 @@ export const LearningChart = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="bg-white dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"
+        role="region"
+        aria-label="Learning Activity Chart"
       >
         <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Learning Activity</h3>
         <ActivityHeatmap />
@@ -191,6 +193,8 @@ export const LearningChart = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
         className="bg-white dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"
+        role="region"
+        aria-label="Weekly Study Hours Chart"
       >
         <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Weekly Study Hours</h3>
         <WeeklyProgressChart />
@@ -201,6 +205,8 @@ export const LearningChart = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
         className="bg-white dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"
+        role="region"
+        aria-label="Skill Progression Chart"
       >
         <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Skill Progression</h3>
         <SkillRadarChart />
@@ -211,6 +217,8 @@ export const LearningChart = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
         className="bg-white dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm"
+        role="region"
+        aria-label="Time Distribution Chart"
       >
         <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Time Distribution</h3>
         <TimeDistributionChart />

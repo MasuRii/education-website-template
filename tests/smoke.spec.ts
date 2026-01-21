@@ -13,6 +13,7 @@ const pages = [
   { path: './login', name: 'Login' },
   { path: './my-courses', name: 'My Courses' },
   { path: './profile', name: 'Profile' },
+  { path: './certificate/verify', name: 'Certificate Verify' },
 ];
 
 test.describe('Smoke tests', () => {

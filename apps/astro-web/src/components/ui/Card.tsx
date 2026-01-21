@@ -40,6 +40,19 @@ export const CardContent: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ ch
   <div className={cn('p-5', className)} {...props}>{children}</div>
 );
 
+export const CardHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ children, className, ...props }) => (
+  <div className={cn('p-5 pb-3 flex flex-col space-y-1.5', className)} {...props}>{children}</div>
+);
+
+export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({ children, className, ...props }) => (
+  <h3 className={cn('text-lg font-bold leading-none tracking-tight', className)} {...props}>{children}</h3>
+);
+
+export const CardDescription: React.FC<React.HTMLAttributes<HTMLParagraphElement>> = ({ children, className, ...props }) => (
+  <p className={cn('text-sm text-text-secondary', className)} {...props}>{children}</p>
+);
+
 export const CardFooter: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ children, className, ...props }) => (
+
   <div className={cn('px-5 pb-5 pt-0 flex justify-between items-center', className)} {...props}>{children}</div>
 );

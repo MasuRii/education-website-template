@@ -1,6 +1,13 @@
 # Ralph Progress
 
 
+## Iteration 39 - 2026-01-22
+- Task ID: 10.4
+- Description: Create asset health check script
+- What changed: Created a comprehensive asset health check system. Implemented `scripts/check-asset-health.ts` which performs multi-stage verification: manifest integrity, filesystem existence, SHA-256 checksum validation (detecting corruption), remote URL status checks via curl, and detection of both duplicate and orphaned files. Created `scripts/clean-assets.ts` to automatically remove orphaned files not tracked in the manifest. Added `assets:health` and `assets:clean` convenience scripts to the root `package.json`. Also fixed a pre-existing issue in `data.test.ts` where fetch calls were failing in the Bun test environment.
+- Files modified: scripts/check-asset-health.ts, scripts/clean-assets.ts, package.json, apps/astro-web/src/utils/data.ts, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
 ## Iteration 38 - 2026-01-22
 - Task ID: 10.3
 - Description: Implement 404 detection and graceful handling with curl

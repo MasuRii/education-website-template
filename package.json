@@ -22,6 +22,8 @@
     "assets:verify": "bun scripts/verify-checksums.ts",
     "assets:list": "bun scripts/list-assets.ts",
     "assets:deduplicate": "bun scripts/deduplicate-assets.ts",
+    "assets:health": "bun scripts/check-asset-health.ts",
+    "assets:clean": "bun scripts/clean-assets.ts",
     "lighthouse": "lhci autorun",
     "prepare": "husky"
   },

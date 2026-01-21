@@ -1,6 +1,13 @@
 # Ralph Progress
 
 
+## Iteration 40 - 2026-01-22
+- Task ID: 11.1
+- Description: Create unit tests for theme store
+- What changed: Completed and expanded unit tests for `themeStore.ts`. Implemented comprehensive test coverage for theme initialization (default, localStorage, and system preference), theme toggling (light -> dark -> high-contrast), persistence to localStorage, document attribute updates, and real-time system preference listener response. Used Bun's `require.cache` manipulation to test initialization side effects. Verified with 100% pass rate in Bun test runner.
+- Files modified: apps/astro-web/src/stores/themeStore.test.ts, prd.json, progress.txt
+- Status transition: active -> done
+
 ## Iteration 39 - 2026-01-22
 - Task ID: 10.4
 - Description: Create asset health check script

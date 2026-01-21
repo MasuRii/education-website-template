@@ -17,4 +17,28 @@
      though v4 picks up --color-* automatically */
   --color-brand-primary: var(--color-brand-primary);
   --color-brand-secondary: var(--color-brand-secondary);
+
+  @keyframes progress-stripe {
+    from {
+      background-position: 1rem 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @keyframes progress-indeterminate {
+    0% {
+      transform: translateX(-100%) scaleX(0.2);
+    }
+    50% {
+      transform: translateX(-25%) scaleX(0.5);
+    }
+    100% {
+      transform: translateX(100%) scaleX(0.2);
+    }
+  }
+
+  --animate-progress-stripe: progress-stripe 1s linear infinite;
+  --animate-progress-indeterminate: progress-indeterminate 2s infinite linear;
 }

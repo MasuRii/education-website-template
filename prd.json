@@ -290,8 +290,8 @@
       "steps": ["Create src/pages/profile.astro", "Display user information", "Show learning statistics", "Add edit profile functionality", "Add account settings section"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.1.7",

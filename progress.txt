@@ -1,26 +1,5 @@
-## Iteration 19 - 2026-01-21T21:45:00.000Z
-- Task ID: 3.1.2
+## Iteration 23 - 2026-01-21T04:15:00.000Z
+- Task ID: 3.1.6
 - Status transition: pending → active → done
-- Summary: Implemented the Courses listing page with real-time filtering, search, and sorting. Created a React-based CourseExplorer island for complex state management. Migrated several UI components (Badge, Input, Card, Avatar) to React to support the island architecture. Handled initial category selection via URL query parameters.
-- Files modified: prd.json, progress.txt, apps/astro-web/src/pages/courses/index.astro, apps/astro-web/src/components/CourseExplorer.tsx, apps/astro-web/src/components/ui/Badge.tsx, apps/astro-web/src/components/ui/Input.tsx, apps/astro-web/src/components/ui/Card.tsx, apps/astro-web/src/components/ui/Avatar.tsx
-
-## Iteration 20 - 2026-01-21T22:30:00.000Z
-- Task ID: 3.1.3
-- Status transition: pending → active → done
-- Summary: Implemented the Course Detail page with dynamic routing using `[id].astro`. Integrated `getStaticPaths` to generate paths for all courses. Developed a comprehensive layout featuring course overview, curriculum, instructor details, and student reviews using Astro components and Tabs. Added an enrollment sidebar with pricing and related courses section.
-- Files modified: prd.json, progress.txt, apps/astro-web/src/pages/courses/[id].astro
-
-## Iteration 21 - 2026-01-21T23:45:00.000Z
-- Task ID: 3.1.4
-- Status transition: pending → active → done
-- Summary: Implemented the Learning Dashboard page. Created a `DashboardContent` React island to handle user state and progress tracking. Developed a `ProgressBar` React component for visual progress representation. The dashboard includes user greeting, statistics cards (enrolled, completed, progress), a "Continue Learning" section with active course progress, and a recent activity feed.
-- Files modified: prd.json, progress.txt, apps/astro-web/src/pages/dashboard.astro, apps/astro-web/src/components/DashboardContent.tsx, apps/astro-web/src/components/ui/ProgressBar.tsx, apps/astro-web/src/components/ui/Badge.tsx
-
-## Iteration 22 - 2026-01-21T03:55:00.000Z
-- Task ID: 3.1.5
-- Status transition: pending → active → done
-- Summary: Implemented the My Courses page. Created a `MyCoursesContent` React island with tabbed navigation for "All Courses", "In Progress", "Completed", and "Wishlist". Updated the `User` interface and mock data to include a wishlist. The page allows students to manage their learning journey, search through their courses, and see progress indicators.
-- Files modified: prd.json, progress.txt, apps/astro-web/src/pages/my-courses.astro, apps/astro-web/src/components/MyCoursesContent.tsx, apps/astro-web/src/types/index.ts, apps/astro-web/src/types/user.ts, apps/astro-web/src/stores/userStore.ts, apps/astro-web/src/components/DashboardContent.tsx
-
-
-
+- Summary: Implemented the Profile page. Created a `ProfileContent` React island that displays user information, learning statistics, and provides an "Edit Profile" form. Integrated with Nano Stores (`userStore`, `toastStore`) for state management and notifications. Included account settings section with placeholders for security and preferences.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/pages/profile.astro, apps/astro-web/src/components/ProfileContent.tsx

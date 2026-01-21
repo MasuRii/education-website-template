@@ -55,3 +55,10 @@
 - What changed: Reviewed all research documents, categorized findings into 6 priority areas (Navigation, Progress, Certificates, Dashboards, Organization, Accessibility), and created a comprehensive implementation requirements matrix.
 - Files modified: docs/research/IMPLEMENTATION_REQUIREMENTS.md, prd.json, progress.txt
 - Status transition: pending -> active -> done
+
+## Iteration 9 - 2026-01-22
+- Task ID: 3
+- Description: Enhance light/dark mode CSS custom properties
+- What changed: Audited and expanded the CSS design system with new semantic tokens for surface elevation, interactive states, skeleton loaders, and education-specific statuses (complete, in-progress, locked). Replaced hardcoded colors with theme-aware variables.
+- Files modified: apps/astro-web/src/styles/tokens.css, apps/astro-web/src/styles/dark-theme.css, apps/astro-web/src/pages/contact.astro
+- Status transition: pending -> active -> done

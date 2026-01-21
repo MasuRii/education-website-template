@@ -91,4 +91,11 @@
 - Files modified: apps/astro-web/src/components/course/CourseSidebar.tsx, prd.json, progress.txt
 - Status transition: pending -> active -> done
 
+## Iteration 15 - 2026-01-22
+- Task ID: 4.4
+- Description: Implement course navigation components (Lesson Navigator)
+- What changed: Created LessonNavigator React component with Previous/Next buttons, completion toggle, and keyboard shortcuts (ArrowLeft/ArrowRight). Created a dedicated lesson viewer page ([lessonId].astro) integrating CourseSidebar and LessonNavigator. Updated Course Detail page to link to the lesson viewer.
+- Files modified: apps/astro-web/src/components/course/LessonNavigator.tsx, apps/astro-web/src/pages/courses/[id]/lessons/[lessonId].astro, apps/astro-web/src/pages/courses/[id].astro, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
 

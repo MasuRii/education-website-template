@@ -4,10 +4,12 @@ import React, { useMemo, useState } from 'react';
 
 import { user } from '../../stores/userStore';
 import type { Category, Course, Instructor } from '../../types';
+import { TimeDistributionChart,WeeklyProgressChart } from '../analytics/LearningChart';
 import { Avatar } from '../ui/Avatar';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { Card, CardContent } from '../ui/Card';
+
 
 interface InstructorDashboardProps {
   allCourses: Course[];
@@ -248,22 +250,25 @@ export const InstructorDashboard: React.FC<InstructorDashboardProps> = ({
         </motion.div>
       </div>
 
-      {/* Analytics Section (Placeholder for 7.3) */}
+      {/* Analytics Section */}
       <motion.div variants={itemVariants} className="space-y-6">
-        <h3 className="text-xl font-bold text-text-primary">Enrollment Analytics</h3>
-        <Card>
-          <CardContent className="p-12 flex flex-col items-center justify-center text-center">
-            <div className="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center text-brand-primary text-2xl mb-4">
-              📊
-            </div>
-            <h4 className="font-bold text-text-primary mb-2">Detailed Analytics Coming Soon</h4>
-            <p className="text-sm text-text-secondary max-w-md">
-              We&apos;re currently processing your data to provide detailed enrollment and revenue trends. 
-              Interactive charts will be available in the next update.
-            </p>
-          </CardContent>
-        </Card>
+        <h3 className="text-xl font-bold text-text-primary">Enrollment & Revenue Analytics</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card>
+            <CardContent className="p-6">
+              <h4 className="text-sm font-medium text-text-secondary mb-4">Student Enrollment Trends</h4>
+              <WeeklyProgressChart />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-6">
+              <h4 className="text-sm font-medium text-text-secondary mb-4">Course Revenue Distribution</h4>
+              <TimeDistributionChart />
+            </CardContent>
+          </Card>
+        </div>
       </motion.div>
+
     </motion.div>
   );
 };

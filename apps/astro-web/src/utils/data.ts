@@ -65,7 +65,7 @@ export const fetchData = async <T>(filename: string): Promise<T> => {
 
     try {
       let data: T;
-      if (import.meta.env?.SSR || typeof window === 'undefined') {
+      if (import.meta.env?.SSR || typeof window === 'undefined' || (typeof process !== 'undefined' && process.env.NODE_ENV === 'test')) {
         // During build or SSR, we can use the filesystem
         // We need to handle the path correctly depending on where the script is running
         // In Astro, publicDir is usually 'public' relative to the project root

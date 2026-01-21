@@ -7,6 +7,7 @@ import type { Course, User } from '../types';
 import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
 import { Card, CardContent } from './ui/Card';
+import { CircularProgress } from './ui/CircularProgress';
 import { ProgressBar } from './ui/ProgressBar';
 
 interface DashboardContentProps {
@@ -115,9 +116,12 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-warning/10 rounded-xl flex items-center justify-center text-warning text-xl">
-                📈
-              </div>
+              <CircularProgress 
+                value={stats.avgProgress} 
+                size="sm" 
+                showValue 
+                variant="warning"
+              />
               <div className="overflow-hidden">
                 <p className="text-sm font-medium text-text-secondary truncate">Avg. Progress</p>
                 <p className="text-2xl font-bold text-text-primary">{stats.avgProgress}%</p>
@@ -197,6 +201,16 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
             <h4 className="font-bold text-brand-primary mb-2 text-nowrap">Learning Goal</h4>
             <p className="text-sm text-text-secondary mb-4">You&apos;re 2 courses away from your monthly goal of 4 courses!</p>
             <ProgressBar value={50} variant="primary" size="sm" showValue />
+          </div>
+
+          <div className="bg-success/5 rounded-2xl p-6 border border-success/10 flex items-center gap-4">
+            <CircularProgress value={75} variant="success" size="sm">
+              <span className="text-xs font-bold text-success">6/8</span>
+            </CircularProgress>
+            <div>
+              <h4 className="font-bold text-success mb-0.5">Weekly Streak</h4>
+              <p className="text-xs text-text-secondary">6 days in a row!</p>
+            </div>
           </div>
         </div>
       </div>

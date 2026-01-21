@@ -69,3 +69,10 @@
 - What changed: Enhanced `themeStore` to listen for system color scheme changes in real-time. Refactored the store to use a global subscription for DOM updates and event dispatching, ensuring consistency across the application. Initial theme detection now correctly prioritizes localStorage, then system preference, then default.
 - Files modified: apps/astro-web/src/stores/themeStore.ts
 - Status transition: active -> done
+
+## Iteration 11 - 2026-01-22
+- Task ID: 3.2
+- Description: Prevent FOUC (Flash of Unstyled Content) for theme
+- What changed: Added a minimal, early-executing inline script at the top of the <head> in BaseLayout.astro to set the data-theme attribute on document.documentElement before page render. This ensures the correct theme is applied immediately, preventing the flash of unstyled content.
+- Files modified: apps/astro-web/src/layouts/BaseLayout.astro
+- Status transition: pending -> active -> done

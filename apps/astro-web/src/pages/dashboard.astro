@@ -1,5 +1,5 @@
 ---
-import { StudentDashboard } from '../components/dashboard/StudentDashboard';
+import { DashboardTabs } from '../components/dashboard/DashboardTabs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { fetchCategories, fetchCourses, fetchInstructors } from '../utils/data';
 
@@ -16,11 +16,11 @@ const instructors = await fetchInstructors();
           Learning Dashboard
         </h1>
         <p class="text-text-secondary max-w-2xl">
-          Track your progress, continue where you left off, and see your achievements.
+          Track your progress as a student or manage your courses as an instructor.
         </p>
       </div>
 
-      <StudentDashboard 
+      <DashboardTabs 
         client:load 
         allCourses={courses} 
         categories={categories}
@@ -29,3 +29,4 @@ const instructors = await fetchInstructors();
     </div>
   </section>
 </BaseLayout>
+

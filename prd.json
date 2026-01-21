@@ -733,9 +733,9 @@
         "Ensure 80%+ code coverage for all components"
       ],
       "effort": "L",
-      "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "risk": "M",
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "11.3",

@@ -1,6 +1,13 @@
 # Ralph Progress
 
 
+## Iteration 36 - 2026-01-22
+- Task ID: 10.1
+- Description: Implement MD5/SHA-256 checksum generation and verification
+- What changed: Enhanced `scripts/download-assets.ts` to generate SHA-256 and MD5 checksums for every downloaded asset and maintain an `asset-manifest.json` file in the assets directory. Created a new verification script `scripts/verify-checksums.ts` that validates local files against the manifest to detect corruption or missing assets. Added `assets:verify` convenience script to `package.json`.
+- Files modified: scripts/download-assets.ts, scripts/verify-checksums.ts, package.json, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
 ## Iteration 35 - 2026-01-22
 - Task ID: 10
 - Description: Create asset download and management script

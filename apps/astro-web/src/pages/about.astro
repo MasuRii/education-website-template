@@ -1,193 +1,250 @@
 ---
-import { TestModalTrigger } from '../components/TestModal';
-import { TestToastTrigger } from '../components/TestToast';
 import Avatar from '../components/ui/Avatar.astro';
-import AvatarGroup from '../components/ui/AvatarGroup.astro';
 import Badge from '../components/ui/Badge.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
 import CardContent from '../components/ui/CardContent.astro';
 import CardDescription from '../components/ui/CardDescription.astro';
-import CardFooter from '../components/ui/CardFooter.astro';
 import CardHeader from '../components/ui/CardHeader.astro';
 import CardTitle from '../components/ui/CardTitle.astro';
-import Input from '../components/ui/Input.astro';
-import ProgressBar from '../components/ui/ProgressBar.astro';
-import Tabs from '../components/ui/Tabs.astro';
-import TabsContent from '../components/ui/TabsContent.astro';
-import TabsList from '../components/ui/TabsList.astro';
-import TabsTrigger from '../components/ui/TabsTrigger.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { fetchInstructors } from '../utils/data';
 
+const instructors = await fetchInstructors();
+
+const values = [
+  {
+    title: 'Student Success',
+    description: 'Our primary goal is to ensure every student achieves their learning objectives and advances their career.',
+    icon: '🎓'
+  },
+  {
+    title: 'Practical Learning',
+    description: 'We focus on real-world applications and projects that prepare students for industry challenges.',
+    icon: '🛠️'
+  },
+  {
+    title: 'Innovation',
+    description: 'We constantly evolve our curriculum and platform to keep pace with the rapidly changing tech landscape.',
+    icon: '💡'
+  },
+  {
+    title: 'Accessibility',
+    description: 'Quality education should be available to everyone, regardless of their background or location.',
+    icon: '🌍'
+  },
+  {
+    title: 'Community',
+    description: 'We foster a supportive environment where students can learn from each other and industry experts.',
+    icon: '🤝'
+  },
+  {
+    title: 'Integrity',
+    description: 'We maintain high standards of quality and honesty in all our courses and interactions.',
+    icon: '✨'
+  }
+];
+
+const timeline = [
+  {
+    year: '2020',
+    title: 'The Beginning',
+    description: 'EduPlatform was founded with a mission to make tech education accessible to everyone.'
+  },
+  {
+    year: '2021',
+    title: 'Rapid Growth',
+    description: 'Reached our first 10,000 students and expanded our course catalog to 50+ subjects.'
+  },
+  {
+    year: '2022',
+    title: 'Enterprise Solutions',
+    description: 'Launched our corporate training platform to help companies upskill their workforce.'
+  },
+  {
+    year: '2023',
+    title: 'Global Recognition',
+    description: "Named 'EdTech Startup of the Year' and expanded our operations to 5 new countries."
+  },
+  {
+    year: '2024',
+    title: 'Future of Learning',
+    description: 'Integrating AI-powered personalized learning paths to enhance student outcomes.'
+  }
+];
 ---
 
 <BaseLayout title="About Us - EduPlatform">
-  <section class="max-w-6xl mx-auto py-16 px-6">
-    <div class="flex justify-between items-center mb-8 gap-4">
-      <h1 class="text-4xl font-display font-bold text-text-primary">About EduPlatform</h1>
-      <div class="flex gap-4">
-        <TestModalTrigger client:load />
-        <TestToastTrigger client:load />
-      </div>
-    </div>
-    <div class="prose prose-lg text-text-secondary mb-16">
-      <p>
-        EduPlatform is dedicated to providing world-class education accessible to everyone. 
-        Our mission is to empower individuals through high-quality, practical learning experiences.
-      </p>
-    </div>
-
-    <h2 class="text-2xl font-display font-bold text-text-primary mb-8 text-center">Our Core Values</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-      <Card hover>
-        <CardHeader>
-          <CardTitle>Global Access</CardTitle>
-          <CardDescription>Learn from anywhere in the world.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p class="text-text-secondary">Our platform is designed to work seamlessly on any device, ensuring you can learn whenever you have a moment.</p>
-        </CardContent>
-        <CardFooter>
-          <Button variant="ghost" size="sm" isDemo>Learn More</Button>
-        </CardFooter>
-      </Card>
-
-      <Card variant="glass" hover>
-        <CardHeader>
-          <CardTitle>Expert Instructors</CardTitle>
-          <CardDescription>Industry professionals at your service.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p class="text-text-secondary">Courses are designed and taught by experts with years of real-world experience in their fields.</p>
-        </CardContent>
-        <CardFooter>
-          <Button variant="ghost" size="sm" isDemo>Meet Team</Button>
-        </CardFooter>
-      </Card>
-
-      <Card variant="elevated" hover>
-        <CardHeader>
-          <CardTitle>Practical Learning</CardTitle>
-          <CardDescription>Build real projects as you learn.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p class="text-text-secondary">We focus on hands-on skills that you can immediately apply to your career or personal projects.</p>
-        </CardContent>
-        <CardFooter>
-          <Button variant="ghost" size="sm" isDemo>See Curriculum</Button>
-        </CardFooter>
-      </Card>
-    </div>
-
-    <h2 class="text-2xl font-display font-bold text-text-primary mb-8 text-center">Featured Spotlight</h2>
-    <Card horizontal class="items-center" hover>
-      <div class="w-1/3 bg-brand-primary/10 h-64 flex items-center justify-center shrink-0 border-r border-border-primary">
-         <div class="text-brand-primary text-center p-4">
-           <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-           </svg>
-           <span class="font-bold block">Campus HQ</span>
-         </div>
-      </div>
-      <div class="flex-1 p-8">
-         <CardTitle class="text-2xl mb-2">Our Physical Presence</CardTitle>
-         <CardDescription class="text-base mb-4">While we are digital first, we maintain hubs for collaboration.</CardDescription>
-         <p class="text-text-secondary mb-6">
-           Our main headquarters in Tech City serves as the heart of our operations, where our team of developers, 
-           curriculum designers, and support staff work together to build the future of education.
-         </p>
-         <Button variant="outline" isDemo>Schedule a Visit</Button>
-      </div>
-    </Card>
-
-    <div class="mt-24">
-      <h2 class="text-3xl font-display font-bold text-text-primary mb-12 text-center">UI Component Showcase</h2>
-      
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        <!-- Badges & Progress -->
-        <div class="space-y-12">
-          <div class="space-y-4">
-            <h3 class="text-xl font-bold text-text-primary border-b border-border-primary pb-2">Badges</h3>
-            <div class="flex flex-wrap gap-3">
-              <Badge variant="default">Default</Badge>
-              <Badge variant="primary">Primary</Badge>
-              <Badge variant="secondary">Secondary</Badge>
-              <Badge variant="success">Success</Badge>
-              <Badge variant="warning">Warning</Badge>
-              <Badge variant="error">Error</Badge>
-              <Badge variant="outline">Outline</Badge>
-            </div>
-            <div class="flex flex-wrap gap-3">
-              <Badge variant="primary" size="sm" showDot>Small</Badge>
-              <Badge variant="primary" size="md" showDot>Medium</Badge>
-              <Badge variant="primary" size="lg" showDot>Large</Badge>
-              <Badge variant="secondary" pill={false}>Square</Badge>
-            </div>
-          </div>
-
-          <div class="space-y-6">
-            <h3 class="text-xl font-bold text-text-primary border-b border-border-primary pb-2">Progress Bars</h3>
-            <ProgressBar value={45} label="Course Progress" showValue />
-            <ProgressBar value={75} variant="success" size="sm" label="Success Variant" />
-            <ProgressBar value={60} variant="warning" size="lg" striped animated label="Animated Striped" />
-          </div>
-
-          <div class="space-y-6">
-            <h3 class="text-xl font-bold text-text-primary border-b border-border-primary pb-2">Avatars</h3>
-            <div class="flex flex-wrap items-end gap-6">
-              <Avatar size="xs" initials="JD" />
-              <Avatar size="sm" initials="JD" status="online" />
-              <Avatar size="md" src="https://i.pravatar.cc/150?u=1" status="away" />
-              <Avatar size="lg" src="https://i.pravatar.cc/150?u=2" status="busy" />
-              <Avatar size="xl" variant="rounded" src="https://i.pravatar.cc/150?u=3" />
-            </div>
-            <AvatarGroup>
-              <Avatar src="https://i.pravatar.cc/150?u=10" />
-              <Avatar src="https://i.pravatar.cc/150?u=11" />
-              <Avatar src="https://i.pravatar.cc/150?u=12" />
-              <Avatar src="https://i.pravatar.cc/150?u=13" />
-              <div class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-neutral-200 text-neutral-600 border-2 border-white dark:border-neutral-900 text-sm font-medium">+3</div>
-            </AvatarGroup>
-          </div>
+  <!-- Hero Section -->
+  <section class="relative py-20 overflow-hidden bg-surface-secondary">
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="max-w-3xl">
+        <Badge variant="primary" class="mb-4">Our Mission</Badge>
+        <h1 class="text-4xl md:text-6xl font-display font-bold text-text-primary mb-6 leading-tight">
+          Empowering the next generation of <span class="text-brand-primary">digital leaders</span>.
+        </h1>
+        <p class="text-xl text-text-secondary leading-relaxed mb-8">
+          EduPlatform is more than just an online learning site. We are a community of passionate learners 
+          and expert instructors dedicated to closing the global skills gap through practical, high-quality education.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <Button size="lg" isDemo>Join Our Mission</Button>
+          <Button variant="outline" size="lg" isDemo>View Our Courses</Button>
         </div>
+      </div>
+    </div>
+    
+    <!-- Decorative background elements -->
+    <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-96 h-96 bg-brand-primary/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-64 h-64 bg-secondary-primary/10 rounded-full blur-3xl"></div>
+  </section>
 
-        <!-- Forms & Tabs -->
-        <div class="space-y-12">
-          <div class="space-y-6">
-            <h3 class="text-xl font-bold text-text-primary border-b border-border-primary pb-2">Inputs</h3>
-            <Input label="Standard Input" placeholder="Enter your name" />
-            <Input label="Floating Label" labelVariant="floating" placeholder=" " />
-            <Input label="Error State" error="This field is required" value="Invalid input" />
-            <Input label="With Icon" leftIcon>
-              <svg slot="left-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-            </Input>
-          </div>
-
-          <div class="space-y-6">
-            <h3 class="text-xl font-bold text-text-primary border-b border-border-primary pb-2">Tabs</h3>
-            <Tabs defaultValue="overview">
-              <TabsList>
-                <TabsTrigger value="overview">Overview</TabsTrigger>
-                <TabsTrigger value="curriculum">Curriculum</TabsTrigger>
-                <TabsTrigger value="reviews">Reviews</TabsTrigger>
-              </TabsList>
-              <TabsContent value="overview" class="p-4 bg-surface-secondary rounded-lg">
-                <p class="text-text-secondary">This is the overview content. It explains what the course is about.</p>
-              </TabsContent>
-              <TabsContent value="curriculum" class="p-4 bg-surface-secondary rounded-lg">
-                <p class="text-text-secondary">This is the curriculum content. It lists all the lessons.</p>
-              </TabsContent>
-              <TabsContent value="reviews" class="p-4 bg-surface-secondary rounded-lg">
-                <p class="text-text-secondary">This is the reviews content. Students love this course!</p>
-              </TabsContent>
-            </Tabs>
+  <!-- Mission & Vision -->
+  <section class="py-24 max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <div>
+        <h2 class="text-3xl font-display font-bold text-text-primary mb-6">Our Vision</h2>
+        <p class="text-text-secondary text-lg leading-relaxed mb-6">
+          We envision a world where high-quality education is a universal right, not a privilege. 
+          A world where anyone, anywhere, can learn the skills they need to transform their lives and 
+          contribute to the global economy.
+        </p>
+        <p class="text-text-secondary text-lg leading-relaxed">
+          By leveraging technology and partnering with the best industry minds, we&apos;re building 
+          a future where learning is continuous, personalized, and profoundly impactful.
+        </p>
+      </div>
+      <div class="relative">
+        <div class="aspect-square bg-surface-secondary rounded-2xl overflow-hidden border border-border-primary flex items-center justify-center p-12">
+           <div class="text-center">
+             <div class="text-6xl mb-4">🚀</div>
+             <div class="text-4xl font-display font-bold text-brand-primary mb-2">100k+</div>
+             <div class="text-text-secondary font-medium">Students Empowered</div>
+           </div>
+        </div>
+        <div class="absolute -bottom-6 -right-6 bg-surface-primary p-6 rounded-xl border border-border-primary shadow-xl hidden sm:block">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-success-primary/10 flex items-center justify-center text-success-primary text-xl">✓</div>
+            <div>
+              <div class="font-bold text-text-primary">95% Success Rate</div>
+              <div class="text-sm text-text-secondary">Student satisfaction</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Core Values -->
+  <section class="py-24 bg-surface-secondary">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-text-primary mb-4">Our Core Values</h2>
+        <p class="text-text-secondary text-lg">
+          These principles guide everything we do, from course development to student support.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {values.map(value => (
+          <Card hover variant="elevated" class="h-full">
+            <CardHeader>
+              <div class="text-4xl mb-4">{value.icon}</div>
+              <CardTitle>{value.title}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p class="text-text-secondary leading-relaxed">{value.description}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="py-24 max-w-6xl mx-auto px-6 overflow-hidden">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl md:text-4xl font-display font-bold text-text-primary mb-4">Our Journey</h2>
+      <p class="text-text-secondary text-lg">
+        How we grew from a small idea to a global learning community.
+      </p>
+    </div>
+
+    <div class="relative">
+      <!-- Vertical line for mobile, horizontal for desktop -->
+      <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-border-primary -translate-y-1/2"></div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-12 relative z-10">
+        {timeline.map((item, index) => (
+          <div class="relative group">
+            <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-brand-primary border-4 border-surface-primary z-20 transition-transform group-hover:scale-125"></div>
+            
+            <div class={`md:pt-12 ${index % 2 === 0 ? 'md:pb-12 md:translate-y-4' : 'md:pt-12 md:-translate-y-4 md:flex-col-reverse flex flex-col'}`}>
+              <div class="text-brand-primary font-bold text-2xl mb-2">{item.year}</div>
+              <div class="font-display font-bold text-text-primary mb-2">{item.title}</div>
+              <p class="text-sm text-text-secondary leading-relaxed">{item.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Team/Instructors -->
+  <section class="py-24 bg-surface-secondary">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex justify-between items-end mb-16 gap-4">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl md:text-4xl font-display font-bold text-text-primary mb-4">Meet Our Experts</h2>
+          <p class="text-text-secondary text-lg">
+            Our courses are taught by industry professionals with years of real-world experience.
+          </p>
+        </div>
+        <Button variant="outline" class="hidden sm:flex" isDemo>Join as Instructor</Button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {instructors.slice(0, 4).map(instructor => (
+          <Card hover class="text-center p-6">
+            <div class="flex flex-col items-center">
+              <Avatar src={instructor.avatar} size="xl" class="mb-4" />
+              <CardTitle class="mb-1">{instructor.name}</CardTitle>
+              <CardDescription class="mb-4">{instructor.expertise[0]}</CardDescription>
+              <div class="flex gap-2 mb-6">
+                {instructor.expertise.slice(1, 3).map(skill => (
+                  <Badge variant="secondary" size="sm">{skill}</Badge>
+                ))}
+              </div>
+              <Button variant="ghost" size="sm" class="w-full" isDemo>View Profile</Button>
+            </div>
+          </Card>
+        ))}
+      </div>
+      
+      <div class="mt-12 text-center sm:hidden">
+        <Button variant="outline" class="w-full" isDemo>Join as Instructor</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 max-w-6xl mx-auto px-6">
+    <div class="bg-brand-primary rounded-3xl p-8 md:p-16 text-center text-white relative overflow-hidden">
+      <div class="relative z-10 max-w-2xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-display font-bold mb-6">Ready to start your journey?</h2>
+        <p class="text-white/80 text-lg mb-10 leading-relaxed">
+          Join thousands of students who are already transforming their careers with EduPlatform. 
+          Start learning today with our free courses.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <Button class="bg-white text-brand-primary hover:bg-white/90" size="lg" isDemo>Get Started for Free</Button>
+          <Button variant="outline" class="border-white text-white hover:bg-white/10" size="lg" isDemo>Contact Sales</Button>
+        </div>
+      </div>
+      
+      <!-- Decorative circles -->
+      <div class="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+    </div>
+  </section>
 </BaseLayout>
-
-

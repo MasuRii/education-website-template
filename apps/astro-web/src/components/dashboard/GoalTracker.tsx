@@ -57,6 +57,8 @@ export const GoalTracker: React.FC = () => {
             animate={{ opacity: 1, y: 0, height: 'auto' }}
             exit={{ opacity: 0, y: -20, height: 0 }}
             className="bg-success/10 border border-success/20 rounded-xl p-4 flex items-start gap-3"
+            role="alert"
+            aria-live="assertive"
           >
             <div className="p-2 bg-success/20 rounded-full text-success">
               <Award className="w-5 h-5" />

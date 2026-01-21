@@ -19,7 +19,7 @@ const progressVariants = cva(
   }
 );
 
-const indicatorVariants = cva('h-full w-full flex-1 transition-all duration-500 ease-out', {
+const indicatorVariants = cva('h-full transition-all duration-500 ease-out', {
   variants: {
     variant: {
       primary: 'bg-brand-primary',
@@ -27,6 +27,9 @@ const indicatorVariants = cva('h-full w-full flex-1 transition-all duration-500 
       success: 'bg-success',
       warning: 'bg-warning',
       danger: 'bg-error',
+      complete: 'bg-status-complete',
+      'in-progress': 'bg-status-in-progress',
+      locked: 'bg-status-locked',
     },
     striped: {
       true: 'bg-[linear-gradient(45deg,rgba(255,255,255,0.15)_25%,transparent_25%,transparent_50%,rgba(255,255,255,0.15)_50%,rgba(255,255,255,0.15)_75%,transparent_75%,transparent)] bg-[length:1rem_1rem]',
@@ -36,15 +39,22 @@ const indicatorVariants = cva('h-full w-full flex-1 transition-all duration-500 
       true: 'animate-progress-stripe',
       false: '',
     },
+    indeterminate: {
+      true: 'absolute top-0 bottom-0 left-0 w-full origin-left animate-progress-indeterminate',
+      false: 'w-full flex-1',
+    },
   },
   defaultVariants: {
     variant: 'primary',
     striped: false,
     animated: false,
+    indeterminate: false,
   },
 });
 
-export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof progressVariants> {
+export interface ProgressBarProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof progressVariants> {
   value?: number;
   max?: number;
   variant?: VariantProps<typeof indicatorVariants>['variant'];
@@ -52,6 +62,7 @@ export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement>, 
   animated?: boolean;
   showValue?: boolean;
   label?: string;
+  indeterminate?: boolean;
 }
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
@@ -64,24 +75,26 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   animated = false,
   showValue = false,
   label,
+  indeterminate = false,
   ...props
 }) => {
-  const percentage = Math.min(Math.max(0, value), max) / (max / 100);
+  const percentage = indeterminate ? 100 : Math.min(Math.max(0, value), max) / (max / 100);
 
   return (
     <div className={cn('w-full space-y-1', className)} {...props}>
       {(label || showValue) && (
         <div className="flex justify-between text-sm font-medium text-text-secondary">
           {label && <span>{label}</span>}
-          {showValue && <span>{Math.round(percentage)}%</span>}
+          {showValue && !indeterminate && <span>{Math.round(percentage)}%</span>}
         </div>
       )}
       <div
-        className={progressVariants({ size })}
+        className={cn(progressVariants({ size }), 'group relative')}
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={max}
-        aria-valuenow={value}
+        aria-valuenow={indeterminate ? undefined : value}
+        title={!indeterminate ? `${Math.round(percentage)}%` : undefined}
       >
         <div
           className={cn(
@@ -89,10 +102,18 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
               variant,
               striped,
               animated: animated && striped,
+              indeterminate,
             })
           )}
-          style={{ width: `${percentage}%` }}
+          style={{ width: indeterminate ? '100%' : `${percentage}%` }}
         ></div>
+        {!indeterminate && (
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100">
+            <span className="bg-surface-elevated px-1.5 py-0.5 text-[10px] font-bold text-text-primary shadow-sm rounded border border-border-primary">
+              {Math.round(percentage)}%
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

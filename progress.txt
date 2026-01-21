@@ -20,3 +20,10 @@
 - What changed: Researched WCAG 2.1/2.2 AA requirements, screen reader optimization, keyboard navigation, and accessible assessment patterns for education platforms. Created a comprehensive accessibility checklist.
 - Files modified: docs/research/accessibility-requirements.md
 - Status transition: pending -> active -> done
+
+## Iteration 4 - 2026-01-22
+- Task ID: 1.3
+- Description: Research course navigation and organization patterns
+- What changed: Researched curriculum hierarchy, breadcrumb patterns, Table of Contents implementations, and progress indicators within course navigation. Documented sidebar vs top navigation trade-offs.
+- Files modified: docs/research/course-navigation-patterns.md
+- Status transition: pending -> active -> done

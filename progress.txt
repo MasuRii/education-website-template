@@ -40,6 +40,13 @@
 - Summary: Implemented the new Pricing page. Created `apps/astro-web/src/pages/pricing.astro` with three pricing tiers (Free, Pro, Enterprise), a detailed feature comparison table, and a dedicated pricing FAQ section using the Accordion component. Integrated with Badge, Button, Card, and BaseLayout components.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/pages/pricing.astro
 
+## Iteration 30 - 2026-01-21T08:00:00.000Z
+- Task ID: 3.2.6
+- Status transition: pending → active → done
+- Summary: Implemented the new Instructors page. Created `apps/astro-web/src/pages/instructors.astro` displaying instructor profiles with expertise, stats (courses, students, rating), and social links. Leveraged existing Astro components and data fetching. Added a "Become an Instructor" CTA section.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/pages/instructors.astro
+
+
 
 
 

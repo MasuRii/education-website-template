@@ -360,8 +360,8 @@
       "steps": ["Create src/pages/instructors.astro", "Display instructor profiles", "Add course counts and specialties", "Add social links", "Add testimonial links per instructor"],
       "effort": "M",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "4.1.1",

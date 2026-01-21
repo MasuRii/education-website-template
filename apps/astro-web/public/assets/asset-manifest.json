@@ -89,5 +89,13 @@
     "sha256": "b78f8c42f62ae61f6ebe5c4e79f3af27f49dc05c4f366d2be599d1e14318be86",
     "md5": "acc24a9105aed28319a95eead8bb5336",
     "lastUpdated": "2026-01-21T23:39:52.925Z"
+  },
+  "placeholders/courses/course-4.jpg": {
+    "url": "https://images.unsplash.com/photo-1551288049-bbbda536639a?w=800",
+    "path": "placeholders/courses/course-4.jpg",
+    "sha256": "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629",
+    "md5": "d89746888da2d9510b64a9f031eaecd5",
+    "lastUpdated": "2026-01-21T23:47:28.490Z",
+    "isFallback": true
   }
 }

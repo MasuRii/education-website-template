@@ -27,3 +27,10 @@
 - What changed: Researched curriculum hierarchy, breadcrumb patterns, Table of Contents implementations, and progress indicators within course navigation. Documented sidebar vs top navigation trade-offs.
 - Files modified: docs/research/course-navigation-patterns.md
 - Status transition: pending -> active -> done
+
+## Iteration 5 - 2026-01-22
+- Task ID: 1.4
+- Description: Research progress tracking and assessment UI patterns
+- What changed: Researched linear/radial progress bars, quiz result displays, skill radar charts, and gamification elements (streaks, badges). Documented findings in docs/research/progress-assessment-patterns.md.
+- Files modified: docs/research/progress-assessment-patterns.md
+- Status transition: pending -> active -> done

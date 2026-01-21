@@ -76,10 +76,10 @@ const supportHours = [
           </div>
           <Input type="email" label="Email Address" placeholder="jane@example.com" required />
           <div class="space-y-1.5">
-            <label class="text-sm font-medium text-text-secondary leading-none block mb-1.5">
+            <label for="contact-subject" class="text-sm font-medium text-text-secondary leading-none block mb-1.5">
               Subject
             </label>
-            <select class="flex h-10 w-full rounded-md border border-border-primary bg-surface-primary px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary transition-all duration-200 text-text-primary">
+            <select id="contact-subject" class="flex h-10 w-full rounded-md border border-border-primary bg-surface-primary px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary transition-all duration-200 text-text-primary">
               <option value="general">General Inquiry</option>
               <option value="support">Technical Support</option>
               <option value="billing">Billing Question</option>
@@ -87,10 +87,11 @@ const supportHours = [
             </select>
           </div>
           <div class="space-y-1.5">
-            <label class="text-sm font-medium text-text-secondary leading-none block mb-1.5">
+            <label for="contact-message" class="text-sm font-medium text-text-secondary leading-none block mb-1.5">
               Message
             </label>
             <textarea 
+              id="contact-message"
               rows="5" 
               placeholder="How can we help you?" 
               class="flex w-full rounded-md border border-border-primary bg-surface-primary px-3 py-2 text-sm placeholder:text-text-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary transition-all duration-200 min-h-[120px] text-text-primary"

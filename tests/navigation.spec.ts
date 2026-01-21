@@ -40,24 +40,18 @@ test.describe('Navigation', () => {
 
     // Check initial theme (usually light or follows system, but let's just toggle)
     const html = page.locator('html');
-    const isInitiallyDark = await html.evaluate(el => el.classList.contains('dark'));
+    const initialTheme = await html.getAttribute('data-theme');
 
     await themeToggle.click();
 
     // Verify theme changed
-    if (isInitiallyDark) {
-      await expect(html).not.toHaveClass(/dark/);
-    } else {
-      await expect(html).toHaveClass(/dark/);
-    }
+    const toggledTheme = await html.getAttribute('data-theme');
+    expect(toggledTheme).not.toBe(initialTheme);
 
     // Toggle back
     await themeToggle.click();
-    if (isInitiallyDark) {
-      await expect(html).toHaveClass(/dark/);
-    } else {
-      await expect(html).not.toHaveClass(/dark/);
-    }
+    const finalTheme = await html.getAttribute('data-theme');
+    expect(finalTheme).toBe(initialTheme);
   });
 
   test('should work on mobile responsive menu', async ({ page }) => {

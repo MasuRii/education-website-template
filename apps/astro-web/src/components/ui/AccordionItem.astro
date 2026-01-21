@@ -1,0 +1,37 @@
+---
+interface Props {
+  value: string;
+  title: string;
+  class?: string;
+}
+
+const { value, title, class: className } = Astro.props;
+---
+
+<div class:list={['accordion-item overflow-hidden', className]} data-state="closed" data-value={value}>
+  <button 
+    class="accordion-trigger flex w-full items-center justify-between py-4 text-left font-medium transition-all hover:text-brand-primary focus:outline-none"
+    aria-expanded="false"
+  >
+    <span class="text-text-primary group-hover:text-brand-primary transition-colors">{title}</span>
+    <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      width="24" 
+      height="24" 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor" 
+      stroke-width="2" 
+      stroke-linecap="round" 
+      stroke-linejoin="round" 
+      class="accordion-icon h-4 w-4 shrink-0 transition-transform duration-200 text-text-tertiary"
+    >
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </button>
+  <div class="accordion-content max-h-0 transition-all duration-300 ease-in-out">
+    <div class="pb-4 text-text-secondary leading-relaxed">
+      <slot />
+    </div>
+  </div>
+</div>

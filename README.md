@@ -5,7 +5,7 @@
 
 [**Live Demo**](https://MasuRii.github.io/education-website-template/)
 
-A comprehensive Education Website Template built with **React**, **Vite**, and **TailwindCSS**. This project is a UI demonstration platform that uses static JSON data to simulate a full education platform experience on GitHub Pages.
+A comprehensive Education Website Template migrated to **Astro**, featuring high-performance static rendering with **React** islands for complex interactivity. This project serves as a UI demonstration platform using static JSON data to simulate a full education platform experience on GitHub Pages.
 
 ## 🚀 Quick Start
 
@@ -27,44 +27,67 @@ bun run dev
 bun run build
 ```
 
+### Preview
+```bash
+bun run preview
+```
+
 ## 🛠️ Tech Stack
-- **Frontend Framework:** [React 18+](https://react.dev/)
-- **Build Tool:** [Vite](https://vitejs.dev/)
+- **Framework:** [Astro 5.0+](https://astro.build/)
+- **UI Components:** [React 19+](https://react.dev/) (via `@astrojs/react`)
+- **Build Tool:** [Vite](https://vitejs.dev/) (Internal to Astro)
 - **Runtime:** [Bun](https://bun.sh/)
 - **Language:** [TypeScript](https://www.typescriptlang.org/) (Strict Mode)
-- **Styling:** [TailwindCSS](https://tailwindcss.com/)
-- **State Management:** [Zustand](https://github.com/pmndrs/zustand)
+- **Styling:** [TailwindCSS v4](https://tailwindcss.com/)
+- **State Management:** [Nano Stores](https://github.com/nanostores/nanostores)
+- **Testing:** [Playwright](https://playwright.dev/) (E2E, Accessibility, Visual Regression)
 - **Deployment:** [GitHub Pages](https://pages.github.com/) via GitHub Actions
 
 ## 🏗️ Project Structure
-- `apps/web/`: Main React application
+- `apps/astro-web/`: Main Astro application
 - `packages/config/`: Shared configuration (TypeScript, ESLint, etc.)
 - `scripts/`: Data generation and validation scripts
 - `public/data/`: Static JSON datasets
+- `tests/`: Playwright E2E and quality assurance tests
 
 ## 🎨 Design System
 
 The project features a comprehensive design system focused on professional adult education.
 
-- **Tokens**: Semantic color palette and typography scale defined in `apps/web/src/theme/tokens.css`.
-- **Components**: 20+ reusable UI components (Button, Card, Modal, Toast, etc.) in `apps/web/src/components/UI/`.
+- **Tokens**: Semantic color palette and typography scale defined in `apps/astro-web/src/styles/tokens.css`.
+- **Components**: 30+ reusable UI components (Astro and React) in `apps/astro-web/src/components/ui/`.
 - **Animations**: Performance-conscious micro-interactions powered by **Framer Motion**.
-- **Accessibility**: Built-in support for reduced motion, keyboard navigation, and ARIA standards.
+- **Accessibility**: Built-in support for reduced motion, keyboard navigation, and ARIA standards (verified via Playwright).
 
 ## 🌗 Theming
 
 The project features a full light/dark mode system:
-- **Toggle**: Integrated `ThemeToggle` component in the main header.
+- **Toggle**: Integrated `ThemeToggle` React island in the main header.
 - **Persistence**: Theme preference is automatically saved to `localStorage`.
-- **System Sync**: Respects system-level theme preferences on initial load and in real-time.
-- **Implementation**: Uses CSS custom properties (semantic tokens) for seamless transitions.
+- **System Sync**: Respects system-level theme preferences.
+- **Implementation**: Uses CSS custom properties and Nano Stores for seamless state management.
+
+## 🧪 Testing & Quality
+
+We use Playwright for a robust quality assurance suite:
+- **Smoke Tests**: Verifies all main pages load correctly.
+- **Navigation**: Ensures links and mobile menus function as expected.
+- **Interactions**: Tests complex UI components like modals and toasts.
+- **Accessibility**: Validates WCAG compliance (ARIA, keyboard nav, landmarks).
+- **Visual Regression**: Ensures pixel-perfect consistency across updates.
+
+Run tests with:
+```bash
+# Run all Playwright tests
+npx playwright test
+```
 
 ## 📖 Architecture Decisions
 
 - **ADR-001: Frontend-Only Mock Implementation**: Uses client-side fetching from static JSON files and `localStorage` for session-like persistence.
 - **ADR-002: Bun Runtime Selection**: Leverages Bun for fast package management, builds, and testing.
-- **ADR-003: React + Vite**: Standard modern stack for high-performance frontend development.
-- **ADR-004: GitHub Pages Strategy**: Optimized for SPA routing on GitHub Pages using `actions/deploy-pages@v4`.
+- **ADR-005: Astro Framework Selection**: Migrated from pure React/Vite to Astro for better performance (MPA/Islands architecture).
+- **ADR-006: Nano Stores for State Management**: Replaced Zustand with Nano Stores for lightweight, framework-agnostic state.
 
 ## 📜 License
 MIT

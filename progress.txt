@@ -88,6 +88,13 @@
 - Summary: Verified the build and production output. Ran `bun run build` which completed successfully, and then verified the built site using `bun run preview` combined with Playwright smoke tests. All 12 main pages and 404 handling were confirmed to work correctly in the production build.
 - Files modified: prd.json, progress.txt
 
+## Iteration 39 - 2026-01-22T01:30:00.000Z
+- Task ID: 5.1.1
+- Status transition: pending → active → done
+- Summary: Updated the main README.md to reflect the migration from React/Vite to Astro. Updated the tech stack (Astro 5, React 19, Tailwind v4, Nano Stores, Playwright), installation instructions, project structure, and added a dedicated section for Testing & Quality. Updated Architecture Decisions to include ADR-005 (Astro) and ADR-006 (Nano Stores).
+- Files modified: README.md, prd.json, progress.txt
+
+
 
 
 

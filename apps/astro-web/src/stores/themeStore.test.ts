@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-require-imports */
-import { beforeEach,describe, expect, it } from 'bun:test';
+import { beforeEach, describe, expect, it, mock } from 'bun:test';
 
 // Mock environment
 class LocalStorageMock {
@@ -23,12 +23,22 @@ const mockDocument = {
   }
 };
 
+let mediaQueryListener: ((e: { matches: boolean }) => void) | null = null;
+const mockMediaQuery = {
+  matches: false,
+  addEventListener: mock((name: string, cb: any) => {
+    if (name === 'change') mediaQueryListener = cb;
+  }),
+  removeEventListener: mock(() => {}),
+};
+
 const mockWindow = {
-  dispatchEvent: () => {},
-  matchMedia: () => ({
-    matches: false,
-    addEventListener: () => {},
-    removeEventListener: () => {},
+  dispatchEvent: mock(() => {}),
+  matchMedia: mock((query: string) => {
+    if (query === '(prefers-color-scheme: dark)') {
+      return mockMediaQuery;
+    }
+    return { matches: false, addEventListener: () => {}, removeEventListener: () => {} };
   }),
 };
 
@@ -36,25 +46,40 @@ global.localStorage = new LocalStorageMock() as any;
 global.document = mockDocument as any;
 global.window = mockWindow as any;
 
-// Use require to avoid hoisting issues with mocks
-const { themeStore, toggleTheme } = require('./themeStore');
-
 const THEME_KEY = 'education-platform-theme';
 
 describe('themeStore', () => {
   beforeEach(() => {
     localStorage.clear();
-    // Clear document attributes manually
     mockDocument.documentElement.attributes = {};
-    themeStore.set('light');
+    mediaQueryListener = null;
+    mockMediaQuery.matches = false;
+    
+    // Clear require cache to re-initialize the store for each test if needed
+    // In Bun, we can use this to re-run top-level side effects
+    delete require.cache[require.resolve('./themeStore')];
   });
 
-  it('should initialize with default theme light', () => {
+  it('should initialize with default theme light if no preference exists', () => {
+    const { themeStore } = require('./themeStore');
     expect(themeStore.get()).toBe('light');
+  });
+
+  it('should initialize with dark if system preference is dark', () => {
+    mockMediaQuery.matches = true;
+    const { themeStore } = require('./themeStore');
+    expect(themeStore.get()).toBe('dark');
+  });
+
+  it('should initialize with saved theme from localStorage', () => {
+    localStorage.setItem(THEME_KEY, JSON.stringify({ state: { theme: 'high-contrast' } }));
+    const { themeStore } = require('./themeStore');
+    expect(themeStore.get()).toBe('high-contrast');
   });
 
   it('should toggle through themes: light -> dark -> high-contrast -> light', () => {
-    expect(themeStore.get()).toBe('light');
+    const { themeStore, toggleTheme } = require('./themeStore');
+    themeStore.set('light');
     
     toggleTheme();
     expect(themeStore.get()).toBe('dark');
@@ -66,7 +91,10 @@ describe('themeStore', () => {
     expect(themeStore.get()).toBe('light');
   });
 
-  it('should persist theme to localStorage', () => {
+  it('should persist theme to localStorage when toggled', () => {
+    const { themeStore, toggleTheme } = require('./themeStore');
+    themeStore.set('light');
+    
     toggleTheme(); // light -> dark
     const saved = localStorage.getItem(THEME_KEY);
     expect(saved).not.toBeNull();
@@ -74,11 +102,39 @@ describe('themeStore', () => {
     expect(parsed.state.theme).toBe('dark');
   });
 
-  it('should update document attribute when theme changes', () => {
-    toggleTheme(); // dark
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+  it('should update document attribute and dispatch event when theme changes', () => {
+    const { themeStore } = require('./themeStore');
+    themeStore.set('dark');
     
-    toggleTheme(); // high-contrast
-    expect(document.documentElement.getAttribute('data-theme')).toBe('high-contrast');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(mockWindow.dispatchEvent).toHaveBeenCalled();
+  });
+
+  it('should respond to system theme changes if no user preference exists', () => {
+    require('./themeStore'); // Initialize and register listener
+    const { themeStore } = require('./themeStore');
+    
+    expect(mediaQueryListener).not.toBeNull();
+    
+    // Simulate system change to dark
+    mediaQueryListener!({ matches: true });
+    expect(themeStore.get()).toBe('dark');
+    
+    // Simulate system change to light
+    mediaQueryListener!({ matches: false });
+    expect(themeStore.get()).toBe('light');
+  });
+
+  it('should NOT respond to system theme changes if user preference exists', () => {
+    localStorage.setItem(THEME_KEY, JSON.stringify({ state: { theme: 'high-contrast' } }));
+    require('./themeStore');
+    const { themeStore } = require('./themeStore');
+    
+    expect(themeStore.get()).toBe('high-contrast');
+    
+    // Simulate system change to dark
+    mediaQueryListener!({ matches: true });
+    // Should remain high-contrast
+    expect(themeStore.get()).toBe('high-contrast');
   });
 });

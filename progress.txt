@@ -52,6 +52,12 @@
 - Summary: Implemented Playwright smoke tests for all 12 main pages and 404 handling. Verified that pages load correctly with header and footer visibility and no critical console errors. Fixed a typo in a cloud icon SVG path in `index.astro` and copied placeholder assets to `apps/astro-web/public` to resolve 404s.
 - Files modified: prd.json, progress.txt, tests/smoke.spec.ts, apps/astro-web/src/pages/index.astro, apps/astro-web/public/assets/ (added)
 
+## Iteration 32 - 2026-01-21T10:00:00.000Z
+- Task ID: 4.1.2
+- Status transition: pending → active → done
+- Summary: Implemented Playwright navigation tests. Created `tests/navigation.spec.ts` covering desktop header navigation, mobile responsive menu (opening/closing/links), theme toggle functionality (dark mode class persistence), and footer platform links. Verified all 18 tests pass.
+- Files modified: prd.json, progress.txt, tests/navigation.spec.ts
+
 
 
 

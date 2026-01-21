@@ -34,7 +34,7 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: 'bun run dev',
+    command: 'bun run preview',
     url: 'http://localhost:4321/education-website-template/',
     reuseExistingServer: !process.env.CI,
     stdout: 'pipe',

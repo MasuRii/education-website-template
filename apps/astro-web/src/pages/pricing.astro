@@ -2,6 +2,7 @@
 import Accordion from '../components/ui/Accordion.astro';
 import AccordionItem from '../components/ui/AccordionItem.astro';
 import Badge from '../components/ui/Badge.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
 import Button from '../components/ui/Button.astro';
 import Card from '../components/ui/Card.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -93,6 +94,7 @@ const pricingFaqs = [
   <!-- Hero Section -->
   <section class="relative py-20 overflow-hidden bg-surface-secondary">
     <div class="max-w-6xl mx-auto px-6 relative z-10 text-center">
+      <Breadcrumbs className="justify-center mb-8" />
       <Badge variant="primary" class="mb-4">Simple Pricing</Badge>
       <h1 class="text-4xl md:text-6xl font-display font-bold text-text-primary mb-6 leading-tight">
         Choose the <span class="text-brand-primary">right plan</span> for your future

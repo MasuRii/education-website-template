@@ -17,6 +17,7 @@ interface MyCoursesContentProps {
 type TabType = 'all' | 'in-progress' | 'completed' | 'wishlist';
 
 export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }) => {
+  const base = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
   const $user = useStore(user);
   const $progress = useStore(progress);
   const [activeTab, setActiveTab] = useState<TabType>('all');
@@ -146,7 +147,7 @@ export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }
                     <Button 
                       variant="primary" 
                       className="w-full"
-                      onClick={() => window.location.href = `/courses/${course.id}`}
+                      onClick={() => window.location.href = `${base}/courses/${course.id}`}
                     >
                       View Course
                     </Button>
@@ -163,7 +164,7 @@ export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }
                     <Button 
                       variant={(course as any).isCompleted ? 'outline' : 'primary'} 
                       className="w-full"
-                      onClick={() => window.location.href = `/courses/${course.id}`}
+                      onClick={() => window.location.href = `${base}/courses/${course.id}`}
                     >
                       {(course as any).isCompleted ? 'Review Course' : 'Continue Learning'}
                     </Button>
@@ -183,14 +184,15 @@ export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }
             {searchQuery 
               ? `We couldn't find any courses matching "${searchQuery}" in this category.`
               : activeTab === 'wishlist' 
-                ? "Your wishlist is empty. Explore our catalog and save courses you're interested in!"
-                : "You haven't enrolled in any courses in this category yet."}
+                 ? "Your wishlist is empty. Explore our catalog and save courses you're interested in!"
+                 : "You haven't enrolled in any courses in this category yet."}
           </p>
-          <Button variant="primary" onClick={() => window.location.href = '/courses'}>
+          <Button variant="primary" onClick={() => window.location.href = `${base}/courses`}>
             Browse Catalog
           </Button>
         </div>
       )}
+
     </div>
   );
 };

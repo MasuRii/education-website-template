@@ -14,6 +14,35 @@ import type {
 const requestCache = new Map<string, Promise<unknown>>();
 
 /**
+ * Helper to recursively transform absolute asset paths to include the base path.
+ */
+const transformPaths = <T>(data: T): T => {
+  const base = (import.meta.env?.BASE_URL || '').replace(/\/$/, '');
+  if (!base || base === '/') return data;
+
+  const transform = (obj: any): any => {
+    if (typeof obj === 'string' && obj.startsWith('/assets/')) {
+      const transformed = `${base}${obj}`;
+      // console.log(`Transforming ${obj} to ${transformed}`);
+      return transformed;
+    }
+    if (Array.isArray(obj)) {
+      return obj.map(transform);
+    }
+    if (obj !== null && typeof obj === 'object') {
+      const newObj: any = {};
+      for (const key in obj) {
+        newObj[key] = transform(obj[key]);
+      }
+      return newObj;
+    }
+    return obj;
+  };
+
+  return transform(data);
+};
+
+/**
  * Generic function to fetch data from a JSON file.
  * Handles both server-side (build time) and client-side fetching.
  * 
@@ -32,6 +61,7 @@ export const fetchData = async <T>(filename: string): Promise<T> => {
     }
 
     try {
+      let data: T;
       if (import.meta.env?.SSR || typeof window === 'undefined') {
         // During build or SSR, we can use the filesystem
         // We need to handle the path correctly depending on where the script is running
@@ -45,16 +75,23 @@ export const fetchData = async <T>(filename: string): Promise<T> => {
           path.join(process.cwd(), 'apps', 'astro-web', 'public', 'data', filename),
         ];
 
+        let content = '';
+        let found = false;
         for (const filePath of possiblePaths) {
           try {
-            const content = await fs.readFile(filePath, 'utf-8');
-            return JSON.parse(content);
+            content = await fs.readFile(filePath, 'utf-8');
+            found = true;
+            break;
           } catch {
             continue;
           }
         }
         
-        throw new Error(`Could not find data file: ${filename} in any of ${possiblePaths.join(', ')}`);
+        if (!found) {
+          throw new Error(`Could not find data file: ${filename} in any of ${possiblePaths.join(', ')}`);
+        }
+        
+        data = JSON.parse(content);
       } else {
         // On the client, use fetch
         const baseUrl = (import.meta.env?.BASE_URL || '/').replace(/\/$/, '');
@@ -64,8 +101,10 @@ export const fetchData = async <T>(filename: string): Promise<T> => {
           throw new Error(`Failed to fetch ${filename}: ${response.statusText}`);
         }
         
-        return await response.json();
+        data = await response.json();
       }
+
+      return transformPaths(data);
     } catch (error) {
       console.error(`Error fetching data from ${filename}:`, error);
       throw error;
@@ -81,6 +120,7 @@ export const fetchData = async <T>(filename: string): Promise<T> => {
 
   return promise;
 };
+
 
 /**
  * Fetches all courses from the static dataset.

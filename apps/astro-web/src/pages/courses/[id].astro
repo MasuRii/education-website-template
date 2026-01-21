@@ -14,7 +14,10 @@ import TabsTrigger from '../../components/ui/TabsTrigger.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { fetchCourses, fetchInstructorById, fetchLessonsByCourse, fetchReviewsByCourse } from '../../utils/data';
 
+const base = import.meta.env.BASE_URL;
+
 export async function getStaticPaths() {
+
   const courses = await fetchCourses();
   return courses.map((course) => ({
     params: { id: course.id },
@@ -48,13 +51,14 @@ const totalDurationMinutes = course.duration % 60;
       <!-- Breadcrumbs -->
       <nav class="flex mb-8 text-sm font-medium text-text-tertiary" aria-label="Breadcrumb">
         <ol class="flex items-center space-x-2">
-          <li><a href="/" class="hover:text-brand-primary transition-colors">Home</a></li>
+          <li><a href={base} class="hover:text-brand-primary transition-colors">Home</a></li>
           <li><span class="mx-2">/</span></li>
-          <li><a href="/courses" class="hover:text-brand-primary transition-colors">Courses</a></li>
+          <li><a href={`${base}/courses`} class="hover:text-brand-primary transition-colors">Courses</a></li>
           <li><span class="mx-2">/</span></li>
           <li class="text-text-primary truncate max-w-[200px] font-semibold">{course.title}</li>
         </ol>
       </nav>
+
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
         <!-- Main Content -->
@@ -379,16 +383,17 @@ const totalDurationMinutes = course.duration % 60;
               <h2 class="text-3xl font-display font-bold text-text-primary mb-4">Related Courses</h2>
               <p class="text-text-secondary font-medium">You might also be interested in these courses from the same category.</p>
             </div>
-            <a href={`/courses?category=${course.categoryId}`} class="text-brand-primary font-bold hover:underline flex items-center gap-2 group transition-all">
+            <a href={`${base}/courses?category=${course.categoryId}`} class="text-brand-primary font-bold hover:underline flex items-center gap-2 group transition-all">
               View all category
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-1"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ml-2 transition-transform group-hover:translate-x-1"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             {relatedCourses.map(related => (
-              <a href={`/courses/${related.id}`} class="group">
+              <a href={`${base}/courses/${related.id}`} class="group">
                 <Card class="h-full overflow-hidden border-border-subtle hover:shadow-2xl hover:shadow-brand-primary/10 transition-all duration-500 hover:-translate-y-2">
+
                   <div class="aspect-video overflow-hidden">
                     <img 
                       src={related.thumbnail} 

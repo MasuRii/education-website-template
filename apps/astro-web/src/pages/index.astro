@@ -8,6 +8,8 @@ import CardFooter from '../components/ui/CardFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { fetchCategories, fetchCourses, fetchInstructors,fetchTestimonials } from '../utils/data';
 
+const base = import.meta.env.BASE_URL;
+
 const allCourses = await fetchCourses();
 const categories = await fetchCategories();
 const testimonials = await fetchTestimonials();
@@ -49,6 +51,11 @@ const categoryIcons: Record<string, string> = {
 
 const getCategoryIcon = (iconName: string) => categoryIcons[iconName] || categoryIcons['book'];
 
+// Helper to handle base path for URLs
+const withBase = (path: string) => {
+  if (path.startsWith('http') || path.startsWith('//')) return path;
+  return `${base}${path.startsWith('/') ? '' : '/'}${path}`;
+};
 ---
 
 <BaseLayout title="EduPlatform - Master New Skills Online">
@@ -76,7 +83,7 @@ const getCategoryIcon = (iconName: string) => categoryIcons[iconName] || categor
         Join over 50,000 students learning from industry leaders. Get unlimited access to high-quality tutorials, projects, and certifications.
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up delay-200">
-        <Button variant="primary" size="lg" class="w-full sm:w-auto h-14 px-8 text-base">
+        <Button variant="primary" size="lg" class="w-full sm:w-auto h-14 px-8 text-base" href={withBase('/courses')}>
           Explore Courses
         </Button>
         <Button variant="outline" size="lg" isDemo class="w-full sm:w-auto h-14 px-8 text-base">
@@ -116,7 +123,7 @@ const getCategoryIcon = (iconName: string) => categoryIcons[iconName] || categor
             Hand-picked courses from our top instructors. Start your journey today.
           </p>
         </div>
-        <a href="/courses" class="text-brand-primary font-medium hover:underline flex items-center gap-2">
+        <a href={withBase('/courses')} class="text-brand-primary font-medium hover:underline flex items-center gap-2">
           View All Courses
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -130,7 +137,7 @@ const getCategoryIcon = (iconName: string) => categoryIcons[iconName] || categor
             <Card variant="glass" class="group h-full flex flex-col">
               <div class="aspect-video overflow-hidden relative">
                 <img 
-                  src={course.thumbnail} 
+                  src={withBase(course.thumbnail)} 
                   alt={course.title} 
                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
@@ -148,7 +155,7 @@ const getCategoryIcon = (iconName: string) => categoryIcons[iconName] || categor
                   {course.title}
                 </h3>
                 <div class="flex items-center gap-2 mt-auto pt-4 border-t border-border-subtle">
-                  <Avatar src={instructor?.avatar} alt={instructor?.name} size="sm" />
+                  <Avatar src={instructor ? withBase(instructor.avatar) : undefined} alt={instructor?.name} size="sm" />
                   <span class="text-xs text-text-secondary">{instructor?.name}</span>
                 </div>
               </CardContent>
@@ -179,7 +186,7 @@ const getCategoryIcon = (iconName: string) => categoryIcons[iconName] || categor
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
         {featuredCategories.map((cat) => (
-          <a href={`/courses?category=${cat.id}`} class="group">
+          <a href={withBase(`/courses?category=${cat.id}`)} class="group">
             <Card variant="outlined" class="text-center p-8 transition-all hover:border-brand-primary hover:shadow-xl hover:shadow-brand-primary/5">
               <div class={'w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center bg-brand-primary/10 text-brand-primary transition-transform group-hover:scale-110 group-hover:rotate-3'}>
                 <Fragment set:html={getCategoryIcon(cat.icon)} />
@@ -216,7 +223,7 @@ const getCategoryIcon = (iconName: string) => categoryIcons[iconName] || categor
               &quot;{t.quote}&quot;
             </p>
             <div class="flex items-center gap-4">
-              <Avatar src={t.avatar} alt={t.name} />
+              <Avatar src={withBase(t.avatar)} alt={t.name} />
               <div>
                 <div class="font-bold text-text-primary">{t.name}</div>
                 <div class="text-xs text-text-tertiary uppercase tracking-wider">{t.role}</div>
@@ -227,7 +234,7 @@ const getCategoryIcon = (iconName: string) => categoryIcons[iconName] || categor
       </div>
 
       <div class="text-center mt-12">
-        <a href="/testimonials" class="text-sm font-medium text-text-secondary hover:text-brand-primary transition-colors">
+        <a href={withBase('/testimonials')} class="text-sm font-medium text-text-secondary hover:text-brand-primary transition-colors">
           Read More Success Stories →
         </a>
       </div>

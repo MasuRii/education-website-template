@@ -106,6 +106,13 @@
 - Summary: Created comprehensive Architecture Decision Records (ADRs) in `docs/adr/`. Documented decisions for Frontend-Only Mock Implementation (ADR-001), Bun Runtime Selection (ADR-002), Astro Framework Selection (ADR-005), and Nano Stores for State Management (ADR-006). Updated `README.md` to link to these new documentation files.
 - Files modified: prd.json, progress.txt, README.md, docs/adr/ADR-001-frontend-mock-implementation.md, docs/adr/ADR-002-bun-runtime-selection.md, docs/adr/ADR-005-astro-framework-selection.md, docs/adr/ADR-006-nano-stores-state-management.md
 
+## Iteration 42 - 2026-01-22T03:00:00.000Z
+- Task ID: 6.1.1
+- Status transition: pending → active → done
+- Summary: Removed the old React/Vite project files in `apps/web/`. Updated root `package.json` description and keywords to reflect the Astro migration. Updated root `tsconfig.json` to include `apps/astro-web` and fixed path mappings. Fixed `scripts/seed-data.ts` and `scripts/validate-data.ts` to use new paths and match new type definitions in `apps/astro-web`. Fixed pre-existing type errors in `Modal.tsx`. Verified project integrity with `typecheck` and Playwright tests.
+- Files modified: apps/web/ (removed), package.json, tsconfig.json, scripts/seed-data.ts, scripts/validate-data.ts, apps/astro-web/src/components/ui/Modal.tsx, prd.json, progress.txt
+
+
 
 
 

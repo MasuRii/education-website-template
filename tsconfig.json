@@ -15,7 +15,7 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@web/*": ["apps/web/src/*"],
+      "@astro-web/*": ["apps/astro-web/src/*"],
       "@packages/*": ["packages/*"],
       "@scripts/*": ["scripts/*"]
     },
@@ -25,5 +25,5 @@
     "types": ["bun-types"]
   },
   "include": ["src", "apps", "packages", "scripts"],
-  "exclude": ["node_modules", "dist", "apps/astro-web"]
+  "exclude": ["node_modules", "dist", "apps/astro-web/.astro", "apps/astro-web/dist"]
 }

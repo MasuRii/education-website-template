@@ -480,8 +480,8 @@
       "steps": ["Remove apps/web/ directory", "Remove old package.json from root if separate", "Clean up unused configuration files", "Verify Astro project is self-contained"],
       "effort": "S",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "6.1.2",

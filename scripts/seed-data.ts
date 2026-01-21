@@ -3,11 +3,8 @@ import { readFileSync } from 'fs';
 import { mkdir, writeFile } from 'fs/promises';
 import { join } from 'path';
 
-import { Course, CourseLevel } from '../apps/web/src/types/course';
-import { Lesson } from '../apps/web/src/types/lesson';
-import { Review } from '../apps/web/src/types/review';
-import { Testimonial } from '../apps/web/src/types/testimonial';
-import { Instructor, User } from '../apps/web/src/types/user';
+import { Course, Instructor, Lesson, Review, Testimonial, User } from '../apps/astro-web/src/types';
+import type { CourseLevel } from '../apps/astro-web/src/types/course';
 
 /**
  * scripts/seed-data.ts
@@ -18,7 +15,7 @@ import { Instructor, User } from '../apps/web/src/types/user';
  */
 
 const RAW_DATA_DIR = join(process.cwd(), 'scripts', 'data', 'raw');
-const OUTPUT_DATA_DIR = join(process.cwd(), 'apps', 'web', 'public', 'data');
+const OUTPUT_DATA_DIR = join(process.cwd(), 'apps', 'astro-web', 'public', 'data');
 
 // Mock data for missing fields
 const PLACEHOLDER_THUMBNAILS = [
@@ -294,18 +291,14 @@ async function seedLessons(courses: Course[]) {
     const lessonCount = Math.floor(Math.random() * 8) + 3; // 3 to 10 lessons per course
 
     for (let i = 0; i < lessonCount; i++) {
-      const type = Math.random() > 0.2 ? 'video' : (Math.random() > 0.5 ? 'text' : 'quiz');
-      
       lessons.push({
         id: crypto.randomUUID(),
         courseId: course.id,
         title: LESSON_TOPICS[i % LESSON_TOPICS.length] || `Lesson ${i + 1}`,
-        content: `<h3>${LESSON_TOPICS[i % LESSON_TOPICS.length]}</h3><p>This is a detailed lesson content for ${course.title}. In this section, we will cover key concepts and practical applications related to the subject.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>`,
+        description: `<h3>${LESSON_TOPICS[i % LESSON_TOPICS.length]}</h3><p>This is a detailed lesson content for ${course.title}. In this section, we will cover key concepts and practical applications related to the subject.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>`,
         videoUrl: getRandomVideoUrl(),
         duration: Math.floor(Math.random() * 20) + 5, // 5 to 25 minutes
         order: i + 1,
-        type,
-        resources: i === 0 ? ['https://example.com/course-syllabus.pdf', 'https://example.com/source-code.zip'] : undefined,
       });
     }
   }
@@ -314,25 +307,22 @@ async function seedLessons(courses: Course[]) {
   console.log(`✨ Generated lessons.json with ${lessons.length} lessons`);
 }
 
-async function seedTestimonials(courses: Course[]) {
+async function seedTestimonials(_courses: Course[]) {
+
   console.log('🌱 Seeding testimonials...');
   const testimonials: Testimonial[] = [];
 
   for (let i = 0; i < 55; i++) {
     const name = STUDENT_NAMES[i % STUDENT_NAMES.length]!;
-    const userId = `user-${i + 1}`;
-    const course = courses[Math.floor(Math.random() * courses.length)];
 
     testimonials.push({
+
       id: crypto.randomUUID(),
-      userId,
-      courseId: course?.id,
       name,
       avatar: `/assets/placeholders/avatars/user-${(i % 4) + 1}.jpg`,
       role: Math.random() > 0.5 ? 'Student' : 'Professional',
       quote: TESTIMONIAL_QUOTES[Math.floor(Math.random() * TESTIMONIAL_QUOTES.length)]!,
       rating: Math.floor(Math.random() * 2) + 4, // 4 or 5
-      date: new Date(Date.now() - Math.random() * 1000 * 60 * 60 * 24 * 30 * 6).toISOString(), // Up to 6 months ago
     });
   }
 
@@ -352,10 +342,11 @@ async function seedReviews(courses: Course[]) {
     reviews.push({
       id: crypto.randomUUID(),
       userId,
+      userName: STUDENT_NAMES[parseInt(userId.split('-')[1]!) - 1] || 'Anonymous Student',
+      userAvatar: `/assets/placeholders/avatars/user-${(parseInt(userId.split('-')[1]!) % 4) + 1}.jpg`,
       courseId: course.id,
       rating: Math.floor(Math.random() * 2) + 4, // 4-5 stars mostly
       comment: REVIEW_COMMENTS[Math.floor(Math.random() * REVIEW_COMMENTS.length)]!,
-      helpful: Math.floor(Math.random() * 50),
       createdAt: new Date(Date.now() - Math.random() * 1000 * 60 * 60 * 24 * 90).toISOString(), // Last 90 days
     });
   }
@@ -389,6 +380,7 @@ async function seedUsers(courses: Course[]) {
       role: i === 0 ? 'admin' : (i < 10 ? 'instructor' : 'student'),
       enrolledCourses,
       completedCourses,
+      wishlist: [],
       createdAt: new Date(Date.now() - Math.random() * 1000 * 60 * 60 * 24 * 365).toISOString(),
     });
   }

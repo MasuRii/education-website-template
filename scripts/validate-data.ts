@@ -1,12 +1,7 @@
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 
-import { Category } from '../apps/web/src/types/category';
-import { Course } from '../apps/web/src/types/course';
-import { Lesson } from '../apps/web/src/types/lesson';
-import { Review } from '../apps/web/src/types/review';
-import { Testimonial } from '../apps/web/src/types/testimonial';
-import { Instructor, User } from '../apps/web/src/types/user';
+import { Category, Course, Instructor, Lesson, Review, Testimonial, User } from '../apps/astro-web/src/types';
 
 /**
  * scripts/validate-data.ts
@@ -17,7 +12,7 @@ import { Instructor, User } from '../apps/web/src/types/user';
  * Refs: 2.11.1, 2.11.2, 2.11.3, 2.11.4, 2.11.5
  */
 
-const DATA_DIR = join(process.cwd(), 'apps', 'web', 'public', 'data');
+const DATA_DIR = join(process.cwd(), 'apps', 'astro-web', 'public', 'data');
 const REQUIRED_FILES = [
   'courses.json',
   'lessons.json',
@@ -106,14 +101,14 @@ function validate() {
     courseId: 'string',
     title: 'string',
     order: 'number',
-    type: 'string'
   });
 
   validateSchema('categories', categories, {
     id: 'string',
     name: 'string',
     icon: 'string',
-    color: 'string'
+    description: 'string',
+    courseCount: 'number'
   });
 
   validateSchema('instructors', instructors, {
@@ -125,14 +120,18 @@ function validate() {
 
   validateSchema('testimonials', testimonials, {
     id: 'string',
-    userId: 'string',
     name: 'string',
-    quote: 'string'
+    quote: 'string',
+    avatar: 'string',
+    role: 'string',
+    rating: 'number'
   });
 
   validateSchema('reviews', reviews, {
     id: 'string',
     userId: 'string',
+    userName: 'string',
+    userAvatar: 'string',
     courseId: 'string',
     rating: 'number',
     comment: 'string'
@@ -187,16 +186,10 @@ function validate() {
     }
   });
 
-  testimonials.forEach((testimonial, index) => {
-    if (testimonial.courseId && !courseIds.has(testimonial.courseId)) {
-      console.error(`❌ Integrity: testimonial[${index}] has invalid courseId: ${testimonial.courseId}`);
-      hasErrors = true;
-    }
-    if (!userIds.has(testimonial.userId)) {
-      console.error(`❌ Integrity: testimonial[${index}] has invalid userId: ${testimonial.userId}`);
-      hasErrors = true;
-    }
+  testimonials.forEach(() => {
+    // No referential integrity checks for testimonials as they are self-contained now
   });
+
 
   if (hasErrors) {
     console.error('\n💥 Data validation FAILED. See errors above.');

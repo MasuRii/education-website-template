@@ -46,6 +46,12 @@
 - Summary: Implemented the new Instructors page. Created `apps/astro-web/src/pages/instructors.astro` displaying instructor profiles with expertise, stats (courses, students, rating), and social links. Leveraged existing Astro components and data fetching. Added a "Become an Instructor" CTA section.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/pages/instructors.astro
 
+## Iteration 31 - 2026-01-21T09:15:00.000Z
+- Task ID: 4.1.1
+- Status transition: pending → active → done
+- Summary: Implemented Playwright smoke tests for all 12 main pages and 404 handling. Verified that pages load correctly with header and footer visibility and no critical console errors. Fixed a typo in a cloud icon SVG path in `index.astro` and copied placeholder assets to `apps/astro-web/public` to resolve 404s.
+- Files modified: prd.json, progress.txt, tests/smoke.spec.ts, apps/astro-web/src/pages/index.astro, apps/astro-web/public/assets/ (added)
+
 
 
 

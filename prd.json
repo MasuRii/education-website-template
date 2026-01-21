@@ -370,8 +370,8 @@
       "steps": ["Create tests/smoke.spec.ts", "Test home page loads correctly", "Test navigation to all main pages", "Test 404 page handling", "Verify no console errors"],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "4.1.2",

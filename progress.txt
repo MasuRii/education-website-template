@@ -161,6 +161,14 @@
 - Files modified: apps/astro-web/src/components/dashboard/InstructorDashboard.tsx, apps/astro-web/src/components/dashboard/DashboardTabs.tsx, apps/astro-web/src/pages/dashboard.astro, prd.json, progress.txt
 - Status transition: pending -> active -> done
 
+## Iteration 25 - 2026-01-22
+- Task ID: 7.3
+- Description: Implement learning analytics charts
+- What changed: Implemented a comprehensive set of learning analytics charts using Recharts, including an Activity Heatmap, Weekly Study Hours (Bar Chart), Skill Progression (Radar Chart), and Time Distribution (Pie Chart). Integrated these charts into both the Student and Instructor dashboards to provide data-driven insights.
+- Files modified: apps/astro-web/src/components/analytics/LearningChart.tsx, apps/astro-web/src/components/dashboard/StudentDashboard.tsx, apps/astro-web/src/components/dashboard/InstructorDashboard.tsx, apps/astro-web/package.json, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
+
 
 
 

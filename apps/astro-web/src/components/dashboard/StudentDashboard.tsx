@@ -5,6 +5,7 @@ import React, { useMemo } from 'react';
 import { progress } from '../../stores/progressStore';
 import { user } from '../../stores/userStore';
 import type { Category, Course, Instructor, User } from '../../types';
+import { LearningChart } from '../analytics/LearningChart';
 import { AchievementBadgeCollection } from '../badge/AchievementBadgeCollection';
 import { Avatar } from '../ui/Avatar';
 import { Badge } from '../ui/Badge';
@@ -13,6 +14,7 @@ import { Card, CardContent, CardFooter } from '../ui/Card';
 import { CircularProgress } from '../ui/CircularProgress';
 import { ProgressBar } from '../ui/ProgressBar';
 import { ProgressWidget } from './ProgressWidget';
+
 
 interface StudentDashboardProps {
   allCourses: Course[];
@@ -293,8 +295,12 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       {/* Detailed Progress Visualization */}
       <motion.div variants={itemVariants} className="space-y-6">
         <h3 className="text-xl font-bold text-text-primary">Learning Analytics</h3>
-        <ProgressWidget />
+        <div className="grid grid-cols-1 gap-8">
+          <ProgressWidget />
+          <LearningChart />
+        </div>
       </motion.div>
+
 
       {/* Recommended Courses Section */}
       <motion.div variants={itemVariants} className="space-y-6">

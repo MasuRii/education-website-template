@@ -84,3 +84,10 @@
 - Files modified: apps/astro-web/src/components/ui/Breadcrumbs.tsx, apps/astro-web/src/components/ui/Breadcrumbs.astro, apps/astro-web/src/pages/courses/[id].astro, apps/astro-web/src/pages/courses/index.astro, apps/astro-web/src/pages/pricing.astro
 - Status transition: pending -> active -> done
 
+## Iteration 13 - 2026-01-22
+- Task ID: 4.2
+- Description: Implement course navigation components (Table of Contents)
+- What changed: Created a production-grade TableOfContents React component with collapsible sections, progress indicators per module, and current lesson highlighting. Integrated it into the Course Detail page and updated the Lesson type to support sections and content types.
+- Files modified: apps/astro-web/src/components/course/TableOfContents.tsx, apps/astro-web/src/types/index.ts, apps/astro-web/src/pages/courses/[id].astro, prd.json, progress.txt
+- Status transition: pending -> active -> done
+

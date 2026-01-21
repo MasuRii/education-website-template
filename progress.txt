@@ -1,0 +1,5 @@
+# Ralph Progress
+
+## Iteration 0 - Initialized 2026-01-21T19:32:40.246Z
+- Plan: prd.json
+- Notes: Initialized via ralph init.

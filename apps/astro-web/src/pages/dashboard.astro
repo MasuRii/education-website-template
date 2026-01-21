@@ -1,9 +1,11 @@
 ---
-import { DashboardContent } from '../components/DashboardContent';
+import { StudentDashboard } from '../components/dashboard/StudentDashboard';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { fetchCourses } from '../utils/data';
+import { fetchCategories, fetchCourses, fetchInstructors } from '../utils/data';
 
 const courses = await fetchCourses();
+const categories = await fetchCategories();
+const instructors = await fetchInstructors();
 ---
 
 <BaseLayout title="Dashboard | EduPlatform">
@@ -18,7 +20,12 @@ const courses = await fetchCourses();
         </p>
       </div>
 
-      <DashboardContent client:load allCourses={courses} />
+      <StudentDashboard 
+        client:load 
+        allCourses={courses} 
+        categories={categories}
+        instructors={instructors}
+      />
     </div>
   </section>
 </BaseLayout>

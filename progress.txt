@@ -119,4 +119,10 @@
 - Files modified: apps/astro-web/src/components/certificate/CertificateCard.tsx, prd.json, progress.txt
 - Status transition: pending -> active -> done
 
+## Iteration 21 - 2026-01-22
+- Task ID: 6.2
+- Description: Implement badge/achievement component system
+- What changed: Created 'AchievementBadge' and 'AchievementBadgeCollection' components to showcase student accomplishments. Implemented multiple badge types, rarity levels with semantic color coding, animated reveals using Framer Motion, and a comprehensive collection view with filtering and search. Integrated the badge collection into the main Student Dashboard.
+- Files modified: apps/astro-web/src/components/badge/AchievementBadge.tsx, apps/astro-web/src/components/badge/AchievementBadgeCollection.tsx, apps/astro-web/src/components/DashboardContent.tsx, prd.json, progress.txt
+- Status transition: actionable -> active -> done
 

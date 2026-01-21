@@ -98,11 +98,11 @@
 - Files modified: apps/astro-web/src/components/ui/ProgressBar.tsx, apps/astro-web/src/components/ui/ProgressBar.astro, apps/astro-web/src/styles/global.css, prd.json, progress.txt
 - Status transition: actionable -> active -> done
 
-## Iteration 17 - 2026-01-22
-- Task ID: 5.2
-- Description: Implement progress tracking components (Circular Progress)
-- What changed: Created a new SVG-based CircularProgress React component with support for various sizes (sm, md, lg, xl), semantic color variants, and custom center content. Integrated the component into the Student Dashboard to visualize average progress and weekly streaks.
-- Files modified: apps/astro-web/src/components/ui/CircularProgress.tsx, apps/astro-web/src/components/DashboardContent.tsx, prd.json, progress.txt
-- Status transition: pending -> active -> done
+## Iteration 18 - 2026-01-22
+- Task ID: 5.3
+- Description: Implement progress tracking components (Progress Dashboard Widget)
+- What changed: Created `goalStore.ts` to manage weekly goals, streaks, and time spent metrics using Nano Stores. Implemented a comprehensive `ProgressWidget.tsx` React component with visualizations for overall course completion, learning streaks, and goal tracking. Integrated the widget into the main Student Dashboard for detailed progress insights.
+- Files modified: apps/astro-web/src/stores/goalStore.ts, apps/astro-web/src/components/dashboard/ProgressWidget.tsx, apps/astro-web/src/components/DashboardContent.tsx, prd.json, progress.txt
+- Status transition: active -> done
 
 

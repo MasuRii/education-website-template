@@ -34,3 +34,10 @@
 - What changed: Researched linear/radial progress bars, quiz result displays, skill radar charts, and gamification elements (streaks, badges). Documented findings in docs/research/progress-assessment-patterns.md.
 - Files modified: docs/research/progress-assessment-patterns.md
 - Status transition: pending -> active -> done
+
+## Iteration 6 - 2026-01-22
+- Task ID: 1.5
+- Description: Research certificate and badge design patterns
+- What changed: Researched certificate generation, badge system designs, shareable credentials, and verification UI. Documented findings in docs/research/certificate-badge-patterns.md.
+- Files modified: docs/research/certificate-badge-patterns.md
+- Status transition: pending -> active -> done

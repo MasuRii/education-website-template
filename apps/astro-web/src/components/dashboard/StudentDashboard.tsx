@@ -1,25 +1,32 @@
 import { useStore } from '@nanostores/react';
+import { motion } from 'framer-motion';
 import React, { useMemo } from 'react';
 
-import { progress } from '../stores/progressStore';
-import { user } from '../stores/userStore';
-import type { Course, User } from '../types';
-import { AchievementBadgeCollection } from './badge/AchievementBadgeCollection';
-import { ProgressWidget } from './dashboard/ProgressWidget';
-import { Badge } from './ui/Badge';
-import { Button } from './ui/Button';
-import { Card, CardContent } from './ui/Card';
-import { CircularProgress } from './ui/CircularProgress';
-import { ProgressBar } from './ui/ProgressBar';
+import { progress } from '../../stores/progressStore';
+import { user } from '../../stores/userStore';
+import type { Category, Course, Instructor, User } from '../../types';
+import { AchievementBadgeCollection } from '../badge/AchievementBadgeCollection';
+import { Avatar } from '../ui/Avatar';
+import { Badge } from '../ui/Badge';
+import { Button } from '../ui/Button';
+import { Card, CardContent, CardFooter } from '../ui/Card';
+import { CircularProgress } from '../ui/CircularProgress';
+import { ProgressBar } from '../ui/ProgressBar';
+import { ProgressWidget } from './ProgressWidget';
 
-interface DashboardContentProps {
+interface StudentDashboardProps {
   allCourses: Course[];
+  categories: Category[];
+  instructors: Instructor[];
 }
 
-export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }) => {
+export const StudentDashboard: React.FC<StudentDashboardProps> = ({ 
+  allCourses,
+  categories,
+  instructors
+}) => {
   const base = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
   const $user = useStore(user);
-
   const $progress = useStore(progress);
 
   // If no user is logged in, use a mock "Alice Johnson" for demo purposes
@@ -28,7 +35,7 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
     name: 'Alice Johnson',
     email: 'alice.johnson@example.com',
     avatar: 'https://i.pravatar.cc/150?u=user-1',
-    role: 'admin',
+    role: 'student',
     enrolledCourses: ['bc2f1680-4a7c-44f1-849f-eef2c9f8f4d1', '5d0d8dd7-4bab-40aa-adde-54f7a95cfa13', 'ce65cc10-431c-480a-996d-4a903b1d64a2'],
     completedCourses: ['bc2f1680-4a7c-44f1-849f-eef2c9f8f4d1', '5d0d8dd7-4bab-40aa-adde-54f7a95cfa13'],
     wishlist: ['407e32a6-2917-48f5-9302-398284693b27'],
@@ -38,14 +45,23 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
   const enrolledCoursesData = useMemo(() => {
     return currentUser.enrolledCourses.map(id => {
       const course = allCourses.find(c => c.id === id);
+      if (!course) return null;
       const courseProgress = $progress.courseProgress[id] || 0;
       return {
         ...course,
         progress: courseProgress,
         isCompleted: currentUser.completedCourses.includes(id) || courseProgress === 100
       };
-    }).filter(c => c.id) as (Course & { progress: number; isCompleted: boolean })[];
+    }).filter(Boolean) as (Course & { progress: number; isCompleted: boolean })[];
   }, [$progress.courseProgress, allCourses, currentUser.completedCourses, currentUser.enrolledCourses]);
+
+  const recommendedCourses = useMemo(() => {
+    // Simple recommendation logic: courses not enrolled in, sorted by rating
+    return allCourses
+      .filter(c => !currentUser.enrolledCourses.includes(c.id))
+      .sort((a, b) => b.rating - a.rating)
+      .slice(0, 4);
+  }, [allCourses, currentUser.enrolledCourses]);
 
   const stats = {
     totalEnrolled: currentUser.enrolledCourses.length,
@@ -55,6 +71,9 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
       ? Math.round(enrolledCoursesData.reduce((acc, c) => acc + (c.progress || 0), 0) / enrolledCoursesData.length)
       : 0
   };
+
+  const getInstructor = (id: string) => instructors.find(i => i.id === id);
+  const getCategory = (id: string) => categories.find(c => c.id === id);
 
   const badgeData = useMemo(() => [
     {
@@ -89,21 +108,33 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
       rarity: 'legendary' as const,
       unlockedAt: '2026-01-20T10:00:00.000Z',
       isNew: true
-    },
-    {
-      id: 'badge-5',
-      name: '7 Day Streak',
-      description: 'Logged in and studied for 7 consecutive days',
-      type: 'streak' as const,
-      rarity: 'rare' as const,
-      unlockedAt: '2026-01-21T10:00:00.000Z',
     }
   ], []);
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: { y: 0, opacity: 1 }
+  };
+
   return (
-    <div className="space-y-8">
+    <motion.div 
+      className="space-y-8"
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+    >
       {/* Welcome Section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <motion.div variants={itemVariants} className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-display font-bold text-text-primary">
             Welcome back, {currentUser.name}! 👋
@@ -115,11 +146,10 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
         <Button variant="primary" onClick={() => window.location.href = `${base}/courses`}>
           Explore New Courses
         </Button>
-      </div>
+      </motion.div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
+      <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-4">
@@ -175,11 +205,11 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
             </div>
           </CardContent>
         </Card>
-      </div>
+      </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Continue Learning */}
-        <div className="lg:col-span-2 space-y-6">
+        <motion.div variants={itemVariants} className="lg:col-span-2 space-y-6">
           <div className="flex items-center justify-between">
             <h3 className="text-xl font-bold text-text-primary">Continue Learning</h3>
             <a href={`${base}/my-courses`} className="text-brand-primary text-sm font-medium hover:underline">View All</a>
@@ -190,7 +220,6 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
               enrolledCoursesData.map(course => (
                 <Card key={course.id} hover className="cursor-pointer" onClick={() => window.location.href = `${base}/courses/${course.id}`}>
                   <CardContent className="p-4">
-
                     <div className="flex flex-col sm:flex-row items-center gap-4">
                       <div className="w-full sm:w-20 h-40 sm:h-20 rounded-lg overflow-hidden flex-shrink-0">
                         <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover" />
@@ -218,19 +247,19 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
                 <Button variant="outline" onClick={() => window.location.href = `${base}/courses`}>Browse Courses</Button>
               </div>
             )}
-
           </div>
-        </div>
+        </motion.div>
 
-        {/* Recent Activity & Recommended */}
-        <div className="space-y-8">
+        {/* Recent Activity & Quick Goal */}
+        <motion.div variants={itemVariants} className="space-y-8">
           <div className="space-y-6">
             <h3 className="text-xl font-bold text-text-primary">Recent Activity</h3>
             <div className="space-y-4">
               {[
                 { type: 'complete', text: 'Completed "Introduction to React" lesson', time: '2 hours ago' },
                 { type: 'enroll', text: 'Enrolled in "Advanced CSS Mastery"', time: 'Yesterday' },
-                { type: 'badge', text: 'Earned "Fast Learner" badge', time: '3 days ago' }
+                { type: 'badge', text: 'Earned "Fast Learner" badge', time: '3 days ago' },
+                { type: 'quiz', text: 'Scored 90% on "UI Patterns" quiz', time: '4 days ago' }
               ].map((activity, i) => (
                 <div key={i} className="flex gap-4">
                   <div className="w-2 h-2 mt-2 rounded-full bg-brand-primary flex-shrink-0"></div>
@@ -244,8 +273,8 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
           </div>
 
           <div className="bg-brand-primary/5 rounded-2xl p-6 border border-brand-primary/10">
-            <h4 className="font-bold text-brand-primary mb-2 text-nowrap">Learning Goal</h4>
-            <p className="text-sm text-text-secondary mb-4">You&apos;re 2 courses away from your monthly goal of 4 courses!</p>
+            <h4 className="font-bold text-brand-primary mb-2">Learning Goal</h4>
+            <p className="text-sm text-text-secondary mb-4">You&apos;re 2 courses away from your monthly goal!</p>
             <ProgressBar value={50} variant="primary" size="sm" showValue />
           </div>
 
@@ -258,21 +287,61 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
               <p className="text-xs text-text-secondary">6 days in a row!</p>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Detailed Progress Section */}
-      <div className="space-y-6">
-        <h3 className="text-xl font-bold text-text-primary">Detailed Progress</h3>
+      {/* Detailed Progress Visualization */}
+      <motion.div variants={itemVariants} className="space-y-6">
+        <h3 className="text-xl font-bold text-text-primary">Learning Analytics</h3>
         <ProgressWidget />
-      </div>
+      </motion.div>
 
-      {/* Achievement Badges Section */}
-      <div className="pt-8 border-t border-border-primary">
+      {/* Recommended Courses Section */}
+      <motion.div variants={itemVariants} className="space-y-6">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xl font-bold text-text-primary">Recommended for You</h3>
+          <Button variant="ghost" size="sm" onClick={() => window.location.href = `${base}/courses`}>View All</Button>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {recommendedCourses.map(course => {
+            const instructor = getInstructor(course.instructorId);
+            const category = getCategory(course.categoryId);
+            return (
+              <Card key={course.id} hover className="h-full flex flex-col group" onClick={() => window.location.href = `${base}/courses/${course.id}`}>
+                <div className="aspect-video relative overflow-hidden rounded-t-xl">
+                  <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
+                  <Badge variant="secondary" className="absolute top-2 left-2 bg-surface-primary/80 backdrop-blur-sm">
+                    {category?.name}
+                  </Badge>
+                </div>
+                <CardContent className="p-4 flex-grow">
+                  <h4 className="font-bold text-text-primary line-clamp-2 mb-2 group-hover:text-brand-primary transition-colors">
+                    {course.title}
+                  </h4>
+                  <div className="flex items-center gap-2 mt-auto">
+                    <Avatar src={instructor?.avatar} alt={instructor?.name} size="xs" />
+                    <span className="text-xs text-text-secondary">{instructor?.name}</span>
+                  </div>
+                </CardContent>
+                <CardFooter className="px-4 pb-4 pt-0 flex items-center justify-between">
+                  <div className="flex items-center gap-1">
+                    <span className="text-brand-secondary">★</span>
+                    <span className="text-xs font-bold text-text-primary">{course.rating}</span>
+                  </div>
+                  <span className="text-sm font-bold text-text-primary">${course.price}</span>
+                </CardFooter>
+              </Card>
+            );
+          })}
+        </div>
+      </motion.div>
+
+      {/* Achievements Section */}
+      <motion.div variants={itemVariants} className="pt-8 border-t border-border-primary">
         <AchievementBadgeCollection 
           badges={badgeData}
         />
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };

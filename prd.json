@@ -440,8 +440,8 @@
       "steps": ["Run: bun run build", "Verify build completes without errors", "Preview built site: bun run preview", "Test production build in browser"],
       "effort": "S",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "5.1.1",

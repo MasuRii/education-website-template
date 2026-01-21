@@ -1,5 +1,5 @@
 ---
-import { TableOfContents } from '../../components/course/TableOfContents';
+import { CurriculumDisplay } from '../../components/course/CurriculumDisplay';
 import Avatar from '../../components/ui/Avatar.astro';
 import Badge from '../../components/ui/Badge.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
@@ -161,11 +161,10 @@ const totalDurationMinutes = course.duration % 60;
                   </p>
                 </div>
                 
-                <TableOfContents 
+                <CurriculumDisplay 
                   client:load 
                   courseId={course.id} 
                   lessons={lessons} 
-                  onLessonSelect={(lessonId) => window.location.href = `${base}/courses/${course.id}/lessons/${lessonId}`}
                 />
               </div>
             </TabsContent>

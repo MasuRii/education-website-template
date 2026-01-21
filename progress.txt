@@ -327,6 +327,13 @@
 - Files modified: apps/astro-web/src/components/ui/CourseCard.tsx, apps/astro-web/src/components/CourseExplorer.tsx, apps/astro-web/src/components/dashboard/StudentDashboard.tsx, prd.json, progress.txt
 - Status transition: pending -> active -> done
 
+## Iteration 28 - 2026-01-22
+- Task ID: 8.2
+- Description: Implement curriculum hierarchy display
+- What changed: Created a comprehensive `CurriculumDisplay.tsx` React component to display course structure with module-based grouping. Features include animated accordion expansion, lesson type indicators, estimated duration per lesson/module, and progress tracking for enrolled students. Integrated the component into the Course Detail page, replacing the simpler `TableOfContents` component.
+- Files modified: apps/astro-web/src/components/course/CurriculumDisplay.tsx, apps/astro-web/src/pages/courses/[id].astro, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
 
 
 

@@ -112,4 +112,11 @@
 - Files modified: apps/astro-web/src/components/assessment/AssessmentResult.tsx, prd.json, progress.txt
 - Status transition: pending -> active -> done
 
+## Iteration 20 - 2026-01-22
+- Task ID: 6.1
+- Description: Implement certificate component
+- What changed: Created a comprehensive `CertificateCard.tsx` React component featuring recipient details, course title, verification ID, and issue date. Added interactive sharing (LinkedIn) and download (PDF) triggers. Implemented decorative elements and verified cross-theme compatibility.
+- Files modified: apps/astro-web/src/components/certificate/CertificateCard.tsx, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
 

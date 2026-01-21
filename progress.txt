@@ -70,6 +70,13 @@
 - Summary: Implemented Playwright visual regression tests. Created `tests/visual.spec.ts` with 8 test cases covering Home, About, Courses, Pricing, Contact, and FAQ pages, including dark mode and mobile view for the Home page. Configured visual comparisons with masked dynamic elements (theme toggle) to ensure stability. Generated initial snapshots and verified consistency.
 - Files modified: prd.json, progress.txt, tests/visual.spec.ts, tests/visual.spec.ts-snapshots/
 
+## Iteration 35 - 2026-01-21T23:45:00.000Z
+- Task ID: 4.1.5
+- Status transition: actionable → active → done
+- Summary: Implemented Playwright accessibility tests covering landmarks, headings, alt text, button labels, unique IDs, keyboard navigation, and modal focus management. Fixed several accessibility issues: added missing labels to newsletter inputs and contact form fields, and updated theme toggle test to check for `data-theme` attribute instead of class. Improved test robustness by using more specific selectors to avoid interference from dev tools.
+- Files modified: prd.json, progress.txt, tests/accessibility.spec.ts, apps/astro-web/src/components/Footer.astro, apps/astro-web/src/pages/index.astro, apps/astro-web/src/pages/contact.astro, tests/navigation.spec.ts
+
+
 
 
 

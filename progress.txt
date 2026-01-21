@@ -334,6 +334,14 @@
 - Files modified: apps/astro-web/src/components/course/CourseOutline.tsx, prd.json, progress.txt
 - Status transition: actionable -> active -> done
 
+## Iteration 30 - 2026-01-22
+- Task ID: 8.4
+- Description: Implement module progress tracker
+- What changed: Created 'ModuleProgress' and 'ModuleProgressTracker' components to provide detailed tracking of course curriculum. Implemented sequential unlock logic where modules are locked until prerequisites are met. Added a test page to verify progress visualization and locking behavior.
+- Files modified: apps/astro-web/src/components/course/ModuleProgress.tsx, apps/astro-web/src/components/course/ModuleProgressTracker.tsx, apps/astro-web/src/pages/test-module-progress.astro, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
+
 
 
 

@@ -18,6 +18,7 @@
     "data:seed": "bun scripts/seed-data.ts",
     "data:validate": "bun scripts/validate-data.ts",
     "data:all": "bun run data:fetch && bun run data:seed && bun run data:validate",
+    "assets:download": "bun scripts/download-assets.ts",
     "lighthouse": "lhci autorun",
     "prepare": "husky"
   },

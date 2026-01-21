@@ -1,6 +1,13 @@
 # Ralph Progress
 
 
+## Iteration 35 - 2026-01-22
+- Task ID: 10
+- Description: Create asset download and management script
+- What changed: Created a comprehensive asset download script `scripts/download-assets.ts` featuring multi-attempt retry logic (3 attempts max), 10-second timeout handling via Axios, and real-time progress tracking in the terminal. Added a new convenience script `assets:download` to the root `package.json`. The script correctly downloads course thumbnails and avatars to the `apps/astro-web/public/assets/` directory while gracefully handling 404s and network issues.
+- Files modified: scripts/download-assets.ts, package.json, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
 ## Iteration 34 - 2026-01-22
 - Task ID: 9.4
 - Description: Implement screen reader optimizations

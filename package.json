@@ -2,7 +2,7 @@
   "name": "education-website-template",
   "version": "1.0.0",
   "private": true,
-  "description": "Education Website Template with React, Vite, and TailwindCSS",
+  "description": "Education Website Template migrated to Astro with React islands",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -28,8 +28,8 @@
   "keywords": [
     "education",
     "template",
+    "astro",
     "react",
-    "vite",
     "tailwind"
   ],
   "author": "MasuRii",

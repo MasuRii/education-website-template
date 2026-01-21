@@ -1,9 +1,11 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { X } from 'lucide-react';
 import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
+import { useAccessibility } from '../../hooks/useAccessibility';
 import { cn } from '../../utils/cn';
+
 
 export interface ModalProps {
   isOpen: boolean;
@@ -101,8 +103,10 @@ export const Modal = ({
   size = 'md',
   ariaDescribedBy,
 }: ModalProps) => {
+  const { isReducedMotion } = useAccessibility();
   const id = useId();
   const titleId = `modal-title-${id}`;
+
   const modalRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -190,44 +194,46 @@ export const Modal = ({
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm"
-            onClick={onClose}
-          />
+        <MotionConfig reducedMotion={isReducedMotion ? 'always' : 'user'}>
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm"
+              onClick={onClose}
+            />
 
-          <motion.div
-            ref={modalRef}
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            aria-describedby={ariaDescribedBy}
-            tabIndex={-1}
-            className={cn(
-              'relative z-10 w-full overflow-hidden rounded-xl bg-surface-primary shadow-2xl flex flex-col focus:outline-none',
-              sizeClasses[size],
-              className
-            )}
-          >
-            {React.Children.map(children, (child) => {
-              if (React.isValidElement(child) && child.type === ModalHeader) {
-                return React.cloneElement(
-                  child as React.ReactElement<{ titleId: string }>,
-                  { titleId }
-                );
-              }
-              return child;
-            })}
-          </motion.div>
-        </div>
+            <motion.div
+              ref={modalRef}
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              aria-describedby={ariaDescribedBy}
+              tabIndex={-1}
+              className={cn(
+                'relative z-10 w-full overflow-hidden rounded-xl bg-surface-primary shadow-2xl flex flex-col focus:outline-none',
+                sizeClasses[size],
+                className
+              )}
+            >
+              {React.Children.map(children, (child) => {
+                if (React.isValidElement(child) && child.type === ModalHeader) {
+                  return React.cloneElement(
+                    child as React.ReactElement<{ titleId: string }>,
+                    { titleId }
+                  );
+                }
+                return child;
+              })}
+            </motion.div>
+          </div>
+        </MotionConfig>
       )}
     </AnimatePresence>,
     document.body

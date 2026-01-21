@@ -1,8 +1,9 @@
 import { useStore } from '@nanostores/react';
-import { AnimatePresence,motion } from 'framer-motion';
+import { AnimatePresence,motion, MotionConfig } from 'framer-motion';
 import { Award, Bell, CheckCircle2,ChevronRight, Clock, Settings2, Target, TrendingUp } from 'lucide-react';
 import React, { useEffect, useRef,useState } from 'react';
 
+import { useAccessibility } from '../../hooks/useAccessibility';
 import { goalStore, setWeeklyGoal } from '../../stores/goalStore';
 import { Button } from '../ui/Button';
 import { Card, CardContent, CardDescription,CardHeader, CardTitle } from '../ui/Card';
@@ -10,7 +11,9 @@ import { ProgressBar } from '../ui/ProgressBar';
 
 export const GoalTracker: React.FC = () => {
   const $goal = useStore(goalStore);
+  const { isReducedMotion } = useAccessibility();
   const [showSettings, setShowSettings] = useState(false);
+
   const [newLessonGoal, setNewLessonGoal] = useState($goal.weeklyGoal);
   const [notification, setNotification] = useState<{title: string, message: string} | null>(null);
   const lastShownRef = useRef<number>(0);
@@ -44,8 +47,10 @@ export const GoalTracker: React.FC = () => {
   const timeProgress = Math.min(($goal.timeSpentWeekly / $goal.weeklyTimeGoal) * 100, 100);
 
   return (
-    <div className="space-y-6">
-      <AnimatePresence>
+    <MotionConfig reducedMotion={isReducedMotion ? 'always' : 'user'}>
+      <div className="space-y-6">
+        <AnimatePresence>
+
         {notification && (
           <motion.div
             initial={{ opacity: 0, y: -20, height: 0 }}
@@ -244,5 +249,6 @@ export const GoalTracker: React.FC = () => {
         </Card>
       </div>
     </div>
-  );
+  </MotionConfig>
+);
 };

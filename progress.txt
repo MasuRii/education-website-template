@@ -344,12 +344,10 @@
 - Files modified: apps/astro-web/src/layouts/BaseLayout.astro, apps/astro-web/src/components/MobileMenu.tsx, apps/astro-web/src/components/Header.astro, apps/astro-web/src/components/Footer.astro, apps/astro-web/src/components/course/CourseSidebar.tsx, apps/astro-web/src/components/course/CourseOutline.tsx, apps/astro-web/src/components/course/CurriculumDisplay.tsx, apps/astro-web/src/components/ui/CourseCard.tsx, apps/astro-web/src/components/ui/Avatar.tsx, apps/astro-web/src/components/ui/Breadcrumbs.tsx, prd.json, progress.txt
 - Status transition: actionable -> active -> done
 
-
-
-
-
-
-
-
-
+## Iteration 32 - 2026-01-22
+- Task ID: 9.2
+- Description: Implement reduced motion support
+- What changed: Implemented comprehensive reduced motion support across the application. Created `accessibilityStore.ts` for state management and `useAccessibility` hook for React components. Added a global CSS override in `global.css` to disable transitions and animations when reduced motion is active. Updated key interactive components (`MobileMenu`, `ThemeToggle`, `GoalTracker`, `Modal`, `Toast`) to respect the preference via Framer Motion's `MotionConfig`. Added a user toggle in the Profile settings to manually control this preference. Verified with unit tests and typecheck.
+- Files modified: apps/astro-web/src/styles/global.css, apps/astro-web/src/stores/accessibilityStore.ts, apps/astro-web/src/hooks/useAccessibility.ts, apps/astro-web/src/components/ProfileContent.tsx, apps/astro-web/src/components/MobileMenu.tsx, apps/astro-web/src/components/ThemeToggle.tsx, apps/astro-web/src/components/dashboard/GoalTracker.tsx, apps/astro-web/src/components/ui/Modal.tsx, apps/astro-web/src/components/ui/Toast.tsx, apps/astro-web/src/stores/accessibilityStore.test.ts, prd.json, progress.txt
+- Status transition: actionable -> active -> done
 

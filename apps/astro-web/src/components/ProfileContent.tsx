@@ -1,6 +1,7 @@
 import { useStore } from '@nanostores/react';
 import React, { useState } from 'react';
 
+import { reducedMotionStore, toggleReducedMotion } from '../stores/accessibilityStore';
 import { addToast } from '../stores/toastStore';
 import { user } from '../stores/userStore';
 import type { User } from '../types/user';
@@ -11,6 +12,7 @@ import { Input } from './ui/Input';
 
 export const ProfileContent: React.FC = () => {
   const $user = useStore(user);
+  const isReducedMotion = useStore(reducedMotionStore);
   
   // Mock user if not authenticated
   const currentUser: User = $user || {
@@ -211,6 +213,20 @@ export const ProfileContent: React.FC = () => {
             <h3 className="text-xl font-bold text-text-primary mb-8">Account Settings</h3>
             
             <div className="space-y-6">
+              <div className="flex items-center justify-between p-4 bg-surface-secondary/50 rounded-xl">
+                <div>
+                  <p className="font-bold text-text-primary">Reduced Motion</p>
+                  <p className="text-sm text-text-secondary">Minimize animations and transitions throughout the site.</p>
+                </div>
+                <Button 
+                  variant={isReducedMotion ? 'primary' : 'outline'} 
+                  size="sm"
+                  onClick={toggleReducedMotion}
+                >
+                  {isReducedMotion ? 'Enabled' : 'Disabled'}
+                </Button>
+              </div>
+
               <div className="flex items-center justify-between p-4 bg-surface-secondary/50 rounded-xl">
                 <div>
                   <p className="font-bold text-text-primary">Change Password</p>

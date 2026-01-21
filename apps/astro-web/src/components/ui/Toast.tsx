@@ -1,9 +1,10 @@
 import { useStore } from '@nanostores/react';
 import { cva } from 'class-variance-authority';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Info, X, XCircle } from 'lucide-react';
 import React from 'react';
 
+import { useAccessibility } from '../../hooks/useAccessibility';
 import { removeToast,toastStack } from '../../stores/toastStore';
 import { cn } from '../../utils/cn';
 
@@ -78,19 +79,22 @@ export const Toast: React.FC<{
 
 export const ToastContainer: React.FC = () => {
   const toasts = useStore(toastStack);
+  const { isReducedMotion } = useAccessibility();
 
   return (
     <div className="fixed bottom-4 right-4 z-[100] flex w-full max-w-[420px] flex-col-reverse gap-2 pointer-events-none">
-      <AnimatePresence mode="popLayout">
-        {toasts.map((toast) => (
-          <Toast
-            key={toast.id}
-            variant={toast.type}
-            message={toast.message}
-            onClose={() => removeToast(toast.id)}
-          />
-        ))}
-      </AnimatePresence>
+      <MotionConfig reducedMotion={isReducedMotion ? 'always' : 'user'}>
+        <AnimatePresence mode="popLayout">
+          {toasts.map((toast) => (
+            <Toast
+              key={toast.id}
+              variant={toast.type}
+              message={toast.message}
+              onClose={() => removeToast(toast.id)}
+            />
+          ))}
+        </AnimatePresence>
+      </MotionConfig>
     </div>
   );
 };

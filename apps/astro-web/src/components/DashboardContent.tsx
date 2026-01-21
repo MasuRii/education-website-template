@@ -4,6 +4,7 @@ import React, { useMemo } from 'react';
 import { progress } from '../stores/progressStore';
 import { user } from '../stores/userStore';
 import type { Course, User } from '../types';
+import { ProgressWidget } from './dashboard/ProgressWidget';
 import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
 import { Card, CardContent } from './ui/Card';
@@ -213,6 +214,12 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Detailed Progress Section */}
+      <div className="space-y-6">
+        <h3 className="text-xl font-bold text-text-primary">Detailed Progress</h3>
+        <ProgressWidget />
       </div>
     </div>
   );

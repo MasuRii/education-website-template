@@ -300,8 +300,8 @@
       "steps": ["Create src/pages/login.astro", "Implement login form", "Add demo mode notice", "Add social login placeholders", "Test form validation"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.2.1",

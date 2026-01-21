@@ -3,3 +3,9 @@
 - Status transition: pending → active → done
 - Summary: Implemented the Profile page. Created a `ProfileContent` React island that displays user information, learning statistics, and provides an "Edit Profile" form. Integrated with Nano Stores (`userStore`, `toastStore`) for state management and notifications. Included account settings section with placeholders for security and preferences.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/pages/profile.astro, apps/astro-web/src/components/ProfileContent.tsx
+
+## Iteration 24 - 2026-01-21T04:30:00.000Z
+- Task ID: 3.1.7
+- Status transition: pending → active → done
+- Summary: Implemented the Login page. Created a `LoginContent` React island with a functional login form, validation, and demo mode support. Integrated with Nano Stores (`userStore`, `toastStore`) for authentication simulation and feedback. Added social login placeholders and responsive layout.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/pages/login.astro, apps/astro-web/src/components/LoginContent.tsx

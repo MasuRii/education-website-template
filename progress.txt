@@ -1,6 +1,13 @@
 # Ralph Progress
 
 
+## Iteration 37 - 2026-01-22
+- Task ID: 10.2
+- Description: Implement duplicate detection system
+- What changed: Implemented a robust duplicate detection system for assets. Enhanced `scripts/download-assets.ts` to perform pre-download checks using the manifest, skipping downloads for already tracked URLs with matching local checksums. Created `scripts/list-assets.ts` for asset tracking and `scripts/deduplicate-assets.ts` for cleaning up identical files (same SHA-256) from the manifest and disk. Added `assets:list` and `assets:deduplicate` convenience scripts to `package.json`. Verified with manual tests and checksum validation.
+- Files modified: scripts/download-assets.ts, scripts/list-assets.ts, scripts/deduplicate-assets.ts, package.json, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
 ## Iteration 36 - 2026-01-22
 - Task ID: 10.1
 - Description: Implement MD5/SHA-256 checksum generation and verification

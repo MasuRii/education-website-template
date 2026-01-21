@@ -1,6 +1,13 @@
 # Ralph Progress
 
 
+## Iteration 38 - 2026-01-22
+- Task ID: 10.3
+- Description: Implement 404 detection and graceful handling with curl
+- What changed: Enhanced `scripts/download-assets.ts` to include 404 detection and graceful error handling. Implemented `checkUrlWithCurl` to verify HTTP status codes before downloading, as requested. Added 404 logging to `apps/astro-web/public/assets/404-assets.log`. Implemented user-agent rotation (including Chrome and Curl) for retries to bypass potential blocking. Added fallback logic that creates a 1x1 placeholder image if a download fails or returns 404, and marks the asset as a fallback in the manifest. Verified with real 404 detection during execution.
+- Files modified: scripts/download-assets.ts, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
 ## Iteration 37 - 2026-01-22
 - Task ID: 10.2
 - Description: Implement duplicate detection system

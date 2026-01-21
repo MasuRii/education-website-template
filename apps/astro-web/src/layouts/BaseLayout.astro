@@ -23,6 +23,25 @@ const {
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Theme Initialization Script (Must be first to prevent FOUC) -->
+    <script is:inline>
+      (function() {
+        const THEME_KEY = 'education-platform-theme';
+        const getInitialTheme = () => {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (saved) {
+            try {
+              const parsed = JSON.parse(saved);
+              if (parsed?.state?.theme) return parsed.state.theme;
+            } catch {
+              // Ignore parse errors, fallback to system preference
+            }
+          }
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        };
+        document.documentElement.setAttribute('data-theme', getInitialTheme());
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
@@ -33,41 +52,6 @@ const {
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-
-    <!-- Theme Initialization Script -->
-    <script is:inline>
-      const getTheme = () => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('education-platform-theme')) {
-          try {
-            const saved = localStorage.getItem('education-platform-theme');
-            const parsed = JSON.parse(saved);
-            if (parsed?.state?.theme) {
-              return parsed.state.theme;
-            }
-          } catch (e) {
-            console.error('Error parsing theme from localStorage', e);
-          }
-        }
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
-        return 'light';
-      };
-
-      const setTheme = (theme) => {
-        document.documentElement.setAttribute('data-theme', theme);
-        const state = { state: { theme: theme } };
-        localStorage.setItem('education-platform-theme', JSON.stringify(state));
-      };
-
-      const theme = getTheme();
-      setTheme(theme);
-
-      // Listen for theme change events (can be dispatched from any component)
-      window.addEventListener('theme-change', (e) => {
-        setTheme(e.detail.theme);
-      });
-    </script>
 
     <script>
       import { openDemoModal } from '../stores/demoModalStore';

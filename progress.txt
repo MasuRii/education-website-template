@@ -9,3 +9,10 @@
 - Status transition: pending → active → done
 - Summary: Implemented the Login page. Created a `LoginContent` React island with a functional login form, validation, and demo mode support. Integrated with Nano Stores (`userStore`, `toastStore`) for authentication simulation and feedback. Added social login placeholders and responsive layout.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/pages/login.astro, apps/astro-web/src/components/LoginContent.tsx
+
+## Iteration 25 - 2026-01-21T05:00:00.000Z
+- Task ID: 3.2.1
+- Status transition: actionable → active → done
+- Summary: Implemented the new About page. Created a comprehensive page with Mission/Vision, Core Values grid, Company Journey timeline, and a Team Showcase featuring instructors. Leveraged existing Astro UI components and data fetching utilities.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/pages/about.astro
+

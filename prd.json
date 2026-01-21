@@ -310,8 +310,8 @@
       "steps": ["Create src/pages/about.astro", "Add mission and vision section", "Add team/instructor showcase", "Add company history timeline", "Add values section"],
       "effort": "M",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.2.2",

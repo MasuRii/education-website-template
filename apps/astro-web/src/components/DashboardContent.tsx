@@ -4,6 +4,7 @@ import React, { useMemo } from 'react';
 import { progress } from '../stores/progressStore';
 import { user } from '../stores/userStore';
 import type { Course, User } from '../types';
+import { AchievementBadgeCollection } from './badge/AchievementBadgeCollection';
 import { ProgressWidget } from './dashboard/ProgressWidget';
 import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
@@ -54,6 +55,50 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
       ? Math.round(enrolledCoursesData.reduce((acc, c) => acc + (c.progress || 0), 0) / enrolledCoursesData.length)
       : 0
   };
+
+  const badgeData = useMemo(() => [
+    {
+      id: 'badge-1',
+      name: 'Fast Learner',
+      description: 'Completed 3 lessons in a single day',
+      type: 'streak' as const,
+      rarity: 'rare' as const,
+      unlockedAt: '2026-01-19T10:00:00.000Z',
+    },
+    {
+      id: 'badge-2',
+      name: 'React Pioneer',
+      description: 'Completed the Introduction to React course',
+      type: 'completion' as const,
+      rarity: 'common' as const,
+      unlockedAt: '2026-01-15T10:00:00.000Z',
+    },
+    {
+      id: 'badge-3',
+      name: 'Top Contributor',
+      description: 'Provided 10 helpful answers in the community',
+      type: 'special' as const,
+      rarity: 'epic' as const,
+      unlockedAt: '2026-01-08T10:00:00.000Z',
+    },
+    {
+      id: 'badge-4',
+      name: 'Master of UI',
+      description: 'Achieved 100% on Advanced CSS Mastery assessment',
+      type: 'skill' as const,
+      rarity: 'legendary' as const,
+      unlockedAt: '2026-01-20T10:00:00.000Z',
+      isNew: true
+    },
+    {
+      id: 'badge-5',
+      name: '7 Day Streak',
+      description: 'Logged in and studied for 7 consecutive days',
+      type: 'streak' as const,
+      rarity: 'rare' as const,
+      unlockedAt: '2026-01-21T10:00:00.000Z',
+    }
+  ], []);
 
   return (
     <div className="space-y-8">
@@ -220,6 +265,13 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
       <div className="space-y-6">
         <h3 className="text-xl font-bold text-text-primary">Detailed Progress</h3>
         <ProgressWidget />
+      </div>
+
+      {/* Achievement Badges Section */}
+      <div className="pt-8 border-t border-border-primary">
+        <AchievementBadgeCollection 
+          badges={badgeData}
+        />
       </div>
     </div>
   );

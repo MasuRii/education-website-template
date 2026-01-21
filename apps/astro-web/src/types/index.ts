@@ -44,6 +44,8 @@ export interface Lesson {
   duration: number; // in minutes
   order: number;
   isFree?: boolean;
+  section?: string;
+  type?: 'video' | 'text' | 'quiz' | 'assignment';
 }
 
 export interface User {

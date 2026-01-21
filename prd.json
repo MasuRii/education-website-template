@@ -350,8 +350,8 @@
       "steps": ["Create src/pages/pricing.astro", "Add pricing tiers (free, pro, enterprise)", "Add feature comparison table", "Add FAQ section for pricing", "Add CTA buttons for each plan"],
       "effort": "M",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.2.6",

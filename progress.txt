@@ -320,6 +320,14 @@
 - Files modified: apps/astro-web/src/components/dashboard/GoalTracker.tsx, apps/astro-web/src/components/dashboard/StudentDashboard.tsx, prd.json, progress.txt
 - Status transition: pending -> active -> done
 
+## Iteration 27 - 2026-01-22
+- Task ID: 8.1
+- Description: Implement course card enhancement
+- What changed: Created a reusable and enhanced `CourseCard.tsx` component. Features include progress indicator overlays (for enrolled courses), dynamic category and difficulty badges, instructor details with avatars, and interactive hover animations. Refactored `CourseExplorer.tsx` and `StudentDashboard.tsx` to use this new unified component, ensuring consistent UI across the platform.
+- Files modified: apps/astro-web/src/components/ui/CourseCard.tsx, apps/astro-web/src/components/CourseExplorer.tsx, apps/astro-web/src/components/dashboard/StudentDashboard.tsx, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
+
 
 
 

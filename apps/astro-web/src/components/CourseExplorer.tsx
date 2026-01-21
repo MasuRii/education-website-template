@@ -1,11 +1,10 @@
 import React, { useMemo,useState } from 'react';
 
 import type { Category, Course, Instructor } from '../types';
-import { Avatar } from './ui/Avatar';
-import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
-import { Card, CardContent, CardFooter } from './ui/Card';
+import { CourseCard } from './ui/CourseCard';
 import { Input } from './ui/Input';
+
 
 interface CourseExplorerProps {
   initialCourses: Course[];
@@ -133,62 +132,14 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
       {/* Grid */}
       {filteredCourses.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredCourses.map((course) => {
-            const instructor = getInstructor(course.instructorId);
-            const category = getCategory(course.categoryId);
-            return (
-              <Card key={course.id} variant="default" hover className="group h-full flex flex-col">
-                <div className="aspect-video overflow-hidden relative">
-                  <img 
-                    src={course.thumbnail} 
-                    alt={course.title} 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <Badge variant="secondary" className="absolute top-4 left-4 bg-surface-primary/90 backdrop-blur-md">
-                    {category?.name || 'Uncategorized'}
-                  </Badge>
-                  <div className="absolute top-4 right-4">
-                    <Badge variant={course.level === 'beginner' ? 'primary' : course.level === 'intermediate' ? 'secondary' : 'outline'} className="capitalize">
-                      {course.level}
-                    </Badge>
-                  </div>
-                </div>
-                <CardContent className="p-5 flex-grow">
-                  <div className="flex items-center gap-1 mb-2 text-brand-secondary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="lucide lucide-star"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <span className="text-sm font-bold">{course.rating.toFixed(1)}</span>
-                    <span className="text-xs text-text-tertiary">({course.reviewCount})</span>
-                  </div>
-                  <h3 className="font-bold text-text-primary mb-3 line-clamp-2 group-hover:text-brand-primary transition-colors">
-                    {course.title}
-                  </h3>
-                  <p className="text-sm text-text-secondary line-clamp-2 mb-4">
-                    {course.description}
-                  </p>
-                  <div className="flex items-center gap-2 mt-auto pt-4 border-t border-border-subtle">
-                    <Avatar src={instructor?.avatar} alt={instructor?.name} size="sm" />
-                    <span className="text-xs text-text-secondary">{instructor?.name}</span>
-                  </div>
-                </CardContent>
-                <CardFooter className="px-5 pb-5 pt-0 flex justify-between items-center">
-                  <span className="text-lg font-bold text-text-primary">
-                    ${course.price}
-                  </span>
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    className="p-0 h-auto text-brand-primary hover:bg-transparent"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      window.dispatchEvent(new CustomEvent('demo-trigger'));
-                    }}
-                  >
-                    View Details
-                  </Button>
-                </CardFooter>
-              </Card>
-            );
-          })}
+          {filteredCourses.map((course) => (
+            <CourseCard 
+              key={course.id}
+              course={course}
+              instructor={getInstructor(course.instructorId)}
+              category={getCategory(course.categoryId)}
+            />
+          ))}
         </div>
       ) : (
         <div className="text-center py-20 bg-surface-secondary/30 rounded-3xl border-2 border-dashed border-border-subtle">

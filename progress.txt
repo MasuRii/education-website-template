@@ -344,6 +344,13 @@
 - Files modified: apps/astro-web/src/layouts/BaseLayout.astro, apps/astro-web/src/components/MobileMenu.tsx, apps/astro-web/src/components/Header.astro, apps/astro-web/src/components/Footer.astro, apps/astro-web/src/components/course/CourseSidebar.tsx, apps/astro-web/src/components/course/CourseOutline.tsx, apps/astro-web/src/components/course/CurriculumDisplay.tsx, apps/astro-web/src/components/ui/CourseCard.tsx, apps/astro-web/src/components/ui/Avatar.tsx, apps/astro-web/src/components/ui/Breadcrumbs.tsx, prd.json, progress.txt
 - Status transition: actionable -> active -> done
 
+## Iteration 33 - 2026-01-22
+- Task ID: 9.3
+- Description: Implement high contrast mode support
+- What changed: Implemented a dedicated high-contrast theme variant featuring pure black background, highly saturated yellow/cyan accents, and enhanced focus indicators. Updated `themeStore` to support a three-way theme cycle (light -> dark -> high-contrast) and added the `Contrast` icon to the `ThemeToggle` component with updated accessibility labels. Verified with new unit tests for the theme store and validated cross-theme CSS token consistency.
+- Files modified: apps/astro-web/src/styles/high-contrast-theme.css, apps/astro-web/src/styles/tokens.css, apps/astro-web/src/stores/themeStore.ts, apps/astro-web/src/components/ThemeToggle.tsx, apps/astro-web/src/stores/themeStore.test.ts, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
 ## Iteration 32 - 2026-01-22
 - Task ID: 9.2
 - Description: Implement reduced motion support

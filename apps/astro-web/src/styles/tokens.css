@@ -1,4 +1,5 @@
 @import './dark-theme.css';
+@import './high-contrast-theme.css';
 
 :root {
   /* Brand Colors - Sophisticated Education Palette */

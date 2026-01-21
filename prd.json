@@ -330,8 +330,8 @@
       "steps": ["Create src/pages/faq.astro", "Implement FAQ accordion component", "Add common questions about courses", "Add payment and enrollment FAQs", "Add contact support section"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.2.4",

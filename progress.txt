@@ -22,4 +22,11 @@
 - Summary: Implemented the new Testimonials page. Created a page featuring verified student reviews fetched from `testimonials.json`, along with rating statistics, video testimonial placeholders, and a testimonial submission form UI. Used `Avatar`, `Badge`, `Button`, and `Card` components.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/pages/testimonials.astro
 
+## Iteration 27 - 2026-01-21T06:00:00.000Z
+- Task ID: 3.2.3
+- Status transition: actionable → active → done
+- Summary: Implemented the new FAQ page. Created reusable `Accordion` and `AccordionItem` Astro components with client-side interactivity. Populated the FAQ page with comprehensive sections for General Questions, Courses & Learning, and Payments & Enrollment.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/components/ui/Accordion.astro, apps/astro-web/src/components/ui/AccordionItem.astro, apps/astro-web/src/pages/faq.astro
+
+
 

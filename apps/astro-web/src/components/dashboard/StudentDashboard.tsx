@@ -7,13 +7,12 @@ import { user } from '../../stores/userStore';
 import type { Category, Course, Instructor, User } from '../../types';
 import { LearningChart } from '../analytics/LearningChart';
 import { AchievementBadgeCollection } from '../badge/AchievementBadgeCollection';
-import { Avatar } from '../ui/Avatar';
-import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
-import { Card, CardContent, CardFooter } from '../ui/Card';
+import { Card, CardContent } from '../ui/Card';
 import { CircularProgress } from '../ui/CircularProgress';
-import { ProgressBar } from '../ui/ProgressBar';
+import { CourseCard } from '../ui/CourseCard';
 import { GoalTracker } from './GoalTracker';
+
 
 
 interface StudentDashboardProps {
@@ -220,28 +219,15 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           <div className="space-y-4">
             {enrolledCoursesData.length > 0 ? (
               enrolledCoursesData.map(course => (
-                <Card key={course.id} hover className="cursor-pointer" onClick={() => window.location.href = `${base}/courses/${course.id}`}>
-                  <CardContent className="p-4">
-                    <div className="flex flex-col sm:flex-row items-center gap-4">
-                      <div className="w-full sm:w-20 h-40 sm:h-20 rounded-lg overflow-hidden flex-shrink-0">
-                        <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover" />
-                      </div>
-                      <div className="flex-grow w-full">
-                        <div className="flex items-start justify-between gap-2 mb-1">
-                          <h4 className="font-bold text-text-primary line-clamp-1">{course.title}</h4>
-                          <Badge variant={course.isCompleted ? 'success' : 'primary'} size="sm" className="shrink-0">
-                            {course.isCompleted ? 'Completed' : 'In Progress'}
-                          </Badge>
-                        </div>
-                        <ProgressBar value={course.progress} size="sm" showValue className="mt-2" />
-                        <div className="flex items-center justify-between mt-3">
-                          <span className="text-xs text-text-tertiary">Last accessed 2 days ago</span>
-                          <span className="text-xs font-bold text-brand-primary">Continue Lesson →</span>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                <CourseCard 
+                  key={course.id}
+                  course={course}
+                  instructor={getInstructor(course.instructorId)}
+                  progress={course.progress}
+                  variant="horizontal"
+                  showProgress
+                  onClick={() => window.location.href = `${base}/courses/${course.id}`}
+                />
               ))
             ) : (
               <div className="bg-surface-secondary/30 rounded-2xl p-8 text-center border-2 border-dashed border-border-subtle">
@@ -293,36 +279,15 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           <Button variant="ghost" size="sm" onClick={() => window.location.href = `${base}/courses`}>View All</Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {recommendedCourses.map(course => {
-            const instructor = getInstructor(course.instructorId);
-            const category = getCategory(course.categoryId);
-            return (
-              <Card key={course.id} hover className="h-full flex flex-col group" onClick={() => window.location.href = `${base}/courses/${course.id}`}>
-                <div className="aspect-video relative overflow-hidden rounded-t-xl">
-                  <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
-                  <Badge variant="secondary" className="absolute top-2 left-2 bg-surface-primary/80 backdrop-blur-sm">
-                    {category?.name}
-                  </Badge>
-                </div>
-                <CardContent className="p-4 flex-grow">
-                  <h4 className="font-bold text-text-primary line-clamp-2 mb-2 group-hover:text-brand-primary transition-colors">
-                    {course.title}
-                  </h4>
-                  <div className="flex items-center gap-2 mt-auto">
-                    <Avatar src={instructor?.avatar} alt={instructor?.name} size="xs" />
-                    <span className="text-xs text-text-secondary">{instructor?.name}</span>
-                  </div>
-                </CardContent>
-                <CardFooter className="px-4 pb-4 pt-0 flex items-center justify-between">
-                  <div className="flex items-center gap-1">
-                    <span className="text-brand-secondary">★</span>
-                    <span className="text-xs font-bold text-text-primary">{course.rating}</span>
-                  </div>
-                  <span className="text-sm font-bold text-text-primary">${course.price}</span>
-                </CardFooter>
-              </Card>
-            );
-          })}
+          {recommendedCourses.map(course => (
+            <CourseCard 
+              key={course.id}
+              course={course}
+              instructor={getInstructor(course.instructorId)}
+              category={getCategory(course.categoryId)}
+              onClick={() => window.location.href = `${base}/courses/${course.id}`}
+            />
+          ))}
         </div>
       </motion.div>
 

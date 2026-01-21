@@ -1,19 +1,26 @@
 import { atom } from 'nanostores';
 
-export type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark' | 'high-contrast';
 
 const THEME_KEY = 'education-platform-theme';
 
 export const themeStore = atom<Theme>('light');
 
 /**
- * Toggles the theme between light and dark.
- * Manually toggling the theme saves the preference to localStorage,
- * which overrides system preferences.
+ * Toggles the theme through available variants: light -> dark -> high-contrast -> light.
+ * Manually toggling the theme saves the preference to localStorage.
  */
 export function toggleTheme() {
   const currentTheme = themeStore.get();
-  const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+  let newTheme: Theme;
+  
+  if (currentTheme === 'light') {
+    newTheme = 'dark';
+  } else if (currentTheme === 'dark') {
+    newTheme = 'high-contrast';
+  } else {
+    newTheme = 'light';
+  }
   
   // Update localStorage when manually toggled to persist user choice
   if (typeof localStorage !== 'undefined') {

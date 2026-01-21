@@ -62,3 +62,10 @@
 - What changed: Audited and expanded the CSS design system with new semantic tokens for surface elevation, interactive states, skeleton loaders, and education-specific statuses (complete, in-progress, locked). Replaced hardcoded colors with theme-aware variables.
 - Files modified: apps/astro-web/src/styles/tokens.css, apps/astro-web/src/styles/dark-theme.css, apps/astro-web/src/pages/contact.astro
 - Status transition: pending -> active -> done
+
+## Iteration 10 - 2026-01-22
+- Task ID: 3.1
+- Description: Implement system preference detection improvements
+- What changed: Enhanced `themeStore` to listen for system color scheme changes in real-time. Refactored the store to use a global subscription for DOM updates and event dispatching, ensuring consistency across the application. Initial theme detection now correctly prioritizes localStorage, then system preference, then default.
+- Files modified: apps/astro-web/src/stores/themeStore.ts
+- Status transition: active -> done

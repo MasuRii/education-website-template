@@ -2,45 +2,71 @@ import { atom } from 'nanostores';
 
 export type Theme = 'light' | 'dark';
 
+const THEME_KEY = 'education-platform-theme';
+
 export const themeStore = atom<Theme>('light');
 
+/**
+ * Toggles the theme between light and dark.
+ * Manually toggling the theme saves the preference to localStorage,
+ * which overrides system preferences.
+ */
 export function toggleTheme() {
   const currentTheme = themeStore.get();
   const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-  themeStore.set(newTheme);
   
-  // Update document and localStorage for persistence
-  if (typeof document !== 'undefined') {
-    document.documentElement.setAttribute('data-theme', newTheme);
+  // Update localStorage when manually toggled to persist user choice
+  if (typeof localStorage !== 'undefined') {
     const state = { state: { theme: newTheme } };
-    localStorage.setItem('education-platform-theme', JSON.stringify(state));
+    localStorage.setItem(THEME_KEY, JSON.stringify(state));
+  }
+  
+  themeStore.set(newTheme);
+}
+
+// Global subscription to keep DOM and events in sync with the store
+if (typeof window !== 'undefined') {
+  themeStore.subscribe((newTheme) => {
+    document.documentElement.setAttribute('data-theme', newTheme);
     
-    // Dispatch event for components not using Nano Stores
+    // Dispatch event for components or scripts not using Nano Stores
     window.dispatchEvent(new CustomEvent('theme-change', { 
       detail: { theme: newTheme } 
     }));
-  }
-}
+  });
 
-// Initialize from localStorage/system preference
-if (typeof window !== 'undefined') {
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  /**
+   * Initializes theme based on:
+   * 1. Saved localStorage preference
+   * 2. System preference (prefers-color-scheme)
+   * 3. Default ('light')
+   */
   const getInitialTheme = (): Theme => {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('education-platform-theme')) {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) {
       try {
-        const saved = localStorage.getItem('education-platform-theme');
-        const parsed = JSON.parse(saved!);
-        if (parsed?.state?.theme) {
-          return parsed.state.theme;
-        }
+        const parsed = JSON.parse(saved);
+        if (parsed?.state?.theme) return parsed.state.theme;
       } catch (e) {
         console.error('Error parsing theme from localStorage', e);
       }
     }
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light';
+    return mediaQuery.matches ? 'dark' : 'light';
   };
-  
+
+  // Set initial theme
   themeStore.set(getInitialTheme());
+
+  /**
+   * Listen for system theme changes in real-time.
+   * Only updates the store if the user hasn't explicitly set a preference.
+   */
+  mediaQuery.addEventListener('change', (e) => {
+    const hasUserPreference = !!localStorage.getItem(THEME_KEY);
+    if (!hasUserPreference) {
+      themeStore.set(e.matches ? 'dark' : 'light');
+    }
+  });
 }

@@ -13,7 +13,7 @@ import { Button } from '../ui/Button';
 import { Card, CardContent, CardFooter } from '../ui/Card';
 import { CircularProgress } from '../ui/CircularProgress';
 import { ProgressBar } from '../ui/ProgressBar';
-import { ProgressWidget } from './ProgressWidget';
+import { GoalTracker } from './GoalTracker';
 
 
 interface StudentDashboardProps {
@@ -252,7 +252,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           </div>
         </motion.div>
 
-        {/* Recent Activity & Quick Goal */}
+        {/* Recent Activity */}
         <motion.div variants={itemVariants} className="space-y-8">
           <div className="space-y-6">
             <h3 className="text-xl font-bold text-text-primary">Recent Activity</h3>
@@ -273,30 +273,14 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
               ))}
             </div>
           </div>
-
-          <div className="bg-brand-primary/5 rounded-2xl p-6 border border-brand-primary/10">
-            <h4 className="font-bold text-brand-primary mb-2">Learning Goal</h4>
-            <p className="text-sm text-text-secondary mb-4">You&apos;re 2 courses away from your monthly goal!</p>
-            <ProgressBar value={50} variant="primary" size="sm" showValue />
-          </div>
-
-          <div className="bg-success/5 rounded-2xl p-6 border border-success/10 flex items-center gap-4">
-            <CircularProgress value={75} variant="success" size="sm">
-              <span className="text-xs font-bold text-success">6/8</span>
-            </CircularProgress>
-            <div>
-              <h4 className="font-bold text-success mb-0.5">Weekly Streak</h4>
-              <p className="text-xs text-text-secondary">6 days in a row!</p>
-            </div>
-          </div>
         </motion.div>
       </div>
 
       {/* Detailed Progress Visualization */}
       <motion.div variants={itemVariants} className="space-y-6">
-        <h3 className="text-xl font-bold text-text-primary">Learning Analytics</h3>
+        <h3 className="text-xl font-bold text-text-primary">Learning Performance</h3>
         <div className="grid grid-cols-1 gap-8">
-          <ProgressWidget />
+          <GoalTracker />
           <LearningChart />
         </div>
       </motion.div>

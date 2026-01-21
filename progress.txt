@@ -28,5 +28,12 @@
 - Summary: Implemented the new FAQ page. Created reusable `Accordion` and `AccordionItem` Astro components with client-side interactivity. Populated the FAQ page with comprehensive sections for General Questions, Courses & Learning, and Payments & Enrollment.
 - Files modified: prd.json, progress.txt, apps/astro-web/src/components/ui/Accordion.astro, apps/astro-web/src/components/ui/AccordionItem.astro, apps/astro-web/src/pages/faq.astro
 
+## Iteration 28 - 2026-01-21T06:45:00.000Z
+- Task ID: 3.2.4
+- Status transition: pending → active → done
+- Summary: Implemented the new Contact page. Created `apps/astro-web/src/pages/contact.astro` with a contact form, social media links, office information, and support hours. Integrated with `Input`, `Button`, `Badge`, and `Card` components. Added a decorative map placeholder and a CTA section linking to the FAQ page.
+- Files modified: prd.json, progress.txt, apps/astro-web/src/pages/contact.astro
+
+
 
 

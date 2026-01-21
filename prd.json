@@ -340,8 +340,8 @@
       "steps": ["Create src/pages/contact.astro", "Add contact form", "Add social media links", "Add office location map", "Add support hours information"],
       "effort": "M",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "3.2.5",

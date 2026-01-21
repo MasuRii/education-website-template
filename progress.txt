@@ -64,6 +64,12 @@
 - Summary: Implemented Playwright component interaction tests. Created `tests/components.spec.ts` covering Demo Modal interactions (open/close), Toast notifications (on login and profile update), Accordion toggles on FAQ page, and form submission triggers in contact and login pages. Verified all 7 tests pass.
 - Files modified: prd.json, progress.txt, tests/components.spec.ts
 
+## Iteration 34 - 2026-01-21T23:30:00.000Z
+- Task ID: 4.1.4
+- Status transition: pending → active → done
+- Summary: Implemented Playwright visual regression tests. Created `tests/visual.spec.ts` with 8 test cases covering Home, About, Courses, Pricing, Contact, and FAQ pages, including dark mode and mobile view for the Home page. Configured visual comparisons with masked dynamic elements (theme toggle) to ensure stability. Generated initial snapshots and verified consistency.
+- Files modified: prd.json, progress.txt, tests/visual.spec.ts, tests/visual.spec.ts-snapshots/
+
 
 
 

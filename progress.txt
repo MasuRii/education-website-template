@@ -13,3 +13,10 @@
 - What changed: Analyzed Coursera, Udemy, edX, Pluralsight, and Khan Academy for their course structure, progress tracking, and UI patterns. Created a comparison matrix.
 - Files modified: docs/research/competitor-analysis.md
 - Status transition: pending -> active -> done
+
+## Iteration 3 - 2026-01-22
+- Task ID: 1.2
+- Description: Research accessibility requirements for education websites (WCAG 2.1 AA)
+- What changed: Researched WCAG 2.1/2.2 AA requirements, screen reader optimization, keyboard navigation, and accessible assessment patterns for education platforms. Created a comprehensive accessibility checklist.
+- Files modified: docs/research/accessibility-requirements.md
+- Status transition: pending -> active -> done

@@ -14,6 +14,8 @@ interface MyCoursesContentProps {
   allCourses: Course[];
 }
 
+type EnrolledCourse = Course & { progress: number; isCompleted: boolean };
+
 type TabType = 'all' | 'in-progress' | 'completed' | 'wishlist';
 
 export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }) => {
@@ -46,7 +48,7 @@ export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }
         progress: courseProgress,
         isCompleted: currentUser.completedCourses.includes(id) || courseProgress === 100
       };
-    }).filter(Boolean) as (Course & { progress: number; isCompleted: boolean })[];
+    }).filter(Boolean) as EnrolledCourse[];
   }, [$progress.courseProgress, allCourses, currentUser.completedCourses, currentUser.enrolledCourses]);
 
   const wishlistData = useMemo(() => {
@@ -56,7 +58,7 @@ export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }
   }, [allCourses, currentUser.wishlist]);
 
   const filteredCourses = useMemo(() => {
-    let courses = enrolledCoursesData;
+    let courses: (Course | EnrolledCourse)[] = enrolledCoursesData;
     
     if (activeTab === 'in-progress') {
       courses = enrolledCoursesData.filter(c => !c.isCompleted);
@@ -79,6 +81,10 @@ export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }
     { id: 'completed', label: 'Completed', count: enrolledCoursesData.filter(c => c.isCompleted).length },
     { id: 'wishlist', label: 'Wishlist', count: wishlistData.length },
   ];
+
+  const isEnrolled = (course: Course | EnrolledCourse): course is EnrolledCourse => {
+    return 'progress' in course;
+  };
 
   return (
     <div className="space-y-8">
@@ -125,10 +131,10 @@ export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }
                   alt={course.title} 
                   className="w-full h-full object-cover"
                 />
-                {activeTab !== 'wishlist' && (
+                {isEnrolled(course) && (
                   <div className="absolute top-3 right-3">
-                    <Badge variant={(course as any).isCompleted ? 'success' : 'primary'}>
-                      {(course as any).isCompleted ? 'Completed' : 'In Progress'}
+                    <Badge variant={course.isCompleted ? 'success' : 'primary'}>
+                      {course.isCompleted ? 'Completed' : 'In Progress'}
                     </Badge>
                   </div>
                 )}
@@ -138,7 +144,7 @@ export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }
                   {course.title}
                 </h3>
                 
-                {activeTab === 'wishlist' ? (
+                {!isEnrolled(course) ? (
                   <div className="mt-auto">
                     <div className="flex items-center gap-2 mb-4">
                       <span className="text-xl font-bold text-brand-primary">${course.price}</span>
@@ -157,16 +163,16 @@ export const MyCoursesContent: React.FC<MyCoursesContentProps> = ({ allCourses }
                     <div className="space-y-1.5">
                       <div className="flex justify-between text-xs font-medium">
                         <span className="text-text-secondary">Progress</span>
-                        <span className="text-brand-primary">{(course as any).progress}%</span>
+                        <span className="text-brand-primary">{course.progress}%</span>
                       </div>
-                      <ProgressBar value={(course as any).progress} size="sm" />
+                      <ProgressBar value={course.progress} size="sm" />
                     </div>
                     <Button 
-                      variant={(course as any).isCompleted ? 'outline' : 'primary'} 
+                      variant={course.isCompleted ? 'outline' : 'primary'} 
                       className="w-full"
                       onClick={() => window.location.href = `${base}/courses/${course.id}`}
                     >
-                      {(course as any).isCompleted ? 'Review Course' : 'Continue Learning'}
+                      {course.isCompleted ? 'Review Course' : 'Continue Learning'}
                     </Button>
                   </div>
                 )}

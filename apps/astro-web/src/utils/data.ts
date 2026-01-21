@@ -20,7 +20,7 @@ const transformPaths = <T>(data: T): T => {
   const base = (import.meta.env?.BASE_URL || '').replace(/\/$/, '');
   if (!base || base === '/') return data;
 
-  const transform = (obj: any): any => {
+  const transform = (obj: unknown): unknown => {
     if (typeof obj === 'string' && obj.startsWith('/assets/')) {
       const transformed = `${base}${obj}`;
       // console.log(`Transforming ${obj} to ${transformed}`);
@@ -30,16 +30,19 @@ const transformPaths = <T>(data: T): T => {
       return obj.map(transform);
     }
     if (obj !== null && typeof obj === 'object') {
-      const newObj: any = {};
-      for (const key in obj) {
-        newObj[key] = transform(obj[key]);
+      const newObj: Record<string, unknown> = {};
+      const objAsRecord = obj as Record<string, unknown>;
+      for (const key in objAsRecord) {
+        if (Object.prototype.hasOwnProperty.call(objAsRecord, key)) {
+          newObj[key] = transform(objAsRecord[key]);
+        }
       }
       return newObj;
     }
     return obj;
   };
 
-  return transform(data);
+  return transform(data) as T;
 };
 
 /**

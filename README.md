@@ -84,10 +84,10 @@ npx playwright test
 
 ## 📖 Architecture Decisions
 
-- **ADR-001: Frontend-Only Mock Implementation**: Uses client-side fetching from static JSON files and `localStorage` for session-like persistence.
-- **ADR-002: Bun Runtime Selection**: Leverages Bun for fast package management, builds, and testing.
-- **ADR-005: Astro Framework Selection**: Migrated from pure React/Vite to Astro for better performance (MPA/Islands architecture).
-- **ADR-006: Nano Stores for State Management**: Replaced Zustand with Nano Stores for lightweight, framework-agnostic state.
+- [**ADR-001: Frontend-Only Mock Implementation**](./docs/adr/ADR-001-frontend-mock-implementation.md): Uses client-side fetching from static JSON files and `localStorage` for session-like persistence.
+- [**ADR-002: Bun Runtime Selection**](./docs/adr/ADR-002-bun-runtime-selection.md): Leverages Bun for fast package management, builds, and testing.
+- [**ADR-005: Astro Framework Selection**](./docs/adr/ADR-005-astro-framework-selection.md): Migrated from pure React/Vite to Astro for better performance (MPA/Islands architecture).
+- [**ADR-006: Nano Stores for State Management**](./docs/adr/ADR-006-nano-stores-state-management.md): Replaced Zustand with Nano Stores for lightweight, framework-agnostic state.
 
 ## 📜 License
 MIT

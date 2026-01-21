@@ -470,8 +470,8 @@
       "steps": ["Create ADR-005: Astro Framework Selection", "Create ADR-006: Nano Stores for State Management", "Update ADR-002 for Bun + Astro runtime", "Document React islands architecture decisions"],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "6.1.1",

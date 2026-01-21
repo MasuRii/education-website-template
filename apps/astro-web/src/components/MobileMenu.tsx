@@ -4,12 +4,15 @@ import React, { useState } from 'react';
 
 import { openDemoModal } from '../stores/demoModalStore';
 
+const base = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
+
 const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Courses', path: '/courses' },
-  { name: 'About', path: '/about' },
-  { name: 'Contact', path: '/contact' },
+  { name: 'Home', path: `${base}/` },
+  { name: 'Courses', path: `${base}/courses` },
+  { name: 'About', path: `${base}/about` },
+  { name: 'Contact', path: `${base}/contact` },
 ];
+
 
 export const MobileMenu: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -75,12 +78,13 @@ export const MobileMenu: React.FC = () => {
 
               <div className="mt-auto flex flex-col gap-4">
                 <a
-                  href="/login"
+                  href={`${base}/login`}
                   className="w-full py-3 px-4 rounded-lg bg-surface-secondary text-text-primary text-center font-medium hover:bg-surface-tertiary transition-colors"
                   onClick={() => setIsOpen(false)}
                 >
                   Login
                 </a>
+
                 <button
                   className="w-full py-3 px-4 rounded-lg bg-brand-primary text-white text-center font-medium hover:bg-brand-primary/90 transition-colors shadow-md"
                   onClick={() => {

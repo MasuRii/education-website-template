@@ -10,6 +10,8 @@ import CardTitle from '../components/ui/CardTitle.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { fetchInstructors } from '../utils/data';
 
+const base = import.meta.env.BASE_URL;
+
 const instructors = await fetchInstructors();
 
 // Get unique specialties for filtering (optional enhancement)
@@ -101,7 +103,7 @@ const allSpecialties = [...new Set(instructors.flatMap(inst => inst.expertise))]
           </CardContent>
           <div class="p-6 pt-0 flex gap-2">
             <Button variant="outline" size="sm" class="flex-1" isDemo>View Courses</Button>
-            <Button variant="ghost" size="sm" class="flex-1" href="/testimonials">Testimonials</Button>
+            <Button variant="ghost" size="sm" class="flex-1" href={`${base}/testimonials`}>Testimonials</Button>
           </div>
         </Card>
       ))}

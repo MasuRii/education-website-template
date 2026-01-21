@@ -5,7 +5,10 @@ import Card from '../components/ui/Card.astro';
 import Input from '../components/ui/Input.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const base = import.meta.env.BASE_URL;
+
 const contactMethods = [
+
   {
     title: 'Email',
     description: 'Our friendly team is here to help.',
@@ -198,11 +201,12 @@ const supportHours = [
         </p>
       </div>
       <div class="flex flex-wrap justify-center gap-4">
-        <a href="/faq">
+        <a href={`${base}/faq`}>
           <Button size="lg">Visit FAQ Page</Button>
         </a>
         <Button variant="outline" size="lg" isDemo>Live Chat</Button>
       </div>
+
     </div>
   </section>
 </BaseLayout>

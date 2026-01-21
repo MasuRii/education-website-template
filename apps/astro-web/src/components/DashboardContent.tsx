@@ -14,7 +14,9 @@ interface DashboardContentProps {
 }
 
 export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }) => {
+  const base = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
   const $user = useStore(user);
+
   const $progress = useStore(progress);
 
   // If no user is logged in, use a mock "Alice Johnson" for demo purposes
@@ -63,13 +65,14 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
             You have {stats.inProgress} courses in progress. Keep up the great work!
           </p>
         </div>
-        <Button variant="primary" onClick={() => window.location.href = '/courses'}>
+        <Button variant="primary" onClick={() => window.location.href = `${base}/courses`}>
           Explore New Courses
         </Button>
       </div>
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-4">
@@ -129,14 +132,15 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
         <div className="lg:col-span-2 space-y-6">
           <div className="flex items-center justify-between">
             <h3 className="text-xl font-bold text-text-primary">Continue Learning</h3>
-            <a href="/my-courses" className="text-brand-primary text-sm font-medium hover:underline">View All</a>
+            <a href={`${base}/my-courses`} className="text-brand-primary text-sm font-medium hover:underline">View All</a>
           </div>
 
           <div className="space-y-4">
             {enrolledCoursesData.length > 0 ? (
               enrolledCoursesData.map(course => (
-                <Card key={course.id} hover className="cursor-pointer" onClick={() => window.location.href = `/courses/${course.id}`}>
+                <Card key={course.id} hover className="cursor-pointer" onClick={() => window.location.href = `${base}/courses/${course.id}`}>
                   <CardContent className="p-4">
+
                     <div className="flex flex-col sm:flex-row items-center gap-4">
                       <div className="w-full sm:w-20 h-40 sm:h-20 rounded-lg overflow-hidden flex-shrink-0">
                         <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover" />
@@ -161,9 +165,10 @@ export const DashboardContent: React.FC<DashboardContentProps> = ({ allCourses }
             ) : (
               <div className="bg-surface-secondary/30 rounded-2xl p-8 text-center border-2 border-dashed border-border-subtle">
                 <p className="text-text-secondary mb-4">You haven&apos;t enrolled in any courses yet.</p>
-                <Button variant="outline" onClick={() => window.location.href = '/courses'}>Browse Courses</Button>
+                <Button variant="outline" onClick={() => window.location.href = `${base}/courses`}>Browse Courses</Button>
               </div>
             )}
+
           </div>
         </div>
 

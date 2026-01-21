@@ -1,5 +1,6 @@
 ---
 import { CourseExplorer } from '../../components/CourseExplorer';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { fetchCategories, fetchCourses, fetchInstructors } from '../../utils/data';
 
@@ -15,6 +16,7 @@ const initialCategory = url.searchParams.get('category') || 'all';
 <BaseLayout title="Explore Courses | EduPlatform">
   <section class="pt-24 pb-12 bg-surface-secondary/30">
     <div class="max-w-7xl mx-auto px-6">
+      <Breadcrumbs className="mb-6" />
       <div class="mb-10">
         <h1 class="text-4xl lg:text-5xl font-display font-bold text-text-primary mb-4">
           Explore Our Courses

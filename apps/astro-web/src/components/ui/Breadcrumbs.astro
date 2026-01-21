@@ -1,0 +1,43 @@
+---
+import ReactBreadcrumbs from './Breadcrumbs';
+
+interface Props {
+  items?: { label: string; href?: string }[];
+  className?: string;
+}
+
+const { items: manualItems, className } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+let items = manualItems;
+
+if (!items) {
+  const pathname = Astro.url.pathname;
+  // Remove base path from pathname to get relative segments
+  const relativePath = base ? pathname.replace(new RegExp(`^${base}`), '') : pathname;
+  const pathSegments = relativePath.split('/').filter(segment => segment !== '');
+  
+  items = [
+    { label: 'Home', href: base || '/' }
+  ];
+  
+  let currentPath = base;
+  
+  pathSegments.forEach((segment, index) => {
+    currentPath += `/${segment}`;
+    
+    // Simple label formatting: capitalize and replace hyphens
+    let label = segment.charAt(0).toUpperCase() + segment.slice(1).replace(/-/g, ' ');
+    
+    // We don't want the last item to be a link
+    const isLast = index === pathSegments.length - 1;
+    
+    items!.push({
+      label,
+      href: isLast ? undefined : currentPath
+    });
+  });
+}
+---
+
+<ReactBreadcrumbs items={items} className={className} />

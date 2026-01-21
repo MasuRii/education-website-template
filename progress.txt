@@ -76,3 +76,11 @@
 - What changed: Added a minimal, early-executing inline script at the top of the <head> in BaseLayout.astro to set the data-theme attribute on document.documentElement before page render. This ensures the correct theme is applied immediately, preventing the flash of unstyled content.
 - Files modified: apps/astro-web/src/layouts/BaseLayout.astro
 - Status transition: pending -> active -> done
+
+## Iteration 12 - 2026-01-22
+- Task ID: 4.1
+- Description: Implement course navigation components (Breadcrumbs)
+- What changed: Created reusable Breadcrumbs component (Astro + React). Implemented dynamic path-based breadcrumb generation and integrated it into Courses Index, Course Detail, and Pricing pages.
+- Files modified: apps/astro-web/src/components/ui/Breadcrumbs.tsx, apps/astro-web/src/components/ui/Breadcrumbs.astro, apps/astro-web/src/pages/courses/[id].astro, apps/astro-web/src/pages/courses/index.astro, apps/astro-web/src/pages/pricing.astro
+- Status transition: pending -> active -> done
+

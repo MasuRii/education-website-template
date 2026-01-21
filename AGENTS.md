@@ -11,36 +11,54 @@ This file contains critical operational details that AI agents should know when 
 <!-- Add project-specific settings, file paths, or configuration notes here -->
 
 - **Package Manager**: Bun
-- **Build Command**: bun run build
-- **Test Command**: bun test
-- **Lint Command**: bun run lint
+- **Build Command**: `bun run build`
+- **Preview Command**: `bun run preview`
+- **Test Command**: `npx playwright test`
+- **Typecheck Command**: `bun run typecheck` (runs `astro check`)
+- **Lint Command**: `bun run lint`
 
 ## Critical Operational Details
 
 ### Code Style & Conventions
-- Use Astro components for static UI elements and layouts.
-- Use React islands (@astrojs/react) for components requiring complex state or animations (e.g., Framer Motion).
+- Use Astro components (`.astro`) for static UI elements, layouts, and pages.
+- Use React islands (`.tsx` with `client:*` directives) for components requiring complex state, lifecycle methods, or animations (e.g., Framer Motion).
 - Migrated UI components are located in `apps/astro-web/src/components/ui/`.
-- Sub-components (e.g., CardHeader) are implemented as separate Astro components.
-- When migrating interactive components to Astro, use client-side scripts for simple state management (e.g., Tabs) or React islands for complex animations.
-- Import `HTMLAttributes` from `astro/types` for prop definitions in Astro components.
-- Use `class:list` or `cn` utility for conditional classes in Astro components.
+- Sub-components (e.g., `CardHeader`) are implemented as separate Astro components for better composability.
+- Use `import type { HTMLAttributes } from 'astro/types'` for prop definitions in Astro components.
+- Use `class:list` or the `cn` utility for conditional classes in Astro components.
+- **Navigation**: Always use relative paths prefixed with the base path for internal links (e.g., `` `${import.meta.env.BASE_URL}/courses` ``).
 
 ### Architecture Notes
-- State management uses Nano Stores for cross-component communication (theme, modals).
-- Design tokens are defined in `tokens.css` and mapped to Tailwind v4 theme.
+- **State Management**: Uses Nano Stores (`nanostores`) for cross-component and cross-framework (Astro to React) communication.
+  - `themeStore`: Manages light/dark mode.
+  - `userStore`: Manages simulated user session.
+  - `toastStore`: Manages global notification queue.
+- **Data Fetching**: Use `fetchData` utility from `src/utils/data.ts`.
+  - It handles both SSR (filesystem) and Client (fetch) environments.
+  - It automatically transforms asset paths in JSON data to include the correct `base` path using `transformPaths`.
+- **Styling**: TailwindCSS v4 with semantic tokens defined in `src/styles/tokens.css`.
 
-### Environment Setup
-- <!-- e.g., Required environment variables -->
-- <!-- e.g., Local development prerequisites -->
+### Testing Strategy
+- **Framework**: Playwright for E2E, accessibility, and visual regression testing.
+- **Smoke Tests**: Verifies all main pages load without errors.
+- **Navigation**: Tests desktop/mobile menus and theme switching.
+- **Interactions**: Tests modals, toasts, and accordion toggles.
+- **Visual Regression**: Compares screenshots against stable snapshots (masked theme toggle).
+- **Accessibility**: Validates WCAG compliance using `axe-core` and manual checks for keyboard nav.
+
+### GitHub Pages & Base Path
+- The project is configured with a `base` path: `/education-website-template`.
+- All internal links MUST be prefixed with `import.meta.env.BASE_URL`.
+- Images in CSS (e.g., `url('/assets/...')`) may need care; prefer standard `<img>` tags or public folder references that Astro handles.
 
 ## Common Gotchas & Lessons Learned
 
-<!-- Document pitfalls, edge cases, or hard-won knowledge that will help AI agents avoid mistakes -->
-
-1. <!-- e.g., Always run migrations before tests -->
-2. <!-- e.g., The CI uses a different Node version than local -->
-3. <!-- e.g., Certain tests require Docker to be running -->
+1. **Base Path Requirement**: Forgetting to prefix a link with `${import.meta.env.BASE_URL}` will result in 404s on GitHub Pages.
+2. **SSR vs Client Data**: `fetchData` uses `node:fs` during build and `fetch` at runtime. Ensure paths are robust to both.
+3. **Theme Persistence**: The theme is applied via a script in `BaseLayout.astro` that checks `localStorage` and sets a `data-theme` attribute on `document.documentElement` to avoid FOUC.
+4. **Interactive Astro Components**: For simple interactivity (like a Tab or Accordion), use a `<script>` tag within the Astro component instead of a full React island to keep the bundle size small.
+5. **Asset Discovery**: Ensure all placeholder assets are present in `apps/astro-web/public/assets/` to avoid 404 errors during smoke tests.
+6. **Playwright Selectors**: Use data-attributes or specific ARIA roles for robust testing, especially when dealing with dynamic elements like the theme toggle.
 
 ## Protected Files
 

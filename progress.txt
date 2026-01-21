@@ -94,6 +94,12 @@
 - Summary: Updated the main README.md to reflect the migration from React/Vite to Astro. Updated the tech stack (Astro 5, React 19, Tailwind v4, Nano Stores, Playwright), installation instructions, project structure, and added a dedicated section for Testing & Quality. Updated Architecture Decisions to include ADR-005 (Astro) and ADR-006 (Nano Stores).
 - Files modified: README.md, prd.json, progress.txt
 
+## Iteration 40 - 2026-01-22T01:45:00.000Z
+- Task ID: 5.1.2
+- Status transition: pending → active → done
+- Summary: Updated AGENTS.md with comprehensive Astro migration learnings. Documented code style, component migration strategies, state management with Nano Stores, data fetching with path transformation, Playwright testing strategy, and GitHub Pages base path requirements.
+- Files modified: AGENTS.md, prd.json, progress.txt
+
 
 
 

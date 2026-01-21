@@ -41,3 +41,10 @@
 - What changed: Researched certificate generation, badge system designs, shareable credentials, and verification UI. Documented findings in docs/research/certificate-badge-patterns.md.
 - Files modified: docs/research/certificate-badge-patterns.md
 - Status transition: pending -> active -> done
+
+## Iteration 7 - 2026-01-22
+- Task ID: 1.6
+- Description: Research dashboard and analytics UI patterns
+- What changed: Researched student and instructor dashboard layouts, key metrics (progress, streaks, enrollment, revenue), and visualization patterns (heatmaps, radar charts). Documented findings in docs/research/dashboard-analytics-patterns.md.
+- Files modified: docs/research/dashboard-analytics-patterns.md
+- Status transition: pending -> active -> done

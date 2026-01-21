@@ -1,0 +1,93 @@
+{
+  "placeholders/courses/course-1.jpg": {
+    "url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800",
+    "path": "placeholders/courses/course-1.jpg",
+    "sha256": "be929879a212f195c4ae72fd40c13f948dd3c0697d4c2f672e03feaddadd6bf4",
+    "md5": "dbd8bedc42200878a17d505fa1da0f45",
+    "lastUpdated": "2026-01-21T23:39:48.967Z"
+  },
+  "placeholders/courses/course-2.jpg": {
+    "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
+    "path": "placeholders/courses/course-2.jpg",
+    "sha256": "e29628220597930244a118af8c3f9869e7c3428c7a4c2046eca651bc127fc56e",
+    "md5": "2a4465747480d3367a225c3cb6c89d8c",
+    "lastUpdated": "2026-01-21T23:39:49.018Z"
+  },
+  "placeholders/courses/course-3.jpg": {
+    "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+    "path": "placeholders/courses/course-3.jpg",
+    "sha256": "be9c65fe8b03a1a6d5eeac80bc6784d6db61dd17e9a0a995802731f027acdcc9",
+    "md5": "080ee091a83b0032dd15caeb2209539a",
+    "lastUpdated": "2026-01-21T23:39:49.061Z"
+  },
+  "placeholders/courses/course-5.jpg": {
+    "url": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800",
+    "path": "placeholders/courses/course-5.jpg",
+    "sha256": "f5c90e3320b9ce1f1dc9a3f59b7f87ec302adc10582d809428472c19a31c8ead",
+    "md5": "11f7ea8d7b9f370beef3abee35100935",
+    "lastUpdated": "2026-01-21T23:39:52.232Z"
+  },
+  "placeholders/courses/course-6.jpg": {
+    "url": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800",
+    "path": "placeholders/courses/course-6.jpg",
+    "sha256": "7913d03342deb993366dc6034cd2e12aa809c027c057c83789f6090b2b1d00f8",
+    "md5": "634dc4257ea5be895419d4c3026d6b48",
+    "lastUpdated": "2026-01-21T23:39:52.277Z"
+  },
+  "placeholders/avatars/instructor-1.jpg": {
+    "url": "https://i.pravatar.cc/150?u=inst-1",
+    "path": "placeholders/avatars/instructor-1.jpg",
+    "sha256": "5afb2878137566a5e1e3441a92adce81f0b8f8ccf0e4e7205e4bfb7caacb24eb",
+    "md5": "5e15c77457d85f3cd30118fa7a6d2f91",
+    "lastUpdated": "2026-01-21T23:39:52.468Z"
+  },
+  "placeholders/avatars/instructor-2.jpg": {
+    "url": "https://i.pravatar.cc/150?u=inst-2",
+    "path": "placeholders/avatars/instructor-2.jpg",
+    "sha256": "e94e3961bef583330679a7468e0f84a703408b6993e7b8f6b8a56cf5a46a5735",
+    "md5": "a11601eb9bead0ce3f72bf71f3a991e3",
+    "lastUpdated": "2026-01-21T23:39:52.532Z"
+  },
+  "placeholders/avatars/instructor-3.jpg": {
+    "url": "https://i.pravatar.cc/150?u=inst-3",
+    "path": "placeholders/avatars/instructor-3.jpg",
+    "sha256": "43c1949bc6d8cc08facc1fd242d29fdd7f7a3248af464403853cff09cfb065fa",
+    "md5": "77aef2e6ef03859538ec949280c15044",
+    "lastUpdated": "2026-01-21T23:39:52.597Z"
+  },
+  "placeholders/avatars/instructor-4.jpg": {
+    "url": "https://i.pravatar.cc/150?u=inst-4",
+    "path": "placeholders/avatars/instructor-4.jpg",
+    "sha256": "bde541ee8fd90797e3623f431c1c12b12bd643f265fdc27e93db9e3d0c1db3ab",
+    "md5": "59eb4e7e642e3df0a934e748015fc84e",
+    "lastUpdated": "2026-01-21T23:39:52.666Z"
+  },
+  "placeholders/avatars/user-1.jpg": {
+    "url": "https://i.pravatar.cc/150?u=1",
+    "path": "placeholders/avatars/user-1.jpg",
+    "sha256": "ff4b0fe2f7d11aff0d68f760e5fdcfeebf8b884c024ae24c9a6cf1d2edf76f49",
+    "md5": "57aac19e971ea46df50791ad069870a9",
+    "lastUpdated": "2026-01-21T23:39:52.729Z"
+  },
+  "placeholders/avatars/user-2.jpg": {
+    "url": "https://i.pravatar.cc/150?u=2",
+    "path": "placeholders/avatars/user-2.jpg",
+    "sha256": "9a3f3f88dac2ceb807e98d4cbe99acc9813da6d0ce2859b1cf026747727e1667",
+    "md5": "32b754ff9148b98fe96ca8c5af15e765",
+    "lastUpdated": "2026-01-21T23:39:52.796Z"
+  },
+  "placeholders/avatars/user-3.jpg": {
+    "url": "https://i.pravatar.cc/150?u=3",
+    "path": "placeholders/avatars/user-3.jpg",
+    "sha256": "75778ce28da1e1b2265c8ee1a8c261389266ee759a740e42f87de85012f3b301",
+    "md5": "63675a8d17b057aedafb0531c2a6b5d7",
+    "lastUpdated": "2026-01-21T23:39:52.858Z"
+  },
+  "placeholders/avatars/user-4.jpg": {
+    "url": "https://i.pravatar.cc/150?u=4",
+    "path": "placeholders/avatars/user-4.jpg",
+    "sha256": "b78f8c42f62ae61f6ebe5c4e79f3af27f49dc05c4f366d2be599d1e14318be86",
+    "md5": "acc24a9105aed28319a95eead8bb5336",
+    "lastUpdated": "2026-01-21T23:39:52.925Z"
+  }
+}

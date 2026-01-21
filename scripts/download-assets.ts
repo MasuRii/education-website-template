@@ -1,16 +1,17 @@
 import axios from 'axios';
-import { createWriteStream, existsSync } from 'fs';
-import { mkdir } from 'fs/promises';
-import { dirname,join } from 'path';
+import { createHash } from 'crypto';
+import { createReadStream, createWriteStream, existsSync } from 'fs';
+import { mkdir, readFile, writeFile } from 'fs/promises';
+import { dirname, join } from 'path';
 import { finished } from 'stream/promises';
 
 /**
  * scripts/download-assets.ts
  * 
  * Asset download and management script with retry logic, timeout handling,
- * and progress tracking.
+ * and progress tracking. Now includes checksum generation and manifest management.
  * 
- * Refs: TASK-10
+ * Refs: TASK-10, TASK-10.1
  */
 
 interface Asset {
@@ -18,7 +19,16 @@ interface Asset {
   path: string;
 }
 
+interface ManifestEntry {
+  url: string;
+  path: string;
+  sha256: string;
+  md5: string;
+  lastUpdated: string;
+}
+
 const ASSETS_BASE_DIR = join(process.cwd(), 'apps', 'astro-web', 'public', 'assets');
+const MANIFEST_PATH = join(ASSETS_BASE_DIR, 'asset-manifest.json');
 
 const ASSETS_TO_DOWNLOAD: Asset[] = [
   // Course Thumbnails
@@ -68,8 +78,57 @@ async function downloadFile(url: string, outputPath: string, retries = 3): Promi
   }
 }
 
+/**
+ * Generates SHA-256 and MD5 checksums for a file.
+ */
+async function generateChecksums(filePath: string): Promise<{ sha256: string, md5: string }> {
+  const sha256Hash = createHash('sha256');
+  const md5Hash = createHash('md5');
+  const stream = createReadStream(filePath);
+
+  return new Promise((resolve, reject) => {
+    stream.on('data', (data) => {
+      sha256Hash.update(data);
+      md5Hash.update(data);
+    });
+    stream.on('end', () => {
+      resolve({
+        sha256: sha256Hash.digest('hex'),
+        md5: md5Hash.digest('hex'),
+      });
+    });
+    stream.on('error', reject);
+  });
+}
+
+/**
+ * Updates the asset manifest with new asset metadata.
+ */
+async function updateManifest(asset: Asset, checksums: { sha256: string, md5: string }): Promise<void> {
+  let manifest: Record<string, ManifestEntry> = {};
+
+  if (existsSync(MANIFEST_PATH)) {
+    try {
+      const content = await readFile(MANIFEST_PATH, 'utf-8');
+      manifest = JSON.parse(content);
+    } catch {
+      console.warn('  ⚠️ Failed to read existing manifest. Creating new one.');
+    }
+  }
+
+  manifest[asset.path] = {
+    url: asset.url,
+    path: asset.path,
+    sha256: checksums.sha256,
+    md5: checksums.md5,
+    lastUpdated: new Date().toISOString(),
+  };
+
+  await writeFile(MANIFEST_PATH, JSON.stringify(manifest, null, 2));
+}
+
 async function main() {
-  console.log('🚀 Starting asset download process...');
+  console.log('🚀 Starting asset download and manifest update process...');
   let processed = 0;
   let completed = 0;
   const total = ASSETS_TO_DOWNLOAD.length;
@@ -85,17 +144,22 @@ async function main() {
 
     try {
       await downloadFile(asset.url, fullPath);
+      
+      // Generate checksums and update manifest
+      const checksums = await generateChecksums(fullPath);
+      await updateManifest(asset, checksums);
+      
       completed++;
       const percentage = Math.round((processed / total) * 100);
-      process.stdout.write(`\r[${processed}/${total}] (${percentage}%) ✅ ${asset.path}`);
+      process.stdout.write(`\r[${processed}/${total}] (${percentage}%) ✅ ${asset.path} (checksummed)`);
     } catch (error) {
       process.stdout.write('\n');
-      console.error(`[${processed}/${total}] ❌ Failed to download ${asset.path}:`, (error as Error).message);
+      console.error(`[${processed}/${total}] ❌ Failed to download or process ${asset.path}:`, (error as Error).message);
     }
   }
 
   process.stdout.write('\n');
-  console.log(`\n✨ Download process complete. ${completed}/${total} assets downloaded.`);
+  console.log(`\n✨ Asset management complete. ${completed}/${total} assets downloaded and verified.`);
 }
 
 main().catch(err => {

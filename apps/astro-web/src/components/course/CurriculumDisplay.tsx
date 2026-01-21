@@ -72,6 +72,8 @@ export const CurriculumDisplay: React.FC<CurriculumDisplayProps> = ({
     }));
   };
 
+  const getModuleId = (title: string) => `curr-module-${title.replace(/\s+/g, '-').toLowerCase()}`;
+
   const expandAll = () => {
     const all: Record<string, boolean> = {};
     modules.forEach(mod => all[mod.title] = true);
@@ -156,10 +158,18 @@ export const CurriculumDisplay: React.FC<CurriculumDisplayProps> = ({
               {/* Module Header */}
               <button
                 onClick={() => toggleModule(module.title)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleModule(module.title);
+                  }
+                }}
                 className={cn(
-                  'w-full flex items-center justify-between p-4 sm:p-5 text-left transition-colors',
+                  'w-full flex items-center justify-between p-4 sm:p-5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50',
                   isExpanded ? 'bg-brand-primary/5' : 'bg-surface-primary hover:bg-surface-secondary/30'
                 )}
+                aria-expanded={isExpanded}
+                aria-controls={getModuleId(module.title)}
               >
                 <div className="flex-1 min-w-0 mr-4">
                   <div className="flex items-center gap-2 mb-1">
@@ -190,10 +200,13 @@ export const CurriculumDisplay: React.FC<CurriculumDisplayProps> = ({
                 </div>
               </button>
 
-              {/* Lessons List */}
+               {/* Lessons List */}
               <AnimatePresence initial={false}>
                 {isExpanded && (
                   <motion.div
+                    id={getModuleId(module.title)}
+                    role="region"
+                    aria-label={`${module.title} lessons`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}

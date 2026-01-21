@@ -148,6 +148,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({
       hover 
       className={`h-full cursor-pointer overflow-hidden ${className}`}
       onClick={onClick}
+      aria-label={`Course: ${course.title} by ${instructor?.name}. Price: $${course.price}. Rating: ${course.rating.toFixed(1)} stars.`}
     >
       {cardContent}
     </Card>

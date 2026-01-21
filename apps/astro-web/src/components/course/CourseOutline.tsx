@@ -72,6 +72,8 @@ export const CourseOutline: React.FC<CourseOutlineProps> = ({
     }));
   };
 
+  const getModuleId = (title: string) => `module-${title.replace(/\s+/g, '-').toLowerCase()}`;
+
   const formatDuration = (minutes: number) => {
     if (minutes < 60) return `${minutes}m`;
     const h = Math.floor(minutes / 60);
@@ -121,6 +123,7 @@ export const CourseOutline: React.FC<CourseOutlineProps> = ({
                 isExpanded ? 'bg-brand-primary/5' : 'bg-transparent hover:bg-surface-secondary/30'
               )}
               aria-expanded={isExpanded}
+              aria-controls={getModuleId(module.title)}
             >
               <div className="flex-1 min-w-0 mr-4">
                 <div className="flex items-center gap-2 mb-1">
@@ -156,6 +159,9 @@ export const CourseOutline: React.FC<CourseOutlineProps> = ({
             <AnimatePresence initial={false}>
               {isExpanded && (
                 <motion.div
+                  id={getModuleId(module.title)}
+                  role="region"
+                  aria-label={`${module.title} lessons`}
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}

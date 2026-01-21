@@ -88,10 +88,16 @@ const {
     </script>
   </head>
   <body class="bg-surface-primary text-text-primary font-sans min-h-screen flex flex-col">
+    <a 
+      href="#main-content" 
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[1000] focus:px-6 focus:py-3 focus:bg-brand-primary focus:text-white focus:rounded-xl focus:shadow-2xl focus:font-bold focus:outline-none focus:ring-4 focus:ring-brand-primary/20 transition-all"
+    >
+      Skip to content
+    </a>
     <GlobalDemoModal client:load />
     <ToastContainer client:load />
     <Header />
-    <main class="flex-grow">
+    <main id="main-content" role="main" class="flex-grow outline-none" tabindex="-1">
       <slot />
     </main>
     <Footer />

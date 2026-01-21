@@ -25,7 +25,11 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' }) => {
                 {item.label}
               </a>
             ) : (
-              <span className="text-text-primary font-semibold truncate max-w-[150px] sm:max-w-[300px]" title={item.label}>
+              <span 
+                className="text-text-primary font-semibold truncate max-w-[150px] sm:max-w-[300px]" 
+                title={item.label}
+                aria-current="page"
+              >
                 {item.label}
               </span>
             )}

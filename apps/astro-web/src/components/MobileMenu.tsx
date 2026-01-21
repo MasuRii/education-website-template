@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { GraduationCap,Menu, X } from 'lucide-react';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import { openDemoModal } from '../stores/demoModalStore';
 
@@ -16,6 +16,62 @@ const navLinks = [
 
 export const MobileMenu: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      previousFocusRef.current = document.activeElement as HTMLElement;
+      document.body.style.overflow = 'hidden';
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          setIsOpen(false);
+        }
+
+        if (e.key === 'Tab' && menuRef.current) {
+          const focusableSelector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+          const focusableElements = Array.from(menuRef.current.querySelectorAll<HTMLElement>(focusableSelector));
+          
+          if (focusableElements.length === 0) return;
+
+          const firstElement = focusableElements[0] as HTMLElement;
+          const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+
+          if (!firstElement || !lastElement) return;
+
+          if (e.shiftKey) {
+            if (document.activeElement === firstElement) {
+              lastElement.focus();
+              e.preventDefault();
+            }
+          } else {
+            if (document.activeElement === lastElement) {
+              firstElement.focus();
+              e.preventDefault();
+            }
+          }
+        }
+      };
+
+      window.addEventListener('keydown', handleKeyDown);
+      
+      // Auto-focus the close button or first link
+      const timer = setTimeout(() => {
+        const firstFocusable = menuRef.current?.querySelector<HTMLElement>('button, a');
+        firstFocusable?.focus();
+      }, 100);
+
+      return () => {
+        window.removeEventListener('keydown', handleKeyDown);
+        document.body.style.overflow = '';
+        clearTimeout(timer);
+        if (previousFocusRef.current) {
+          previousFocusRef.current.focus();
+        }
+      };
+    }
+  }, [isOpen]);
 
   return (
     <div className="lg:hidden">
@@ -23,6 +79,8 @@ export const MobileMenu: React.FC = () => {
         onClick={() => setIsOpen(true)}
         className="p-2 text-text-secondary hover:text-brand-primary transition-colors"
         aria-label="Open menu"
+        aria-expanded={isOpen}
+        aria-controls="mobile-menu-panel"
       >
         <Menu className="h-6 w-6" />
       </button>
@@ -37,15 +95,22 @@ export const MobileMenu: React.FC = () => {
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
               className="fixed inset-0 bg-black/50 z-[60] backdrop-blur-sm"
+              aria-hidden="true"
             />
 
             {/* Menu Panel */}
             <motion.div
+              ref={menuRef}
+              id="mobile-menu-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile Navigation Menu"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed right-0 top-0 bottom-0 w-[280px] bg-surface-primary z-[70] shadow-xl p-6 flex flex-col"
+              className="fixed right-0 top-0 bottom-0 w-[280px] bg-surface-primary z-[70] shadow-xl p-6 flex flex-col focus:outline-none"
+              tabIndex={-1}
             >
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-2">

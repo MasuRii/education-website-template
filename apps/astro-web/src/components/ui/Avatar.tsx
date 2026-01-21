@@ -28,11 +28,15 @@ export const Avatar: React.FC<AvatarProps> = ({
   const [hasError, setHasError] = React.useState(false);
 
   return (
-    <div className={cn(
-      'relative flex shrink-0 overflow-hidden rounded-full bg-surface-secondary border border-border-subtle',
-      sizes[size],
-      className
-    )}>
+    <div 
+      role="img"
+      aria-label={alt || 'Avatar'}
+      className={cn(
+        'relative flex shrink-0 overflow-hidden rounded-full bg-surface-secondary border border-border-subtle',
+        sizes[size],
+        className
+      )}
+    >
       {src && !hasError ? (
         <img
           src={src}

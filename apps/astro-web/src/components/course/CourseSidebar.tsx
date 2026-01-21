@@ -79,6 +79,8 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
     }));
   };
 
+  const getSectionId = (title: string) => `section-${title.replace(/\s+/g, '-').toLowerCase()}`;
+
   const getLessonIcon = (lesson: Lesson) => {
     if (courseCompletedLessons.includes(lesson.id)) {
       return <CheckCircle2 className="w-4 h-4 text-emerald-500" />;
@@ -115,8 +117,15 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
           <div key={section.title} className="flex flex-col">
             <button
               onClick={() => toggleSection(section.title)}
-              className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-surface-secondary/30 transition-colors text-left group"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  toggleSection(section.title);
+                }
+              }}
+              className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-surface-secondary/30 transition-colors text-left group outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50"
               aria-expanded={expandedSections[section.title]}
+              aria-controls={getSectionId(section.title)}
             >
               <div className="flex items-center gap-3">
                 <div className={cn('transition-transform duration-300', expandedSections[section.title] && 'rotate-180')}>
@@ -134,6 +143,9 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
             <AnimatePresence initial={false}>
               {expandedSections[section.title] && (
                 <motion.div
+                  id={getSectionId(section.title)}
+                  role="region"
+                  aria-label={`${section.title} lessons`}
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}

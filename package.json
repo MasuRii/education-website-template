@@ -20,6 +20,8 @@
     "data:all": "bun run data:fetch && bun run data:seed && bun run data:validate",
     "assets:download": "bun scripts/download-assets.ts",
     "assets:verify": "bun scripts/verify-checksums.ts",
+    "assets:list": "bun scripts/list-assets.ts",
+    "assets:deduplicate": "bun scripts/deduplicate-assets.ts",
     "lighthouse": "lhci autorun",
     "prepare": "husky"
   },

@@ -105,16 +105,7 @@ async function generateChecksums(filePath: string): Promise<{ sha256: string, md
  * Updates the asset manifest with new asset metadata.
  */
 async function updateManifest(asset: Asset, checksums: { sha256: string, md5: string }): Promise<void> {
-  let manifest: Record<string, ManifestEntry> = {};
-
-  if (existsSync(MANIFEST_PATH)) {
-    try {
-      const content = await readFile(MANIFEST_PATH, 'utf-8');
-      manifest = JSON.parse(content);
-    } catch {
-      console.warn('  ⚠️ Failed to read existing manifest. Creating new one.');
-    }
-  }
+  const manifest = await readManifest();
 
   manifest[asset.path] = {
     url: asset.url,
@@ -127,11 +118,29 @@ async function updateManifest(asset: Asset, checksums: { sha256: string, md5: st
   await writeFile(MANIFEST_PATH, JSON.stringify(manifest, null, 2));
 }
 
+/**
+ * Reads the asset manifest.
+ */
+async function readManifest(): Promise<Record<string, ManifestEntry>> {
+  if (existsSync(MANIFEST_PATH)) {
+    try {
+      const content = await readFile(MANIFEST_PATH, 'utf-8');
+      return JSON.parse(content);
+    } catch {
+      console.warn('  ⚠️ Failed to read existing manifest. Creating new one.');
+    }
+  }
+  return {};
+}
+
 async function main() {
   console.log('🚀 Starting asset download and manifest update process...');
   let processed = 0;
   let completed = 0;
+  let skipped = 0;
   const total = ASSETS_TO_DOWNLOAD.length;
+
+  const manifest = await readManifest();
 
   for (const asset of ASSETS_TO_DOWNLOAD) {
     processed++;
@@ -140,6 +149,22 @@ async function main() {
 
     if (!existsSync(dir)) {
       await mkdir(dir, { recursive: true });
+    }
+
+    // Duplicate detection: Check if URL already exists in manifest with valid file
+    const existingEntry = Object.values(manifest).find(entry => entry.url === asset.url);
+    if (existingEntry && existsSync(fullPath)) {
+      try {
+        const currentChecksums = await generateChecksums(fullPath);
+        if (currentChecksums.sha256 === existingEntry.sha256) {
+          skipped++;
+          const percentage = Math.round((processed / total) * 100);
+          process.stdout.write(`\r[${processed}/${total}] (${percentage}%) ⏭️  ${asset.path} (already exists, matching checksum)`);
+          continue;
+        }
+      } catch {
+        // If error generating checksum, proceed to download
+      }
     }
 
     try {
@@ -159,7 +184,7 @@ async function main() {
   }
 
   process.stdout.write('\n');
-  console.log(`\n✨ Asset management complete. ${completed}/${total} assets downloaded and verified.`);
+  console.log(`\n✨ Asset management complete. ${completed} downloaded, ${skipped} skipped, ${total} total.`);
 }
 
 main().catch(err => {

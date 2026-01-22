@@ -48,7 +48,13 @@ test.describe('Navigation', () => {
     const toggledTheme = await html.getAttribute('data-theme');
     expect(toggledTheme).not.toBe(initialTheme);
 
-    // Toggle back
+    // Toggle again (to high-contrast if was dark, or dark if was light)
+    await themeToggle.click();
+    const secondToggledTheme = await html.getAttribute('data-theme');
+    expect(secondToggledTheme).not.toBe(initialTheme);
+    expect(secondToggledTheme).not.toBe(toggledTheme);
+
+    // Toggle back to initial (third click in a 3-state cycle)
     await themeToggle.click();
     const finalTheme = await html.getAttribute('data-theme');
     expect(finalTheme).toBe(initialTheme);

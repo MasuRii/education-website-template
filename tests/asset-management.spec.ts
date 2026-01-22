@@ -26,6 +26,9 @@ interface ManifestEntry {
 }
 
 test.describe('Asset Management Integration', () => {
+  // Ensure tests run sequentially as they share the same manifest and assets directory
+  test.describe.configure({ mode: 'serial' });
+
   // Increase timeout as downloading assets can take time
   test.setTimeout(180000);
 

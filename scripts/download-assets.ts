@@ -50,7 +50,7 @@ const ASSETS_TO_DOWNLOAD: Asset[] = [
   { url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800', path: 'placeholders/courses/course-1.jpg' },
   { url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800', path: 'placeholders/courses/course-2.jpg' },
   { url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800', path: 'placeholders/courses/course-3.jpg' },
-  { url: 'https://images.unsplash.com/photo-1551288049-bbbda536639a?w=800', path: 'placeholders/courses/course-4.jpg' },
+  { url: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800', path: 'placeholders/courses/course-4.jpg' },
   { url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800', path: 'placeholders/courses/course-5.jpg' },
   { url: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800', path: 'placeholders/courses/course-6.jpg' },
   // Instructor Avatars

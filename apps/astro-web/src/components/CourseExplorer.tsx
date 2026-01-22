@@ -45,6 +45,7 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
 
   const getInstructor = (id: string) => instructors.find(i => i.id === id);
   const getCategory = (id: string) => categories.find(c => c.id === id);
+  const base = (import.meta.env.BASE_URL || '').replace(/\/$/, '');
 
   return (
     <div className="space-y-8">
@@ -138,6 +139,7 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
               course={course}
               instructor={getInstructor(course.instructorId)}
               category={getCategory(course.categoryId)}
+              onClick={() => window.location.href = `${base}/courses/${course.id}`}
             />
           ))}
         </div>

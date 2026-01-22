@@ -71,8 +71,9 @@
       ],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "completed",
+      "notes": "Verified 14 assets with bun run assets:verify and bun run assets:health. All passed."
     },
     {
       "id": "2.2",
@@ -85,8 +86,9 @@
       ],
       "effort": "M",
       "risk": "L",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "completed",
+      "notes": "No assets were missing or corrupted during verification."
     },
     {
       "id": "3.1",

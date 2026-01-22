@@ -4,15 +4,15 @@
 - Plan: prd.json
 - Notes: Initialized via ralph init.
 
-## Iteration 1 - 2026-01-23T07:18:00.000Z
-- Task: Fix duplicate base path in image URLs (Task 1.1, 1.2, 3.4)
+## Iteration 2 - 2026-01-23T07:25:00.000Z
+- Task: Asset verification (Task 2.1, 2.2)
 - Changes:
-  - Created `apps/astro-web/src/utils/paths.ts` with an idempotent `withBase` function.
-  - Updated `index.astro` to use the new `withBase` utility.
-  - Removed redundant `withBase` calls for already-transformed image paths in `index.astro`.
-  - Added unit tests for `withBase` in `apps/astro-web/src/utils/paths.test.ts`.
-- Why: Prevent duplicate base path prepending (e.g., `/base/base/assets/...`) which was causing 404 errors on images.
+  - Ran `bun run assets:verify` and `bun run assets:health`.
+  - Confirmed all 14 placeholder assets are present and healthy.
+- Why: Ensure data integrity and verify that image assets are correctly set up before proceeding with E2E tests.
 - Verification:
+  - `bun run assets:verify` passed (14/14).
+  - `bun run assets:health` passed (14/14).
   - `bun run typecheck` passed.
-  - `bun test` passed (including new tests).
-  - `bun run lint` passed (after autofix).
+  - `bun test` passed.
+  - `bun run lint` passed (1 warning).

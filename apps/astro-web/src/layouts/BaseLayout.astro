@@ -32,7 +32,10 @@ const {
           if (saved) {
             try {
               const parsed = JSON.parse(saved);
-              if (parsed?.state?.theme) return parsed.state.theme;
+              const theme = parsed?.state?.theme;
+              if (theme === 'light' || theme === 'dark' || theme === 'high-contrast') {
+                return theme;
+              }
             } catch {
               // Ignore parse errors, fallback to system preference
             }

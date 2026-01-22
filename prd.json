@@ -41,8 +41,9 @@
       ],
       "effort": "S",
       "risk": "M",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "completed",
+      "notes": "Moved withBase to a central utility in src/utils/paths.ts and removed redundant calls in index.astro"
     },
     {
       "id": "1.2",
@@ -55,8 +56,9 @@
       ],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "completed",
+      "notes": "Implemented idempotent withBase in src/utils/paths.ts"
     },
     {
       "id": "2.1",

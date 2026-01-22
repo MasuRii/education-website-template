@@ -7,10 +7,10 @@ import CardContent from '../components/ui/CardContent.astro';
 import CardFooter from '../components/ui/CardFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { fetchCategories, fetchCourses, fetchInstructors,fetchTestimonials } from '../utils/data';
-
-const base = import.meta.env.BASE_URL;
+import { withBase } from '../utils/paths';
 
 const allCourses = await fetchCourses();
+
 const categories = await fetchCategories();
 const testimonials = await fetchTestimonials();
 const instructors = await fetchInstructors();
@@ -49,13 +49,8 @@ const categoryIcons: Record<string, string> = {
   'book': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
 };
 
+// Helper to get icons
 const getCategoryIcon = (iconName: string) => categoryIcons[iconName] || categoryIcons['book'];
-
-// Helper to handle base path for URLs
-const withBase = (path: string) => {
-  if (path.startsWith('http') || path.startsWith('//')) return path;
-  return `${base}${path.startsWith('/') ? '' : '/'}${path}`;
-};
 ---
 
 <BaseLayout title="EduPlatform - Master New Skills Online">
@@ -137,10 +132,11 @@ const withBase = (path: string) => {
             <Card variant="glass" class="group h-full flex flex-col">
               <div class="aspect-video overflow-hidden relative">
                 <img 
-                  src={withBase(course.thumbnail)} 
+                  src={course.thumbnail} 
                   alt={course.title} 
                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
+
                 <Badge class="absolute top-4 left-4 bg-surface-primary/80 backdrop-blur-md">
                   {category?.name || 'Uncategorized'}
                 </Badge>
@@ -155,9 +151,10 @@ const withBase = (path: string) => {
                   {course.title}
                 </h3>
                 <div class="flex items-center gap-2 mt-auto pt-4 border-t border-border-subtle">
-                  <Avatar src={instructor ? withBase(instructor.avatar) : undefined} alt={instructor?.name} size="sm" />
+                  <Avatar src={instructor?.avatar} alt={instructor?.name} size="sm" />
                   <span class="text-xs text-text-secondary">{instructor?.name}</span>
                 </div>
+
               </CardContent>
               <CardFooter class="px-5 pb-5 pt-0 flex justify-between items-center">
                 <span class="text-lg font-bold text-text-primary">
@@ -223,8 +220,9 @@ const withBase = (path: string) => {
               &quot;{t.quote}&quot;
             </p>
             <div class="flex items-center gap-4">
-              <Avatar src={withBase(t.avatar)} alt={t.name} />
+              <Avatar src={t.avatar} alt={t.name} />
               <div>
+
                 <div class="font-bold text-text-primary">{t.name}</div>
                 <div class="text-xs text-text-tertiary uppercase tracking-wider">{t.role}</div>
               </div>

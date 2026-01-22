@@ -2,842 +2,208 @@
   "metadata": {
     "generated": true,
     "generator": "plan-command",
-    "createdAt": "2026-01-22T00:00:00.000Z",
-    "title": "Education Website Enhancement - Research, Theming, Asset Management, and Full Implementation",
-    "summary": "Comprehensive enhancement including education website best practices research, implementation of ALL discovered features (Course Navigation, Progress/Assessment UI, Certificates/Badges, Dashboard Views, Course Organization, Accessibility), improved light/dark mode support, asset management with MD5 verification, and robust testing.",
+    "createdAt": "2026-01-23T12:00:00.000Z",
+    "title": "Fix Image 404 Errors and Path Duplication",
+    "summary": "Fix duplicate base path in image URLs causing 404 errors, verify all images exist and are not corrupted, and implement comprehensive tests",
     "assumptions": [
-      "Project uses Astro 5.0+ with React 19+ components",
-      "Current theming system exists but needs enhancement",
-      "No dedicated asset management system currently in place",
-      "Existing test coverage is minimal (placeholder tests only)",
-      "Bun runtime is available for running tests",
-      "Playwright is configured for E2E testing",
-      "ALL research findings will be implemented across 6 feature categories"
+      "Astro base config is set to '/education-website-template'",
+      "Images are stored in 'public/assets/placeholders/'",
+      "Data files reference images with absolute paths like '/assets/placeholders/...'",
+      "The transformPaths function in data.ts is transforming paths but index.astro is applying withBase again"
     ],
-    "approach": "Three-phase approach: (1) Research Phase - comprehensive analysis of best practices, competitors, and accessibility; (2) Implementation Phase - execute all research findings across 6 categories; (3) Quality Phase - asset management, testing, and verification. Each phase has clear deliverables and verification criteria.",
+    "approach": "1) Fix duplicate path transformation in index.astro 2) Verify all images exist and pass checksum verification 3) Implement comprehensive E2E, integration, unit, and regression tests",
     "risks": [
       {
-        "risk": "Research scope may expand significantly, increasing implementation effort",
-        "likelihood": "High",
-        "impact": "High",
-        "mitigation": "Prioritize research findings and add phased implementation with milestone checkpoints"
-      },
-      {
-        "risk": "External research sources may become unavailable or outdated",
+        "risk": "Breaking other pages that depend on withBase for path transformation",
         "likelihood": "Low",
         "impact": "Medium",
-        "mitigation": "Use web archive and multiple sources for critical information"
+        "mitigation": "Test all affected pages after fix"
       },
       {
-        "risk": "Asset URLs may change or become 404 over time",
+        "risk": "Images may be corrupted or missing",
         "likelihood": "Medium",
         "impact": "Medium",
-        "mitigation": "Implement automated monitoring with curl checks and fallback strategies"
-      },
-      {
-        "risk": "Dark mode may have accessibility issues in edge cases",
-        "likelihood": "Medium",
-        "impact": "Medium",
-        "mitigation": "WCAG compliance testing and automated accessibility tests for both themes"
-      },
-      {
-        "risk": "MD5 checksum collisions for large asset sets",
-        "likelihood": "Low",
-        "impact": "High",
-        "mitigation": "Use SHA-256 as primary with MD5 as fallback for quick duplicate detection"
+        "mitigation": "Run asset verification and re-download if needed"
       }
     ],
-    "estimatedEffort": "2-3 weeks",
-    "totalTasks": 45
+    "estimatedEffort": "2-3 hours",
+    "totalTasks": 12
   },
   "items": [
     {
-      "id": "1",
-      "category": "research",
-      "description": "Research education website best practices and standards (2024-2025)",
-      "steps": [
-        "Search for modern education platform design patterns and UX research",
-        "Identify key components required for professional education platforms",
-        "Document curriculum structure requirements and course organization patterns",
-        "Research assessment and progress tracking UI patterns",
-        "Research certification and completion badge designs",
-        "Compile findings into docs/research/education-website-best-practices.md"
-      ],
-      "effort": "L",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
       "id": "1.1",
-      "category": "research",
-      "description": "Analyze top 5+ competitor education platforms",
+      "category": "impl",
+      "description": "Fix duplicate path transformation in index.astro by removing withBase calls for already-transformed paths",
       "steps": [
-        "Analyze Coursera: course structure, progress tracking, certificates",
-        "Analyze Udemy: course navigation, instructor profiles, reviews",
-        "Analyze edX: curriculum organization, assessment types, completion",
-        "Analyze Pluralsight: skill assessments, learning paths, dashboards",
-        "Analyze Khan Academy: gamification, progress visualization, navigation",
-        "Create comparison matrix in docs/research/competitor-analysis.md"
+        "Read index.astro to identify all withBase calls on image paths",
+        "Remove withBase calls for course.thumbnail, instructor.avatar, and testimonial.avatar",
+        "Keep withBase for navigation paths like /courses, /testimonials"
       ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
+      "effort": "S",
+      "risk": "M",
+      "passes": false,
+      "status": "actionable"
     },
     {
       "id": "1.2",
-      "category": "research",
-      "description": "Research accessibility requirements for education websites (WCAG 2.1 AA)",
-      "steps": [
-        "Review WCAG compliance requirements for education sector",
-        "Research screen reader optimization for course content",
-        "Document keyboard navigation requirements for complex interfaces",
-        "Research accessible assessment and quiz patterns",
-        "Create accessibility checklist in docs/research/accessibility-requirements.md"
-      ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "1.3",
-      "category": "research",
-      "description": "Research course navigation and organization patterns",
-      "steps": [
-        "Document curriculum hierarchy patterns (course > module > lesson)",
-        "Research breadcrumb navigation patterns for deep course structures",
-        "Analyze table of contents implementations",
-        "Research progress indicators within course navigation",
-        "Document sidebar vs top navigation for course content",
-        "Compile in docs/research/course-navigation-patterns.md"
-      ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "1.4",
-      "category": "research",
-      "description": "Research progress tracking and assessment UI patterns",
-      "steps": [
-        "Research progress bar designs and animations",
-        "Document completion percentage visualization methods",
-        "Analyze quiz/assessment result displays",
-        "Research skill assessment interfaces",
-        "Document achievement and milestone displays",
-        "Compile in docs/research/progress-assessment-patterns.md"
-      ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "1.5",
-      "category": "research",
-      "description": "Research certificate and badge design patterns",
-      "steps": [
-        "Analyze certificate generation and display patterns",
-        "Research badge system designs (achievements, skills, completions)",
-        "Document shareable credential designs",
-        "Research verification UI for certificates",
-        "Analyze gamification elements in education platforms",
-        "Compile in docs/research/certificate-badge-patterns.md"
-      ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "1.6",
-      "category": "research",
-      "description": "Research dashboard and analytics UI patterns",
-      "steps": [
-        "Analyze student dashboard layouts and key metrics",
-        "Research instructor dashboard analytics views",
-        "Document course completion analytics",
-        "Research time spent / learning analytics displays",
-        "Analyze goal setting and tracking interfaces",
-        "Compile in docs/research/dashboard-analytics-patterns.md"
-      ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "2",
-      "category": "docs",
-      "description": "Analyze research findings and create implementation requirements",
-      "steps": [
-        "Review all research documents and extract requirements",
-        "Categorize findings into 6 priority areas (Navigation, Progress, Certificates, Dashboards, Organization, Accessibility)",
-        "Create feature requirements matrix with implementation priority",
-        "Identify dependencies between features",
-        "Create docs/research/IMPLEMENTATION_REQUIREMENTS.md with task breakdown"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "3",
       "category": "impl",
-      "description": "Enhance light/dark mode CSS custom properties",
+      "description": "Update withBase function to detect and skip paths that already contain the base prefix",
       "steps": [
-        "Audit existing tokens.css for missing theme-aware variables",
-        "Add missing semantic color tokens for both themes",
-        "Ensure all component styles reference theme tokens instead of hardcoded colors",
-        "Verify contrast ratios meet WCAG AA for both themes",
-        "Test all 136+ CSS custom properties render correctly in both themes"
+        "Update withBase function to check if path starts with base",
+        "If path already contains base, return path unchanged",
+        "Add unit test for withBase function edge cases"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "actionable"
+    },
+    {
+      "id": "2.1",
+      "category": "impl",
+      "description": "Run asset verification to ensure all placeholder images exist and are not corrupted",
+      "steps": [
+        "Run 'bun run assets:verify' to check all images",
+        "Review any failed checksum verifications",
+        "Run 'bun run assets:health' for full health check"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "actionable"
+    },
+    {
+      "id": "2.2",
+      "category": "impl",
+      "description": "Re-download any missing or corrupted images",
+      "steps": [
+        "Identify any images that failed verification",
+        "Run 'bun run assets:download' to re-download assets",
+        "Verify checksum after re-download"
       ],
       "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
+      "risk": "L",
+      "passes": false,
+      "status": "actionable"
     },
     {
       "id": "3.1",
-      "category": "impl",
-      "description": "Implement system preference detection improvements",
+      "category": "test",
+      "description": "Implement E2E test for image loading on all pages to verify no 404 errors",
       "steps": [
-        "Enhance themeStore to respect system preference changes in real-time",
-        "Add listener for system theme changes (prefers-color-scheme)",
-        "Test system theme toggle triggers correct theme switch",
-        "Verify localStorage persistence works across sessions"
+        "Create new test file tests/image-loading.spec.ts",
+        "Test homepage (index.astro) course thumbnails load correctly",
+        "Test courses page loads all course images",
+        "Test instructor profiles load instructor avatars",
+        "Test testimonials page loads user avatars",
+        "Verify no 404 errors in browser console"
       ],
-      "effort": "S",
+      "effort": "M",
       "risk": "L",
-      "passes": true,
-      "status": "done"
+      "passes": false,
+      "status": "actionable"
     },
     {
       "id": "3.2",
-      "category": "impl",
-      "description": "Prevent FOUC (Flash of Unstyled Content) for theme",
+      "category": "test",
+      "description": "Implement E2E test to verify image URLs are correctly formed (no duplicate base path)",
       "steps": [
-        "Add inline script in BaseLayout.astro to set theme before page render",
-        "Ensure theme script runs before any CSS loads to prevent flash",
-        "Test no FOUC on page refresh and initial load",
-        "Verify dark mode doesn't flash on initial load for dark system preference"
+        "Create test that intercepts image requests",
+        "Verify images are loaded from correct URL pattern",
+        "Verify no requests have /education-website-template/education-website-template/ pattern"
       ],
       "effort": "S",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
+      "risk": "L",
+      "passes": false,
+      "status": "actionable"
+    },
+    {
+      "id": "3.3",
+      "category": "test",
+      "description": "Implement integration test for fetchData path transformation",
+      "steps": [
+        "Create unit test for transformPaths function",
+        "Test that paths starting with /assets/ get base prepended",
+        "Test that paths already containing base are not double-transformed",
+        "Test HTTP URLs are not modified"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "actionable"
+    },
+    {
+      "id": "3.4",
+      "category": "test",
+      "description": "Implement unit test for withBase helper function",
+      "steps": [
+        "Create test for withBase function in index.astro",
+        "Test relative paths get base prepended",
+        "Test absolute paths get base prepended correctly",
+        "Test HTTP URLs are returned unchanged",
+        "Test paths already containing base are not double-transformed"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "actionable"
+    },
+    {
+      "id": "3.5",
+      "category": "test",
+      "description": "Add regression test to existing regression.spec.ts for image loading",
+      "steps": [
+        "Add test case that verifies course thumbnails load on dashboard",
+        "Add test that verifies instructor avatars display correctly",
+        "Add test that navigates through course cards and verifies images load"
+      ],
+      "effort": "S",
+      "risk": "L",
+      "passes": false,
+      "status": "actionable"
     },
     {
       "id": "4.1",
-      "category": "impl",
-      "description": "Implement course navigation components (Breadcrumbs)",
+      "category": "test",
+      "description": "Run full Playwright test suite to verify fix doesn't break existing functionality",
       "steps": [
-        "Create apps/astro-web/src/components/ui/Breadcrumbs.astro",
-        "Create apps/astro-web/src/components/ui/Breadcrumbs.tsx (React version)",
-        "Implement dynamic breadcrumb generation from current route",
-        "Support course hierarchy: Course > Module > Lesson",
-        "Add responsive design (truncate on mobile)",
-        "Test in all pages with proper theme support"
+        "Run 'npx playwright test' for all tests",
+        "Fix any failing tests",
+        "Verify 100% pass rate"
       ],
       "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "4.2",
-      "category": "impl",
-      "description": "Implement course navigation components (Table of Contents)",
-      "steps": [
-        "Create apps/astro-web/src/components/course/TableOfContents.tsx",
-        "Implement collapsible TOC with current lesson highlighting",
-        "Add smooth scroll to section on click",
-        "Show progress indicators for each section",
-        "Support keyboard navigation (arrow keys)",
-        "Test with long course content (50+ lessons)"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "4.3",
-      "category": "impl",
-      "description": "Implement course navigation components (Course Sidebar)",
-      "steps": [
-        "Create apps/astro-web/src/components/course/CourseSidebar.tsx",
-        "Display module/lesson hierarchy with expandable sections",
-        "Show completion status icons for each lesson",
-        "Add current lesson highlighting and highlighting",
-        "Support drag-and-drop reordering (instructor mode)",
-        "Implement responsive design (collapsible on mobile)"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "4.4",
-      "category": "impl",
-      "description": "Implement course navigation components (Lesson Navigator)",
-      "steps": [
-        "Create apps/astro-web/src/components/course/LessonNavigator.tsx",
-        "Add Previous/Next lesson navigation buttons",
-        "Show lesson progress (completed/current/locked)",
-        "Implement keyboard shortcuts (Left/Right arrow)",
-        "Add lesson completion checkbox",
-        "Test with various course lengths"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
+      "risk": "L",
+      "passes": false,
+      "status": "actionable"
     },
     {
       "id": "5.1",
-      "category": "impl",
-      "description": "Implement progress tracking components (Progress Bar)",
+      "category": "test",
+      "description": "Run Lighthouse CI audit to verify image loading doesn't affect performance",
       "steps": [
-        "Enhance existing ProgressBar component with animations",
-        "Add determinate/indeterminate states",
-        "Support multiple progress types (course, module, lesson)",
-        "Add tooltip showing exact percentage on hover",
-        "Implement color coding (green=complete, blue=in-progress, gray=locked)",
-        "Test with both light and dark themes"
+        "Run 'bun run lighthouse' to audit performance",
+        "Verify no images cause performance degradation",
+        "Ensure 90+ scores on all Lighthouse metrics"
       ],
       "effort": "S",
       "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "5.2",
-      "category": "impl",
-      "description": "Implement progress tracking components (Circular Progress)",
-      "steps": [
-        "Create apps/astro-web/src/components/ui/CircularProgress.tsx",
-        "Implement SVG-based circular progress indicator",
-        "Add animation on progress change",
-        "Support center text (percentage or custom)",
-        "Add size variants (sm, md, lg, xl)",
-        "Test with various progress values"
-      ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "5.3",
-      "category": "impl",
-      "description": "Implement progress tracking components (Progress Dashboard Widget)",
-      "steps": [
-        "Create apps/astro-web/src/components/dashboard/ProgressWidget.tsx",
-        "Display overall course completion with visualizations",
-        "Show learning streaks and consistency metrics",
-        "Add weekly goal progress chart",
-        "Display time spent this week vs goal",
-        "Implement Nano Stores for progress state management"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "5.4",
-      "category": "impl",
-      "description": "Implement assessment result component",
-      "steps": [
-        "Create apps/astro-web/src/components/assessment/AssessmentResult.tsx",
-        "Display score with visual feedback (pass/fail)",
-        "Show question breakdown (correct/incorrect)",
-        "Add time taken and comparison to average",
-        "Display skill improvement recommendations",
-        "Support retry option for failed assessments"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
+      "passes": false,
+      "status": "actionable"
     },
     {
       "id": "6.1",
-      "category": "impl",
-      "description": "Implement certificate component",
-      "steps": [
-        "Create apps/astro-web/src/components/certificate/CertificateCard.tsx",
-        "Design certificate layout with recipient name and course title",
-        "Add issue date and verification ID",
-        "Implement share to LinkedIn button",
-        "Add download as PDF functionality",
-        "Test with both light and dark themes"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "6.2",
-      "category": "impl",
-      "description": "Implement badge/achievement component system",
-      "steps": [
-        "Create apps/astro-web/src/components/badge/Badge.tsx",
-        "Design multiple badge types (completion, skill, streak, special)",
-        "Add badge rarity levels (common, rare, epic, legendary)",
-        "Implement badge tooltip with description",
-        "Add animated reveal for new badges",
-        "Create badge collection view component"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "6.3",
-      "category": "impl",
-      "description": "Implement certificate verification page",
-      "steps": [
-        "Create apps/astro-web/src/pages/certificate/verify.astro",
-        "Add certificate ID input field",
-        "Implement verification API endpoint",
-        "Display verified certificate details",
-        "Add anti-tamper validation",
-        "Test with valid and invalid certificate IDs"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "7.1",
-      "category": "impl",
-      "description": "Implement comprehensive student dashboard",
-      "steps": [
-        "Create apps/astro-web/src/components/dashboard/StudentDashboard.tsx",
-        "Display enrolled courses with progress",
-        "Show recent activity and learning history",
-        "Add recommended courses section",
-        "Display achievements and badges earned",
-        "Implement responsive grid layout"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "7.2",
-      "category": "impl",
-      "description": "Implement instructor dashboard analytics",
-      "steps": [
-        "Create apps/astro-web/src/components/dashboard/InstructorDashboard.tsx",
-        "Display student enrollment statistics",
-        "Show course completion rates over time",
-        "Add revenue and earnings metrics",
-        "Display student feedback and ratings",
-        "Implement date range filtering"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "7.3",
-      "category": "impl",
-      "description": "Implement learning analytics charts",
-      "steps": [
-        "Create apps/astro-web/src/components/analytics/LearningChart.tsx",
-        "Implement activity heatmap (like GitHub contributions)",
-        "Add weekly progress bar chart",
-        "Display skill progression over time",
-        "Implement time distribution pie chart",
-        "Use Chart.js or Recharts for visualizations"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "7.4",
-      "category": "impl",
-      "description": "Implement goal setting and tracking",
-      "steps": [
-        "Create apps/astro-web/src/components/dashboard/GoalTracker.tsx",
-        "Add weekly learning goal input",
-        "Display progress toward daily/weekly goals",
-        "Add streak counter (consecutive days)",
-        "Implement goal completion notifications",
-        "Show goal history and trends"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "8.1",
-      "category": "impl",
-      "description": "Implement course card enhancement",
-      "steps": [
-        "Enhance apps/astro-web/src/components/ui/CourseCard.tsx",
-        "Add progress indicator overlay",
-        "Display instructor avatar and name",
-        "Show rating and review count",
-        "Add category and difficulty tags",
-        "Implement hover animations"
-      ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "8.2",
-      "category": "impl",
-      "description": "Implement curriculum hierarchy display",
-      "steps": [
-        "Create apps/astro-web/src/components/course/CurriculumDisplay.tsx",
-        "Display course hierarchy (sections > modules > lessons)",
-        "Add expand/collapse functionality",
-        "Show lesson types (video, quiz, reading, assignment)",
-        "Display estimated time per lesson",
-        "Add progress indicators per module"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "8.3",
-      "category": "impl",
-      "description": "Implement course outline accordion",
-      "steps": [
-        "Create apps/astro-web/src/components/course/CourseOutline.tsx",
-        "Use accordion pattern for modules",
-        "Show lesson count and duration per module",
-        "Add completion status per lesson",
-        "Support keyboard navigation",
-        "Implement smooth animations"
-      ],
-      "effort": "S",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "8.4",
-      "category": "impl",
-      "description": "Implement module progress tracker",
-      "steps": [
-        "Create apps/astro-web/src/components/course/ModuleProgress.tsx",
-        "Display individual module completion",
-        "Show lessons remaining in module",
-        "Add module prerequisite indicators",
-        "Implement unlock logic for locked modules",
-        "Test with multi-module courses"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "9.1",
-      "category": "impl",
-      "description": "Implement comprehensive accessibility improvements",
-      "steps": [
-        "Audit all existing components for WCAG 2.1 AA compliance",
-        "Add ARIA labels to all interactive elements",
-        "Implement focus trap for modals and dropdowns",
-        "Add skip-to-content links on all pages",
-        "Ensure keyboard navigation works for all features",
-        "Test with screen reader (NVDA/VoiceOver)"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "9.2",
-      "category": "impl",
-      "description": "Implement reduced motion support",
-      "steps": [
-        "Add CSS prefers-reduced-motion queries to all animations",
-        "Update Framer Motion components to respect reduced motion",
-        "Add toggle to disable animations in settings",
-        "Test animations disable correctly",
-        "Ensure transitions still work for hover/focus states"
-      ],
-      "effort": "S",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "9.3",
-      "category": "impl",
-      "description": "Implement high contrast mode support",
-      "steps": [
-        "Add high-contrast color tokens to tokens.css",
-        "Create high-contrast theme variant",
-        "Implement high-contrast mode toggle",
-        "Ensure all UI elements visible in high contrast",
-        "Test with Windows High Contrast mode",
-        "Verify focus indicators visible"
-      ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "9.4",
-      "category": "impl",
-      "description": "Implement screen reader optimizations",
-      "steps": [
-        "Add live regions for dynamic content updates",
-        "Implement proper heading hierarchy (h1-h6)",
-        "Add descriptive alt text for all images",
-        "Implement landmark regions (main, nav, aside, footer)",
-        "Add ARIA descriptions for complex components",
-        "Test with NVDA and VoiceOver"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "10",
-      "category": "impl",
-      "description": "Create asset download and management script",
-      "steps": [
-        "Create scripts/download-assets.ts with proper TypeScript types",
-        "Implement download function with retry logic (3 attempts max)",
-        "Add timeout handling for slow/unresponsive URLs",
-        "Create progress indicator for downloads",
-        "Save assets to apps/astro-web/public/assets/"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "10.1",
-      "category": "impl",
-      "description": "Implement MD5/SHA-256 checksum generation and verification",
-      "steps": [
-        "Create asset-manifest.json to track all downloaded assets",
-        "Generate SHA-256 checksum for each downloaded asset (primary)",
-        "Add MD5 as fallback for quick duplicate detection",
-        "Store checksums in asset-manifest.json with file metadata",
-        "Implement verify-checksums script to detect corrupted files"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "10.2",
-      "category": "impl",
-      "description": "Implement duplicate detection system",
-      "steps": [
-        "Check checksum before adding new assets to avoid duplicates",
-        "If duplicate detected, log warning and skip download",
-        "Create scripts/list-assets.ts to display all managed assets",
-        "Add command bun run assets:deduplicate to clean up duplicates",
-        "Test by attempting to download same asset twice"
-      ],
-      "effort": "S",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "10.3",
-      "category": "impl",
-      "description": "Implement 404 detection and graceful handling with curl",
-      "steps": [
-        "Test each URL with curl before downloading",
-        "Check HTTP status code (200 = success, 404 = not found)",
-        "Log all 404 URLs to assets/404-assets.log",
-        "Add retry with different user-agent if blocked",
-        "Create fallback placeholder handling for failed downloads",
-        "Add timeout and redirect handling"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "10.4",
-      "category": "impl",
-      "description": "Create asset health check script",
-      "steps": [
-        "Create scripts/check-asset-health.ts for batch verification",
-        "Test all assets in public/assets/ using curl",
-        "Check file integrity (checksum matches manifest)",
-        "Report corrupted, missing, or duplicate assets",
-        "Exit with error code if critical assets are missing",
-        "Create scripts/clean-assets.ts for maintenance"
-      ],
-      "effort": "S",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "11.1",
-      "category": "test",
-      "description": "Create unit tests for theme store",
-      "steps": [
-        "Create apps/astro-web/src/stores/themeStore.test.ts",
-        "Test themeStore initialization with no localStorage",
-        "Test themeStore initialization with saved theme preference",
-        "Test toggleTheme function switches correctly",
-        "Test theme persistence to localStorage",
-        "Test system preference listener"
-      ],
-      "effort": "S",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "11.2",
-      "category": "test",
-      "description": "Create unit tests for all new UI components",
-      "steps": [
-        "Create tests for Breadcrumbs, TableOfContents, CourseSidebar",
-        "Create tests for ProgressBar, CircularProgress, ProgressWidget",
-        "Create tests for CertificateCard, Badge components",
-        "Create tests for StudentDashboard, InstructorDashboard",
-        "Create tests for CourseCard, CurriculumDisplay",
-        "Ensure 80%+ code coverage for all components"
-      ],
-      "effort": "L",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "11.3",
-      "category": "test",
-      "description": "Create regression test suite for user flows",
-      "steps": [
-        "Create tests/regression.spec.ts for critical user flows",
-        "Test login -> dashboard -> course -> progress tracking flow",
-        "Test course enrollment and completion flow",
-        "Test theme toggle doesn't break any functionality",
-        "Test all navigation links work correctly",
-        "Document regression test results"
-      ],
-      "effort": "M",
-      "risk": "M",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "11.4",
-      "category": "test",
-      "description": "Create error handling tests",
-      "steps": [
-        "Test network failure handling in data fetching",
-        "Test 404 page displays correctly for invalid routes",
-        "Test broken/missing asset handling (graceful degradation)",
-        "Test invalid localStorage data handling",
-        "Test theme toggle with JavaScript disabled",
-        "Test component error boundaries"
-      ],
-      "effort": "S",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "11.5",
-      "category": "test",
-      "description": "Create accessibility tests",
-      "steps": [
-        "Create tests/accessibility.spec.ts with axe-core",
-        "Test all new components for WCAG violations",
-        "Test keyboard navigation for all interactive elements",
-        "Test screen reader announcements",
-        "Test focus management in modals/dropdowns",
-        "Test reduced motion preferences"
-      ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "11.6",
-      "category": "test",
-      "description": "Create integration tests for asset management",
-      "steps": [
-        "Create tests/asset-management.spec.ts",
-        "Test asset download script with valid URLs",
-        "Test 404 detection logs correct information",
-        "Test duplicate detection prevents redundant downloads",
-        "Test checksum verification catches corruption"
-      ],
-      "effort": "S",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "12",
-      "category": "test",
-      "description": "Run comprehensive test suite and verify quality",
-      "steps": [
-        "Run bun test for all unit tests",
-        "Run npx playwright test for all E2E tests",
-        "Run axe-core accessibility tests",
-        "Verify all tests pass (100% success rate)",
-        "Generate test coverage report",
-        "Fix any failing tests"
-      ],
-      "effort": "M",
-      "risk": "L",
-      "passes": true,
-      "status": "done"
-    },
-    {
-      "id": "13",
       "category": "cleanup",
-      "description": "Final verification, documentation, and cleanup",
+      "description": "Final verification - run dev server and check browser console for 404 errors",
       "steps": [
-        "Run full build and verify no errors",
-        "Run lighthouse audit for performance scores (90+ all categories)",
-        "Verify all accessibility tests pass (WCAG 2.1 AA)",
-        "Update README.md with new commands and features",
-        "Update all existing ADRs with new decisions",
-        "Create FINAL_REPORT.md documenting all implemented features",
-        "Mark all prd.json tasks as complete"
+        "Start dev server with 'bun run dev'",
+        "Navigate to homepage and open browser DevTools",
+        "Check Network tab for any failed image requests",
+        "Verify console has no 404 errors for images"
       ],
       "effort": "S",
       "risk": "L",
-      "passes": true,
-      "status": "done"
+      "passes": false,
+      "status": "actionable"
     }
   ]
 }

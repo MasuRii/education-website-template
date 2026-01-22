@@ -1,6 +1,6 @@
 import { describe, expect,it } from 'bun:test';
 
-import { fetchCourses, fetchInstructors, fetchUsers } from './data';
+import { fetchCourses, fetchData, fetchInstructors, fetchUsers } from './data';
 
 describe('Data Fetching Utilities', () => {
   it('should fetch courses successfully', async () => {
@@ -30,5 +30,15 @@ describe('Data Fetching Utilities', () => {
     const courses1 = await fetchCourses();
     const courses2 = await fetchCourses();
     expect(courses1).toBe(courses2); // Same reference due to promise caching
+  });
+
+  it('should throw error when data file is not found', async () => {
+    // We expect it to throw an error for a non-existent file
+    try {
+      await fetchData('non-existent.json');
+      expect(true).toBe(false); // Should not reach here
+    } catch (error: any) {
+      expect(error.message).toContain('Could not find data file');
+    }
   });
 });

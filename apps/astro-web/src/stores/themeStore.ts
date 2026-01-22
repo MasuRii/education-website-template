@@ -55,7 +55,10 @@ if (typeof window !== 'undefined') {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (parsed?.state?.theme) return parsed.state.theme;
+        const theme = parsed?.state?.theme;
+        if (theme === 'light' || theme === 'dark' || theme === 'high-contrast') {
+          return theme;
+        }
       } catch (e) {
         console.error('Error parsing theme from localStorage', e);
       }

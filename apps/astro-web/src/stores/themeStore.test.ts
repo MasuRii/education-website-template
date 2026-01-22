@@ -137,4 +137,18 @@ describe('themeStore', () => {
     // Should remain high-contrast
     expect(themeStore.get()).toBe('high-contrast');
   });
+
+  it('should handle invalid theme value in localStorage gracefully', () => {
+    localStorage.setItem(THEME_KEY, JSON.stringify({ state: { theme: 'invalid-theme' } }));
+    const { themeStore } = require('./themeStore');
+    // Should fall back to default (light)
+    expect(themeStore.get()).toBe('light');
+  });
+
+  it('should handle corrupted JSON in localStorage gracefully', () => {
+    localStorage.setItem(THEME_KEY, 'corrupted-non-json-data');
+    const { themeStore } = require('./themeStore');
+    // Should fall back to default (light)
+    expect(themeStore.get()).toBe('light');
+  });
 });

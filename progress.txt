@@ -1,6 +1,13 @@
 # Ralph Progress
 
 
+## Iteration 43 - 2026-01-22
+- Task ID: 11.5
+- Description: Create accessibility tests
+- What changed: Implemented a comprehensive accessibility testing suite using `@axe-core/playwright`. Created `tests/accessibility.spec.ts` covering automated WCAG scans across Home, Courses, Dashboard, Pricing, and Login pages. Fixed several accessibility violations discovered during testing: improved color contrast for brand primary and rarity badges in both light and dark themes, added missing `aria-label` and ID-linked labels to all `select` and `input` elements, and ensured `AchievementBadge` components use high-contrast text. Verified focus trapping in the `MobileMenu`, `aria-live` announcements in `GoalTracker`, and the correct application of reduced motion preferences. Achieved 100% pass rate in the accessibility test suite.
+- Files modified: tests/accessibility.spec.ts, apps/astro-web/src/styles/tokens.css, apps/astro-web/src/styles/dark-theme.css, apps/astro-web/src/components/badge/AchievementBadge.tsx, apps/astro-web/src/components/badge/AchievementBadgeCollection.tsx, apps/astro-web/src/components/CourseExplorer.tsx, apps/astro-web/src/components/dashboard/InstructorDashboard.tsx, apps/astro-web/src/components/analytics/LearningChart.tsx, apps/astro-web/src/stores/accessibilityStore.ts, package.json, prd.json, progress.txt
+- Status transition: active -> done
+
 ## Iteration 42 - 2026-01-22
 - Task ID: 11.4
 - Description: Create error handling tests

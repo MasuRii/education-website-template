@@ -3,9 +3,9 @@
 
 :root {
   /* Brand Colors - Sophisticated Education Palette */
-  --color-brand-primary: #2563eb;
+  --color-brand-primary: #1d4ed8;
   --color-brand-primary-light: #3b82f6;
-  --color-brand-primary-dark: #1d4ed8;
+  --color-brand-primary-dark: #1e3a8a;
   --color-brand-primary-subtle: #eff6ff;
 
   --color-brand-secondary: #7c3aed;
@@ -78,7 +78,7 @@
   --color-status-upcoming: var(--color-neutral-300);
 
   /* Badge Rarity Colors */
-  --color-rarity-common: var(--color-neutral-400);
+  --color-rarity-common: var(--color-neutral-600);
   --color-rarity-rare: var(--color-brand-primary);
   --color-rarity-epic: var(--color-brand-secondary);
   --color-rarity-legendary: var(--color-warning);

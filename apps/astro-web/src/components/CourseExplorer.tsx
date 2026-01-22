@@ -66,8 +66,9 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:w-1/2">
           <div>
-            <label className="text-sm font-medium text-text-secondary mb-2 block">Category</label>
+            <label htmlFor="category-filter" className="text-sm font-medium text-text-secondary mb-2 block">Category</label>
             <select 
+              id="category-filter"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="w-full h-10 px-3 rounded-md border border-border-primary bg-surface-primary text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary"
@@ -80,8 +81,9 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
           </div>
 
           <div>
-            <label className="text-sm font-medium text-text-secondary mb-2 block">Level</label>
+            <label htmlFor="level-filter" className="text-sm font-medium text-text-secondary mb-2 block">Level</label>
             <select 
+              id="level-filter"
               value={selectedLevel}
               onChange={(e) => setSelectedLevel(e.target.value)}
               className="w-full h-10 px-3 rounded-md border border-border-primary bg-surface-primary text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary"
@@ -94,8 +96,9 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
           </div>
 
           <div>
-            <label className="text-sm font-medium text-text-secondary mb-2 block">Sort By</label>
+            <label htmlFor="sort-filter" className="text-sm font-medium text-text-secondary mb-2 block">Sort By</label>
             <select 
+              id="sort-filter"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               className="w-full h-10 px-3 rounded-md border border-border-primary bg-surface-primary text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary"

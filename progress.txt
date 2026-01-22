@@ -1,6 +1,13 @@
 # Ralph Progress
 
 
+## Iteration 41 - 2026-01-22
+- Task ID: 11.3
+- Description: Create regression test suite for user flows
+- What changed: Created a comprehensive regression test suite in `tests/regression.spec.ts` covering critical user flows: mock authentication with demo account, dashboard landing, course discovery via search and filtering, deep navigation to lessons, and lesson completion status persistence. Verified that theme preferences persist across page transitions and reloads. Fixed a bug in `LoginContent.tsx` where redirects didn't account for the application's base path. Enabled course navigation from the `CourseExplorer` component. Documented results in `docs/test/regression-results.md`. Verified with 100% pass rate in Playwright.
+- Files modified: tests/regression.spec.ts, apps/astro-web/src/components/LoginContent.tsx, apps/astro-web/src/components/CourseExplorer.tsx, docs/test/regression-results.md, prd.json, progress.txt
+- Status transition: pending -> active -> done
+
 ## Iteration 40 - 2026-01-22
 - Task ID: 11.1
 - Description: Create unit tests for theme store

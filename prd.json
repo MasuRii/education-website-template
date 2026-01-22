@@ -743,7 +743,7 @@
       "description": "Create regression test suite for user flows",
       "steps": [
         "Create tests/regression.spec.ts for critical user flows",
-        "Test login → dashboard → course → progress tracking flow",
+        "Test login -> dashboard -> course -> progress tracking flow",
         "Test course enrollment and completion flow",
         "Test theme toggle doesn't break any functionality",
         "Test all navigation links work correctly",
@@ -751,8 +751,8 @@
       ],
       "effort": "M",
       "risk": "M",
-      "passes": false,
-      "status": "pending"
+      "passes": true,
+      "status": "done"
     },
     {
       "id": "11.4",

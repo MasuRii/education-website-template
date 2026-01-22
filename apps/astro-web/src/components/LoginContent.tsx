@@ -9,6 +9,7 @@ import { Input } from './ui/Input';
 
 export const LoginContent: React.FC = () => {
   const $isLoading = useStore(isLoading);
+  const base = import.meta.env.BASE_URL;
   
   const [formData, setFormData] = useState({
     email: '',
@@ -26,7 +27,7 @@ export const LoginContent: React.FC = () => {
         type: 'success'
       });
       // Redirect to dashboard
-      window.location.href = '/dashboard';
+      window.location.href = `${base}/dashboard`;
     } else {
       addToast({
         message: error.get() || 'Login failed. Please check your credentials.',
@@ -43,7 +44,7 @@ export const LoginContent: React.FC = () => {
       message: 'Logged in with demo account.',
       type: 'success'
     });
-    window.location.href = '/dashboard';
+    window.location.href = `${base}/dashboard`;
   };
 
   return (

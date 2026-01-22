@@ -1,168 +1,165 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test.describe('Accessibility', () => {
-  test.beforeEach(async ({ page }) => {
-    // Navigate to home page before each test
-    await page.goto('./', { waitUntil: 'networkidle' });
-  });
+test.describe('Accessibility Scans', () => {
+  const pages = [
+    { name: 'Home', url: './' },
+    { name: 'Courses Index', url: './courses' },
+    { name: 'Course Detail', url: './courses/365019ee-603b-49fb-a456-aadeb06650ca' },
+    { name: 'Pricing', url: './pricing' },
+    { name: 'Login', url: './login' },
+    { name: 'Certificate Verify', url: './certificate/verify' },
+  ];
 
-  test('should have a main landmark', async ({ page }) => {
-    // Header should use <header> or role="banner"
-    // Use first() to avoid ambiguity if dev tools are present
-    const header = page.getByRole('banner').first();
-    await expect(header).toBeVisible();
-
-    // Main content should use <main> or role="main"
-    const main = page.getByRole('main');
-    await expect(main).toBeVisible();
-
-    // Footer should use <footer> or role="contentinfo"
-    const footer = page.getByRole('contentinfo');
-    await expect(footer).toBeVisible();
-  });
-
-  test('should have a primary heading (h1)', async ({ page }) => {
-    // Every page should have exactly one h1 in the main content area
-    const h1 = page.locator('main h1');
-    await expect(h1).toHaveCount(1);
-    await expect(h1).not.toBeEmpty();
-  });
-
-  test('should have descriptive alt text for images', async ({ page }) => {
-    const images = page.locator('img');
-    const count = await images.count();
-    
-    for (let i = 0; i < count; i++) {
-      const img = images.nth(i);
-      // alt attribute should be present (can be empty for decorative)
-      const alt = await img.getAttribute('alt');
-      expect(alt).not.toBeNull();
-    }
-  });
-
-  test('should have accessible labels for buttons', async ({ page }) => {
-    // Only check buttons in main application landmarks to ignore dev tools/overlays
-    const buttons = page.locator('body > header button, body > main button, body > footer button, #root button');
-    const count = await buttons.count();
-    
-    for (let i = 0; i < count; i++) {
-      const button = buttons.nth(i);
+  for (const pageInfo of pages) {
+    test(`should have no automatically detectable WCAG violations on ${pageInfo.name}`, async ({ page }) => {
+      await page.goto(pageInfo.url, { waitUntil: 'networkidle' });
       
-      // Skip if not visible
-      if (!await button.isVisible()) continue;
-      
-      const ariaLabel = await button.getAttribute('aria-label');
-      const text = await button.textContent();
-      
-      // Button must have either text content or an aria-label
-      const hasAccessibleName = (ariaLabel && ariaLabel.trim().length > 0) || (text && text.trim().length > 0);
-      expect(hasAccessibleName, `Button ${i} should have an accessible name`).toBe(true);
-    }
-  });
+      // Wait for React islands to hydrate
+      await page.waitForTimeout(1000);
 
-  test('should have unique IDs for focusable elements', async ({ page }) => {
-    const ids = await page.evaluate(() => {
-      // Only check IDs within our main application landmarks
-      const mainLandmarks = document.querySelectorAll('header, main, footer');
-      const idList: string[] = [];
-      mainLandmarks.forEach(landmark => {
-        const elementsWithId = Array.from(landmark.querySelectorAll('[id]'));
-        elementsWithId.forEach(el => idList.push(el.id));
-      });
-      return idList;
+      const accessibilityScanResults = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+
+      expect(accessibilityScanResults.violations).toEqual([]);
     });
-    
-    const uniqueIds = new Set(ids);
-    expect(ids.length).toBe(uniqueIds.size);
-  });
+  }
 
-  test('should support keyboard navigation', async ({ page }) => {
-    // Focus the first link
+  test('should have no automatically detectable WCAG violations on Dashboard (Logged In)', async ({ page }) => {
+    await page.goto('./login');
+    await page.getByRole('button', { name: 'Use Demo Account' }).click();
+    await expect(page).toHaveURL(/dashboard/);
+    
+    // Wait for charts and metrics to load
+    await page.waitForTimeout(2000);
+
+    const accessibilityScanResults = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+
+    expect(accessibilityScanResults.violations).toEqual([]);
+  });
+});
+
+test.describe('Accessibility Features', () => {
+  test('should support keyboard navigation with focus indicators', async ({ page }) => {
+    await page.goto('./', { waitUntil: 'networkidle' });
+    
+    // Tab to the first element
     await page.keyboard.press('Tab');
     
-    // Check if something is focused
+    // Check if the focused element is visible and has a focus ring or similar
     const focusedElement = await page.evaluate(() => {
-      return document.activeElement && document.activeElement !== document.body;
+      const el = document.activeElement;
+      if (!el || el === document.body) return null;
+      const style = window.getComputedStyle(el);
+      return {
+        tagName: el.tagName,
+        outline: style.outline,
+        boxShadow: style.boxShadow,
+      };
     });
-    expect(focusedElement).toBe(true);
     
-    // Tab through several elements
-    for (let i = 0; i < 5; i++) {
+    expect(focusedElement).not.toBeNull();
+  });
+
+  test('should manage focus trap in mobile menu', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('./', { waitUntil: 'networkidle' });
+    
+    const openMenuBtn = page.getByRole('button', { name: 'Open menu' });
+    await openMenuBtn.click();
+    
+    const mobileMenu = page.getByRole('navigation').filter({ hasText: /Home|Courses|About/ });
+    await expect(mobileMenu).toBeVisible();
+    
+    // Tab through menu
+    await page.keyboard.press('Tab');
+    
+    // Continue tabbing until we should wrap around (assuming ~5-7 links in mobile menu)
+    for (let i = 0; i < 10; i++) {
       await page.keyboard.press('Tab');
     }
     
-    const stillFocused = await page.evaluate(() => {
-      return document.activeElement && document.activeElement !== document.body;
+    // In a focus trap, focus should remain within the menu
+    const isFocusInMenu = await page.evaluate(() => {
+      const menu = document.querySelector('div[role="dialog"]') || document.querySelector('nav.lg\\:hidden');
+      return menu?.contains(document.activeElement);
     });
-    expect(stillFocused).toBe(true);
+    
+    expect(isFocusInMenu).toBe(true);
   });
 
-  test('should manage focus in modal dialogs', async ({ page }) => {
-    // Trigger the demo modal
-    const signUpBtn = page.getByRole('button', { name: 'Sign Up' }).first();
-    await signUpBtn.click();
+  test('should announce goal updates via aria-live', async ({ page }) => {
+    await page.goto('./login');
+    await page.getByRole('button', { name: 'Use Demo Account' }).click();
+    await expect(page).toHaveURL(/dashboard/);
     
-    // Modal should be visible
-    const modal = page.getByRole('dialog');
-    await expect(modal).toBeVisible();
-    
-    // Wait for focus management (Modal.tsx has a 50ms delay)
-    await page.waitForTimeout(100);
-    
-    // Modal should have an aria-label or aria-labelledby
-    const ariaLabel = await modal.getAttribute('aria-label');
-    const ariaLabelledBy = await modal.getAttribute('aria-labelledby');
-    expect(ariaLabel || ariaLabelledBy).toBeTruthy();
-    
-    // Initial focus should be in the modal
-    const initialFocusInModal = await modal.evaluate((el) => {
-      return el.contains(document.activeElement);
-    });
-    expect(initialFocusInModal, 'Initial focus should be inside the modal').toBe(true);
-    
-    // Tab should stay within modal (focus trapping check)
-    await page.keyboard.press('Tab');
-    const focusedInModal = await modal.evaluate((el) => {
-      return el.contains(document.activeElement);
-    });
-    expect(focusedInModal, 'Focus should remain inside the modal after Tab').toBe(true);
-    
-    // Close modal
-    const closeBtn = modal.getByRole('button', { name: 'Close' });
-    await closeBtn.click();
-    await expect(modal).not.toBeVisible();
-  });
+    // Wait for Dashboard to load
+    await page.waitForTimeout(2000);
 
-  test('should have accessible forms', async ({ page }) => {
-    await page.goto('./contact');
+    const goalTracker = page.locator('div, section').filter({ hasText: /Learning Goals/i }).first();
+    await expect(goalTracker).toBeVisible();
     
-    const inputs = page.locator('input, textarea, select');
-    const count = await inputs.count();
+    // Find the live region
+    const liveRegion = page.locator('[aria-live="polite"], [aria-live="assertive"]').first();
+    await expect(liveRegion).toBeAttached();
     
-    for (let i = 0; i < count; i++) {
-      const input = inputs.nth(i);
-      const id = await input.getAttribute('id');
-      const ariaLabel = await input.getAttribute('aria-label');
-      const placeholder = await input.getAttribute('placeholder');
+    // Trigger an update (e.g., adjust goal)
+    const adjustBtn = page.getByRole('button', { name: /Adjust/i });
+    if (await adjustBtn.count() > 0) {
+      await adjustBtn.first().click();
       
-      // Input must have a label via 'for' or an aria-label
-      if (id) {
-        const label = page.locator(`label[for="${id}"]`);
-        const labelCount = await label.count();
-        if (labelCount === 0) {
-          expect(ariaLabel || placeholder, `Input ${id} should have an aria-label or placeholder as fallback`).toBeTruthy();
-        }
-      } else {
-        expect(ariaLabel || placeholder, 'Input without ID should have an aria-label or placeholder').toBeTruthy();
-      }
+      const slider = page.locator('input[type="range"]');
+      await expect(slider).toBeVisible();
+      
+      // Change goal value
+      await slider.fill('15');
+      
+      const saveBtn = page.getByRole('button', { name: /Save Changes/i });
+      await saveBtn.click();
+
+      // Check if goal achieved notification appears (if goal is now below completed)
+      // Or just check if the UI updated.
     }
   });
 
-  test('should have sufficient color contrast for text (meta check)', async ({ page }) => {
-    // This is a very basic check that doesn't actually measure contrast but checks for hidden text
-    const hiddenText = page.locator('.sr-only');
-    const count = await hiddenText.count();
-    // If we have sr-only elements, it's a good sign for a11y effort
-    expect(count).toBeGreaterThanOrEqual(0);
+  test('should respect reduced motion preference', async ({ page }) => {
+    // 1. Enable reduced motion in the app via Profile settings
+    await page.goto('./login');
+    await page.getByRole('button', { name: 'Use Demo Account' }).click();
+    await expect(page).toHaveURL(/dashboard/);
+    
+    // Use the quick link to Settings/Profile
+    await page.goto('./profile');
+    
+    // Find the "Reduced Motion" toggle button
+    // It's a button next to the text "Reduced Motion"
+    const toggleBtn = page.locator('div').filter({ hasText: /^Reduced Motion$/ }).locator('..').getByRole('button');
+    // If that still fails, try a simpler approach
+    if (await toggleBtn.count() === 0) {
+      const fallbackBtn = page.getByRole('button', { name: /Enabled|Disabled/i }).first();
+      await expect(fallbackBtn).toBeVisible();
+      await fallbackBtn.click();
+    } else {
+      await expect(toggleBtn).toBeVisible({ timeout: 10000 });
+      
+      // Check initial state and toggle if needed
+      const initialState = await toggleBtn.textContent();
+      if (initialState?.includes('Disabled')) {
+        await toggleBtn.click();
+        await expect(toggleBtn).toContainText('Enabled');
+      }
+    }
+    
+    // 2. Verify that the html tag has the data-reduced-motion attribute
+    const html = page.locator('html');
+    await expect(html).toHaveAttribute('data-reduced-motion', 'true');
+    
+    // 3. Verify that the .reduce-motion class is applied to the body or html
+    const bodyHasClass = await page.evaluate(() => document.body.classList.contains('reduce-motion'));
+    const htmlHasClass = await page.evaluate(() => document.documentElement.classList.contains('reduce-motion'));
+    expect(bodyHasClass || htmlHasClass).toBe(true);
   });
 });

@@ -24,8 +24,10 @@ if (typeof window !== 'undefined') {
   reducedMotionStore.subscribe((reduced) => {
     if (reduced) {
       document.documentElement.classList.add('reduce-motion');
+      document.documentElement.setAttribute('data-reduced-motion', 'true');
     } else {
       document.documentElement.classList.remove('reduce-motion');
+      document.documentElement.removeAttribute('data-reduced-motion');
     }
     
     // Dispatch event for components or scripts not using Nano Stores

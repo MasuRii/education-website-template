@@ -97,7 +97,7 @@ export const AchievementBadge: React.FC<AchievementBadgeProps> = ({
 
       {/* Rarity Label */}
       <div 
-        className="mt-3 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-inverse"
+        className="mt-3 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-white"
         style={{ backgroundColor: badgeColor }}
       >
         {rarity}

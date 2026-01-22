@@ -42,6 +42,7 @@
   "author": "MasuRii",
   "license": "MIT",
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
     "@lhci/cli": "^0.15.1",
     "@playwright/test": "^1.57.0",
     "@types/axios": "^0.14.4",

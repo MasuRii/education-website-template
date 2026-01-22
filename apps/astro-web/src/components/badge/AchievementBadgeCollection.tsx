@@ -42,14 +42,14 @@ export const AchievementBadgeCollection: React.FC<AchievementBadgeCollectionProp
         <div className="flex items-center gap-2">
           <button 
             onClick={() => setViewMode('grid')}
-            className={`p-2 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-brand-primary text-inverse' : 'bg-surface-secondary text-secondary hover:bg-surface-tertiary'}`}
+            className={`p-2 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-brand-primary text-white' : 'bg-surface-secondary text-secondary hover:bg-surface-tertiary'}`}
             aria-label="Grid view"
           >
             <LayoutGrid className="w-5 h-5" />
           </button>
           <button 
             onClick={() => setViewMode('list')}
-            className={`p-2 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-brand-primary text-inverse' : 'bg-surface-secondary text-secondary hover:bg-surface-tertiary'}`}
+            className={`p-2 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-brand-primary text-white' : 'bg-surface-secondary text-secondary hover:bg-surface-tertiary'}`}
             aria-label="List view"
           >
             <List className="w-5 h-5" />
@@ -64,6 +64,7 @@ export const AchievementBadgeCollection: React.FC<AchievementBadgeCollectionProp
           <input
             type="text"
             placeholder="Search badges..."
+            aria-label="Search badges"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-primary border border-primary focus:ring-2 focus:ring-brand-primary/20 outline-none text-sm"
@@ -75,6 +76,7 @@ export const AchievementBadgeCollection: React.FC<AchievementBadgeCollectionProp
           <select
             value={selectedType}
             onChange={(e) => setSelectedType(e.target.value)}
+            aria-label="Filter by type"
             className="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-primary border border-primary appearance-none outline-none text-sm capitalize"
           >
             {badgeTypes.map(type => (
@@ -88,6 +90,7 @@ export const AchievementBadgeCollection: React.FC<AchievementBadgeCollectionProp
           <select
             value={selectedRarity}
             onChange={(e) => setSelectedRarity(e.target.value)}
+            aria-label="Filter by rarity"
             className="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-primary border border-primary appearance-none outline-none text-sm capitalize"
           >
             {rarities.map(rarity => (
@@ -135,7 +138,7 @@ export const AchievementBadgeCollection: React.FC<AchievementBadgeCollectionProp
                     <div className="flex items-center gap-2">
                       <h3 className="font-bold text-primary truncate">{badge.name}</h3>
                       <span 
-                        className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-inverse"
+                        className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-white"
                         style={{ backgroundColor: `var(--color-rarity-${badge.rarity})` }}
                       >
                         {badge.rarity}

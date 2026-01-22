@@ -69,8 +69,8 @@ const ActivityHeatmap = () => {
   return (
     <div className="flex flex-col space-y-2">
       <div className="flex justify-between items-center mb-2">
-        <h4 className="text-sm font-medium text-gray-500">Learning Activity (Last 12 Weeks)</h4>
-        <div className="flex items-center space-x-1 text-[10px] text-gray-400">
+        <h4 className="text-sm font-medium text-text-secondary">Learning Activity (Last 12 Weeks)</h4>
+        <div className="flex items-center space-x-1 text-[10px] text-text-secondary font-medium">
           <span>Less</span>
           <div className="w-2 h-2 bg-gray-200 dark:bg-gray-800 rounded-sm"></div>
           <div className="w-2 h-2 bg-blue-200 dark:bg-blue-900 rounded-sm"></div>

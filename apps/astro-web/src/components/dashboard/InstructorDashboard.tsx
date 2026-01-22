@@ -101,6 +101,7 @@ export const InstructorDashboard: React.FC<InstructorDashboardProps> = ({
           <select 
             value={dateRange} 
             onChange={(e) => setDateRange(e.target.value)}
+            aria-label="Select analytics date range"
             className="bg-surface-secondary border border-border-primary rounded-lg px-3 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer hover:border-brand-primary transition-colors"
           >
             <option value="7d">Last 7 Days</option>

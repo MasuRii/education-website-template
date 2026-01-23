@@ -50,3 +50,15 @@
     - `bun run lint`: Passed
     - `bun test`: No tests found
 - Notes: Standardized code formatting and added Tailwind CSS class sorting.
+
+## Iteration 5 - Git Hooks Installation 2026-01-24
+- Task: Install **Husky** & **lint-staged**
+- Changes:
+    - Installed `husky` and `lint-staged`.
+    - Initialized Husky and configured `lint-staged` in `package.json`.
+    - Updated `.husky/pre-commit` to run `lint-staged`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: No tests found
+- Notes: Laid the foundation for pre-commit hooks to ensure code quality before commits.

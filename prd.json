@@ -57,8 +57,14 @@
     {
       "category": "functional",
       "description": "Install **Husky** & **lint-staged**.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Install `husky` and `lint-staged` dev dependencies",
+        "Initialize husky with `bunx husky init`",
+        "Add `lint-staged` configuration to `package.json`",
+        "Verify `prepare` script exists in `package.json`",
+        "Verify `.husky/pre-commit` exists"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

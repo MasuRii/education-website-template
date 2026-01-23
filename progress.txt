@@ -42,3 +42,17 @@
   - `bun test` passed (30/30 tests).
   - `bun run typecheck` passed.
   - `bun run lint` passed (1 warning).
+
+## Iteration 5 - 2026-01-23T11:55:00.000Z
+- Task: Regression test for image loading (Task 3.5)
+- Changes:
+  - Added "Flow: Image Asset Integrity in High-Impact Areas" to `tests/regression.spec.ts`.
+  - Updated `apps/astro-web/src/pages/instructors.astro` to include alt text for instructor avatars.
+  - Verified the new regression test passes using `bun x playwright test tests/regression.spec.ts`.
+- Why: Ensure high-impact areas (Dashboard, Instructors, Course Explorer) have working images as part of the main regression suite.
+- Verification:
+  - `tests/regression.spec.ts` new test case passed.
+  - `bun run build` completed successfully.
+  - `bun run typecheck` passed.
+  - `bun test` passed.
+  - `bun run lint` passed (1 warning).

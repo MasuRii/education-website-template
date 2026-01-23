@@ -121,4 +121,92 @@ test.describe('Regression - Critical User Flows', () => {
     await coursesLink.click();
     await expect(page).toHaveURL(/courses/);
   });
+
+  test('Flow: Image Asset Integrity in High-Impact Areas', async ({ page }) => {
+    // 1. Check Dashboard course thumbnails (Student View)
+    // Go to dashboard directly - it has a fallback mock user for demo
+    await page.goto('./dashboard');
+    
+    // Wait for the dashboard content to load
+    await expect(page.getByText('Continue Learning')).toBeVisible({ timeout: 10000 });
+    
+    // Check course thumbnails in "Continue Learning" and "Recommended for You"
+    // CourseCard has aria-label starting with "Course:"
+    const courseCards = page.locator('[aria-label^="Course:"]');
+    const cardCount = await courseCards.count();
+    expect(cardCount, 'No course cards found on dashboard').toBeGreaterThan(0);
+    
+    for (let i = 0; i < cardCount; i++) {
+      const card = courseCards.nth(i);
+      const img = card.locator('img').first();
+      
+      // Ensure image is visible
+      await expect(img).toBeVisible();
+      
+      const isLoaded = await img.evaluate((element: HTMLImageElement) => {
+        return element.complete && element.naturalWidth > 0;
+      });
+      const src = await img.getAttribute('src');
+      expect(isLoaded, `Course thumbnail ${src} failed to load on dashboard (card ${i})`).toBe(true);
+    }
+
+    // 2. Check Instructor avatars on Instructors page
+    await page.goto('./instructors');
+    await expect(page.locator('h1')).toContainText('Learn from the');
+    
+    const instructorAvatars = page.locator('img[alt$="Profile"]'); 
+    const avatarCount = await instructorAvatars.count();
+    expect(avatarCount).toBeGreaterThan(0);
+    
+    for (let i = 0; i < Math.min(avatarCount, 8); i++) {
+      const img = instructorAvatars.nth(i);
+      await expect(img).toBeVisible();
+      
+      const isLoaded = await img.evaluate((element: HTMLImageElement) => {
+        return element.complete && element.naturalWidth > 0;
+      });
+      const src = await img.getAttribute('src');
+      expect(isLoaded, `Instructor avatar ${src} failed to load`).toBe(true);
+    }
+
+    // 3. Navigate through course cards and verify images
+    await page.goto('./courses');
+    await expect(page.locator('h1')).toContainText('Explore Our Courses');
+    
+    const exploreCourseCards = page.locator('[aria-label^="Course:"]');
+    const exploreCardCount = await exploreCourseCards.count();
+    expect(exploreCardCount).toBeGreaterThan(0);
+
+    for (let i = 0; i < Math.min(exploreCardCount, 2); i++) {
+      const card = exploreCourseCards.nth(i);
+      const thumbnail = card.locator('img').first();
+      
+      await expect(thumbnail).toBeVisible();
+      const isLoaded = await thumbnail.evaluate((element: HTMLImageElement) => {
+        return element.complete && element.naturalWidth > 0;
+      });
+      expect(isLoaded, `Course card ${i} thumbnail failed to load`).toBe(true);
+      
+      // Navigate to detail
+      await card.click();
+      
+      // On detail page, check for images
+      await page.waitForLoadState('networkidle');
+      const detailImages = page.locator('img');
+      const detailImageCount = await detailImages.count();
+      expect(detailImageCount).toBeGreaterThan(0);
+      
+      // Check the first image (usually hero)
+      const firstImg = detailImages.first();
+      await expect(firstImg).toBeVisible();
+      const isHeroLoaded = await firstImg.evaluate((element: HTMLImageElement) => {
+        return element.complete && element.naturalWidth > 0;
+      });
+      expect(isHeroLoaded, `Course detail image failed to load for card ${i}`).toBe(true);
+      
+      await page.goBack();
+      await expect(page.locator('h1')).toContainText('Explore Our Courses');
+    }
+  });
 });
+

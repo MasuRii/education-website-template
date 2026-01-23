@@ -167,8 +167,9 @@
       ],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "completed",
+      "notes": "Added 'Flow: Image Asset Integrity in High-Impact Areas' to regression.spec.ts. Improved instructors.astro by adding alt text to avatars."
     },
     {
       "id": "4.1",

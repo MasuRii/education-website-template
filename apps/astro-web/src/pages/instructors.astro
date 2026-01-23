@@ -57,7 +57,7 @@ const allSpecialties = [...new Set(instructors.flatMap(inst => inst.expertise))]
         <Card hover class="flex flex-col h-full overflow-hidden">
           <CardHeader class="pb-2">
             <div class="flex items-start justify-between mb-4">
-              <Avatar src={instructor.avatar} size="xl" />
+              <Avatar src={instructor.avatar} alt={`${instructor.name} Profile`} size="xl" />
               <div class="flex gap-2">
                 {instructor.socialLinks.linkedin && (
                   <a href={instructor.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-brand-primary transition-colors">

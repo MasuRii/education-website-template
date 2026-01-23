@@ -2,8 +2,8 @@
  * Utility to handle base path for URLs in the application.
  * Makes it easier to deploy to subpaths like GitHub Pages.
  */
-export const withBase = (path: string): string => {
-  const base = (import.meta.env?.BASE_URL || '').replace(/\/$/, '');
+export const withBase = (path: string, overrideBase?: string): string => {
+  const base = (overrideBase ?? import.meta.env?.BASE_URL ?? '').replace(/\/$/, '');
   
   if (!path) return '';
   

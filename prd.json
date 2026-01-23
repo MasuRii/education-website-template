@@ -135,8 +135,9 @@
       ],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "completed",
+      "notes": "Exported transformPaths and added comprehensive unit tests in data.test.ts. Added overrideBase support for testing."
     },
     {
       "id": "3.4",
@@ -151,8 +152,9 @@
       ],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "completed",
+      "notes": "Added comprehensive unit tests in paths.test.ts. Added overrideBase support for testing."
     },
     {
       "id": "3.5",

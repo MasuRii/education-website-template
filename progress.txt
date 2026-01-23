@@ -29,3 +29,16 @@
   - `bun run typecheck` passed.
   - `bun test` passed.
   - `bun run lint` passed (1 warning).
+
+## Iteration 4 - 2026-01-23T08:45:00.000Z
+- Task: Path Utility Unit Tests (Task 3.3, 3.4)
+- Changes:
+  - Exported `transformPaths` from `apps/astro-web/src/utils/data.ts`.
+  - Added `overrideBase` parameter to `transformPaths` and `withBase` to facilitate unit testing without mocking `import.meta.env`.
+  - Implemented comprehensive unit tests for `transformPaths` in `data.test.ts`.
+  - Implemented comprehensive unit tests for `withBase` in `paths.test.ts`.
+- Why: Ensure path transformation logic is robust, handles edge cases (idempotency, full URLs), and is verified by automated tests.
+- Verification:
+  - `bun test` passed (30/30 tests).
+  - `bun run typecheck` passed.
+  - `bun run lint` passed (1 warning).

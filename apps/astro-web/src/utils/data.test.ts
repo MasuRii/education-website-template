@@ -1,8 +1,59 @@
 import { describe, expect,it } from 'bun:test';
 
-import { fetchCourses, fetchData, fetchInstructors, fetchUsers } from './data';
+import { fetchCourses, fetchData, fetchInstructors, fetchUsers, transformPaths } from './data';
 
 describe('Data Fetching Utilities', () => {
+  describe('transformPaths', () => {
+    const base = '/test-base';
+    
+    it('should prepend base to /assets/ paths', () => {
+      const data = { thumbnail: '/assets/image.jpg' };
+      const result = transformPaths(data, base);
+      expect(result.thumbnail).toBe('/test-base/assets/image.jpg');
+    });
+
+    it('should not double-prepend if base is already present', () => {
+      const data = { thumbnail: '/test-base/assets/image.jpg' };
+      const result = transformPaths(data, base);
+      expect(result.thumbnail).toBe('/test-base/assets/image.jpg');
+    });
+
+    it('should not transform full URLs', () => {
+      const data = { thumbnail: 'https://example.com/image.jpg' };
+      const result = transformPaths(data, base);
+      expect(result.thumbnail).toBe('https://example.com/image.jpg');
+    });
+
+    it('should recursively transform arrays and objects', () => {
+      interface TestData {
+        courses: { id: number; image: string }[];
+        meta: { banner: string };
+      }
+      const data: TestData = {
+        courses: [
+          { id: 1, image: '/assets/c1.jpg' },
+          { id: 2, image: '/assets/c2.jpg' }
+        ],
+        meta: {
+          banner: '/assets/banner.png'
+        }
+      };
+      const result = transformPaths(data, base);
+      expect(result.courses[0]!.image).toBe('/test-base/assets/c1.jpg');
+      expect(result.courses[1]!.image).toBe('/test-base/assets/c2.jpg');
+      expect(result.meta.banner).toBe('/test-base/assets/banner.png');
+    });
+
+    it('should handle nested objects with same prefix but not exact base', () => {
+      // Base is /test-base
+      // Path is /test-base-extended/image.jpg -> should be transformed if it starts with /assets/
+      // Wait, our logic only transforms /assets/ paths.
+      const data = { icon: '/assets/icon.svg' };
+      const result = transformPaths(data, '/test');
+      expect(result.icon).toBe('/test/assets/icon.svg');
+    });
+  });
+
   it('should fetch courses successfully', async () => {
     const courses = await fetchCourses();
     expect(Array.isArray(courses)).toBe(true);

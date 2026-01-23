@@ -16,8 +16,8 @@ const requestCache = new Map<string, Promise<unknown>>();
 /**
  * Helper to recursively transform absolute asset paths to include the base path.
  */
-const transformPaths = <T>(data: T): T => {
-  const base = (import.meta.env?.BASE_URL || '').replace(/\/$/, '');
+export const transformPaths = <T>(data: T, overrideBase?: string): T => {
+  const base = (overrideBase ?? import.meta.env?.BASE_URL ?? '').replace(/\/$/, '');
   if (!base || base === '/') return data;
 
   const transform = (obj: unknown): unknown => {

@@ -22,9 +22,14 @@
       "category": "functional",
       "description": "Configure `tsconfig.json` (Strict Mode).",
       "steps": [
-        "Add verification steps for this item."
+        "Enable `strict` mode",
+        "Enable `noUnusedLocals`",
+        "Enable `noUnusedParameters`",
+        "Enable `noImplicitReturns`",
+        "Enable `noFallthroughCasesInSwitch`",
+        "Verify with `bun run typecheck`"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "category": "functional",

@@ -2,6 +2,7 @@
   "extends": [
     "next/core-web-vitals",
     "plugin:security/recommended",
-    "plugin:sonarjs/recommended"
+    "plugin:sonarjs/recommended",
+    "prettier"
   ]
 }

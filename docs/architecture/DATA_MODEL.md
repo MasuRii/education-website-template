@@ -7,7 +7,9 @@
 ## 1. Entities
 
 ### User (`User`)
+
 Represents a student or instructor.
+
 ```typescript
 interface User {
   id: string; // UUID
@@ -21,7 +23,9 @@ interface User {
 ```
 
 ### Course (`Course`)
+
 The core product.
+
 ```typescript
 interface Course {
   id: string; // UUID
@@ -47,7 +51,9 @@ interface Course {
 ```
 
 ### Module (`Module`)
+
 A section of a course (e.g., "Chapter 1").
+
 ```typescript
 interface Module {
   id: string; // UUID
@@ -58,7 +64,9 @@ interface Module {
 ```
 
 ### Lesson (`Lesson`)
+
 A specific learning unit.
+
 ```typescript
 interface Lesson {
   id: string; // UUID
@@ -74,7 +82,9 @@ interface Lesson {
 ```
 
 ### Enrollment (`Enrollment`)
+
 Connects a User to a Course.
+
 ```typescript
 interface Enrollment {
   id: string; // UUID
@@ -88,6 +98,7 @@ interface Enrollment {
 ```
 
 ### Review (`Review`)
+
 ```typescript
 interface Review {
   id: string;
@@ -100,10 +111,13 @@ interface Review {
 ```
 
 ## 2. Relationships (Mock DB)
+
 Since we are using a JSON file/Mock DB initially, we will simulate relational integrity:
+
 - **Cascading Deletes:** Not strictly enforced in JSON but handled by API logic.
 - **Foreign Keys:** `instructorId`, `courseId`, `userId` must exist.
 - **Indexes:** We will create "lookup maps" in memory for fast access (e.g., `coursesBySlug`).
 
 ## 3. Zod Validation
+
 All API inputs and Mock Data loading will be validated against strict Zod schemas to ensure type safety at runtime.

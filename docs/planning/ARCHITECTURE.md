@@ -14,39 +14,48 @@ The architecture follows a **Hybrid Static/Dynamic** model. Core content (market
 ## 2. Technology Stack Selection
 
 ### 2.1 Core Framework: Next.js (App Router)
+
 **Decision:** Next.js 14+ with App Router.
 **Rationale:**
-*   **Hybrid Rendering:** Supports both Static Site Generation (SSG) for marketing pages/blogs (crucial for SEO) and Server Side Rendering (SSR) for dynamic course listings.
-*   **React Server Components (RSC):** Reduces client-side JavaScript bundle size, improving Core Web Vitals (LCP/TBT).
-*   **Ecosystem:** Massive plugin ecosystem, excellent image optimization (`next/image`), and font handling (`next/font`) built-in.
+
+- **Hybrid Rendering:** Supports both Static Site Generation (SSG) for marketing pages/blogs (crucial for SEO) and Server Side Rendering (SSR) for dynamic course listings.
+- **React Server Components (RSC):** Reduces client-side JavaScript bundle size, improving Core Web Vitals (LCP/TBT).
+- **Ecosystem:** Massive plugin ecosystem, excellent image optimization (`next/image`), and font handling (`next/font`) built-in.
 
 #### Trade-off Analysis: Next.js vs Astro
-| Feature | Next.js (Selected) | Astro (Alternative) |
-| :--- | :--- | :--- |
-| **Primary Use Case** | Web Apps & Complex Sites | Content-Focused Static Sites |
-| **State Management** | Native React Context/Hooks | Islands Architecture (Opt-in) |
-| **Ecosystem** | Massive (Auth, Payments, SAAS) | Growing, focused on content |
-| **Template Fit** | Better for templates that might evolve into LMS/Apps | Best for pure brochure/blog sites |
-| **Decision** | **Next.js** chosen to allow users to scale from a simple site to a full LMS without rewriting. | |
+
+| Feature              | Next.js (Selected)                                                                             | Astro (Alternative)               |
+| :------------------- | :--------------------------------------------------------------------------------------------- | :-------------------------------- |
+| **Primary Use Case** | Web Apps & Complex Sites                                                                       | Content-Focused Static Sites      |
+| **State Management** | Native React Context/Hooks                                                                     | Islands Architecture (Opt-in)     |
+| **Ecosystem**        | Massive (Auth, Payments, SAAS)                                                                 | Growing, focused on content       |
+| **Template Fit**     | Better for templates that might evolve into LMS/Apps                                           | Best for pure brochure/blog sites |
+| **Decision**         | **Next.js** chosen to allow users to scale from a simple site to a full LMS without rewriting. |                                   |
 
 ### 2.2 Styling: Tailwind CSS + Shadcn/UI
+
 **Decision:** Tailwind CSS with Shadcn/UI (Radix Primitives).
 **Rationale:**
-*   **Customizability:** Utility-first approach allows rapid theming via `tailwind.config.ts`.
-*   **Ownership:** Shadcn/UI provides component code ownership (copy-paste), preventing vendor lock-in to a component library package.
-*   **Accessibility:** Built on Radix UI primitives, ensuring WCAG 2.1 compliance for interactive elements (Dropdowns, Dialogs).
+
+- **Customizability:** Utility-first approach allows rapid theming via `tailwind.config.ts`.
+- **Ownership:** Shadcn/UI provides component code ownership (copy-paste), preventing vendor lock-in to a component library package.
+- **Accessibility:** Built on Radix UI primitives, ensuring WCAG 2.1 compliance for interactive elements (Dropdowns, Dialogs).
 
 ### 2.3 Language: TypeScript
+
 **Decision:** TypeScript (Strict Mode).
 **Rationale:**
-*   **Safety:** Provides type safety for the `config` object and data models.
-*   **DX:** Improved autocomplete and self-documentation for developers adopting the template.
+
+- **Safety:** Provides type safety for the `config` object and data models.
+- **DX:** Improved autocomplete and self-documentation for developers adopting the template.
 
 ### 2.4 Data Layer: Repository Pattern (Adapter)
+
 **Decision:** Repository Pattern to abstract data sources.
 **Rationale:**
-*   **Decoupling:** The UI never knows where data comes from (MDX, Contentful, Strapi).
-*   **Flexibility:** Default implementation uses **Contentlayer** (or similar MDX loader). Users can switch to a Headless CMS by writing a new Adapter.
+
+- **Decoupling:** The UI never knows where data comes from (MDX, Contentful, Strapi).
+- **Flexibility:** Default implementation uses **Contentlayer** (or similar MDX loader). Users can switch to a Headless CMS by writing a new Adapter.
 
 ## 3. High-Level Architecture Diagram
 
@@ -59,13 +68,13 @@ graph TD
     subgraph "Application Layer (Next.js)"
         Router[App Router]
         Layouts[Global Layouts]
-        
+
         subgraph "Features"
             Mkt[Marketing Pages]
             Course[Course Catalog]
             Blog[Blog Engine]
         end
-        
+
         Config[Theme/Site Config]
     end
 
@@ -73,7 +82,7 @@ graph TD
         Repo[Repository Interface]
         AdapterMDX[MDX Adapter (Default)]
         AdapterCMS[CMS Adapter (Optional)]
-        
+
         MDXFile[Local MDX Files]
         API[(Headless CMS API)]
     end
@@ -81,14 +90,14 @@ graph TD
     Browser --> Router
     Router --> Layouts
     Layouts --> Mkt & Course & Blog
-    
+
     Mkt & Course & Blog --> Repo
     Repo -->|Implements| AdapterMDX
     Repo -.->|Implements| AdapterCMS
-    
+
     AdapterMDX --> MDXFile
     AdapterCMS --> API
-    
+
     Layouts --> Config
 ```
 
@@ -133,9 +142,10 @@ We use a modified **Atomic Design**:
 
 ## 6. Data Layer Design (The "Adapter")
 
-To ensure the template works with *any* data source, we define strict interfaces.
+To ensure the template works with _any_ data source, we define strict interfaces.
 
 ### 6.1 Core Interfaces
+
 ```typescript
 // src/types/index.ts
 
@@ -158,6 +168,7 @@ export interface CourseRepository {
 ```
 
 ### 6.2 The Default Implementation (MDX)
+
 ```typescript
 // src/lib/api/courses-mdx.ts
 import { allCourses } from 'contentlayer/generated';
@@ -167,18 +178,18 @@ export const courseService: CourseRepository = {
   async getAllCourses() {
     return allCourses.map(mapMDXToCourse);
   },
-  
+
   async getCourseBySlug(slug) {
     const post = allCourses.find((p) => p.slug === slug);
     return post ? mapMDXToCourse(post) : null;
   },
-  
+
   async searchCourses(query) {
     // Basic in-memory search for MDX
     return allCourses
-      .filter(c => c.title.toLowerCase().includes(query.toLowerCase()))
+      .filter((c) => c.title.toLowerCase().includes(query.toLowerCase()))
       .map(mapMDXToCourse);
-  }
+  },
 };
 ```
 
@@ -187,6 +198,7 @@ export const courseService: CourseRepository = {
 The `site.config.ts` file acts as the "Control Panel" for the template. It is fully typed.
 
 ### 7.1 Type Definition
+
 ```typescript
 // src/types/config.ts
 
@@ -206,29 +218,30 @@ export interface SiteConfig {
     newsletter: boolean;
   };
   branding: {
-    themeColor: "slate" | "blue" | "violet" | "orange"; // Maps to Tailwind colors
+    themeColor: 'slate' | 'blue' | 'violet' | 'orange'; // Maps to Tailwind colors
     radius: number;
   };
 }
 ```
 
 ### 7.2 User Configuration
+
 ```typescript
 // src/config/site.ts
-import { SiteConfig } from "@/types/config";
+import { SiteConfig } from '@/types/config';
 
 export const siteConfig: SiteConfig = {
-  name: "EduTemplate University",
-  description: "An open-source education platform.",
-  url: "https://edu-template.com",
-  ogImage: "https://edu-template.com/og.jpg",
+  name: 'EduTemplate University',
+  description: 'An open-source education platform.',
+  url: 'https://edu-template.com',
+  ogImage: 'https://edu-template.com/og.jpg',
   links: {
-    twitter: "https://twitter.com/shadcn",
-    github: "https://github.com/shadcn-ui/ui",
+    twitter: 'https://twitter.com/shadcn',
+    github: 'https://github.com/shadcn-ui/ui',
   },
   mainNav: [
-    { title: "Courses", href: "/courses" },
-    { title: "About", href: "/about" },
+    { title: 'Courses', href: '/courses' },
+    { title: 'About', href: '/about' },
   ],
   features: {
     blog: true,
@@ -236,7 +249,7 @@ export const siteConfig: SiteConfig = {
     newsletter: true,
   },
   branding: {
-    themeColor: "blue",
+    themeColor: 'blue',
     radius: 0.5,
   },
 };

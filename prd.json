@@ -104,8 +104,9 @@
       ],
       "effort": "M",
       "risk": "L",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "completed",
+      "notes": "Implemented in tests/image-loading.spec.ts. Verified that all images load correctly on Home, Courses, Instructors, Testimonials, and Dashboard pages."
     },
     {
       "id": "3.2",
@@ -118,8 +119,9 @@
       ],
       "effort": "S",
       "risk": "L",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "completed",
+      "notes": "Implemented in tests/image-loading.spec.ts. Found and fixed a double-prefix bug in transformPaths utility."
     },
     {
       "id": "3.3",

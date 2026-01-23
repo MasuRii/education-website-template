@@ -28,8 +28,9 @@ This file contains critical operational details that AI agents should know when 
 - <!-- e.g., API layer patterns -->
 
 ### Environment Setup
-- <!-- e.g., Required environment variables -->
-- <!-- e.g., Local development prerequisites -->
+- **BASE_URL**: Handled by Astro and needs to be respected in path utilities. `import.meta.env.BASE_URL` usually includes a trailing slash.
+- **E2E Testing**: Playwright requires the server to be built (`bun run build`) before running `bun run preview`. Use `bun x playwright test` for reliable execution.
+
 
 ## Common Gotchas & Lessons Learned
 

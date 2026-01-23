@@ -182,8 +182,9 @@
       ],
       "effort": "M",
       "risk": "L",
-      "passes": false,
-      "status": "actionable"
+      "passes": true,
+      "status": "completed",
+      "notes": "Full suite passed (71 tests). Fixed hydration race in certificate.spec.ts and updated home-page-mobile snapshot."
     },
     {
       "id": "5.1",

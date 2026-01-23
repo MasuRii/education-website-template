@@ -3,6 +3,9 @@ import { expect,test } from '@playwright/test';
 test.describe('Certificate Verification', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('./certificate/verify');
+    // Wait for hydration
+    await expect(page.locator('button:has-text("Verify")')).toBeVisible();
+    await page.waitForTimeout(500); // Give React a moment to hydrate
   });
 
   test('should display verification form', async ({ page }) => {

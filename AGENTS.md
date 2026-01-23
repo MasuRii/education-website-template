@@ -29,7 +29,7 @@ This file contains critical operational details that AI agents should know when 
 
 ### Environment Setup
 - **BASE_URL**: Handled by Astro and needs to be respected in path utilities. `import.meta.env.BASE_URL` usually includes a trailing slash.
-- **E2E Testing**: Playwright requires the server to be built (`bun run build`) before running `bun run preview`. Use `bun x playwright test` for reliable execution.
+- **E2E Testing**: Playwright requires the server to be built (`bun run build`) before running `bun run preview`. Use `bun x playwright test` for reliable execution. When testing React islands (`client:load`), ensure you wait for hydration before interacting with elements (e.g., adding a small timeout or waiting for a specific interactive element) to avoid race conditions where React resets DOM state.
 
 
 ## Common Gotchas & Lessons Learned

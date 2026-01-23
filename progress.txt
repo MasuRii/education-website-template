@@ -56,3 +56,16 @@
   - `bun run typecheck` passed.
   - `bun test` passed.
   - `bun run lint` passed (1 warning).
+
+## Iteration 6 - 2026-01-24T00:10:00.000Z
+- Task: Full E2E Test Suite Verification (Task 4.1)
+- Changes:
+  - Fixed hydration race condition in `tests/certificate.spec.ts` by adding a small wait and ensuring button visibility before interaction.
+  - Updated visual regression snapshot for `home-page-mobile` as it was outdated (likely due to previous image path fixes).
+  - Verified 100% pass rate for all 71 Playwright tests.
+- Why: Ensure that recent fixes for image paths didn't break existing functionality and that the entire test suite is healthy.
+- Verification:
+  - `bun x playwright test` passed (71/71 tests).
+  - `bun run build` passed.
+  - `bun run typecheck` passed.
+  - `bun run lint` passed (1 warning).

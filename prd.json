@@ -10,9 +10,13 @@
       "category": "functional",
       "description": "Initialize Next.js 14+ Project (App Router, TypeScript, Tailwind CSS).",
       "steps": [
-        "Add verification steps for this item."
+        "Create package.json with dependencies",
+        "Install dependencies with bun",
+        "Configure tsconfig.json, next.config.mjs, tailwind.config.ts, and postcss.config.js",
+        "Create src/app layout, page, and globals.css",
+        "Verify with bun run typecheck and next lint"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "category": "functional",

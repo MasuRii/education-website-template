@@ -9,9 +9,13 @@
     "lint": "next lint",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
+    "check-secrets": "secretlint \"**/*\"",
     "prepare": "husky"
   },
   "lint-staged": {
+    "**/*": [
+      "secretlint"
+    ],
     "*.{js,jsx,ts,tsx}": [
       "eslint --fix",
       "prettier --write"
@@ -28,6 +32,7 @@
   "devDependencies": {
     "@commitlint/cli": "^20.3.1",
     "@commitlint/config-conventional": "^20.3.1",
+    "@secretlint/secretlint-rule-preset-recommend": "^11.3.0",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
@@ -41,6 +46,7 @@
     "postcss": "^8",
     "prettier": "^3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
+    "secretlint": "^11.3.0",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
   }

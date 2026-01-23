@@ -23,6 +23,7 @@ This file contains critical operational details that AI agents should know when 
 ## Common Gotchas & Lessons Learned
 
 1. **ESLint 8 Compatibility**: The project uses ESLint 8. Be careful with plugin versions; many newer versions (like `eslint-plugin-security@3` or `eslint-plugin-sonarjs@3`) are designed for ESLint 9 (flat config) and will fail with the current `.eslintrc.json`. Use `eslint-plugin-security@1.7.1` and `eslint-plugin-sonarjs@0.25.1` for compatibility.
+2. **Secret Scanning**: `secretlint` is used for secret scanning in the pre-commit hook and can be run manually via `bun run check-secrets`. Configuration is in `.secretlintrc.json`.
 
 ## Protected Files
 

@@ -1,9 +1,0 @@
-[install]
-# whether to scan for local packages
-lockfile = true
-
-[test]
-# the default test runner command
-root = "apps/astro-web"
-
-telemetry = false

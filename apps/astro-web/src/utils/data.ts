@@ -21,10 +21,19 @@ const transformPaths = <T>(data: T): T => {
   if (!base || base === '/') return data;
 
   const transform = (obj: unknown): unknown => {
-    if (typeof obj === 'string' && obj.startsWith('/assets/')) {
-      const transformed = `${base}${obj}`;
-      // console.log(`Transforming ${obj} to ${transformed}`);
-      return transformed;
+    if (typeof obj === 'string') {
+      // Return unchanged if it's a full URL
+      if (obj.startsWith('http') || obj.startsWith('//')) return obj;
+      
+      // Return unchanged if it already starts with the base path
+      // We check for base + '/' to ensure we don't match partial paths
+      if (base && (obj === base || obj.startsWith(`${base}/`))) {
+        return obj;
+      }
+      
+      if (obj.startsWith('/assets/')) {
+        return `${base}${obj}`;
+      }
     }
     if (Array.isArray(obj)) {
       return obj.map(transform);

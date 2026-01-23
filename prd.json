@@ -161,14 +161,20 @@
     {
       "category": "functional",
       "description": "Configure **Tailwind CSS** (`tailwind.config.ts`).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Initialized with shadcn-ui init",
+        "Configured with hsl variables and tailwindcss-animate plugin"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Define Color Palette (Primary, Secondary, Accent) using CSS Variables.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Defined HSL variables in src/app/globals.css for primary, secondary, accent, etc.",
+        "Mapped variables in tailwind.config.ts"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
@@ -179,8 +185,11 @@
     {
       "category": "functional",
       "description": "Define Spacing/Radius tokens.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Defined --radius variable in globals.css",
+        "Configured borderRadius in tailwind.config.ts using calc() based on --radius"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

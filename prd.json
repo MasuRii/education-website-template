@@ -46,696 +46,528 @@
       "category": "functional",
       "description": "Configure `prettierrc` (Standard formatting).",
       "steps": [
-        "Add verification steps for this item."
+        "Install `prettier`, `eslint-config-prettier`, and `prettier-plugin-tailwindcss`",
+        "Create `.prettierrc` and `.prettierignore`",
+        "Update `.eslintrc.json` to extend `prettier`",
+        "Add `format` script to `package.json` and run it",
+        "Verify with `bun run format`, `bun run typecheck`, and `bun run lint`"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Install **Husky** & **lint-staged**.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Configure `pre-commit` hook: Run lint, format, and secret scanning (Gitleaks).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Configure `commit-msg` hook: Enforce Conventional Commits.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `.github/workflows/ci.yml`.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Job: Validation (Lint, Type Check).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Job: Test (Unit, E2E).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Job: Build (Next.js Build).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `.github/workflows/cd.yml` (Deploy to Vercel/Netlify preview/prod).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Configure **Dependabot** for dependency updates.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `Dockerfile` (Multi-stage build for standalone deployment).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `docker-compose.yml` (Local dev environment).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `vercel.json` (Platform-specific config).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Configure **Tailwind CSS** (`tailwind.config.ts`).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Define Color Palette (Primary, Secondary, Accent) using CSS Variables.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Define Breakpoints (Mobile, Tablet, Desktop).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Define Spacing/Radius tokens.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Configure **Fonts** (`next/font`):",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Headings: `Merriweather` (Serif).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Body: `Inter` (Sans-Serif).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `src/config/site.ts` (Global Site Configuration).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Initialize **Shadcn/UI** (`npx shadcn-ui@latest init`).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Install & Customize Atomic Components:",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Button (Solid, Outline, Ghost).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Input, Label, Textarea.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Card (Container, Header, Content, Footer).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Dialog/Sheet (Modals/Mobile Menu).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Dropdown Menu.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement `RootLayout` (`src/app/layout.tsx`).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create **Sticky Header** Component.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Logo Area.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Desktop Mega Menu.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Mobile Hamburger Menu (Sheet).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create **Footer** Component.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Links Columns.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Social Icons.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Copyright/Legal.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Define **TypeScript Interfaces**:",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "`Course`, `Module`, `Instructor`.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "`BlogPost`, `Category`.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create **Repository Interface** (`src/lib/api/types.ts`).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **MDX Adapter** (Default).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Setup `contentlayer` or similar MDX loader.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Configure Content Schemas (Validation).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `content/courses/` (Sample MDX courses).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `content/blog/` (Sample blog posts).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `content/authors/` (Faculty profiles).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **Homepage** (`src/app/page.tsx`).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Hero Section (with Image/CTA).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Featured Courses Carousel.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "\"Why Choose Us\" Grid.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **About Us** Page.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **Faculty Directory** Page.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **Course Listing Page** (`src/app/courses/page.tsx`).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Sidebar Filters (Category, Level, Price).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Course Grid/List View Toggle.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Pagination Logic.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **Course Details Page** (`src/app/courses/[slug]/page.tsx`).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Course Header (Title, Price, Instructor).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Curriculum Accordion.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "\"Enroll Now\" Sticky CTA.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement Global Search Component (CMD+K style or Search Bar).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement Client-side Filtering Logic (Hooks/Zustand).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Install **Zod** (Schema Validation) & **React Hook Form**.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **Contact Form**.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Fields: Name, Email, Subject, Message.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Validation: Required, Email format.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **Enrollment Modal**.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Multi-step form (Basic Info -> Payment Placeholder -> Success).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **Newsletter Signup** Widget.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Write **Unit Tests** (Vitest) for Utils & Hooks.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Write **Component Tests** (RTL) for CourseCard, Forms.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Write **E2E Tests** (Playwright) for Critical User Journeys:",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Visitor finds course -> Views details -> Clicks Enroll.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Visitor fills Contact Form.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Run **Accessibility Audit** (Axe-core). Fix all Critical/Serious issues.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **Image Optimization** (`next/image` with proper sizing).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Implement **Font Optimization** (`next/font` subsets).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Run **Lighthouse CI** Audit (Target: >90 Performance).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Analyze Bundle Size (`@next/bundle-analyzer`).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Configure **Security Headers** (CSP, HSTS) in `next.config.mjs`.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Verify Input Sanitization on all forms.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Run `npm audit` and fix vulnerabilities.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Update `README.md` with \"Getting Started\" guide.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `docs/deployment.md` guide.",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Create `docs/customization.md` (Theming guide).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     },
     {
       "category": "functional",
       "description": "Final Design Polish (Spacing, Hover states, Animations).",
-      "steps": [
-        "Add verification steps for this item."
-      ],
+      "steps": ["Add verification steps for this item."],
       "passes": false
     }
   ]

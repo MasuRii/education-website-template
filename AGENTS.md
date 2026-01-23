@@ -16,6 +16,7 @@ This file contains critical operational details that AI agents should know when 
 ## Critical Operational Details
 
 ### Code Style & Conventions
+
 - Use TypeScript strict mode (enabled in tsconfig.json).
 - ESLint with security plugins (security, sonarjs) is configured.
 

@@ -62,3 +62,15 @@
     - `bun run lint`: Passed
     - `bun test`: No tests found
 - Notes: Laid the foundation for pre-commit hooks to ensure code quality before commits.
+
+## Iteration 6 - Conventional Commits Hook 2026-01-24
+- Task: Configure `commit-msg` hook: Enforce Conventional Commits
+- Changes:
+    - Installed `@commitlint/cli` and `@commitlint/config-conventional`.
+    - Created `commitlint.config.js` extending conventional config.
+    - Added `.husky/commit-msg` hook to validate commit messages using `bunx commitlint`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: No tests found
+- Notes: Enforced Conventional Commits to maintain a clean and structured commit history.

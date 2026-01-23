@@ -75,8 +75,13 @@
     {
       "category": "functional",
       "description": "Configure `commit-msg` hook: Enforce Conventional Commits.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Install `@commitlint/cli` and `@commitlint/config-conventional`",
+        "Create `commitlint.config.js` with default configuration",
+        "Create `.husky/commit-msg` to run commitlint on commit messages",
+        "Verify with `echo 'feat: test' | bunx commitlint`"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

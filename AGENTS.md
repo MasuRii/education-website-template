@@ -8,36 +8,20 @@ This file contains critical operational details that AI agents should know when 
 
 ## Project-Specific Configuration
 
-<!-- Add project-specific settings, file paths, or configuration notes here -->
-
-- **Package Manager**: <!-- e.g., npm, yarn, pnpm, bun -->
-- **Build Command**: <!-- e.g., npm run build -->
-- **Test Command**: <!-- e.g., npm test -->
-- **Lint Command**: <!-- e.g., npm run lint -->
+- **Package Manager**: bun
+- **Build Command**: bun run build
+- **Test Command**: bun test
+- **Lint Command**: bun run lint
 
 ## Critical Operational Details
 
-<!-- Document important patterns, conventions, or requirements that AI should follow -->
-
 ### Code Style & Conventions
-- <!-- e.g., Use TypeScript strict mode -->
-- <!-- e.g., Prefer functional components in React -->
-
-### Architecture Notes
-- <!-- e.g., State management approach -->
-- <!-- e.g., API layer patterns -->
-
-### Environment Setup
-- <!-- e.g., Required environment variables -->
-- <!-- e.g., Local development prerequisites -->
+- Use TypeScript strict mode (enabled in tsconfig.json).
+- ESLint with security plugins (security, sonarjs) is configured.
 
 ## Common Gotchas & Lessons Learned
 
-<!-- Document pitfalls, edge cases, or hard-won knowledge that will help AI agents avoid mistakes -->
-
-1. <!-- e.g., Always run migrations before tests -->
-2. <!-- e.g., The CI uses a different Node version than local -->
-3. <!-- e.g., Certain tests require Docker to be running -->
+1. **ESLint 8 Compatibility**: The project uses ESLint 8. Be careful with plugin versions; many newer versions (like `eslint-plugin-security@3` or `eslint-plugin-sonarjs@3`) are designed for ESLint 9 (flat config) and will fail with the current `.eslintrc.json`. Use `eslint-plugin-security@1.7.1` and `eslint-plugin-sonarjs@0.25.1` for compatibility.
 
 ## Protected Files
 

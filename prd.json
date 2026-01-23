@@ -35,10 +35,13 @@
       "category": "functional",
       "description": "Configure `eslintrc.json` (Next.js + Security Plugins).",
       "steps": [
-        "Add verification steps for this item."
+        "Install `eslint-plugin-security` and `eslint-plugin-sonarjs`",
+        "Extend `plugin:security/recommended` and `plugin:sonarjs/recommended` in `.eslintrc.json`",
+        "Verify with `bun run lint`"
       ],
-      "passes": false
+      "passes": true
     },
+
     {
       "category": "functional",
       "description": "Configure `prettierrc` (Standard formatting).",

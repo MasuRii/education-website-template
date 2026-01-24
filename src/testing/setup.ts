@@ -53,6 +53,17 @@ globalThis.Element = jsdom.window.Element;
 // @ts-ignore
 globalThis.HTMLElement = jsdom.window.HTMLElement;
 // @ts-ignore
+globalThis.Node = jsdom.window.Node;
+
+// Polyfills for React 17/18 compatibility in JSDOM
+if (globalThis.Element && globalThis.Element.prototype) {
+  (globalThis.Element.prototype as any).attachEvent =
+    (globalThis.Element.prototype as any).attachEvent || (() => {});
+  (globalThis.Element.prototype as any).detachEvent =
+    (globalThis.Element.prototype as any).detachEvent || (() => {});
+}
+
+// @ts-ignore
 globalThis.DocumentFragment = jsdom.window.DocumentFragment;
 // @ts-ignore
 globalThis.SVGElement = jsdom.window.SVGElement;

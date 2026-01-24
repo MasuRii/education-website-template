@@ -806,8 +806,13 @@
     {
       "category": "functional",
       "description": "Run `npm audit` and fix vulnerabilities.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Ran bun audit to identify vulnerabilities",
+        "Updated next and eslint-config-next to 14.2.35 to address multiple high/critical vulnerabilities",
+        "Added resolutions for glob ^10.5.0 in package.json to fix transitive command injection vulnerability",
+        "Verified clean audit with bun audit and ensured no regressions with typecheck, lint, and test"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

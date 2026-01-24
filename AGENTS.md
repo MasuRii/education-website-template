@@ -29,6 +29,7 @@ This file contains critical operational details that AI agents should know when 
 5. **MDX Content (Velite)**: `velite` is used for MDX content management. It is integrated via the CLI in `package.json` scripts (`dev` and `build`) using `concurrently`. Do not use `withVelite` in `next.config.mjs` as it may be incompatible or missing in some versions. Content data is generated in `.velite/` and aliased to `content` in `tsconfig.json`.
 6. **Ralph Guardrail**: The Ralph guardrail prevents editing multiple tasks in `prd.json` in a single session. Complete one task, commit, and then start the next iteration.
 7. **ESLint SonarJS**: The `sonarjs/no-redundant-boolean` rule may trigger on boolean literals used for conditional classes in tests (e.g., `cn("class", true && "other")`). Use variables instead of literals to satisfy the linter.
+8. **Vulnerability Management**: Use `bun audit` to check for security issues. Transitive vulnerabilities in packages like `glob` can be resolved using the `resolutions` field in `package.json`.
 
 ## Protected Files
 

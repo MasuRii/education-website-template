@@ -22,9 +22,31 @@ const fontSerif = Merriweather({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+  ),
   title: 'EduPlatform | Academy',
   description:
     'A comprehensive academic platform for modern learning, faculty expertise, and educational insights.',
+  icons: {
+    icon: '/favicon.ico',
+  },
+  openGraph: {
+    title: 'EduPlatform | Academy',
+    description: 'A comprehensive academic platform for modern learning.',
+    url: '/',
+    siteName: 'EduPlatform',
+    images: [
+      {
+        url: '/images/og-image.webp',
+        width: 1200,
+        height: 630,
+        alt: 'EduPlatform',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({

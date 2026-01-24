@@ -380,3 +380,16 @@
     - `bun run lint`: Passed
     - `bun run build`: Passed
 - Notes: Enhanced the application's security posture by enforcing secure browser behaviors and protecting against common web vulnerabilities like clickjacking and content sniffing.
+
+## Iteration 35 - Global Search Component 2026-01-24
+- Task: Implement Global Search Component (CMD+K style or Search Bar)
+- Changes:
+    - Installed `command` component from shadcn/ui.
+    - Created `CommandMenu` component with keyboard shortcuts and navigation.
+    - Integrated search for courses, blog posts, and faculty members using Velite data.
+    - Updated `SiteHeader` to include the `CommandMenu`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun test`: Passed (1 test)
+    - `bun run lint`: Passed
+- Notes: Added a powerful global search functionality to improve site navigability. Used `cmdk` for an accessible and performant command palette experience.

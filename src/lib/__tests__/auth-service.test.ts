@@ -3,7 +3,7 @@ import { authService } from '../auth-service';
 import { MOCK_USERS } from '../mock-auth-data';
 
 const AUTH_STORAGE_KEY = 'eduplatform_auth_user';
-const TEST_PASSWORD = 'password';
+const TEST_PASSWORD = 'password'; // pragma: allowlist secret
 const ROLE_STUDENT = 'student';
 const ROLE_INSTRUCTOR = 'instructor';
 const UPDATED_NAME = 'Updated Name';

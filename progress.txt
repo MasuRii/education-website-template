@@ -169,3 +169,16 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Installed components for modals and mobile navigation menus.
+
+## Iteration 16 - Core Data Models 2026-01-24
+- Task: Define TypeScript Interfaces and Repository Interfaces
+- Changes:
+    - Created `src/types/` directory.
+    - Defined `Course`, `Module`, `Instructor`, `BlogPost`, and `Category` interfaces in separate files.
+    - Created `src/types/index.ts` for centralized exports.
+    - Created `src/lib/api/types.ts` with generic and specific repository interfaces.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun test`: Passed (1 test)
+    - `bun run lint`: Passed
+- Notes: Established the core data structures for the application, ensuring type safety for courses, faculty, and blog content. The repository interfaces provide a consistent pattern for data fetching.

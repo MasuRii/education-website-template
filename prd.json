@@ -342,27 +342,34 @@
     },
     {
       "category": "functional",
-      "description": "Define **TypeScript Interfaces**:",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "description": "Define TypeScript Interfaces:",
+      "steps": [
+        "Created src/types directory",
+        "Defined Course, Module, Instructor, BlogPost, and Category interfaces",
+        "Created index.ts to export all types"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "`Course`, `Module`, `Instructor`.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": ["Defined in src/types/course.ts and src/types/instructor.ts"],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "`BlogPost`, `Category`.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": ["Defined in src/types/blog.ts"],
+      "passes": true
     },
     {
       "category": "functional",
-      "description": "Create **Repository Interface** (`src/lib/api/types.ts`).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "description": "Create Repository Interface (`src/lib/api/types.ts`).",
+      "steps": [
+        "Defined generic Repository interface",
+        "Defined specific repositories for Course, Blog, and Instructor"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

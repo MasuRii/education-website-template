@@ -19,7 +19,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Icons } from '@/components/icons';
 
 const newsletterFormSchema = z.object({
-  email: z.string().email({
+  email: z.string().trim().email({
     message: 'Please enter a valid email address.',
   }),
 });

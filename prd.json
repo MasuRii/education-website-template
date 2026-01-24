@@ -365,26 +365,31 @@
     {
       "category": "functional",
       "description": "Create **Footer** Component.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created SiteFooter component with social links and copyright",
+        "Integrated SiteFooter into RootLayout"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Links Columns.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": ["Social and external links integrated into footer"],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Social Icons.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Added Twitter and GitHub icons to footer using Icons component"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Copyright/Legal.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": ["Added dynamic copyright year and site name to footer"],
+      "passes": true
     },
     {
       "category": "functional",

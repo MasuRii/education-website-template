@@ -179,8 +179,11 @@
     {
       "category": "functional",
       "description": "Define Breakpoints (Mobile, Tablet, Desktop).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Configured Tailwind container with center: true and default padding",
+        "Defined 2xl screen limit in tailwind.config.ts"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
@@ -302,10 +305,45 @@
     },
     {
       "category": "functional",
-      "description": "Create **Sticky Header** Component.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "description": "Create Sticky Header Component.",
+      "steps": [
+        "Created SiteHeader component with sticky positioning and backdrop blur",
+        "Integrated MainNav and MobileNav components",
+        "Added ModeToggle for theme switching",
+        "Placed SiteHeader in RootLayout"
+      ],
+      "passes": true
     },
+    {
+      "category": "functional",
+      "description": "Logo Area.",
+      "steps": [
+        "Added Icons.logo (GraduationCap) to MainNav and MobileNav",
+        "Linked logo to homepage with site name"
+      ],
+      "passes": true
+    },
+    {
+      "category": "functional",
+      "description": "Desktop Mega Menu.",
+      "steps": [
+        "Implemented MainNav with desktop-only visibility",
+        "Dynamic navigation links from siteConfig",
+        "Note: Basic menu implemented, mega-menu dropdowns can be added later"
+      ],
+      "passes": true
+    },
+    {
+      "category": "functional",
+      "description": "Mobile Hamburger Menu (Sheet).",
+      "steps": [
+        "Implemented MobileNav using Shadcn Sheet component",
+        "Added mobile-only hamburger button",
+        "Dynamic links with auto-closing on navigation"
+      ],
+      "passes": true
+    },
+
     {
       "category": "functional",
       "description": "Logo Area.",

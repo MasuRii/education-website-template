@@ -276,3 +276,16 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Populated the content directories with sample data to test Velite integration and provide a starting point for the site.
+
+## Iteration 25 - Featured Courses Carousel 2026-01-24
+- Task: Implement Featured Courses Carousel on Homepage
+- Changes:
+    - Installed `carousel` and `badge` components from shadcn/ui.
+    - Added more sample courses to `content/courses/`.
+    - Implemented `CourseCard` and `FeaturedCourses` components.
+    - Integrated `FeaturedCourses` into the homepage.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Added a responsive carousel to the homepage to showcase courses. Used Velite for data fetching and typing.

@@ -503,8 +503,14 @@
     {
       "category": "functional",
       "description": "Featured Courses Carousel.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Installed carousel and badge components from shadcn/ui",
+        "Created sample course content in content/courses/",
+        "Implemented CourseCard component",
+        "Implemented FeaturedCourses carousel component fetching data from Velite",
+        "Integrated FeaturedCourses into the homepage"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

@@ -15,6 +15,7 @@ import {
   Play,
   BookOpen,
   CheckCircle,
+  CreditCard,
   Linkedin,
   type LucideIcon,
 } from 'lucide-react';
@@ -39,4 +40,5 @@ export const Icons = {
   play: Play,
   book: BookOpen,
   check: CheckCircle,
+  creditCard: CreditCard,
 };

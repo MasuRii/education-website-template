@@ -807,8 +807,12 @@
     {
       "category": "functional",
       "description": "Update `README.md` with \"Getting Started\" guide.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created README.md with project overview and tech stack",
+        "Added installation and development instructions",
+        "Included project structure and available scripts"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

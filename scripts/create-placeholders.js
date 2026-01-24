@@ -6,6 +6,7 @@ const dirs = [
   'public/images/faculty',
   'public/images/courses',
   'public/images/blog',
+  'public/images/site',
 ];
 
 dirs.forEach((dir) => {
@@ -86,6 +87,14 @@ const blogs = [
   'alumni-stories',
 ];
 
+const site = [
+  { id: 'campus-hero', text: 'Campus Hero' },
+  { id: 'library', text: 'Library' },
+  { id: 'lecture-hall', text: 'Lecture Hall' },
+  { id: 'student-group-1', text: 'Student Group 1' },
+  { id: 'lab-1', text: 'Lab 1' },
+];
+
 async function main() {
   for (const f of faculty) {
     await createPlaceholder(`public/images/faculty/${f}.webp`, `Faculty ${f}`);
@@ -98,6 +107,9 @@ async function main() {
   }
   for (const b of blogs) {
     await createPlaceholder(`public/images/blog/${b}.webp`, `Blog: ${b}`);
+  }
+  for (const s of site) {
+    await createPlaceholder(`public/images/site/${s.id}.webp`, s.text);
   }
   console.log('Placeholders created.');
 }

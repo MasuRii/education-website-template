@@ -22,8 +22,9 @@ const fontSerif = Merriweather({
 });
 
 export const metadata: Metadata = {
-  title: 'Education Website Template',
-  description: 'A modern education website template built with Next.js',
+  title: 'EduPlatform | Academy',
+  description:
+    'A comprehensive academic platform for modern learning, faculty expertise, and educational insights.',
 };
 
 export default function RootLayout({

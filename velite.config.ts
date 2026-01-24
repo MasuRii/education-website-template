@@ -85,6 +85,7 @@ export default defineConfig({
           image: s.string(),
           authorId: s.string(),
           categoryId: s.string(),
+          published: s.boolean().default(true),
           tags: s.array(s.string()).default([]),
           content: s.mdx(),
         })

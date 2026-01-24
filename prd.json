@@ -461,14 +461,22 @@
     {
       "category": "functional",
       "description": "Implement **Homepage** (`src/app/page.tsx`).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created basic structure for the homepage",
+        "Integrated Hero section",
+        "Verified with typecheck and lint"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Hero Section (with Image/CTA).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Implemented Hero section with site name, description, and CTAs",
+        "Used font-serif for heading as per design tokens",
+        "Linked to courses and GitHub"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

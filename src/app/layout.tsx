@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, Merriweather } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
+import { AuthProvider } from '@/context/AuthContext';
 import { DemoProvider } from '@/components/demo-provider';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
@@ -70,14 +71,16 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <DemoProvider>
-            <div className="relative flex min-h-screen flex-col">
-              <SiteHeader />
-              <main className="flex-1">{children}</main>
-              <SiteFooter />
-            </div>
-            <Toaster />
-          </DemoProvider>
+          <AuthProvider>
+            <DemoProvider>
+              <div className="relative flex min-h-screen flex-col">
+                <SiteHeader />
+                <main className="flex-1">{children}</main>
+                <SiteFooter />
+              </div>
+              <Toaster />
+            </DemoProvider>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>

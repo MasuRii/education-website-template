@@ -95,9 +95,7 @@ export const authService = {
    */
   async logout(): Promise<void> {
     await sleep(300);
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem(AUTH_STORAGE_KEY);
-    }
+    this.clearStorage();
   },
 
   /**
@@ -121,12 +119,15 @@ export const authService = {
   },
 
   /**
-   * Retrieves the currently logged in user from localStorage
+   * Retrieves the currently logged in user from storage
    */
   getCurrentUser(): User | null {
     if (typeof window === 'undefined') return null;
 
-    const storedUser = localStorage.getItem(AUTH_STORAGE_KEY);
+    // Check sessionStorage first, then localStorage
+    const storedUser =
+      sessionStorage.getItem(AUTH_STORAGE_KEY) ||
+      localStorage.getItem(AUTH_STORAGE_KEY);
     if (!storedUser) return null;
 
     try {
@@ -135,6 +136,15 @@ export const authService = {
       console.error('Failed to parse stored user', e);
       return null;
     }
+  },
+
+  /**
+   * Clears user from both storage types
+   */
+  clearStorage(): void {
+    if (typeof window === 'undefined') return;
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    sessionStorage.removeItem(AUTH_STORAGE_KEY);
   },
 
   /**

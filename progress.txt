@@ -406,3 +406,18 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Improved course browsing flexibility by allowing users to switch between a visual grid and a detailed list view. Managed view state through URL parameters for persistence and shareability.
+
+## Iteration 37 - Enrollment Modal and Multi-step Form 2026-01-26
+- Task: Implement Enrollment Modal and Multi-step form
+- Changes:
+    - Added `Loader2` as `spinner` to `Icons` component.
+    - Created `EnrollmentModal` component with a 3-step enrollment flow:
+        1.  Basic Info: Name and Email with Zod validation.
+        2.  Payment Simulation: Loading state for processing payment.
+        3.  Success: Confirmation message and access link.
+    - Integrated `EnrollmentModal` into the Course Details Page (`src/app/courses/[slug]/page.tsx`).
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Implemented the core conversion path for students. The multi-step form provides a smooth UX from information gathering to simulated payment and success.

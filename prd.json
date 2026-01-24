@@ -677,14 +677,22 @@
     {
       "category": "functional",
       "description": "Implement **Enrollment Modal**.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created EnrollmentModal component using Shadcn Dialog",
+        "Integrated multi-step enrollment flow",
+        "Added validation and payment simulation"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Multi-step form (Basic Info -> Payment Placeholder -> Success).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Step 1: Basic user information (Name, Email)",
+        "Step 2: Payment processing simulation with loading state",
+        "Step 3: Success message with course access confirmation"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

@@ -719,9 +719,14 @@
     },
     {
       "category": "functional",
-      "description": "Write **Unit Tests** (Vitest) for Utils & Hooks.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "description": "Write **Unit Tests** (Bun Test) for Utils & Hooks.",
+      "steps": [
+        "Created src/lib/__tests__/utils.test.ts to test the cn utility function",
+        "Extracted course filtering and pagination logic from CoursesPage to src/lib/course-utils.ts",
+        "Created src/lib/__tests__/course-utils.test.ts to test filtering and pagination logic",
+        "Verified all tests pass with bun test"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

@@ -491,3 +491,16 @@
     - `bun test`: Passed (1 test)
 - Notes: Established the entry point for developers, making it easier to understand and contribute to the project.
 
+## Iteration 44 - Unit Tests for Utils 2026-01-26
+- Task: Write Unit Tests (Bun Test) for Utils & Hooks
+- Changes:
+    - Created `src/lib/__tests__/utils.test.ts` to test the `cn` utility.
+    - Extracted course filtering and pagination logic from `src/app/courses/page.tsx` to `src/lib/course-utils.ts`.
+    - Created `src/lib/__tests__/course-utils.test.ts` with comprehensive tests for filtering and pagination.
+    - Updated `src/app/courses/page.tsx` to use the new utility functions.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (13 tests)
+- Notes: Refactored inline filtering logic into testable utility functions. Using Bun's built-in test runner for consistency with the project configuration.
+

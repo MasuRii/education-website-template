@@ -149,3 +149,13 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Added essential form components to support upcoming contact and enrollment features.
+
+## Iteration 14 - Atomic Components: Card 2026-01-24
+- Task: Install & Customize Atomic Components: Card
+- Changes:
+    - Installed `card` component using `bunx shadcn@latest add card`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Added the Card component, which is essential for displaying courses, blog posts, and faculty profiles.

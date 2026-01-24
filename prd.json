@@ -265,8 +265,11 @@
     {
       "category": "functional",
       "description": "Card (Container, Header, Content, Footer).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Installed card component from shadcn/ui",
+        "Verified components are created in src/components/ui"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

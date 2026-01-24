@@ -19,6 +19,20 @@ globalThis.Element = jsdom.window.Element;
 // @ts-ignore
 globalThis.HTMLElement = jsdom.window.HTMLElement;
 // @ts-ignore
+globalThis.DocumentFragment = jsdom.window.DocumentFragment;
+// @ts-ignore
+globalThis.SVGElement = jsdom.window.SVGElement;
+// @ts-ignore
+globalThis.ShadowRoot = jsdom.window.ShadowRoot;
+// @ts-ignore
+globalThis.MutationObserver = jsdom.window.MutationObserver;
+// @ts-ignore
+globalThis.ResizeObserver = class ResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+// @ts-ignore
 globalThis.HTMLAnchorElement = jsdom.window.HTMLAnchorElement;
 // @ts-ignore
 globalThis.HTMLButtonElement = jsdom.window.HTMLButtonElement;

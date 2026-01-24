@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 
-import { ContactForm } from '@/components/contact-form';
+import { ContactForm } from '@/components/contact/ContactForm';
 import { ContactCards } from '@/components/contact/ContactCards';
 import { EmergencyContact } from '@/components/contact/EmergencyContact';
 import { OfficeHours } from '@/components/contact/OfficeHours';

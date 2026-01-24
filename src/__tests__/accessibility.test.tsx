@@ -3,7 +3,7 @@ import { render, cleanup } from '@testing-library/react';
 import * as React from 'react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { CourseCard } from '../components/course-card';
-import { ContactForm } from '../components/contact-form';
+import { ContactForm } from '../components/contact/ContactForm';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
 import { DemoProvider } from '../components/demo-provider';

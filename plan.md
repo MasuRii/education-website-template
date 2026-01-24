@@ -1,7 +1,7 @@
 # Education Website Template - Implementation Plan
 
-> **Document Version:** 1.0  
-> **Created:** January 25, 2026  
+> **Document Version:** 1.0
+> **Created:** January 25, 2026
 > **Status:** Draft - Ready for Implementation
 
 ---
@@ -1008,5 +1008,5 @@ type ProfileData = {
 
 ---
 
-_Document generated: January 25, 2026_  
+_Document generated: January 25, 2026_
 _For use with: Next.js 14, TypeScript, Tailwind CSS, Shadcn UI_

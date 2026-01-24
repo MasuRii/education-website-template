@@ -1,7 +1,7 @@
 import { expect, test, describe, mock, beforeAll, afterEach } from 'bun:test';
 import { render, cleanup, within, fireEvent } from '@testing-library/react';
 import * as React from 'react';
-import { ContactForm } from '../contact-form';
+import { ContactForm } from '../ContactForm';
 import { Window } from 'happy-dom';
 
 // Setup happy-dom
@@ -34,6 +34,16 @@ beforeAll(() => {
     setTimeout(cb, 0);
   // @ts-ignore
   globalThis.cancelAnimationFrame = (id: number) => clearTimeout(id);
+
+  // Mock PointerEvent which is missing in happy-dom but used by Radix
+  // @ts-ignore
+  globalThis.PointerEvent = class PointerEvent extends Event {};
+  // @ts-ignore
+  globalThis.ResizeObserver = class ResizeObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
 });
 
 afterEach(() => {
@@ -58,9 +68,12 @@ describe('ContactForm', () => {
     render(<ContactForm />);
     const screen = within(document.body);
 
-    expect(screen.getByLabelText(/name/i)).toBeTruthy();
+    expect(screen.getByLabelText(/department/i)).toBeTruthy();
+    expect(screen.getByLabelText(/first name/i)).toBeTruthy();
+    expect(screen.getByLabelText(/last name/i)).toBeTruthy();
     expect(screen.getByLabelText(/email/i)).toBeTruthy();
-    expect(screen.getByLabelText(/subject/i)).toBeTruthy();
+    expect(screen.getByLabelText(/phone/i)).toBeTruthy();
+    expect(screen.getByLabelText(/urgency/i)).toBeTruthy();
     expect(screen.getByLabelText(/message/i)).toBeTruthy();
     expect(screen.getByRole('button', { name: /send message/i })).toBeTruthy();
   });
@@ -71,17 +84,18 @@ describe('ContactForm', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /send message/i }));
 
+    expect(await screen.findByText(/please select a department/i)).toBeTruthy();
     expect(
-      await screen.findByText(/name must be at least 2 characters/i)
+      await screen.findByText(/first name must be at least 2 characters/i)
+    ).toBeTruthy();
+    expect(
+      await screen.findByText(/last name must be at least 2 characters/i)
     ).toBeTruthy();
     expect(
       await screen.findByText(/please enter a valid email address/i)
     ).toBeTruthy();
     expect(
-      await screen.findByText(/subject must be at least 5 characters/i)
-    ).toBeTruthy();
-    expect(
-      await screen.findByText(/message must be at least 10 characters/i)
+      await screen.findByText(/message must be at least 20 characters/i)
     ).toBeTruthy();
   });
 });

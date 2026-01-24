@@ -551,17 +551,19 @@
     - `bun run lint`: Passed
 - Notes: Ensured that user inputs are trimmed before validation/processing to improve data integrity and prevent issues with leading/trailing whitespace.
 
-## Iteration 50 - Accessibility Audit and Navigation Fixes 2026-01-24
-- Task: Run Accessibility Audit (Axe-core) and Fix Critical Issues
+## Iteration 51 - E2E Testing with Playwright 2026-01-24
+- Task: Write E2E Tests (Playwright) for Critical User Journeys
 - Changes:
-    - Installed `jest-axe` for accessibility testing.
-    - Created `src/__tests__/accessibility.test.tsx` with audits for major components.
-    - Added `aria-label="Main Navigation"` to `MainNav` to fix landmark-unique violation.
-    - Added `aria-label="Filter by Price"` to `SelectTrigger` in `CourseFilters` to fix button-name violation.
-    - Enhanced `src/testing/setup.ts` with additional DOM globals (`DocumentFragment`, `SVGElement`, etc.) for better compatibility.
+    - Installed `@playwright/test` and browser binaries.
+    - Created `playwright.config.ts` with webserver integration.
+    - Implemented `e2e/user-journeys.e2e.ts` covering Enrollment and Contact journeys.
+    - Excluded `e2e` directory from `bun test` in `bunfig.toml`.
+    - Fixed `"use client"` missing in `src/components/course-view-toggle.tsx`.
+    - Configured `images.unsplash.com` and updated CSP in `next.config.mjs` to allow external images.
 - Feedback Loops:
     - `bun run typecheck`: Passed
     - `bun run lint`: Passed
     - `bun test`: Passed (23 tests total)
-- Notes: Implemented automated accessibility testing to ensure compliance with WCAG standards. Fixed several critical issues identified during the audit. Also updated PRD for client-side filtering logic which was previously implemented but not marked.
+    - `bunx playwright test`: Passed (2 tests)
+- Notes: Established a comprehensive E2E testing suite using Playwright. Resolved issues with unconfigured image hosts and missing client directives that were causing runtime errors.
 

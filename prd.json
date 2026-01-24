@@ -749,20 +749,29 @@
     {
       "category": "functional",
       "description": "Write **E2E Tests** (Playwright) for Critical User Journeys:",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Installed @playwright/test",
+        "Created playwright.config.ts",
+        "Implemented tests for course enrollment and contact form journeys",
+        "Verified tests pass with bunx playwright test"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Visitor finds course -> Views details -> Clicks Enroll.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Implemented E2E test covering the full enrollment flow from homepage to success message"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Visitor fills Contact Form.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Implemented E2E test covering contact form submission and success notification"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

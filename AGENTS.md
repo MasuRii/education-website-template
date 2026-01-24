@@ -31,6 +31,7 @@ This file contains critical operational details that AI agents should know when 
 7. **ESLint SonarJS**: The `sonarjs/no-redundant-boolean` rule may trigger on boolean literals used for conditional classes in tests (e.g., `cn("class", true && "other")`). Use variables instead of literals to satisfy the linter.
 8. **Component Testing with Bun**: For React component testing with `bun test` and RTL, use `jsdom` or `happy-dom`. Set up the global environment (`window`, `document`, etc.) in a `beforeAll` hook. To avoid `screen` initialization errors (where `document` is undefined at module load), use `within(document.body)` inside tests instead of the global `screen` object. A `bunfig.toml` with `preload = ["./src/testing/setup.ts"]` can help but may still encounter hoisting issues with `screen`.
 9. **Accessibility Testing**: Use `jest-axe` with `bun test`. Ensure the global setup includes `DocumentFragment`, `SVGElement`, `MutationObserver`, and a mock for `ResizeObserver` to avoid errors with Radix UI components. Use `@ts-ignore` for `expect.extend(toHaveNoViolations)` as Bun's type definitions may conflict with `jest-axe`.
+10. **E2E Testing (Playwright)**: Playwright tests are located in the `e2e/` directory and use the `.e2e.ts` extension. This prevents `bun test` from picking them up as standard spec files. Run E2E tests using `bunx playwright test`. Ensure external image hosts (like `images.unsplash.com`) are configured in `next.config.mjs` and allowed in CSP to avoid runtime errors during tests.
 
 ## Protected Files
 

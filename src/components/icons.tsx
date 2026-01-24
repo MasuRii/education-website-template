@@ -15,6 +15,7 @@ import {
   Play,
   BookOpen,
   CheckCircle,
+  Linkedin,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -26,6 +27,7 @@ export const Icons = {
   close: X,
   twitter: Twitter,
   gitHub: Github,
+  linkedin: Linkedin,
   search: Search,
   user: User,
   sun: Sun,

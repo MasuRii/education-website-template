@@ -10,12 +10,14 @@ import './globals.css';
 const fontSans = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
+  display: 'swap',
 });
 
 const fontSerif = Merriweather({
   weight: ['300', '400', '700', '900'],
   subsets: ['latin'],
   variable: '--font-serif',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {

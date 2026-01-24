@@ -1,56 +1,64 @@
 import { Metadata } from 'next';
 
 import { ContactForm } from '@/components/contact-form';
+import { ContactCards } from '@/components/contact/ContactCards';
+import { EmergencyContact } from '@/components/contact/EmergencyContact';
+import { OfficeHours } from '@/components/contact/OfficeHours';
+import { FAQAccordion } from '@/components/contact/FAQAccordion';
 
 export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'Get in touch with us for any inquiries or support.',
+  title: 'Contact Us | EduPlatform',
+  description:
+    'Get in touch with the EduPlatform team for admissions, support, and general inquiries.',
 };
 
 export default function ContactPage() {
   return (
-    <div className="container max-w-4xl py-6 lg:py-10">
-      <div className="flex flex-col items-start gap-4 md:flex-row md:justify-between md:gap-8">
-        <div className="flex-1 space-y-4">
-          <h1 className="inline-block font-serif text-4xl font-bold tracking-tight lg:text-5xl">
-            Contact Us
-          </h1>
-          <p className="text-xl text-muted-foreground">
-            Have a question or need help? Fill out the form below and we&apos;ll
-            get back to you shortly.
-          </p>
-        </div>
-      </div>
-      <hr className="my-8" />
-      <div className="grid gap-10 md:grid-cols-2">
-        <div>
+    <div className="container space-y-16 py-10">
+      {/* Hero Section */}
+      <section className="mx-auto max-w-3xl space-y-4 text-center">
+        <h1 className="font-serif text-4xl font-bold tracking-tight lg:text-6xl">
+          Get in Touch
+        </h1>
+        <p className="text-xl text-muted-foreground">
+          Whether you&apos;re a prospective student, a current learner, or a
+          faculty member, we&apos;re here to help you succeed.
+        </p>
+      </section>
+
+      {/* Quick Contact Cards */}
+      <section>
+        <ContactCards />
+      </section>
+
+      <div className="grid gap-16 lg:grid-cols-2">
+        {/* Contact Form Section */}
+        <section className="space-y-6">
+          <div className="space-y-2">
+            <h2 className="text-3xl font-bold">Send us a Message</h2>
+            <p className="text-muted-foreground">
+              Fill out the form below and the relevant department will get back
+              to you.
+            </p>
+          </div>
           <ContactForm />
-        </div>
-        <div className="space-y-6">
-          <div>
-            <h3 className="text-lg font-bold">Email</h3>
-            <p className="text-muted-foreground">
-              support@eduplatform.example.com
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-bold">Office</h3>
-            <p className="text-muted-foreground">
-              123 Education Way
-              <br />
-              Academic City, AC 12345
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-bold">Hours</h3>
-            <p className="text-muted-foreground">
-              Monday - Friday: 9am - 5pm
-              <br />
-              Saturday - Sunday: Closed
-            </p>
-          </div>
+        </section>
+
+        {/* Info Sidebar */}
+        <div className="space-y-10">
+          <section>
+            <OfficeHours />
+          </section>
+          <section>
+            <EmergencyContact />
+          </section>
         </div>
       </div>
+
+      {/* FAQ Section */}
+      <section className="mx-auto max-w-4xl">
+        <FAQAccordion />
+      </section>
     </div>
   );
 }

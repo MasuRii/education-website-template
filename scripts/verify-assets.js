@@ -11,8 +11,11 @@ const results = {
   duplicates: [],
   corrupted: [],
   undersized: [],
+  resized: [],
   hashes: new Map(), // hash -> [filepaths]
 };
+
+const MAX_WIDTH = 1600;
 
 function getFileHash(filePath) {
   const content = fs.readFileSync(filePath);
@@ -23,10 +26,23 @@ async function checkImageMetadata(fullPath, relativePath) {
   if (fullPath.endsWith('.svg')) return;
 
   try {
-    const metadata = await sharp(fullPath).metadata();
+    const image = sharp(fullPath);
+    const metadata = await image.metadata();
+
     if (metadata.width < 800 || metadata.height < 600) {
       results.undersized.push(
         `${relativePath}: ${metadata.width}x${metadata.height}`
+      );
+    }
+
+    if (metadata.width > MAX_WIDTH) {
+      const newPath = fullPath + '.tmp';
+      await image
+        .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+        .toFile(newPath);
+      fs.renameSync(newPath, fullPath);
+      results.resized.push(
+        `${relativePath}: ${metadata.width}px -> ${MAX_WIDTH}px`
       );
     }
   } catch (err) {
@@ -94,6 +110,11 @@ function generateReport() {
     report += `${msg}\n`;
   });
 
+  report += `\n--- Automated Resized (>1600px) (${results.resized.length}) ---\n`;
+  results.resized.forEach((msg) => {
+    report += `${msg}\n`;
+  });
+
   return report;
 }
 
@@ -113,7 +134,8 @@ async function run() {
   if (
     results.duplicates.length > 0 ||
     results.corrupted.length > 0 ||
-    results.undersized.length > 0
+    results.undersized.length > 0 ||
+    results.resized.length > 0
   ) {
     console.warn('Issues found. Check asset-audit.log for details.');
   } else {

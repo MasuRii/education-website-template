@@ -94,6 +94,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
                       alt={course.instructor.name}
                       fill
                       className="object-cover"
+                      sizes="40px"
                     />
                   </div>
                   <div>
@@ -121,6 +122,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
               fill
               className="object-cover"
               priority
+              sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 800px, 1000px"
             />
           </div>
 

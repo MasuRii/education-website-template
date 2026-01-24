@@ -458,3 +458,14 @@
     - `bun run lint`: Passed
 - Notes: Provided a standardized local development environment using Docker Compose, ensuring consistency across different development machines.
 
+## Iteration 41 - Image Optimization 2026-01-26
+- Task: Implement Image Optimization (next/image with proper sizing)
+- Changes:
+    - Added `sizes` attribute to `next/image` components in `CourseCard`, `FacultyCard`, and `CourseDetails` page.
+    - Configured responsive breakpoints for `sizes` to ensure optimal image loading across devices.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Improved performance and Core Web Vitals by ensuring Next.js serves appropriately sized images based on the viewport and layout.
+

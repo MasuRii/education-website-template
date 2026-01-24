@@ -753,8 +753,12 @@
     {
       "category": "functional",
       "description": "Implement **Image Optimization** (`next/image` with proper sizing).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Added `sizes` attribute to all `next/image` components using `fill` to ensure proper image scaling and performance.",
+        "Optimized images in `CourseCard`, `FacultyCard`, and `CourseDetails` page.",
+        "Verified with `bun run typecheck` and `bun run lint`."
+      ],
+      "passes": true
     },
     {
       "category": "functional",

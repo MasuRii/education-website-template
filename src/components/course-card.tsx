@@ -24,6 +24,7 @@ export function CourseCard({ course, layout = 'grid' }: CourseCardProps) {
             alt={course.title}
             fill
             className="object-cover transition-transform hover:scale-105"
+            sizes="(max-width: 640px) 100vw, 288px"
           />
         </div>
         <div className="flex flex-1 flex-col">
@@ -68,6 +69,7 @@ export function CourseCard({ course, layout = 'grid' }: CourseCardProps) {
             alt={course.title}
             fill
             className="object-cover transition-transform hover:scale-105"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
       </CardHeader>

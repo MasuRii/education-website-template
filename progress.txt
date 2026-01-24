@@ -590,10 +590,12 @@
     - Added hover effects (shadow and scale) to `CourseCard` for better user feedback.
     - Verified `.trim()` usage in all forms (Contact, Enrollment, Newsletter).
     - Updated `prd.json` to mark Font Optimization and Input Sanitization as passed.
+    - Created `docs/deployment.md` and `docs/customization.md`.
 - Feedback Loops:
     - `bun run typecheck`: Passed
     - `bun test`: Passed (29 tests)
     - `bun run lint`: Passed
-- Notes: Improved perceived performance with font-display swap and enhanced UI interactivity with card hover states. Confirmed that input sanitization is correctly implemented across the application.
+- Notes: Improved perceived performance with font-display swap and enhanced UI interactivity with card hover states. Confirmed that input sanitization is correctly implemented across the application. Added comprehensive documentation for deployment and customization.
+
 
 

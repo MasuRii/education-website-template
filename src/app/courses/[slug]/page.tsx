@@ -7,6 +7,7 @@ import { MDXContent } from '@/components/mdx-components';
 import { Icons } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { EnrollmentModal } from '@/components/enrollment-modal';
 import {
   Accordion,
   AccordionContent,
@@ -166,9 +167,14 @@ export default async function CoursePage({ params }: CoursePageProps) {
               <p className="text-sm text-muted-foreground">Lifetime Access</p>
             </div>
             <div className="space-y-4">
-              <Button className="w-full" size="lg">
-                Enroll Now
-              </Button>
+              <EnrollmentModal
+                course={course}
+                trigger={
+                  <Button className="w-full" size="lg">
+                    Enroll Now
+                  </Button>
+                }
+              />
               <div className="space-y-2 text-sm">
                 <div className="flex items-center gap-2">
                   <Icons.check className="h-4 w-4 text-primary" />

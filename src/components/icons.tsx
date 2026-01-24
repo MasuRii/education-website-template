@@ -19,6 +19,7 @@ import {
   Linkedin,
   LayoutGrid,
   List,
+  Loader2,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -45,4 +46,5 @@ export const Icons = {
   creditCard: CreditCard,
   grid: LayoutGrid,
   list: List,
+  spinner: Loader2,
 };

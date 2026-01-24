@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { CourseFilters } from '@/components/course-filters';
 import { CourseViewToggle } from '@/components/course-view-toggle';
+import { filterCourses, paginateCourses } from '@/lib/course-utils';
 
 export const metadata = {
   title: 'Courses',
@@ -32,48 +33,18 @@ export default function CoursesPage({ searchParams }: CoursesPageProps) {
   const levels = ['Beginner', 'Intermediate', 'Advanced'];
 
   // Filter courses
-  let filteredCourses = [...courses];
-
-  const selectedCategories = searchParams.category
-    ? Array.isArray(searchParams.category)
-      ? searchParams.category
-      : [searchParams.category]
-    : [];
-
-  const selectedLevels = searchParams.level
-    ? Array.isArray(searchParams.level)
-      ? searchParams.level
-      : [searchParams.level]
-    : [];
-
-  if (selectedCategories.length > 0) {
-    filteredCourses = filteredCourses.filter((course) =>
-      selectedCategories.includes(course.category)
-    );
-  }
-
-  if (selectedLevels.length > 0) {
-    filteredCourses = filteredCourses.filter((course) =>
-      selectedLevels.includes(course.level)
-    );
-  }
-
-  if (searchParams.price) {
-    filteredCourses = filteredCourses.filter((course) => {
-      if (searchParams.price === 'free') return course.price === 0;
-      if (searchParams.price === 'under-50') return course.price < 50;
-      if (searchParams.price === '50-100')
-        return course.price >= 50 && course.price <= 100;
-      if (searchParams.price === 'over-100') return course.price > 100;
-      return true;
-    });
-  }
+  const filteredCourses = filterCourses(courses, {
+    category: searchParams.category,
+    level: searchParams.level,
+    price: searchParams.price,
+  });
 
   const totalPages = Math.ceil(filteredCourses.length / COURSES_PER_PAGE);
 
-  const paginatedCourses = filteredCourses.slice(
-    (currentPage - 1) * COURSES_PER_PAGE,
-    currentPage * COURSES_PER_PAGE
+  const paginatedCourses = paginateCourses(
+    filteredCourses,
+    currentPage,
+    COURSES_PER_PAGE
   );
 
   const createPageUrl = (page: number) => {

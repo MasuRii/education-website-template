@@ -5,4 +5,6 @@ role: Quantum Computing Researcher
 department: Computer Science
 bio: Research in Quantum Computing and Cryptography. PhD from MIT.
 image: /images/faculty/fac010.webp
+socials:
+  github: 'mthorne-quantum'
 ---

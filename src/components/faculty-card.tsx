@@ -8,6 +8,20 @@ interface FacultyCardProps {
 }
 
 export function FacultyCard({ instructor }: FacultyCardProps) {
+  const getSocialLink = (platform: string, value: string) => {
+    if (value.startsWith('http')) return value;
+    switch (platform) {
+      case 'twitter':
+        return `https://twitter.com/${value.replace('@', '')}`;
+      case 'github':
+        return `https://github.com/${value}`;
+      case 'linkedin':
+        return `https://linkedin.com/in/${value}`;
+      default:
+        return value;
+    }
+  };
+
   return (
     <Card className="overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lg">
       <CardHeader className="p-0">
@@ -32,7 +46,7 @@ export function FacultyCard({ instructor }: FacultyCardProps) {
         <div className="flex justify-center space-x-4">
           {instructor.socials?.twitter && (
             <a
-              href={instructor.socials.twitter}
+              href={getSocialLink('twitter', instructor.socials.twitter)}
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-primary"
@@ -43,7 +57,7 @@ export function FacultyCard({ instructor }: FacultyCardProps) {
           )}
           {instructor.socials?.github && (
             <a
-              href={instructor.socials.github}
+              href={getSocialLink('github', instructor.socials.github)}
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-primary"
@@ -54,13 +68,24 @@ export function FacultyCard({ instructor }: FacultyCardProps) {
           )}
           {instructor.socials?.linkedin && (
             <a
-              href={instructor.socials.linkedin}
+              href={getSocialLink('linkedin', instructor.socials.linkedin)}
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-primary"
             >
               <Icons.linkedin className="h-5 w-5" />
               <span className="sr-only">LinkedIn</span>
+            </a>
+          )}
+          {instructor.socials?.website && (
+            <a
+              href={getSocialLink('website', instructor.socials.website)}
+              target="_blank"
+              rel="noreferrer"
+              className="text-muted-foreground hover:text-primary"
+            >
+              <Icons.globe className="h-5 w-5" />
+              <span className="sr-only">Website</span>
             </a>
           )}
         </div>

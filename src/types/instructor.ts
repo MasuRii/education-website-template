@@ -9,5 +9,6 @@ export interface Instructor {
     twitter?: string;
     github?: string;
     linkedin?: string;
+    website?: string;
   };
 }

@@ -25,6 +25,7 @@ export default defineConfig({
             twitter: s.string().optional(),
             github: s.string().optional(),
             linkedin: s.string().optional(),
+            website: s.string().optional(),
           })
           .optional(),
       }),

@@ -5,4 +5,6 @@ role: Economics Professor
 department: Business
 bio: Economics and Public Policy. Regularly contributes to national economic journals.
 image: /images/faculty/fac014.webp
+socials:
+  linkedin: 'william-bates-economics'
 ---

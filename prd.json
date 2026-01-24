@@ -167,8 +167,11 @@
     {
       "category": "functional",
       "description": "Create `vercel.json` (Platform-specific config).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created vercel.json with cleanUrls and trailingSlash configuration",
+        "Verified configuration is compatible with Next.js App Router"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

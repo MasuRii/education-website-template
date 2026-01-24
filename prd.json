@@ -244,8 +244,11 @@
     {
       "category": "functional",
       "description": "Install & Customize Atomic Components:",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Installed Button, Input, Label, Textarea, Card, Dialog, Sheet, and Dropdown Menu",
+        "Installed Form component with React Hook Form and Zod integration"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

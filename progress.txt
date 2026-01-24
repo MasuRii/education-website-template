@@ -327,3 +327,14 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Implemented the faculty directory page, providing a professional view of the instructors using Velite for content management.
+
+## Iteration 29 - Form Infrastructure 2026-01-24
+- Task: Install Zod, React Hook Form, and Shadcn Form component
+- Changes:
+    - Installed `react-hook-form` and `@hookform/resolvers`.
+    - Added Shadcn/UI `form` component.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Established the form infrastructure required for contact and enrollment forms.

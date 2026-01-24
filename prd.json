@@ -424,21 +424,34 @@
     },
     {
       "category": "functional",
-      "description": "Implement **MDX Adapter** (Default).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "description": "Implement MDX Adapter (Velite).",
+      "steps": [
+        "Installed velite and zod",
+        "Configured velite.config.ts with schemas for authors, courses, and blog posts",
+        "Added sample content in content/ directory",
+        "Verified data generation in .velite/"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
-      "description": "Setup `contentlayer` or similar MDX loader.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "description": "Setup contentlayer or similar MDX loader (Velite).",
+      "steps": [
+        "Chose Velite as a modern alternative to Contentlayer",
+        "Integrated Velite into dev and build scripts in package.json",
+        "Configured path aliases in tsconfig.json for easy imports"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Configure Content Schemas (Validation).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Defined Zod schemas in velite.config.ts for all content types",
+        "Enabled slug transformation and isodate validation",
+        "Verified schema validation during velite build"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

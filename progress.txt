@@ -239,3 +239,17 @@
     - `bun test`: Passed (1 test)
     - `bun run lint`: Passed
 - Notes: Replaced the default Next.js landing page with a tailored Hero section for the education template.
+
+## Iteration 22 - MDX Content Engine (Velite) 2026-01-24
+- Task: Setup MDX Adapter and Content Schemas
+- Changes:
+    - Installed `velite` and `zod`.
+    - Created `velite.config.ts` with schemas for Authors, Courses, and Blog Posts.
+    - Set up `content/` directories and added sample MDX files.
+    - Integrated `velite` into `package.json` scripts using `concurrently`.
+    - Added `@content` alias to `tsconfig.json`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun run build`: Passed (Velite + Next.js)
+- Notes: Chose Velite over Contentlayer for better maintenance and Zod-based schema validation. This establishes the foundation for all content-driven pages.

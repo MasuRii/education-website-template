@@ -538,8 +538,13 @@
     {
       "category": "functional",
       "description": "Implement **Course Listing Page** (`src/app/courses/page.tsx`).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created src/app/courses/page.tsx",
+        "Fetched courses from Velite",
+        "Displayed course grid using CourseCard",
+        "Verified with typecheck, lint, and tests"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

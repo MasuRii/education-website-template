@@ -289,3 +289,16 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Added a responsive carousel to the homepage to showcase courses. Used Velite for data fetching and typing.
+
+## Iteration 26 - Course Listing Page 2026-01-24
+- Task: Implement Course Listing Page (src/app/courses/page.tsx)
+- Changes:
+    - Created `src/app/courses/page.tsx`.
+    - Fetched courses from Velite content.
+    - Displayed courses in a grid layout using the `CourseCard` component.
+    - Added basic metadata for SEO.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Established the core course listing page, allowing users to browse all available educational programs.

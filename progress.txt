@@ -159,3 +159,13 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Added the Card component, which is essential for displaying courses, blog posts, and faculty profiles.
+
+## Iteration 15 - Atomic Components: Dialog & Sheet 2026-01-24
+- Task: Dialog/Sheet (Modals/Mobile Menu)
+- Changes:
+    - Installed `dialog` and `sheet` components using `bunx shadcn@latest add dialog sheet`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Installed components for modals and mobile navigation menus.

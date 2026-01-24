@@ -274,8 +274,11 @@
     {
       "category": "functional",
       "description": "Dialog/Sheet (Modals/Mobile Menu).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Installed dialog and sheet components from shadcn/ui",
+        "Verified components are created in src/components/ui"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

@@ -12,6 +12,9 @@ import {
   Award,
   Clock,
   Globe,
+  Play,
+  BookOpen,
+  CheckCircle,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -31,4 +34,7 @@ export const Icons = {
   award: Award,
   clock: Clock,
   globe: Globe,
+  play: Play,
+  book: BookOpen,
+  check: CheckCircle,
 };

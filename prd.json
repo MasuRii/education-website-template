@@ -500,8 +500,13 @@
     {
       "category": "functional",
       "description": "\"Why Choose Us\" Grid.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created Features component with grid layout",
+        "Used Card component for feature items",
+        "Added Award, Clock, and Globe icons to Icons component",
+        "Integrated Features section into homepage"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

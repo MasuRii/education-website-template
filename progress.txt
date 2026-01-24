@@ -253,3 +253,15 @@
     - `bun run lint`: Passed
     - `bun run build`: Passed (Velite + Next.js)
 - Notes: Chose Velite over Contentlayer for better maintenance and Zod-based schema validation. This establishes the foundation for all content-driven pages.
+
+## Iteration 23 - Homepage "Why Choose Us" Grid 2026-01-24
+- Task: Implement "Why Choose Us" Grid on Homepage
+- Changes:
+    - Added `Award`, `Clock`, and `Globe` icons to `src/components/icons.tsx`.
+    - Created `src/components/features.tsx` with a responsive grid of cards highlighting key benefits.
+    - Integrated the `Features` component into `src/app/page.tsx`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Fleshed out the homepage with a "Why Choose Us" section to improve user engagement and communicate value propositions.

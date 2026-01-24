@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { Features } from '@/components/features';
 
 export default function Home() {
   return (
@@ -39,6 +40,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <Features />
     </div>
   );
 }

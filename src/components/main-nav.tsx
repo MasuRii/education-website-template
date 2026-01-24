@@ -19,7 +19,10 @@ export function MainNav() {
           {siteConfig.name}
         </span>
       </Link>
-      <nav className="flex items-center space-x-6 text-sm font-medium">
+      <nav
+        className="flex items-center space-x-6 text-sm font-medium"
+        aria-label="Main Navigation"
+      >
         {siteConfig.mainNav.map((item) => (
           <Link
             key={item.href}

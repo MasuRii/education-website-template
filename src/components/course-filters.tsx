@@ -86,7 +86,7 @@ export function CourseFilters({ categories, levels }: CourseFiltersProps) {
           value={searchParams.get('price') || 'all'}
           onValueChange={handlePriceChange}
         >
-          <SelectTrigger>
+          <SelectTrigger aria-label="Filter by Price">
             <SelectValue placeholder="Select price range" />
           </SelectTrigger>
           <SelectContent>

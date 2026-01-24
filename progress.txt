@@ -116,3 +116,16 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Initialization sets the foundation for all UI components. Tailwind config and global styles are now fully integrated with the Shadcn/UI system.
+
+## Iteration 10 - Font Configuration 2026-01-24
+- Task: Configure Fonts (next/font) with Inter and Merriweather
+- Changes:
+    - Imported `Inter` (Sans) and `Merriweather` (Serif) in `src/app/layout.tsx`.
+    - Set up CSS variables `--font-sans` and `--font-serif` for Tailwind integration.
+    - Updated `tailwind.config.ts` to extend `fontFamily` with these variables.
+    - Applied fonts to the `body` tag in `RootLayout`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Standardized typography for the education template, using Merriweather for a classic academic feel in headings and Inter for modern readability in body text.

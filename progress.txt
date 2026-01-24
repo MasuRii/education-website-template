@@ -364,3 +364,19 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Implemented robust filtering using URL search parameters, ensuring filters are shareable and SEO-friendly. Used `useTransition` for a smooth user experience.
+
+## Iteration 34 - Security Headers Configuration 2026-01-24
+- Task: Configure Security Headers (CSP, HSTS) in `next.config.mjs`
+- Changes:
+    - Updated `next.config.mjs` to include a comprehensive set of security headers.
+    - Added `X-Content-Type-Options: nosniff`.
+    - Added `X-Frame-Options: DENY`.
+    - Added `Referrer-Policy: strict-origin-when-cross-origin`.
+    - Added `Permissions-Policy` to restrict sensitive browser features.
+    - Configured `Strict-Transport-Security` for HSTS.
+    - Implemented a baseline `Content-Security-Policy`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun run build`: Passed
+- Notes: Enhanced the application's security posture by enforcing secure browser behaviors and protecting against common web vulnerabilities like clickjacking and content sniffing.

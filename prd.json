@@ -745,8 +745,13 @@
     {
       "category": "functional",
       "description": "Configure **Security Headers** (CSP, HSTS) in `next.config.mjs`.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Added security headers to next.config.mjs including X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy",
+        "Configured Strict-Transport-Security (HSTS)",
+        "Implemented a baseline Content-Security-Policy (CSP)",
+        "Verified build success with security headers"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

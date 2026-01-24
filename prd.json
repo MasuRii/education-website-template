@@ -247,8 +247,11 @@
     {
       "category": "functional",
       "description": "Button (Solid, Outline, Ghost).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Installed button component from shadcn/ui",
+        "Verified variants (solid, outline, ghost) in the generated code"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

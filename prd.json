@@ -561,8 +561,13 @@
     {
       "category": "functional",
       "description": "Sidebar Filters (Category, Level, Price).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Installed Checkbox and Select components from shadcn/ui",
+        "Implemented CourseFilters client component for UI",
+        "Updated CoursesPage to handle category, level, and price filtering via URL parameters",
+        "Added 'Clear Filters' functionality"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

@@ -1,38 +1,7 @@
 import { User } from '@/types';
+import { MOCK_USERS } from './mock-auth-data';
 
 const AUTH_STORAGE_KEY = 'eduplatform_auth_user';
-
-/**
- * Mock users for demonstration purposes
- */
-export const MOCK_USERS: User[] = [
-  {
-    id: 'user-student',
-    name: 'Alex Student',
-    email: 'student@example.com',
-    role: 'student',
-    image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex',
-    bio: 'Junior web development student at EduPlatform. Passionate about Next.js and Tailwind CSS.',
-    enrolledCourses: [
-      'nextjs-basics',
-      'typescript-mastery',
-      'tailwind-layout-mastery',
-    ],
-  },
-  {
-    id: 'user-instructor',
-    name: 'Dr. Sarah Smith',
-    email: 'instructor@example.com',
-    role: 'instructor',
-    image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah',
-    bio: 'Professor of Computer Science with 15 years of experience. Lead instructor for Advanced React and System Design.',
-    teachingCourses: [
-      'advanced-react',
-      'system-design',
-      'backend-architecture',
-    ],
-  },
-];
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

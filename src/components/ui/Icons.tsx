@@ -35,6 +35,12 @@ import {
   ChevronLeft,
   ChevronUp,
   ExternalLink,
+  Camera,
+  Star,
+  Settings,
+  LogOut,
+  Zap,
+  Shield,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -76,6 +82,12 @@ export const Icons = {
   chevronLeft: ChevronLeft,
   chevronUp: ChevronUp,
   externalLink: ExternalLink,
+  camera: Camera,
+  star: Star,
+  settings: Settings,
+  logout: LogOut,
+  zap: Zap,
+  shield: Shield,
   // Custom SVG Icons
   google: (props: React.SVGProps<SVGSVGElement>) => (
     <svg

@@ -143,8 +143,13 @@
     {
       "category": "functional",
       "description": "Create `Dockerfile` (Multi-stage build for standalone deployment).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Added `output: 'standalone'` to `next.config.mjs`",
+        "Created `Dockerfile` using `oven/bun:1` multi-stage build",
+        "Created `.dockerignore` to exclude unnecessary files",
+        "Verified build success with `bun run build`"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

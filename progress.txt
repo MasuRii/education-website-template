@@ -182,3 +182,14 @@
     - `bun test`: Passed (1 test)
     - `bun run lint`: Passed
 - Notes: Established the core data structures for the application, ensuring type safety for courses, faculty, and blog content. The repository interfaces provide a consistent pattern for data fetching.
+
+## Iteration 17 - Atomic Components: Dropdown Menu 2026-01-24
+- Task: Install Dropdown Menu component
+- Changes:
+    - Installed `dropdown-menu` component using `bunx shadcn@latest add dropdown-menu`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Added the Dropdown Menu component, which will be used for the navigation mega menu and other interactive UI elements.
+

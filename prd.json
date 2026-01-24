@@ -283,8 +283,11 @@
     {
       "category": "functional",
       "description": "Dropdown Menu.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Installed dropdown-menu component from shadcn/ui",
+        "Verified component is created in src/components/ui"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

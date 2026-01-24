@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Course } from '@/types';
+import { DemoLink } from '@/components/ui/demo-link';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import {
   Card,
   CardContent,
@@ -53,13 +56,19 @@ export function CourseCard({
               <span>${course.price}</span>
             </div>
           </CardContent>
-          <CardFooter className="p-4 pt-0">
+          <CardFooter className="flex items-center justify-between p-4 pt-0">
             <Link
               href={`/courses/${course.slug}`}
               className="text-sm font-bold hover:underline"
             >
               View Course
             </Link>
+            <DemoLink
+              href="/enroll"
+              className={cn(buttonVariants({ size: 'sm' }))}
+            >
+              Enroll Now
+            </DemoLink>
           </CardFooter>
         </div>
       </Card>

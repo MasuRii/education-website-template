@@ -9,9 +9,21 @@ import { cn } from '@/lib/utils';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { useDemo } from '@/components/demo-provider';
 
 export function MobileNav() {
   const [open, setOpen] = React.useState(false);
+  const { openDemo } = useDemo();
+
+  const demoPaths = [
+    '/login',
+    '/contact',
+    '/support',
+    '/pricing',
+    '/faq',
+    '/terms',
+    '/privacy',
+  ];
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -35,18 +47,29 @@ export function MobileNav() {
         </MobileLink>
         <div className="my-4 h-[calc(100vh-8rem)] pb-10 pl-6">
           <div className="flex flex-col space-y-3">
-            {siteConfig.mainNav?.map(
-              (item) =>
+            {siteConfig.mainNav?.map((item) => {
+              const isDemo = demoPaths.includes(item.href);
+              return (
                 item.href && (
                   <MobileLink
                     key={item.href}
                     href={item.href}
                     onOpenChange={setOpen}
+                    onClick={
+                      isDemo
+                        ? (e) => {
+                            e.preventDefault();
+                            setOpen(false);
+                            openDemo();
+                          }
+                        : undefined
+                    }
                   >
                     {item.title}
                   </MobileLink>
                 )
-            )}
+              );
+            })}
           </div>
         </div>
       </SheetContent>
@@ -58,6 +81,7 @@ interface MobileLinkProps extends LinkProps {
   onOpenChange?: (open: boolean) => void;
   children: React.ReactNode;
   className?: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 function MobileLink({
@@ -65,15 +89,20 @@ function MobileLink({
   onOpenChange,
   className,
   children,
+  onClick,
   ...props
 }: MobileLinkProps) {
   const router = useRouter();
   return (
     <Link
       href={href}
-      onClick={() => {
-        router.push(href.toString());
-        onOpenChange?.(false);
+      onClick={(e) => {
+        if (onClick) {
+          onClick(e);
+        } else {
+          router.push(href.toString());
+          onOpenChange?.(false);
+        }
       }}
       className={cn(className)}
       {...props}

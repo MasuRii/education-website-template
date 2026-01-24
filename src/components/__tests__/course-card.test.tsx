@@ -2,6 +2,7 @@ import { expect, test, describe, mock, beforeAll, afterEach } from 'bun:test';
 import { render, cleanup, within } from '@testing-library/react';
 import * as React from 'react';
 import { CourseCard } from '../course-card';
+import { DemoProvider } from '../demo-provider';
 import { Course } from '@/types';
 import { Window } from 'happy-dom';
 
@@ -68,7 +69,11 @@ const mockCourse: Course = {
 
 describe('CourseCard', () => {
   test('renders course information correctly in grid layout', () => {
-    render(<CourseCard course={mockCourse} />);
+    render(
+      <DemoProvider>
+        <CourseCard course={mockCourse} />
+      </DemoProvider>
+    );
     const screen = within(document.body);
 
     expect(screen.getByText(TEST_COURSE_TITLE)).toBeTruthy();
@@ -79,7 +84,11 @@ describe('CourseCard', () => {
   });
 
   test('renders course information correctly in list layout', () => {
-    render(<CourseCard course={mockCourse} layout="list" />);
+    render(
+      <DemoProvider>
+        <CourseCard course={mockCourse} layout="list" />
+      </DemoProvider>
+    );
     const screen = within(document.body);
 
     expect(screen.getByText(TEST_COURSE_TITLE)).toBeTruthy();
@@ -91,7 +100,11 @@ describe('CourseCard', () => {
   });
 
   test('contains a link to the course details page', () => {
-    render(<CourseCard course={mockCourse} />);
+    render(
+      <DemoProvider>
+        <CourseCard course={mockCourse} />
+      </DemoProvider>
+    );
     const screen = within(document.body);
     const link = screen.getByRole('link', { name: /view course/i });
     expect(link.getAttribute('href')).toBe('/courses/test-course');

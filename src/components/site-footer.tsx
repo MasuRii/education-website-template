@@ -61,6 +61,18 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
               Faculty
             </Link>
             <DemoLink
+              href="/pricing"
+              className="text-sm text-muted-foreground hover:underline"
+            >
+              Pricing
+            </DemoLink>
+            <DemoLink
+              href="/faq"
+              className="text-sm text-muted-foreground hover:underline"
+            >
+              FAQ
+            </DemoLink>
+            <DemoLink
               href="/support"
               className="text-sm text-muted-foreground hover:underline"
             >

@@ -39,6 +39,10 @@ const jsdom = new JSDOM('<!DOCTYPE html><html><body></body></html>', {
 // @ts-ignore
 globalThis.window = jsdom.window;
 // @ts-ignore
+globalThis.localStorage = jsdom.window.localStorage;
+// @ts-ignore
+globalThis.sessionStorage = jsdom.window.sessionStorage;
+// @ts-ignore
 globalThis.document = jsdom.window.document;
 // @ts-ignore
 globalThis.navigator = jsdom.window.navigator;

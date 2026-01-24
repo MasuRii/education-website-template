@@ -567,3 +567,15 @@
     - `bunx playwright test`: Passed (2 tests)
 - Notes: Established a comprehensive E2E testing suite using Playwright. Resolved issues with unconfigured image hosts and missing client directives that were causing runtime errors.
 
+## Iteration 52 - Accessibility Testing Infrastructure 2026-01-24
+- Task: Run Accessibility Audit (Axe-core)
+- Changes:
+    - Updated `src/testing/setup.ts` to include `jest-axe` and global mocks for Next.js components (`next/image`, `next/link`, `next/navigation`).
+    - Created `src/components/__tests__/accessibility.test.tsx` with accessibility tests for core components.
+    - Verified no accessibility violations in `CourseCard`, `ContactForm`, `NewsletterForm`, `FacultyCard`, `MainNav`, and `EnrollmentModal`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun test`: Passed (29 tests total)
+    - `bun run lint`: Passed
+- Notes: Established a baseline for accessibility testing using `jest-axe`. The core components are now verified against standard accessibility rules.
+

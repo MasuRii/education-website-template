@@ -776,8 +776,12 @@
     {
       "category": "functional",
       "description": "Run **Accessibility Audit** (Axe-core). Fix all Critical/Serious issues.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Configured `jest-axe` in `src/testing/setup.ts`",
+        "Created `src/components/__tests__/accessibility.test.tsx` to test core components",
+        "Verified that CourseCard, ContactForm, NewsletterForm, FacultyCard, MainNav, and EnrollmentModal have no accessibility violations"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

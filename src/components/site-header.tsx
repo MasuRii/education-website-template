@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
 import { Icons } from '@/components/icons';
+import { DemoLink } from '@/components/ui/demo-link';
 import { CommandMenu } from '@/components/command-menu';
 import { MainNav } from '@/components/main-nav';
 import { MobileNav } from '@/components/mobile-nav';
@@ -54,6 +55,15 @@ export function SiteHeader() {
                 <span className="sr-only">Twitter</span>
               </div>
             </Link>
+            <DemoLink
+              href="/login"
+              className={cn(
+                buttonVariants({ variant: 'ghost', size: 'sm' }),
+                'px-4'
+              )}
+            >
+              Login
+            </DemoLink>
             <ModeToggle />
           </nav>
         </div>

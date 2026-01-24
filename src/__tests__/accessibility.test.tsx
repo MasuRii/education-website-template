@@ -6,6 +6,7 @@ import { CourseCard } from '../components/course-card';
 import { ContactForm } from '../components/contact-form';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
+import { DemoProvider } from '../components/demo-provider';
 import { CourseFilters } from '../components/course-filters';
 import { Course } from '@/types';
 
@@ -94,7 +95,11 @@ describe('Accessibility Audit', () => {
   });
 
   test('SiteHeader should have no accessibility violations', async () => {
-    const { container } = render(<SiteHeader />);
+    const { container } = render(
+      <DemoProvider>
+        <SiteHeader />
+      </DemoProvider>
+    );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

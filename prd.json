@@ -131,8 +131,13 @@
     {
       "category": "functional",
       "description": "Create `.github/workflows/cd.yml` (Deploy to Vercel/Netlify preview/prod).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created .github/workflows/cd.yml",
+        "Configured Vercel deployment for production and preview environments",
+        "Used Vercel CLI via bunx for deployment",
+        "Added support for VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID secrets"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

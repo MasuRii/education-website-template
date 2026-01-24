@@ -129,3 +129,14 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Standardized typography for the education template, using Merriweather for a classic academic feel in headings and Inter for modern readability in body text.
+
+## Iteration 11 - Site Configuration 2026-01-24
+- Task: Create `src/config/site.ts` (Global Site Configuration)
+- Changes:
+    - Created `src/config/site.ts` with site metadata and navigation.
+    - Updated `prd.json` to reflect completion of Site Configuration and Shadcn/UI initialization.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Centralized site-wide constants and navigation structure to ensure consistency across components.

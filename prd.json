@@ -221,14 +221,22 @@
     {
       "category": "functional",
       "description": "Create `src/config/site.ts` (Global Site Configuration).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Create src/config directory",
+        "Define siteConfig object with name, description, navigation, and social links",
+        "Export SiteConfig type for type safety"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Initialize **Shadcn/UI** (`npx shadcn-ui@latest init`).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Initialized with bunx shadcn@latest init",
+        "Verified components.json creation",
+        "Verified alias configuration in components.json"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

@@ -7,6 +7,7 @@ import { ContactForm } from '../contact-form';
 import { NewsletterForm } from '../newsletter-form';
 import { FacultyCard } from '../faculty-card';
 import { MainNav } from '../main-nav';
+import { DemoProvider } from '../demo-provider';
 import { EnrollmentModal } from '../enrollment-modal';
 import { Course, Instructor } from '@/types';
 
@@ -41,7 +42,11 @@ const mockInstructor: Instructor = {
 
 describe('Accessibility Audit', () => {
   test('CourseCard should have no accessibility violations', async () => {
-    const { container } = render(<CourseCard course={mockCourse} />);
+    const { container } = render(
+      <DemoProvider>
+        <CourseCard course={mockCourse} />
+      </DemoProvider>
+    );
     const results = await axe(container);
     // @ts-ignore
     expect(results).toHaveNoViolations();
@@ -69,7 +74,11 @@ describe('Accessibility Audit', () => {
   });
 
   test('MainNav should have no accessibility violations', async () => {
-    const { container } = render(<MainNav />);
+    const { container } = render(
+      <DemoProvider>
+        <MainNav />
+      </DemoProvider>
+    );
     const results = await axe(container);
     // @ts-ignore
     expect(results).toHaveNoViolations();

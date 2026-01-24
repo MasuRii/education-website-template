@@ -83,7 +83,11 @@ const mockCourse: Course = {
 
 describe('Accessibility Audit', () => {
   test('CourseCard should have no accessibility violations', async () => {
-    const { container } = render(<CourseCard course={mockCourse} />);
+    const { container } = render(
+      <DemoProvider>
+        <CourseCard course={mockCourse} />
+      </DemoProvider>
+    );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

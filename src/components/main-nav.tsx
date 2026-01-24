@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
 import { Icons } from '@/components/icons';
+import { DemoLink } from '@/components/ui/demo-link';
 
 export function MainNav() {
   const pathname = usePathname();
@@ -23,18 +24,25 @@ export function MainNav() {
         className="flex items-center space-x-6 text-sm font-medium"
         aria-label="Main Navigation"
       >
-        {siteConfig.mainNav.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={cn(
-              'transition-colors hover:text-foreground/80',
-              pathname === item.href ? 'text-foreground' : 'text-foreground/60'
-            )}
-          >
-            {item.title}
-          </Link>
-        ))}
+        {siteConfig.mainNav.map((item) => {
+          const isDemo = siteConfig.demoPaths.includes(item.href);
+          const LinkComponent = isDemo ? DemoLink : Link;
+
+          return (
+            <LinkComponent
+              key={item.href}
+              href={item.href}
+              className={cn(
+                'transition-colors hover:text-foreground/80',
+                pathname === item.href
+                  ? 'text-foreground'
+                  : 'text-foreground/60'
+              )}
+            >
+              {item.title}
+            </LinkComponent>
+          );
+        })}
       </nav>
     </div>
   );

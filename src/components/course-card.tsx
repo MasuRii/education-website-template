@@ -108,13 +108,16 @@ export function CourseCard({
           <span>${course.price}</span>
         </div>
       </CardContent>
-      <CardFooter className="p-4 pt-0">
+      <CardFooter className="flex items-center justify-between p-4 pt-0">
         <Link
           href={`/courses/${course.slug}`}
           className="text-sm font-bold hover:underline"
         >
           View Course
         </Link>
+        <DemoLink href="/enroll" className={cn(buttonVariants({ size: 'sm' }))}>
+          Enroll Now
+        </DemoLink>
       </CardFooter>
     </Card>
   );

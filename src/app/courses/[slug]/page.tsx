@@ -6,9 +6,10 @@ import { Metadata } from 'next';
 import { MDXContent } from '@/components/mdx-components';
 import { Icons } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { EnrollmentModal } from '@/components/enrollment-modal';
+import { cn } from '@/lib/utils';
+import { DemoLink } from '@/components/ui/demo-link';
 import { CourseLayout } from '@/components/course-layout';
+import { buttonVariants } from '@/components/ui/button';
 import {
   Accordion,
   AccordionContent,
@@ -79,14 +80,12 @@ export default async function CoursePage({ params }: CoursePageProps) {
             <p className="text-sm text-muted-foreground">Lifetime Access</p>
           </div>
           <div className="space-y-4">
-            <EnrollmentModal
-              course={course}
-              trigger={
-                <Button className="w-full" size="lg">
-                  Enroll Now
-                </Button>
-              }
-            />
+            <DemoLink
+              href="/enroll"
+              className={cn(buttonVariants({ size: 'lg' }), 'w-full')}
+            >
+              Enroll Now
+            </DemoLink>
             <div className="space-y-2 text-sm">
               <div className="flex items-center gap-2">
                 <Icons.check className="h-4 w-4 text-primary" />

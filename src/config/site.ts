@@ -30,6 +30,16 @@ export const siteConfig = {
     twitter: 'https://twitter.com/eduplatform',
     github: 'https://github.com/eduplatform/template',
   },
+  demoPaths: [
+    '/login',
+    '/contact',
+    '/support',
+    '/pricing',
+    '/faq',
+    '/terms',
+    '/privacy',
+    '/enroll',
+  ],
 };
 
 export type SiteConfig = typeof siteConfig;

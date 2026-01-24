@@ -393,3 +393,16 @@
     - `bun test`: Passed (1 test)
     - `bun run lint`: Passed
 - Notes: Added a powerful global search functionality to improve site navigability. Used `cmdk` for an accessible and performant command palette experience.
+
+## Iteration 36 - Course Grid/List View Toggle 2026-01-26
+- Task: Course Grid/List View Toggle
+- Changes:
+    - Added `LayoutGrid` and `List` icons to `Icons` component.
+    - Updated `CourseCard` to support 'grid' and 'list' layouts.
+    - Created `CourseViewToggle` client component managing the view state via URL search parameters.
+    - Integrated the toggle into the `CoursesPage` header and implemented responsive layout switching.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Improved course browsing flexibility by allowing users to switch between a visual grid and a detailed list view. Managed view state through URL parameters for persistence and shareability.

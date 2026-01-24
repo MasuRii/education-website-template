@@ -9,6 +9,7 @@ import { FacultyCard } from '../faculty-card';
 import { MainNav } from '../main-nav';
 import { DemoProvider } from '../demo-provider';
 import { EnrollmentModal } from '../enrollment-modal';
+import { DemoModal } from '../DemoModal';
 import { Course, Instructor } from '@/types';
 
 const mockCourse: Course = {
@@ -46,6 +47,23 @@ describe('Accessibility Audit', () => {
       <DemoProvider>
         <CourseCard course={mockCourse} />
       </DemoProvider>
+    );
+    const results = await axe(container);
+    // @ts-ignore
+    expect(results).toHaveNoViolations();
+  });
+
+  test('DemoModal should have no accessibility violations', async () => {
+    const { container } = render(
+      <DemoModal
+        isOpen={true}
+        onClose={() => {}}
+        triggerType="social"
+        title="Demo Title"
+        description="Demo Description"
+      >
+        <div>Demo Content</div>
+      </DemoModal>
     );
     const results = await axe(container);
     // @ts-ignore

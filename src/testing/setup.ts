@@ -89,6 +89,10 @@ globalThis.PointerEvent = jsdom.window.PointerEvent;
 // @ts-ignore
 globalThis.WheelEvent = jsdom.window.WheelEvent;
 // @ts-ignore
+globalThis.NodeFilter = jsdom.window.NodeFilter;
+// @ts-ignore
+globalThis.getComputedStyle = jsdom.window.getComputedStyle;
+// @ts-ignore
 globalThis.requestAnimationFrame = (cb: FrameRequestCallback) =>
   setTimeout(cb, 0);
 // @ts-ignore

@@ -1,6 +1,36 @@
 import { JSDOM } from 'jsdom';
-import { afterEach } from 'bun:test';
+import { afterEach, expect, mock } from 'bun:test';
 import { cleanup } from '@testing-library/react';
+import { toHaveNoViolations } from 'jest-axe';
+import * as React from 'react';
+
+// @ts-ignore
+expect.extend(toHaveNoViolations);
+
+// Mock Next.js components
+mock.module('next/image', () => ({
+  default: (props: any) => {
+    // eslint-disable-next-line @next/next/no-img-element
+    return React.createElement('img', { ...props, src: props.src });
+  },
+}));
+
+mock.module('next/link', () => ({
+  default: (props: any) => {
+    return React.createElement('a', { ...props, href: props.href });
+  },
+}));
+
+mock.module('next/navigation', () => ({
+  useRouter: () => ({
+    push: mock(),
+    replace: mock(),
+    prefetch: mock(),
+    back: mock(),
+  }),
+  usePathname: () => '/',
+  useSearchParams: () => new URLSearchParams(),
+}));
 
 const jsdom = new JSDOM('<!DOCTYPE html><html><body></body></html>', {
   url: 'http://localhost',

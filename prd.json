@@ -811,8 +811,13 @@
     {
       "category": "functional",
       "description": "Run **Lighthouse CI** Audit (Target: >90 Performance).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Installed @lhci/cli and configured .lighthouserc.js",
+        "Optimized LCP by adding priority to featured course images",
+        "Added preconnect to images.unsplash.com in RootLayout",
+        "Verified >90 Performance, Accessibility, Best Practices, and SEO on Desktop"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

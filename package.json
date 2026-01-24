@@ -12,6 +12,7 @@
     "test": "bun test",
     "analyze": "cross-env ANALYZE=true bun run build",
     "check-secrets": "secretlint \"**/*\"",
+    "lhci": "lhci autorun",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -52,6 +53,7 @@
   "devDependencies": {
     "@commitlint/cli": "^20.3.1",
     "@commitlint/config-conventional": "^20.3.1",
+    "@lhci/cli": "^0.15.1",
     "@next/bundle-analyzer": "^16.1.4",
     "@playwright/test": "^1.58.0",
     "@secretlint/secretlint-rule-preset-recommend": "^11.3.0",

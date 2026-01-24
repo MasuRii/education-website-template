@@ -11,9 +11,54 @@ import { Badge } from '@/components/ui/badge';
 
 interface CourseCardProps {
   course: Course;
+  layout?: 'grid' | 'list';
 }
 
-export function CourseCard({ course }: CourseCardProps) {
+export function CourseCard({ course, layout = 'grid' }: CourseCardProps) {
+  if (layout === 'list') {
+    return (
+      <Card className="flex flex-col overflow-hidden sm:flex-row">
+        <div className="relative aspect-video w-full sm:w-72">
+          <Image
+            src={course.image}
+            alt={course.title}
+            fill
+            className="object-cover transition-transform hover:scale-105"
+          />
+        </div>
+        <div className="flex flex-1 flex-col">
+          <CardContent className="flex-1 p-4">
+            <div className="mb-2 flex items-start justify-between">
+              <Badge variant="secondary">{course.category}</Badge>
+              <span className="text-sm font-medium text-muted-foreground">
+                {course.level}
+              </span>
+            </div>
+            <h3 className="mb-2 font-serif text-xl font-bold">
+              {course.title}
+            </h3>
+            <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">
+              {course.description}
+            </p>
+            <div className="flex items-center text-sm font-medium">
+              <span>{course.duration}</span>
+              <span className="mx-2">•</span>
+              <span>${course.price}</span>
+            </div>
+          </CardContent>
+          <CardFooter className="p-4 pt-0">
+            <Link
+              href={`/courses/${course.slug}`}
+              className="text-sm font-bold hover:underline"
+            >
+              View Course
+            </Link>
+          </CardFooter>
+        </div>
+      </Card>
+    );
+  }
+
   return (
     <Card className="overflow-hidden">
       <CardHeader className="p-0">

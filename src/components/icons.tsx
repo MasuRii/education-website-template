@@ -17,6 +17,8 @@ import {
   CheckCircle,
   CreditCard,
   Linkedin,
+  LayoutGrid,
+  List,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -41,4 +43,6 @@ export const Icons = {
   book: BookOpen,
   check: CheckCircle,
   creditCard: CreditCard,
+  grid: LayoutGrid,
+  list: List,
 };

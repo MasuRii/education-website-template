@@ -4,6 +4,7 @@ import { buttonVariants } from '@/components/ui/button';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { CourseFilters } from '@/components/course-filters';
+import { CourseViewToggle } from '@/components/course-view-toggle';
 
 export const metadata = {
   title: 'Courses',
@@ -18,11 +19,13 @@ interface CoursesPageProps {
     category?: string | string[];
     level?: string | string[];
     price?: string;
+    view?: 'grid' | 'list';
   };
 }
 
 export default function CoursesPage({ searchParams }: CoursesPageProps) {
   const currentPage = Number(searchParams.page) || 1;
+  const view = searchParams.view || 'grid';
 
   // Extract unique categories and levels for filters
   const categories = Array.from(new Set(courses.map((c) => c.category))).sort();
@@ -107,6 +110,9 @@ export default function CoursesPage({ searchParams }: CoursesPageProps) {
             Explore our wide range of educational programs and courses.
           </p>
         </div>
+        <div className="flex items-center gap-4">
+          <CourseViewToggle />
+        </div>
       </div>
       <hr className="my-8" />
       <div className="flex flex-col gap-8 md:flex-row">
@@ -116,9 +122,16 @@ export default function CoursesPage({ searchParams }: CoursesPageProps) {
         <div className="flex-1">
           {paginatedCourses?.length ? (
             <>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+              <div
+                className={cn(
+                  'grid gap-6',
+                  view === 'grid'
+                    ? 'sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3'
+                    : 'grid-cols-1'
+                )}
+              >
                 {paginatedCourses.map((course) => (
-                  <CourseCard key={course.id} course={course} />
+                  <CourseCard key={course.id} course={course} layout={view} />
                 ))}
               </div>
               {totalPages > 1 && (

@@ -697,8 +697,13 @@
     {
       "category": "functional",
       "description": "Implement **Newsletter Signup** Widget.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created NewsletterForm component with Zod validation",
+        "Added Mail icon to Icons component",
+        "Integrated NewsletterForm into SiteFooter",
+        "Verified with typecheck and lint"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

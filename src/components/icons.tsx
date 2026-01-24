@@ -20,6 +20,7 @@ import {
   LayoutGrid,
   List,
   Loader2,
+  Mail,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -47,4 +48,5 @@ export const Icons = {
   grid: LayoutGrid,
   list: List,
   spinner: Loader2,
+  mail: Mail,
 };

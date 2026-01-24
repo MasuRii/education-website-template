@@ -421,3 +421,16 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Implemented the core conversion path for students. The multi-step form provides a smooth UX from information gathering to simulated payment and success.
+| 
+00425| ## Iteration 38 - Newsletter Signup Widget 2026-01-26
+00426| - Task: Implement Newsletter Signup Widget
+00427| - Changes:
+00428|     - Added `Mail` icon to `Icons` component.
+00429|     - Created `NewsletterForm` component with Zod validation and simulated submission.
+00430|     - Refactored `SiteFooter` to include the `NewsletterForm` and a more comprehensive multi-column layout.
+00431| - Feedback Loops:
+00432|     - `bun run typecheck`: Passed
+00433|     - `bun run lint`: Passed
+00434|     - `bun test`: Passed (1 test)
+00435| - Notes: Added a newsletter signup widget to the footer to capture user interest. The footer was also enhanced with better organization and additional navigation links.
+00436| 

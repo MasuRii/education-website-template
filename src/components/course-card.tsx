@@ -12,9 +12,14 @@ import { Badge } from '@/components/ui/badge';
 interface CourseCardProps {
   course: Course;
   layout?: 'grid' | 'list';
+  priority?: boolean;
 }
 
-export function CourseCard({ course, layout = 'grid' }: CourseCardProps) {
+export function CourseCard({
+  course,
+  layout = 'grid',
+  priority = false,
+}: CourseCardProps) {
   if (layout === 'list') {
     return (
       <Card className="group flex flex-col overflow-hidden transition-all hover:shadow-md sm:flex-row">
@@ -25,6 +30,7 @@ export function CourseCard({ course, layout = 'grid' }: CourseCardProps) {
             fill
             className="object-cover transition-transform group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, 288px"
+            priority={priority}
           />
         </div>
         <div className="flex flex-1 flex-col">
@@ -70,6 +76,7 @@ export function CourseCard({ course, layout = 'grid' }: CourseCardProps) {
             fill
             className="object-cover transition-transform group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            priority={priority}
           />
         </div>
       </CardHeader>

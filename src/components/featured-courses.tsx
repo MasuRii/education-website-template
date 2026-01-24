@@ -30,13 +30,13 @@ export function FeaturedCourses() {
           className="w-full"
         >
           <CarouselContent className="-ml-4">
-            {featuredCourses.map((course) => (
+            {featuredCourses.map((course, index) => (
               <CarouselItem
                 key={course.id}
                 className="pl-4 md:basis-1/2 lg:basis-1/3"
               >
                 <div className="p-1">
-                  <CourseCard course={course} />
+                  <CourseCard course={course} priority={index === 0} />
                 </div>
               </CarouselItem>
             ))}

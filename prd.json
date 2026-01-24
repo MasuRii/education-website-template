@@ -137,8 +137,11 @@
     {
       "category": "functional",
       "description": "Configure **Dependabot** for dependency updates.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created .github/dependabot.yml",
+        "Configured npm and github-actions ecosystems with weekly schedule"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

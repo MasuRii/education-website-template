@@ -1,0 +1,82 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Post, Author } from 'content';
+import { cn, formatDate } from '@/lib/utils';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+
+interface BlogCardProps {
+  post: Post & { author?: Author };
+  className?: string;
+  priority?: boolean;
+}
+
+export function BlogCard({ post, className, priority = false }: BlogCardProps) {
+  return (
+    <Card
+      className={cn(
+        'group overflow-hidden transition-all hover:shadow-md',
+        className
+      )}
+    >
+      <Link href={`/blog/${post.slug}`} className="block">
+        <CardHeader className="p-0">
+          <div className="relative aspect-video overflow-hidden">
+            <Image
+              src={post.image}
+              alt={post.title}
+              fill
+              className="object-cover transition-transform group-hover:scale-105"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              priority={priority}
+            />
+          </div>
+        </CardHeader>
+        <CardContent className="p-4">
+          <div className="mb-2 flex items-center justify-between">
+            <Badge variant="secondary" className="capitalize">
+              {post.categoryId.replace(/-/g, ' ')}
+            </Badge>
+            <time
+              dateTime={post.date}
+              className="text-xs text-muted-foreground"
+            >
+              {formatDate(post.date)}
+            </time>
+          </div>
+          <h3 className="mb-2 line-clamp-2 font-serif text-xl font-bold transition-colors group-hover:text-primary">
+            {post.title}
+          </h3>
+          <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">
+            {post.description}
+          </p>
+        </CardContent>
+      </Link>
+      <CardFooter className="p-4 pt-0">
+        {post.author && (
+          <div className="flex items-center gap-2">
+            <div className="relative h-8 w-8 overflow-hidden rounded-full">
+              <Image
+                src={post.author.image}
+                alt={post.author.name}
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-xs font-medium">{post.author.name}</span>
+              <span className="text-[10px] text-muted-foreground">
+                {post.author.role}
+              </span>
+            </div>
+          </div>
+        )}
+      </CardFooter>
+    </Card>
+  );
+}

@@ -265,3 +265,14 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Fleshed out the homepage with a "Why Choose Us" section to improve user engagement and communicate value propositions.
+
+## Iteration 24 - Sample Content (Authors, Courses, Blog) 2026-01-24
+- Task: Create sample MDX/MD content for courses, blog, and authors.
+- Changes:
+    - Created `content/authors/jane-doe.md` and `content/authors/john-smith.md`.
+    - Verified existing `content/courses/nextjs-fundamentals.mdx` and `content/blog/getting-started.mdx`.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Populated the content directories with sample data to test Velite integration and provide a starting point for the site.

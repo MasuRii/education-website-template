@@ -456,20 +456,29 @@
     {
       "category": "functional",
       "description": "Create `content/courses/` (Sample MDX courses).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created content/courses directory",
+        "Added nextjs-fundamentals.mdx as sample content"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Create `content/blog/` (Sample blog posts).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created content/blog directory",
+        "Added getting-started.mdx as sample content"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Create `content/authors/` (Faculty profiles).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created content/authors directory",
+        "Added jane-doe.md and john-smith.md as sample faculty profiles"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

@@ -57,7 +57,13 @@ export default function LoginPage() {
                 </span>
               </div>
             </div>
-            <LoginForm />
+            <React.Suspense
+              fallback={
+                <div className="h-[350px] w-full animate-pulse bg-muted" />
+              }
+            >
+              <LoginForm />
+            </React.Suspense>
           </CardContent>
           <CardFooter className="flex flex-wrap items-center justify-center gap-1 text-sm text-muted-foreground">
             <span>Don&apos;t have an account?</span>

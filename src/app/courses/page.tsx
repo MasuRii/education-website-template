@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { courses } from 'content';
 import { CourseCard } from '@/components/course-card';
 import { buttonVariants } from '@/components/ui/button';
@@ -82,13 +83,25 @@ export default function CoursesPage({ searchParams }: CoursesPageProps) {
           </p>
         </div>
         <div className="flex items-center gap-4">
-          <CourseViewToggle />
+          <Suspense
+            fallback={
+              <div className="h-10 w-24 animate-pulse rounded-md bg-muted" />
+            }
+          >
+            <CourseViewToggle />
+          </Suspense>
         </div>
       </div>
       <hr className="my-8" />
       <div className="flex flex-col gap-8 md:flex-row">
         <aside className="w-full md:w-64">
-          <CourseFilters categories={categories} levels={levels} />
+          <Suspense
+            fallback={
+              <div className="h-[400px] w-full animate-pulse rounded-lg bg-muted" />
+            }
+          >
+            <CourseFilters categories={categories} levels={levels} />
+          </Suspense>
         </aside>
         <div className="flex-1">
           {paginatedCourses?.length ? (

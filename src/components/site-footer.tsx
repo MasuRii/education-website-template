@@ -1,5 +1,6 @@
 import * as React from 'react';
 import Link from 'next/link';
+import { DemoLink } from '@/components/ui/demo-link';
 
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
@@ -59,6 +60,12 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
             >
               Faculty
             </Link>
+            <DemoLink
+              href="/support"
+              className="text-sm text-muted-foreground hover:underline"
+            >
+              Support
+            </DemoLink>
           </div>
           <div className="grid gap-2">
             <h4 className="text-sm font-medium">Company</h4>
@@ -68,12 +75,27 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
             >
               About
             </Link>
-            <Link
+            <DemoLink
               href="/contact"
               className="text-sm text-muted-foreground hover:underline"
             >
               Contact
-            </Link>
+            </DemoLink>
+          </div>
+          <div className="grid gap-2">
+            <h4 className="text-sm font-medium">Legal</h4>
+            <DemoLink
+              href="/terms"
+              className="text-sm text-muted-foreground hover:underline"
+            >
+              Terms of Service
+            </DemoLink>
+            <DemoLink
+              href="/privacy"
+              className="text-sm text-muted-foreground hover:underline"
+            >
+              Privacy Policy
+            </DemoLink>
           </div>
         </div>
         <div className="md:col-span-2 lg:col-span-1">

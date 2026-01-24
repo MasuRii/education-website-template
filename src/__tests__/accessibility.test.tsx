@@ -105,7 +105,11 @@ describe('Accessibility Audit', () => {
   });
 
   test('SiteFooter should have no accessibility violations', async () => {
-    const { container } = render(<SiteFooter />);
+    const { container } = render(
+      <DemoProvider>
+        <SiteFooter />
+      </DemoProvider>
+    );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

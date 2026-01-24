@@ -29,6 +29,7 @@ const mockInstructor: Instructor = {
   id: 'jane-doe',
   name: 'Jane Doe',
   role: 'Senior Instructor',
+  department: 'Computer Science',
   bio: 'Expert in React and Next.js',
   image: '/authors/jane-doe.jpg',
   socials: {

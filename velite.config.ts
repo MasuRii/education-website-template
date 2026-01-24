@@ -17,6 +17,7 @@ export default defineConfig({
         id: s.string(),
         name: s.string(),
         role: s.string(),
+        department: s.string(),
         bio: s.string(),
         image: s.string(),
         socials: s

@@ -2,6 +2,7 @@ export interface Instructor {
   id: string;
   name: string;
   role: string;
+  department: string;
   bio: string;
   image: string;
   socials?: {

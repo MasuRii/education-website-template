@@ -40,19 +40,37 @@ export default defineConfig({
           image: s.string(),
           category: s.string(),
           level: s.enum(['Beginner', 'Intermediate', 'Advanced']),
-          instructorId: s.string(),
+          instructorId: s.string(), // Integrity: Must match an author id
+          published: s.boolean().default(true),
           duration: s.string(),
-          modules: s.array(
+          syllabus: s.array(
             s.object({
               id: s.string(),
               title: s.string(),
-              description: s.string().optional(),
-              duration: s.string().optional(),
+              lessons: s.array(
+                s.object({
+                  id: s.string(),
+                  title: s.string(),
+                  duration: s.string().optional(),
+                })
+              ),
             })
           ),
           content: s.mdx(),
         })
         .transform((data) => ({ ...data, slug: data.id })),
+    },
+    reviews: {
+      name: 'Review',
+      pattern: 'reviews/**/*.json',
+      schema: s.object({
+        id: s.string(),
+        courseId: s.string(),
+        author: s.string(),
+        rating: s.number().min(1).max(5),
+        comment: s.string(),
+        date: s.isodate(),
+      }),
     },
     posts: {
       name: 'Post',

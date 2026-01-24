@@ -62,7 +62,8 @@ const mockCourse: Course = {
   duration: '10 hours',
   price: 99,
   instructorId: 'inst-1',
-  modules: [],
+  syllabus: [],
+  published: true,
 };
 
 describe('CourseCard', () => {

@@ -1,10 +1,15 @@
 import { Instructor } from './instructor';
 
-export interface Module {
+export interface Lesson {
   id: string;
   title: string;
-  description?: string;
   duration?: string;
+}
+
+export interface SyllabusSection {
+  id: string;
+  title: string;
+  lessons: Lesson[];
 }
 
 export interface Course {
@@ -19,7 +24,8 @@ export interface Course {
   level: 'Beginner' | 'Intermediate' | 'Advanced';
   instructorId: string;
   instructor?: Instructor;
-  modules: Module[];
+  published: boolean;
+  syllabus: SyllabusSection[];
   duration: string;
   rating?: number;
   enrolledCount?: number;

@@ -10,7 +10,7 @@ export function filterCourses(
   courses: Course[],
   options: FilterOptions
 ): Course[] {
-  let filteredCourses = [...courses];
+  let filteredCourses = courses.filter((course) => course.published !== false);
 
   const selectedCategories = options.category
     ? Array.isArray(options.category)

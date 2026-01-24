@@ -1,0 +1,6152 @@
+[
+  {
+    "id": "CS101",
+    "title": "Introduction to Computer Science",
+    "department": "Computer Science",
+    "level": "Undergraduate",
+    "credits": 4,
+    "description": "An introduction to the fundamental concepts of computer science and the art of programming. Students will learn to design, implement, and test programs to solve problems.",
+    "syllabus": [
+      {
+        "title": "Week 1: Introduction to Algorithms",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Data Types and Variables",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Control Structures",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4-5: Functions and Modular Programming",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Lists and Arrays",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Midterm Project",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8-9: Object-Oriented Programming",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: File I/O",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Introduction to Recursion",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Final Exam Review",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CS201",
+    "title": "Data Structures & Algorithms",
+    "department": "Computer Science",
+    "level": "Undergraduate",
+    "credits": 4,
+    "description": "Study of linear and non-linear data structures including stacks, queues, trees, and graphs. Analysis of algorithm complexity and sorting techniques.",
+    "syllabus": [
+      {
+        "title": "Week 1: Complexity Analysis (Big O)",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Stacks and Queues",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Linked Lists",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Trees and Traversals",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Heaps and Priority Queues",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Hashing",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Sorting Algorithms",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Graph Theory Basics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Shortest Path Algorithms",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Dynamic Programming",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Advanced Trees",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Final Project",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CS305",
+    "title": "Web Development Fundamentals",
+    "department": "Computer Science",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Comprehensive overview of modern web technologies. Covers HTML5, CSS3, JavaScript, and introductory backend concepts.",
+    "syllabus": [
+      {
+        "title": "Week 1: Internet Architecture",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: HTML5 Semantic Structure",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: CSS3 Styling & Layouts",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Responsive Design",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: JavaScript Basics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: DOM Manipulation",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Asynchronous JavaScript",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: React/Frontend Frameworks",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Node.js & APIs",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Databases & Deployment",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Security Basics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Portfolio Launch",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CS450",
+    "title": "Artificial Intelligence",
+    "department": "Computer Science",
+    "level": "Graduate",
+    "credits": 4,
+    "description": "Survey of AI techniques including search, knowledge representation, probabilistic reasoning, and machine learning basics.",
+    "syllabus": [
+      {
+        "title": "Week 1: History of AI",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Intelligent Agents",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Search Algorithms",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Adversarial Search",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Constraint Satisfaction",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Logical Agents",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: First-Order Logic",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Inference",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Uncertainty & Probability",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Learning from Examples",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Neural Networks Intro",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: AI Ethics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CS480",
+    "title": "Computer Vision",
+    "department": "Computer Science",
+    "level": "Graduate",
+    "credits": 4,
+    "description": "Introduction to the computational and mathematical foundations of computer vision and its standard applications.",
+    "syllabus": [
+      {
+        "title": "Week 1: Image Formation",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Image Processing",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Feature Detection",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Segmentation",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Feature Matching",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Geometric Transformation",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: 3D Reconstruction",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Object Recognition",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Motion Analysis",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Deep Learning for Vision",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Video Analysis",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Final Project",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CS320",
+    "title": "Database Systems",
+    "department": "Computer Science",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Design and implementation of database systems. Relational model, SQL, normalization, and transaction management.",
+    "syllabus": [
+      {
+        "title": "Week 1: Intro to DBMS",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Relational Model",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: SQL Basics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Advanced SQL",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: E-R Modeling",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Relational Algebra",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Normalization",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Transactions",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Concurrency Control",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: NoSQL Databases",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Big Data Overview",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Final Project",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BUS101",
+    "title": "Principles of Management",
+    "department": "Business",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Analysis of the management process: planning, organizing, leading, and controlling in modern organizations.",
+    "syllabus": [
+      {
+        "title": "Week 1: Managers & Management",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: The Management Environment",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Integrative Managerial Issues",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Foundations of Decision Making",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Foundations of Planning",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Organizational Structure",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: HRM Basics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Managing Change",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Foundations of Behavior",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Motivating Employees",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Leadership Theories",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Controlling for Performance",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BUS230",
+    "title": "Principles of Marketing",
+    "department": "Business",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Introduction to marketing strategy, consumer behavior, market segmentation, and the marketing mix (4Ps).",
+    "syllabus": [
+      {
+        "title": "Week 1: Marketing in a Changing World",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Strategic Planning",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: The Marketing Environment",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Managing Marketing Information",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Consumer Markets",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Segmentation & Targeting",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Product Strategy",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Pricing Strategies",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Distribution Channels",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Integrated Marketing Communications",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Digital Marketing",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Global Marketing",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BUS350",
+    "title": "Financial Accounting",
+    "department": "Business",
+    "level": "Undergraduate",
+    "credits": 4,
+    "description": "Introduction to the theory and practice of financial accounting. Preparation and analysis of financial statements.",
+    "syllabus": [
+      {
+        "title": "Week 1: Accounting in Business",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Analyzing Transactions",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: The Adjusting Process",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Completing the Accounting Cycle",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Accounting for Merchandising",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Inventory Costing",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Internal Control & Cash",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Receivables",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Long-Term Assets",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Current Liabilities",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Equity",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Statement of Cash Flows",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BUS400",
+    "title": "Strategic Management",
+    "department": "Business",
+    "level": "Graduate",
+    "credits": 3,
+    "description": "Capstone course focusing on strategy formulation and implementation to create competitive advantage.",
+    "syllabus": [
+      {
+        "title": "Week 1: Strategic Management Process",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: External Environment Analysis",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Internal Organization Analysis",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Business-Level Strategy",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Competitive Rivalry",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Corporate-Level Strategy",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: M&A Strategy",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: International Strategy",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Cooperative Strategy",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Corporate Governance",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Organizational Structure",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Strategic Leadership",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BUS260",
+    "title": "Entrepreneurship & Innovation",
+    "department": "Business",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Explores the process of identifying opportunities and creating new ventures. Focus on business model generation and lean startup methods.",
+    "syllabus": [
+      {
+        "title": "Week 1: The Entrepreneurial Mindset",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Opportunity Recognition",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Feasibility Analysis",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Industry & Competitor Analysis",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Business Models",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: The Lean Startup",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Marketing for Startups",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Financial Projections",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Financing the Venture",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Legal Issues",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Intellectual Property",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Pitching the Venture",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BUS310",
+    "title": "Business Ethics",
+    "department": "Business",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Examination of ethical issues in business decision making, corporate social responsibility, and sustainability.",
+    "syllabus": [
+      {
+        "title": "Week 1: Foundations of Ethics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Stakeholder Theory",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Corporate Social Responsibility",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Ethics in the Marketplace",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Ethics and the Environment",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Consumer Protection",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Employee Rights",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Diversity and Inclusion",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Ethics in Finance",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Ethics in Marketing",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Global Business Ethics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Future of Business Ethics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ART101",
+    "title": "Art History: Prehistory to Gothic",
+    "department": "Arts",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Survey of visual arts from the Paleolithic era through the Gothic period, focusing on cultural context and stylistic evolution.",
+    "syllabus": [
+      {
+        "title": "Week 1: Prehistoric Art",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Ancient Near East",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Art of Ancient Egypt",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Aegean Art",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Ancient Greece: Archaic",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Ancient Greece: Classical & Hellenistic",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Etruscan Art",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Roman Art",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Late Antiquity",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Byzantine Art",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Early Medieval Art",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Romanesque & Gothic",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ART120",
+    "title": "Introduction to Visual Arts",
+    "department": "Arts",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Exploration of the visual elements and principles of design. Hands-on introduction to various media including drawing, painting, and sculpture.",
+    "syllabus": [
+      {
+        "title": "Week 1: Line and Shape",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Value and Color Theory",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Texture and Space",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Unity and Variety",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Balance and Emphasis",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Drawing Media",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Painting Media",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Printmaking",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Photography",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Sculpture",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Architecture",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Performance Art",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ART250",
+    "title": "Modern Art",
+    "department": "Arts",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Critical examination of major art movements from the mid-19th century to the present. Impressionism to Contemporary Art.",
+    "syllabus": [
+      {
+        "title": "Week 1: Realism and Impressionism",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Post-Impressionism",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Fauvism and Expressionism",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Cubism",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Futurism and Dada",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Surrealism",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Abstract Expressionism",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Pop Art",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Minimalism",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Conceptual Art",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Postmodernism",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Contemporary Trends",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ART300",
+    "title": "Digital Photography",
+    "department": "Arts",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Technical and aesthetic foundations of digital photography. Camera operation, composition, and digital editing workflows.",
+    "syllabus": [
+      {
+        "title": "Week 1: Camera Mechanics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Exposure Triangle",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Composition Rules",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Lighting Basics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Portraiture",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Landscape Photography",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Macro Photography",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Street Photography",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Adobe Lightroom Basics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Advanced Editing",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Printing and Output",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Final Portfolio",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ART310",
+    "title": "Graphic Design I",
+    "department": "Arts",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Introduction to visual communication and graphic design. Typography, layout, and brand identity design.",
+    "syllabus": [
+      {
+        "title": "Week 1: Design Thinking",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: History of Graphic Design",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Typography Basics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Type Hierarchy",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Color in Design",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Grid Systems",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Logo Design",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Branding Identity",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Layout Design",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Vector Graphics (Illustrator)",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Raster Graphics (Photoshop)",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Final Brand Project",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ART215",
+    "title": "Ceramics I",
+    "department": "Arts",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Introduction to ceramic materials and techniques. Hand-building, wheel-throwing, glazing, and firing.",
+    "syllabus": [
+      {
+        "title": "Week 1: Clay Properties",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Pinch Pots",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Coil Construction",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Slab Building",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Intro to the Wheel",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Centering and Cylinders",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Bowls and Plates",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Trimming and Handles",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Surface Decoration",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Glazing Chemistry",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Kiln Firing",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Final Critique",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "LIT200",
+    "title": "World Literature",
+    "department": "Arts",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Study of major literary works from various cultures and historical periods. Focus on comparative analysis and cultural context.",
+    "syllabus": [
+      {
+        "title": "Week 1: The Epic of Gilgamesh",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Ancient Greek Tragedy",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Indian Epics",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Chinese Poetry",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Medieval Literature",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: 1001 Nights",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Renaissance Literature",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Haiku and Japanese Forms",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: Colonial Literature",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Modernism",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Post-Colonial Voices",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Contemporary Global Lit",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MUS100",
+    "title": "Music Appreciation",
+    "department": "Arts",
+    "level": "Undergraduate",
+    "credits": 3,
+    "description": "Survey of Western music history from the Middle Ages to the present. Development of listening skills and musical vocabulary.",
+    "syllabus": [
+      {
+        "title": "Week 1: Elements of Music",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 2: Middle Ages",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 3: Renaissance",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 4: Baroque: Vocal",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 5: Baroque: Instrumental",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 6: Classical: Symphony",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 7: Classical: Opera",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 8: Romantic Era",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 9: 20th Century Modernism",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 10: Jazz History",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 11: Rock and Pop",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      },
+      {
+        "title": "Week 12: Global Music Trends",
+        "lessons": [
+          {
+            "title": "Overview",
+            "duration": "10m",
+            "isFreePreview": true
+          },
+          {
+            "title": "Core Concepts",
+            "duration": "25m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Practical Application",
+            "duration": "30m",
+            "isFreePreview": false
+          },
+          {
+            "title": "Summary & Quiz",
+            "duration": "15m",
+            "isFreePreview": false
+          }
+        ]
+      }
+    ]
+  }
+]

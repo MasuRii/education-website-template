@@ -13,7 +13,8 @@ const mockCourses: Course[] = [
     price: 0,
     instructorId: 'i1',
     image: '/img1.jpg',
-    modules: [],
+    published: true,
+    syllabus: [],
     duration: '10h',
   },
   {
@@ -26,7 +27,8 @@ const mockCourses: Course[] = [
     price: 40,
     instructorId: 'i1',
     image: '/img2.jpg',
-    modules: [],
+    published: true,
+    syllabus: [],
     duration: '15h',
   },
   {
@@ -39,7 +41,8 @@ const mockCourses: Course[] = [
     price: 150,
     instructorId: 'i2',
     image: '/img3.jpg',
-    modules: [],
+    published: false,
+    syllabus: [],
     duration: '20h',
   },
 ];
@@ -76,9 +79,10 @@ describe('course-utils', () => {
       expect(result).toHaveLength(2); // 0 and 40
     });
 
-    test('returns all courses when no filters applied', () => {
+    test('returns only published courses when no filters applied', () => {
       const result = filterCourses(mockCourses, {});
-      expect(result).toHaveLength(3);
+      expect(result).toHaveLength(2);
+      expect(result.map((c) => c.id)).not.toContain('3');
     });
   });
 

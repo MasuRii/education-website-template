@@ -4,6 +4,11 @@ import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import { type DialogProps } from '@radix-ui/react-dialog';
 import { courses, posts, authors } from 'content';
+import {
+  getFilteredCourses,
+  getFilteredPosts,
+  getFilteredAuthors,
+} from '@/lib/search-utils';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -58,9 +63,11 @@ export function CommandMenu({ ...props }: DialogProps) {
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandInput placeholder="Type a command or search..." />
         <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandEmpty>
+            No academic records found matching your search.
+          </CommandEmpty>
           <CommandGroup heading="Courses">
-            {courses.map((course) => (
+            {getFilteredCourses(courses).map((course) => (
               <CommandItem
                 key={course.id}
                 value={course.title}
@@ -75,7 +82,7 @@ export function CommandMenu({ ...props }: DialogProps) {
           </CommandGroup>
           <CommandSeparator />
           <CommandGroup heading="Blog Posts">
-            {posts.map((post) => (
+            {getFilteredPosts(posts).map((post) => (
               <CommandItem
                 key={post.slug}
                 value={post.title}
@@ -83,14 +90,14 @@ export function CommandMenu({ ...props }: DialogProps) {
                   runCommand(() => router.push(`/blog/${post.slug}`));
                 }}
               >
-                <Icons.play className="mr-2 h-4 w-4" />
+                <Icons.fileText className="mr-2 h-4 w-4" />
                 <span>{post.title}</span>
               </CommandItem>
             ))}
           </CommandGroup>
           <CommandSeparator />
           <CommandGroup heading="Faculty">
-            {authors.map((author) => (
+            {getFilteredAuthors(authors).map((author) => (
               <CommandItem
                 key={author.id}
                 value={author.name}

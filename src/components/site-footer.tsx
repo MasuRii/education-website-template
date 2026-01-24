@@ -81,9 +81,22 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
         </div>
       </div>
       <div className="container border-t py-6">
-        <p className="text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
-        </p>
+        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+          <p className="text-center text-sm text-muted-foreground">
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          </p>
+          <div className="text-sm text-muted-foreground">
+            Designed by{' '}
+            <a
+              href="https://github.com/MasuRii"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium underline-offset-4 hover:text-primary hover:underline"
+            >
+              MasuRii
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );

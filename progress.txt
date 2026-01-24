@@ -315,3 +315,15 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Completed the course details view, including dynamic content rendering and a responsive layout with a sticky enrollment sidebar.
+
+## Iteration 28 - Faculty Directory Page 2026-01-24
+- Task: Implement Faculty Directory Page
+- Changes:
+    - Added `Linkedin` icon to `src/components/icons.tsx`.
+    - Created `FacultyCard` component with social links and bio.
+    - Created `src/app/faculty/page.tsx` to display all instructors.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Implemented the faculty directory page, providing a professional view of the instructors using Velite for content management.

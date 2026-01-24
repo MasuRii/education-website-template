@@ -532,8 +532,12 @@
     {
       "category": "functional",
       "description": "Implement **Faculty Directory** Page.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created FacultyCard component",
+        "Implemented Faculty Directory page fetching data from Velite",
+        "Integrated LinkedIn icon into Icons component"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
-import { Icons } from '@/components/icons';
+import { Icons } from '@/components/ui/Icons';
 import { DemoLink } from '@/components/ui/demo-link';
 
 export function MainNav() {

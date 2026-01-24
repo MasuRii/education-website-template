@@ -4,7 +4,7 @@ import { DemoLink } from '@/components/ui/demo-link';
 
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
-import { Icons } from '@/components/icons';
+import { Icons } from '@/components/ui/Icons';
 import { NewsletterForm } from '@/components/newsletter-form';
 
 export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {

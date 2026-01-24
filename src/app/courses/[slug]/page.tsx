@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Metadata } from 'next';
 
 import { MDXContent } from '@/components/mdx-components';
-import { Icons } from '@/components/icons';
+import { Icons } from '@/components/ui/Icons';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { DemoLink } from '@/components/ui/demo-link';

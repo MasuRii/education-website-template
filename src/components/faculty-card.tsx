@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Instructor } from '@/types';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Icons } from '@/components/icons';
+import { Icons } from '@/components/ui/Icons';
 
 interface FacultyCardProps {
   instructor: Instructor;

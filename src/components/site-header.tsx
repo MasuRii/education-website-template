@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
-import { Icons } from '@/components/icons';
+import { Icons } from '@/components/ui/Icons';
 import { DemoLink } from '@/components/ui/demo-link';
 import { CommandMenu } from '@/components/command-menu';
 import { MainNav } from '@/components/main-nav';

@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Icons } from '@/components/icons';
+import { Icons } from '@/components/ui/Icons';
 import { Button } from '@/components/ui/button';
 
 export function CourseViewToggle() {

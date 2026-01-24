@@ -21,7 +21,7 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command';
-import { Icons } from '@/components/icons';
+import { Icons } from '@/components/ui/Icons';
 
 export function CommandMenu({ ...props }: DialogProps) {
   const router = useRouter();

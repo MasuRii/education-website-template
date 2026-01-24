@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 import { siteConfig } from '@/config/site';
-import { Icons } from '@/components/icons';
+import { Icons } from '@/components/ui/Icons';
 import {
   Card,
   CardDescription,

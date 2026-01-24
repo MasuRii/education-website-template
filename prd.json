@@ -154,8 +154,12 @@
     {
       "category": "functional",
       "description": "Create `docker-compose.yml` (Local dev environment).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created docker-compose.yml using oven/bun:1 image",
+        "Configured volume mounting for hot reloading",
+        "Set up development command with bun install and bun run dev"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

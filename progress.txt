@@ -446,3 +446,15 @@
     - `bun run lint`: Passed
 - Notes: Configured the project for standalone deployment. The Dockerfile uses `oven/bun:1` as the base image and leverages Next.js standalone output to minimize image size.
 
+## Iteration 40 - Local Dev Environment with Docker 2026-01-26
+- Task: Create `docker-compose.yml` (Local dev environment)
+- Changes:
+    - Created `docker-compose.yml` using `oven/bun:1` image.
+    - Configured service to run `bun install` followed by `bun run dev` (Velite + Next.js).
+    - Mounted the project directory for hot-reloading support.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun test`: Passed (1 test)
+    - `bun run lint`: Passed
+- Notes: Provided a standardized local development environment using Docker Compose, ensuring consistency across different development machines.
+

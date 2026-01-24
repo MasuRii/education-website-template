@@ -365,20 +365,20 @@
     {
       "category": "functional",
       "description": "Logo Area.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": ["Integrated into MainNav and MobileNav with Icons.logo"],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Desktop Mega Menu.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": ["Implemented in MainNav with dynamic siteConfig links"],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Mobile Hamburger Menu (Sheet).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": ["Implemented in MobileNav using Shadcn Sheet component"],
+      "passes": true
     },
     {
       "category": "functional",

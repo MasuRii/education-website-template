@@ -9,6 +9,9 @@ import {
   Moon,
   Sun,
   Laptop,
+  Award,
+  Clock,
+  Globe,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -25,4 +28,7 @@ export const Icons = {
   sun: Sun,
   moon: Moon,
   laptop: Laptop,
+  award: Award,
+  clock: Clock,
+  globe: Globe,
 };

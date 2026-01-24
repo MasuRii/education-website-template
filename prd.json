@@ -529,8 +529,13 @@
     {
       "category": "functional",
       "description": "Implement **About Us** Page.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created src/app/about/page.tsx",
+        "Implemented sections for Mission, Vision, and Core Values",
+        "Added CTAs for course browsing and contact",
+        "Verified with typecheck, lint, and tests"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

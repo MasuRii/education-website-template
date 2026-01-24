@@ -617,26 +617,38 @@
     {
       "category": "functional",
       "description": "Install **Zod** (Schema Validation) & **React Hook Form**.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Verified zod and react-hook-form are installed",
+        "Installed @hookform/resolvers for zod integration"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Implement **Contact Form**.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created ContactForm component with shadcn/ui and react-hook-form",
+        "Created /contact page to host the form",
+        "Integrated toast notifications for form submission"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Fields: Name, Email, Subject, Message.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Added name, email, subject, and message fields to the ContactForm"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Validation: Required, Email format.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Implemented Zod schema validation for all fields",
+        "Enforced email format and minimum lengths"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

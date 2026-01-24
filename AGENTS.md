@@ -30,6 +30,7 @@ This file contains critical operational details that AI agents should know when 
 6. **Ralph Guardrail**: The Ralph guardrail prevents editing multiple tasks in `prd.json` in a single session. Complete one task, commit, and then start the next iteration.
 7. **ESLint SonarJS**: The `sonarjs/no-redundant-boolean` rule may trigger on boolean literals used for conditional classes in tests (e.g., `cn("class", true && "other")`). Use variables instead of literals to satisfy the linter.
 8. **Component Testing with Bun**: For React component testing with `bun test` and RTL, use `jsdom` or `happy-dom`. Set up the global environment (`window`, `document`, etc.) in a `beforeAll` hook. To avoid `screen` initialization errors (where `document` is undefined at module load), use `within(document.body)` inside tests instead of the global `screen` object. A `bunfig.toml` with `preload = ["./src/testing/setup.ts"]` can help but may still encounter hoisting issues with `screen`.
+9. **Accessibility Testing**: Use `jest-axe` with `bun test`. Ensure the global setup includes `DocumentFragment`, `SVGElement`, `MutationObserver`, and a mock for `ResizeObserver` to avoid errors with Radix UI components. Use `@ts-ignore` for `expect.extend(toHaveNoViolations)` as Bun's type definitions may conflict with `jest-axe`.
 
 ## Protected Files
 

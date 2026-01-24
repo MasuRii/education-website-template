@@ -17,6 +17,7 @@ export function FacultyCard({ instructor }: FacultyCardProps) {
             alt={instructor.name}
             fill
             className="object-cover transition-transform hover:scale-105"
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
           />
         </div>
       </CardHeader>

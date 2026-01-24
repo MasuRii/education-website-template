@@ -27,10 +27,10 @@ import { Icons } from '@/components/icons';
 import { Course } from '@/types';
 
 const formSchema = z.object({
-  name: z.string().min(2, {
+  name: z.string().trim().min(2, {
     message: 'Name must be at least 2 characters.',
   }),
-  email: z.string().email({
+  email: z.string().trim().email({
     message: 'Please enter a valid email address.',
   }),
 });

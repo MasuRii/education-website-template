@@ -292,8 +292,13 @@
     {
       "category": "functional",
       "description": "Implement `RootLayout` (`src/app/layout.tsx`).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Wrapped application in ThemeProvider for dark mode support",
+        "Configured font variables (sans and serif) in RootLayout",
+        "Added basic shell with flex-col and main flex-1 container",
+        "Verified with bun run typecheck"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

@@ -193,3 +193,13 @@
     - `bun test`: Passed (1 test)
 - Notes: Added the Dropdown Menu component, which will be used for the navigation mega menu and other interactive UI elements.
 
+## Iteration 18 - Root Layout Implementation 2026-01-24
+- Task: Implement `RootLayout` (`src/app/layout.tsx`)
+- Changes:
+    - Installed `next-themes` and created `ThemeProvider` component.
+    - Updated `RootLayout` to use `ThemeProvider` and established a flexible layout structure.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun test`: Passed (1 test)
+    - `bun run lint`: Passed
+- Notes: Prepared the layout for header and footer components by adding a flexible container.

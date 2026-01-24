@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { useModal } from '@/context/ModalContext';
 import { DemoTriggerType } from '@/components/DemoModal';
+import { DEMO_MODAL_CONTENT } from '@/config/demo-modal-content';
 
 /**
  * Hook to intercept links and actions for demo purposes.
@@ -19,36 +20,11 @@ export const useDemoModal = () => {
 
   /**
    * Returns demo content based on the trigger type.
-   * In a real implementation, this might pull from a configuration file.
+   * Pulls from the central configuration file.
    */
   const getDemoContent = React.useCallback((type: DemoTriggerType) => {
-    switch (type) {
-      case 'social':
-        return {
-          title: 'External Social Link',
-          description:
-            'In the production version, this would redirect you to the official social media platform.',
-        };
-      case 'navigation':
-        return {
-          title: 'Navigation Placeholder',
-          description:
-            'This link would normally take you to another page within the application.',
-        };
-      case 'form':
-        return {
-          title: 'Form Submission Demo',
-          description:
-            'This action would typically process and submit your form data to our backend services.',
-        };
-      case 'feature':
-      default:
-        return {
-          title: 'Feature Preview',
-          description:
-            'This exciting new feature is currently under development and will be available soon.',
-        };
-    }
+    // eslint-disable-next-line security/detect-object-injection
+    return DEMO_MODAL_CONTENT[type] || DEMO_MODAL_CONTENT.feature;
   }, []);
 
   /**

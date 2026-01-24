@@ -1,33 +1,56 @@
 'use client';
 
-import React, { createContext, useContext, useState, useCallback } from 'react';
-import { DemoModal } from '@/components/demo-modal';
+import React, { createContext, useContext, useCallback } from 'react';
+import { ModalProvider, useModal } from '@/context/ModalContext';
+import { GlobalModalRenderer } from '@/components/global-modal-renderer';
 
 interface DemoContextType {
+  /** Opens the global demo modal with default 'feature' type */
   openDemo: () => void;
 }
 
 const DemoContext = createContext<DemoContextType | undefined>(undefined);
 
-export function DemoProvider({ children }: { children: React.ReactNode }) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+/**
+ * Internal content component to access useModal
+ */
+function DemoProviderContent({ children }: { children: React.ReactNode }) {
+  const { showModal } = useModal();
 
   const openDemo = useCallback(() => {
-    setIsModalOpen(true);
-  }, []);
-
-  const closeDemo = useCallback(() => {
-    setIsModalOpen(false);
-  }, []);
+    showModal({
+      triggerType: 'feature',
+      title: 'Demo Feature',
+      description:
+        'This feature is currently in development or part of a demo simulation.',
+    });
+  }, [showModal]);
 
   return (
     <DemoContext.Provider value={{ openDemo }}>
       {children}
-      <DemoModal isOpen={isModalOpen} onClose={closeDemo} />
+      <GlobalModalRenderer />
     </DemoContext.Provider>
   );
 }
 
+/**
+ * DemoProvider component
+ *
+ * Provides both the legacy DemoContext and the new ModalContext.
+ * Includes the GlobalModalRenderer to ensure the modal is always available.
+ */
+export function DemoProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <ModalProvider>
+      <DemoProviderContent>{children}</DemoProviderContent>
+    </ModalProvider>
+  );
+}
+
+/**
+ * Hook to access the legacy demo context
+ */
 export function useDemo() {
   const context = useContext(DemoContext);
   if (context === undefined) {

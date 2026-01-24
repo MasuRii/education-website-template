@@ -27,6 +27,7 @@ This file contains critical operational details that AI agents should know when 
 3. **Build Dependencies**: Ensure `autoprefixer` is installed for Tailwind/Next.js builds to avoid webpack errors.
 4. **Testing**: `bun test` is used as the test runner. Ensure `@types/bun` is installed for TypeScript support in tests.
 5. **MDX Content (Velite)**: `velite` is used for MDX content management. It is integrated via the CLI in `package.json` scripts (`dev` and `build`) using `concurrently`. Do not use `withVelite` in `next.config.mjs` as it may be incompatible or missing in some versions. Content data is generated in `.velite/` and aliased to `content` in `tsconfig.json`.
+6. **Ralph Guardrail**: The Ralph guardrail prevents editing multiple tasks in `prd.json` in a single session. Complete one task, commit, and then start the next iteration.
 
 ## Protected Files
 

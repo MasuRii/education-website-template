@@ -567,26 +567,33 @@
     {
       "category": "functional",
       "description": "Implement **Course Details Page** (`src/app/courses/[slug]/page.tsx`).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Created src/app/courses/[slug]/page.tsx",
+        "Fetched course and instructor data from Velite",
+        "Implemented MDX content rendering",
+        "Added Curriculum Accordion",
+        "Added Sticky CTA sidebar",
+        "Verified with typecheck and lint"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Course Header (Title, Price, Instructor).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": ["Integrated into Course Details Page"],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "Curriculum Accordion.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": ["Integrated into Course Details Page using Shadcn Accordion"],
+      "passes": true
     },
     {
       "category": "functional",
       "description": "\"Enroll Now\" Sticky CTA.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": ["Integrated into Course Details Page sidebar"],
+      "passes": true
     },
     {
       "category": "functional",

@@ -302,3 +302,16 @@
     - `bun run lint`: Passed
     - `bun test`: Passed (1 test)
 - Notes: Established the core course listing page, allowing users to browse all available educational programs.
+
+## Iteration 27 - Course Details Page 2026-01-24
+- Task: Implement Course Details Page (src/app/courses/[slug]/page.tsx)
+- Changes:
+    - Installed `accordion` component from shadcn/ui.
+    - Created `src/components/mdx-components.tsx` for MDX rendering.
+    - Implemented `src/app/courses/[slug]/page.tsx` with Header, Curriculum, and Sticky CTA.
+    - Added `Play`, `BookOpen`, and `CheckCircle` icons to `Icons` component.
+- Feedback Loops:
+    - `bun run typecheck`: Passed
+    - `bun run lint`: Passed
+    - `bun test`: Passed (1 test)
+- Notes: Completed the course details view, including dynamic content rendering and a responsive layout with a sticky enrollment sidebar.

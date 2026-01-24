@@ -9,7 +9,7 @@ interface FacultyCardProps {
 
 export function FacultyCard({ instructor }: FacultyCardProps) {
   return (
-    <Card className="overflow-hidden">
+    <Card className="overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lg">
       <CardHeader className="p-0">
         <div className="relative aspect-square">
           <Image

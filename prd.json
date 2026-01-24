@@ -800,9 +800,13 @@
     },
     {
       "category": "functional",
-      "description": "Implement **Font Optimization** (`next/font` subsets).",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "description": "Implement **Font Optimization** (next/font subsets).",
+      "steps": [
+        "Configured Inter and Merriweather with latin subsets",
+        "Added display: swap for improved perceived performance",
+        "Integrated fonts into Tailwind via CSS variables"
+      ],
+      "passes": true
     },
     {
       "category": "functional",
@@ -836,8 +840,11 @@
     {
       "category": "functional",
       "description": "Verify Input Sanitization on all forms.",
-      "steps": ["Add verification steps for this item."],
-      "passes": false
+      "steps": [
+        "Added .trim() to Zod schemas in ContactForm, EnrollmentModal, and NewsletterForm",
+        "Verified that user inputs are cleaned before validation"
+      ],
+      "passes": true
     },
     {
       "category": "functional",

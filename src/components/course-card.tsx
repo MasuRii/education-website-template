@@ -17,13 +17,13 @@ interface CourseCardProps {
 export function CourseCard({ course, layout = 'grid' }: CourseCardProps) {
   if (layout === 'list') {
     return (
-      <Card className="flex flex-col overflow-hidden sm:flex-row">
-        <div className="relative aspect-video w-full sm:w-72">
+      <Card className="group flex flex-col overflow-hidden transition-all hover:shadow-md sm:flex-row">
+        <div className="relative aspect-video w-full overflow-hidden sm:w-72">
           <Image
             src={course.image}
             alt={course.title}
             fill
-            className="object-cover transition-transform hover:scale-105"
+            className="object-cover transition-transform group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, 288px"
           />
         </div>
@@ -61,14 +61,14 @@ export function CourseCard({ course, layout = 'grid' }: CourseCardProps) {
   }
 
   return (
-    <Card className="overflow-hidden">
+    <Card className="group overflow-hidden transition-all hover:shadow-md">
       <CardHeader className="p-0">
-        <div className="relative aspect-video">
+        <div className="relative aspect-video overflow-hidden">
           <Image
             src={course.image}
             alt={course.title}
             fill
-            className="object-cover transition-transform hover:scale-105"
+            className="object-cover transition-transform group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>

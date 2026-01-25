@@ -1,7 +1,12 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Phone, Mail, MessageSquare } from 'lucide-react';
+import { useChat } from '@/components/chat/chat-context';
 
 export function ContactCards() {
+  const { openChat } = useChat();
+
   const cards = [
     {
       title: 'Call Us',
@@ -22,6 +27,10 @@ export function ContactCards() {
       description: 'Quick support for simple questions',
       contact: 'Start Chat',
       icon: MessageSquare,
+      onClick: (e: React.MouseEvent) => {
+        e.preventDefault();
+        openChat();
+      },
       href: '#',
     },
   ];
@@ -40,7 +49,8 @@ export function ContactCards() {
             <p className="text-sm text-muted-foreground">{card.description}</p>
             <a
               href={card.href}
-              className="mt-2 inline-block font-semibold text-primary hover:underline"
+              onClick={card.onClick}
+              className="mt-2 inline-block cursor-pointer font-semibold text-primary hover:underline"
             >
               {card.contact}
             </a>

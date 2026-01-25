@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { useChat } from './chat-context';
 
 interface Message {
   id: string;
@@ -41,7 +42,7 @@ const INITIAL_MESSAGES: Message[] = [
 ];
 
 export function LiveChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+  const { isOpen, setIsOpen } = useChat();
   const [isMinimized, setIsMinimized] = useState(false);
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);

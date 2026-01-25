@@ -73,7 +73,7 @@
     "autoprefixer": "^10.4.23",
     "concurrently": "^9.2.1",
     "cross-env": "^10.1.0",
-    "eslint": "^8.57.1",
+    "eslint": "^9.39.2",
     "eslint-config-next": "14.2.35",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-security": "1.7.1",

@@ -49,6 +49,25 @@ describe('AuthContext', () => {
     expect(result.current.isLoading).toBe(false);
   });
 
+  test('should fail login with invalid email', async () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    try {
+      await act(async () => {
+        await result.current.login('invalid@example.com', 'password');
+      });
+    } catch (error) {
+      expect(error).toBeDefined();
+    }
+
+    expect(result.current.user).toBeNull();
+    expect(result.current.isAuthenticated).toBe(false);
+  });
+
   test('should logout successfully', async () => {
     const { result } = renderHook(() => useAuth(), { wrapper });
 

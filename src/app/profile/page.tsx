@@ -12,12 +12,20 @@ import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/ui/Icons';
 import { useDemoModal } from '@/hooks/useDemoModal';
 
+import { useRouter } from 'next/navigation';
+
 export default function ProfilePage() {
   const { user, logout } = useAuth();
   const { showModal } = useDemoModal();
+  const router = useRouter();
 
   const handleLogout = async () => {
-    await logout();
+    try {
+      await logout();
+      router.push('/');
+    } catch (error) {
+      console.error('Logout failed:', error);
+    }
   };
 
   const handleSettings = () => {

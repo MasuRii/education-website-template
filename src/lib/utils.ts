@@ -14,14 +14,20 @@ export function formatDate(date: string | number | Date) {
 }
 
 export function getBasePath() {
-  if (typeof window !== 'undefined') return '';
-  if (process.env.BASE_PATH) return process.env.BASE_PATH;
-  return '';
+  return process.env.NEXT_PUBLIC_BASE_PATH || process.env.BASE_PATH || '';
 }
 
 export function getAssetPath(path: string) {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-  // Ensure path starts with slash if basePath exists and path doesn't have it
+  if (!path) return path;
+  if (path.startsWith('http')) return path;
+
+  const basePath = getBasePath().replace(/\/$/, '');
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
+
+  // If path already starts with basePath, don't prepend it again
+  if (basePath && cleanPath.startsWith(basePath)) {
+    return cleanPath;
+  }
+
   return `${basePath}${cleanPath}`;
 }

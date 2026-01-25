@@ -11,7 +11,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { buttonVariants } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { cn, getAssetPath } from '@/lib/utils';
+import { PLACEHOLDER_IMAGES } from '@/lib/placeholder-images';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -50,7 +51,7 @@ export default function AboutPage() {
     <div className="flex flex-col gap-12 pb-8">
       <section className="relative h-[400px] w-full overflow-hidden lg:h-[500px]">
         <Image
-          src="/images/hero-about.jpg"
+          src={PLACEHOLDER_IMAGES.hero.about}
           alt="About Our Platform"
           fill
           className="object-cover"
@@ -82,7 +83,7 @@ export default function AboutPage() {
           </div>
           <div className="relative aspect-video overflow-hidden rounded-xl">
             <Image
-              src="/images/courses/course-bus350.jpg"
+              src={getAssetPath('/images/courses/course-bus350.jpg')}
               alt="Our Library"
               fill
               className="object-cover transition-transform hover:scale-105"
@@ -93,7 +94,7 @@ export default function AboutPage() {
         <section className="grid gap-8 md:grid-cols-2">
           <div className="relative aspect-video overflow-hidden rounded-xl md:order-last">
             <Image
-              src="/images/courses/course-edu101.jpg"
+              src={getAssetPath('/images/courses/course-edu101.jpg')}
               alt="Our Classroom"
               fill
               className="object-cover transition-transform hover:scale-105"

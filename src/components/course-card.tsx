@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Course } from '@/types';
 import { DemoLink } from '@/components/ui/demo-link';
 import { buttonVariants } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { cn, getAssetPath } from '@/lib/utils';
 import {
   Card,
   CardContent,
@@ -27,7 +27,7 @@ export function CourseCard({
   layout = 'grid',
   priority = false,
 }: CourseCardProps) {
-  const [imgSrc, setImgSrc] = useState(course.image);
+  const [imgSrc, setImgSrc] = useState(getAssetPath(course.image));
 
   if (layout === 'list') {
     return (

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { buttonVariants } from '@/components/ui/button';
+import { PLACEHOLDER_IMAGES } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 import { Features } from '@/components/features';
 import { FeaturedCourses } from '@/components/featured-courses';
@@ -11,7 +12,7 @@ export default function Home() {
     <div className="flex flex-col gap-20 pb-8">
       <section className="relative h-[600px] w-full overflow-hidden">
         <Image
-          src="/images/hero-home.jpg"
+          src={PLACEHOLDER_IMAGES.hero.home}
           alt="Education Platform Hero"
           fill
           className="object-cover"

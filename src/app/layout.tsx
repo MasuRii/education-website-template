@@ -51,7 +51,6 @@ export function generateMetadata(): Metadata {
       locale: 'en_US',
       type: 'website',
     },
-    manifest: getAssetPath('/manifest.json'),
   };
 }
 

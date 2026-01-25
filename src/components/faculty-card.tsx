@@ -6,13 +6,14 @@ import { Instructor } from '@/types';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Icons } from '@/components/ui/Icons';
 import { PLACEHOLDER_IMAGES } from '@/lib/placeholder-images';
+import { getAssetPath } from '@/lib/utils';
 
 interface FacultyCardProps {
   instructor: Instructor;
 }
 
 export function FacultyCard({ instructor }: FacultyCardProps) {
-  const [imgSrc, setImgSrc] = useState(instructor.image);
+  const [imgSrc, setImgSrc] = useState(getAssetPath(instructor.image));
 
   const getSocialLink = (platform: string, value: string) => {
     if (value.startsWith('http')) return value;

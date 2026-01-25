@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Post, Author } from 'content';
-import { cn, formatDate } from '@/lib/utils';
+import { cn, formatDate, getAssetPath } from '@/lib/utils';
 import {
   Card,
   CardContent,
@@ -21,8 +21,10 @@ interface BlogCardProps {
 }
 
 export function BlogCard({ post, className, priority = false }: BlogCardProps) {
-  const [imgSrc, setImgSrc] = useState(post.image);
-  const [authorImgSrc, setAuthorImgSrc] = useState(post.author?.image);
+  const [imgSrc, setImgSrc] = useState(getAssetPath(post.image));
+  const [authorImgSrc, setAuthorImgSrc] = useState(
+    post.author?.image ? getAssetPath(post.author.image) : undefined
+  );
 
   return (
     <Card

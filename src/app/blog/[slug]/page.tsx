@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 import { MDXContent } from '@/components/mdx-components';
 import { Badge } from '@/components/ui/badge';
-import { formatDate } from '@/lib/utils';
+import { formatDate, getAssetPath } from '@/lib/utils';
 import { BlogCard } from '@/components/blog-card';
 
 interface PostPageProps {
@@ -89,7 +89,7 @@ export default async function PostPage({ params }: PostPageProps) {
           <div className="flex items-center justify-center gap-3 pt-4">
             <div className="relative h-12 w-12 overflow-hidden rounded-full border">
               <Image
-                src={post.author.image}
+                src={getAssetPath(post.author.image)}
                 alt={post.author.name}
                 fill
                 className="object-cover"
@@ -108,7 +108,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
       <div className="relative my-10 aspect-video overflow-hidden rounded-lg border bg-muted">
         <Image
-          src={post.image}
+          src={getAssetPath(post.image)}
           alt={post.title}
           fill
           className="object-cover"
@@ -117,7 +117,7 @@ export default async function PostPage({ params }: PostPageProps) {
         />
       </div>
 
-      <div className="prose prose-slate dark:prose-invert max-w-none">
+      <div className="prose prose-slate max-w-none dark:prose-invert">
         <MDXContent code={post.content} />
       </div>
 
@@ -129,7 +129,7 @@ export default async function PostPage({ params }: PostPageProps) {
           <div className="flex flex-col items-center gap-6 md:flex-row md:items-start">
             <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-full border">
               <Image
-                src={post.author.image}
+                src={getAssetPath(post.author.image)}
                 alt={post.author.name}
                 fill
                 className="object-cover"

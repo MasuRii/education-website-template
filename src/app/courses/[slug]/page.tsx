@@ -6,7 +6,7 @@ import { Metadata } from 'next';
 import { MDXContent } from '@/components/mdx-components';
 import { Icons } from '@/components/ui/Icons';
 import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
+import { cn, getAssetPath } from '@/lib/utils';
 import { DemoLink } from '@/components/ui/demo-link';
 import { CourseLayout } from '@/components/course-layout';
 import { buttonVariants } from '@/components/ui/button';
@@ -120,7 +120,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
               <div className="flex items-center gap-2">
                 <div className="relative h-10 w-10 overflow-hidden rounded-full border">
                   <Image
-                    src={course.instructor.image}
+                    src={getAssetPath(course.instructor.image)}
                     alt={course.instructor.name}
                     fill
                     className="object-cover"
@@ -147,7 +147,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
         {/* Featured Image */}
         <div className="relative aspect-video overflow-hidden rounded-lg border bg-muted">
           <Image
-            src={course.image}
+            src={getAssetPath(course.image)}
             alt={course.title}
             fill
             className="object-cover"
@@ -157,7 +157,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
         </div>
 
         {/* Description / Content */}
-        <div className="prose prose-slate dark:prose-invert max-w-none">
+        <div className="prose prose-slate max-w-none dark:prose-invert">
           <MDXContent code={course.content} />
         </div>
 

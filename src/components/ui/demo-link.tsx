@@ -18,7 +18,7 @@ export function DemoLink({ children, ...props }: DemoLinkProps) {
   };
 
   return (
-    <Link {...props} onClick={handleClick}>
+    <Link {...props} onClick={handleClick} prefetch={false}>
       {children}
     </Link>
   );

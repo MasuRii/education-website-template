@@ -8,3 +8,13 @@ Course Placeholder Images Attributions:
 - course-lang101.jpg: Unsplash - Books and notes for language learning (ID: 1456513080510-7bf3a84b82f8)
 - course-edu101.jpg: Unsplash - Classroom (ID: 1509062522246-3755977927d7)
 - course-bus350.jpg: Unsplash - Library/Study (ID: 1501503069356-3c6b82a17d89)
+
+Faculty Placeholder Images Attributions:
+- faculty-1.jpg: Unsplash - Professional woman in office setting (ID: 1573496359142-b8d87734a5a2)
+- faculty-2.jpg: Unsplash - Professional man portrait (ID: 1472099645785-5658abf4ff4e)
+- faculty-3.jpg: Unsplash - Diverse professional woman (ID: 1580489944761-15a19d654956)
+- faculty-4.jpg: Unsplash - Professional man smiling (ID: 1507003211169-0a1dd7228f2d)
+- faculty-5.jpg: Unsplash - Professional woman with glasses (ID: 1573497019940-1c28c88b4f3e)
+- faculty-6.jpg: Unsplash - Diverse professional man (ID: 1500648767791-00dcc994a43e)
+- faculty-7.jpg: Unsplash - Professional woman portrait (ID: 1567532939604-b6b5b0db2604)
+- faculty-8.jpg: Unsplash - Professional man in suit (ID: 1519085360753-af0119f7cbe7)

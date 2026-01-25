@@ -1,175 +1,42 @@
 import { Suspense } from 'react';
-import { courses } from 'content';
-import { CourseCard } from '@/components/course-card';
-import { buttonVariants } from '@/components/ui/button';
-import Link from 'next/link';
-import { cn } from '@/lib/utils';
-import { CourseFilters } from '@/components/course-filters';
-import { CourseViewToggle } from '@/components/course-view-toggle';
-import { filterCourses, paginateCourses } from '@/lib/course-utils';
+import CoursesClient from './courses-client';
 
 export const metadata = {
   title: 'Courses',
   description: 'Explore our wide range of educational programs and courses.',
 };
 
-const COURSES_PER_PAGE = 6;
-
-interface CoursesPageProps {
-  searchParams: {
-    page?: string;
-    category?: string | string[];
-    level?: string | string[];
-    price?: string;
-    view?: 'grid' | 'list';
-  };
-}
-
-export default function CoursesPage({ searchParams }: CoursesPageProps) {
-  const currentPage = Number(searchParams.page) || 1;
-  const view = searchParams.view || 'grid';
-
-  // Extract unique categories and levels for filters
-  const categories = Array.from(new Set(courses.map((c) => c.category))).sort();
-  const levels = ['Beginner', 'Intermediate', 'Advanced'];
-
-  // Filter courses
-  const filteredCourses = filterCourses(courses, {
-    category: searchParams.category,
-    level: searchParams.level,
-    price: searchParams.price,
-  });
-
-  const totalPages = Math.ceil(filteredCourses.length / COURSES_PER_PAGE);
-
-  const paginatedCourses = paginateCourses(
-    filteredCourses,
-    currentPage,
-    COURSES_PER_PAGE
-  );
-
-  const createPageUrl = (page: number) => {
-    const params = new URLSearchParams();
-    if (page > 1) params.set('page', page.toString());
-    if (searchParams.category) {
-      if (Array.isArray(searchParams.category)) {
-        searchParams.category.forEach((c) => params.append('category', c));
-      } else {
-        params.set('category', searchParams.category);
-      }
-    }
-    if (searchParams.level) {
-      if (Array.isArray(searchParams.level)) {
-        searchParams.level.forEach((l) => params.append('level', l));
-      } else {
-        params.set('level', searchParams.level);
-      }
-    }
-    if (searchParams.price) params.set('price', searchParams.price);
-
-    const queryString = params.toString();
-    return queryString ? `/courses?${queryString}` : '/courses';
-  };
-
+export default function CoursesPage() {
   return (
-    <div className="container py-8 md:py-12 lg:py-24">
-      <div className="flex flex-col items-start gap-4 md:flex-row md:justify-between md:gap-8">
-        <div className="flex-1 space-y-4">
-          <h1 className="inline-block font-serif text-4xl leading-tight lg:text-5xl">
-            Courses
-          </h1>
-          <p className="text-xl text-muted-foreground">
-            Explore our wide range of educational programs and courses.
-          </p>
-        </div>
-        <div className="flex items-center gap-4">
-          <Suspense
-            fallback={
-              <div className="h-10 w-24 animate-pulse rounded-md bg-muted" />
-            }
-          >
-            <CourseViewToggle />
-          </Suspense>
-        </div>
-      </div>
-      <hr className="my-8" />
-      <div className="flex flex-col gap-8 md:flex-row">
-        <aside className="w-full md:w-64">
-          <Suspense
-            fallback={
+    <Suspense
+      fallback={
+        <div className="container py-8 md:py-12 lg:py-24">
+          <div className="flex flex-col items-start gap-4 md:flex-row md:justify-between md:gap-8">
+            <div className="flex-1 space-y-4">
+              <div className="h-10 w-48 animate-pulse rounded-md bg-muted" />
+              <div className="h-6 w-96 animate-pulse rounded-md bg-muted" />
+            </div>
+          </div>
+          <hr className="my-8" />
+          <div className="flex flex-col gap-8 md:flex-row">
+            <aside className="w-full md:w-64">
               <div className="h-[400px] w-full animate-pulse rounded-lg bg-muted" />
-            }
-          >
-            <CourseFilters categories={categories} levels={levels} />
-          </Suspense>
-        </aside>
-        <div className="flex-1">
-          {paginatedCourses?.length ? (
-            <>
-              <div
-                className={cn(
-                  'grid gap-6',
-                  view === 'grid'
-                    ? 'sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3'
-                    : 'grid-cols-1'
-                )}
-              >
-                {paginatedCourses.map((course) => (
-                  <CourseCard key={course.id} course={course} layout={view} />
+            </aside>
+            <div className="flex-1">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-[400px] animate-pulse rounded-xl bg-muted"
+                  />
                 ))}
               </div>
-              {totalPages > 1 && (
-                <div className="mt-8 flex justify-center gap-2">
-                  {currentPage > 1 && (
-                    <Link
-                      href={createPageUrl(currentPage - 1)}
-                      className={cn(buttonVariants({ variant: 'outline' }))}
-                    >
-                      Previous
-                    </Link>
-                  )}
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                    (page) => (
-                      <Link
-                        key={page}
-                        href={createPageUrl(page)}
-                        className={cn(
-                          buttonVariants({
-                            variant:
-                              page === currentPage ? 'default' : 'outline',
-                          })
-                        )}
-                      >
-                        {page}
-                      </Link>
-                    )
-                  )}
-                  {currentPage < totalPages && (
-                    <Link
-                      href={createPageUrl(currentPage + 1)}
-                      className={cn(buttonVariants({ variant: 'outline' }))}
-                    >
-                      Next
-                    </Link>
-                  )}
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="flex min-h-[400px] flex-col items-center justify-center rounded-lg border border-dashed text-center">
-              <p className="text-muted-foreground">
-                No courses found matching your filters.
-              </p>
-              <Link
-                href="/courses"
-                className={cn(buttonVariants({ variant: 'link' }))}
-              >
-                Clear all filters
-              </Link>
             </div>
-          )}
+          </div>
         </div>
-      </div>
-    </div>
+      }
+    >
+      <CoursesClient />
+    </Suspense>
   );
 }

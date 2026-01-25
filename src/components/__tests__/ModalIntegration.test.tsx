@@ -1,7 +1,6 @@
 import { expect, test, describe } from 'bun:test';
 import { render, fireEvent, within } from '@testing-library/react';
 import * as React from 'react';
-import '@/testing/setup';
 import { DemoProvider } from '../demo-provider';
 import { useDemoModal } from '@/hooks/useDemoModal';
 

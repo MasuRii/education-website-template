@@ -1,31 +1,7 @@
-import { expect, test, describe, mock, beforeAll, afterEach } from 'bun:test';
+import { expect, test, describe, mock, afterEach } from 'bun:test';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import * as React from 'react';
 import { DemoLink } from '../ui/demo-link';
-import { Window } from 'happy-dom';
-
-// Setup happy-dom
-beforeAll(() => {
-  const window = new Window();
-  // @ts-ignore
-  globalThis.window = window;
-  // @ts-ignore
-  globalThis.document = window.document;
-  // @ts-ignore
-  globalThis.navigator = window.navigator;
-  // @ts-ignore
-  globalThis.Node = window.Node;
-  // @ts-ignore
-  globalThis.Element = window.Element;
-  // @ts-ignore
-  globalThis.HTMLElement = window.HTMLElement;
-  // @ts-ignore
-  globalThis.HTMLAnchorElement = window.HTMLAnchorElement;
-  // @ts-ignore
-  globalThis.MouseEvent = window.MouseEvent;
-  // @ts-ignore
-  globalThis.KeyboardEvent = window.KeyboardEvent;
-});
 
 afterEach(() => {
   cleanup();

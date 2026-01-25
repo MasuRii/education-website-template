@@ -1,21 +1,9 @@
-import { describe, it, expect, mock, beforeEach, beforeAll } from 'bun:test';
+import { describe, it, expect, mock, beforeEach } from 'bun:test';
 import * as React from 'react';
 import { render } from '@testing-library/react';
 import { ProtectedRoute } from '../ProtectedRoute';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
-import { Window } from 'happy-dom';
-
-// Setup happy-dom
-beforeAll(() => {
-  const window = new Window();
-  // @ts-ignore
-  globalThis.window = window;
-  // @ts-ignore
-  globalThis.document = window.document;
-  // @ts-ignore
-  globalThis.navigator = window.navigator;
-});
 
 // Mock useAuth
 mock.module('@/context/AuthContext', () => ({

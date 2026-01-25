@@ -1,4 +1,4 @@
-import { expect, test, describe, mock, beforeAll, afterEach } from 'bun:test';
+import { expect, test, describe, mock, afterEach } from 'bun:test';
 import { render, cleanup, within, fireEvent } from '@testing-library/react';
 import * as React from 'react';
 import { CourseCard } from '../components/course-card';
@@ -6,25 +6,7 @@ import { BlogCard } from '../components/blog-card';
 import { FacultyCard } from '../components/faculty-card';
 import { DemoProvider } from '../components/demo-provider';
 import { Course, Instructor } from '@/types';
-import { Window } from 'happy-dom';
 import { PLACEHOLDER_IMAGES } from '@/lib/placeholder-images';
-
-// Setup happy-dom
-beforeAll(() => {
-  const window = new Window();
-  // @ts-ignore
-  globalThis.window = window;
-  // @ts-ignore
-  globalThis.document = window.document;
-  // @ts-ignore
-  globalThis.navigator = window.navigator;
-  // @ts-ignore
-  globalThis.Node = window.Node;
-  // @ts-ignore
-  globalThis.Element = window.Element;
-  // @ts-ignore
-  globalThis.HTMLElement = window.HTMLElement;
-});
 
 afterEach(() => {
   cleanup();

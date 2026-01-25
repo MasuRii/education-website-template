@@ -14,7 +14,7 @@
 
 **A modern, high-performance education platform template built with Next.js 14, TypeScript, Tailwind CSS, and Velite.**
 
-![Screenshot of the Website](public/images/image.png)
+![Screenshot of the Website](public/screenshot.png)
 
 [🚀 Live Demo](https://masurii.github.io/education-website-template/) | [Documentation](#-documentation) | [Quick Start](#-quick-start)
 

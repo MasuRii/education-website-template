@@ -91,7 +91,10 @@ export default defineConfig({
         })
         .transform((data) => ({
           ...data,
-          slug: data.title.toLowerCase().replace(/ /g, '-'),
+          slug: data.title
+            .toLowerCase()
+            .replace(/[^a-z0-9\s-]/g, '')
+            .replace(/\s+/g, '-'),
         })),
     },
   },

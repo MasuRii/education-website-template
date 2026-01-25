@@ -53,6 +53,29 @@ describe('LoginForm', () => {
     ).toBeTruthy();
   });
 
+  test('shows validation error for invalid email', async () => {
+    const { getByLabelText, getByRole, findByText } = render(
+      <DemoProvider>
+        <LoginForm />
+      </DemoProvider>
+    );
+
+    await act(async () => {
+      fireEvent.change(getByLabelText(/email/i), {
+        target: { value: 'invalid-email' },
+      });
+      fireEvent.blur(getByLabelText(/email/i));
+    });
+
+    await act(async () => {
+      fireEvent.click(getByRole('button', { name: /sign in/i }));
+    });
+
+    expect(
+      await findByText(/please enter a valid email address/i)
+    ).toBeTruthy();
+  });
+
   test('calls login with valid credentials', async () => {
     render(
       <DemoProvider>

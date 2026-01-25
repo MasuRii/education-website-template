@@ -1,5 +1,11 @@
 import { expect, test, describe, mock, afterEach } from 'bun:test';
-import { render, cleanup, within, fireEvent } from '@testing-library/react';
+import {
+  render,
+  cleanup,
+  within,
+  fireEvent,
+  act,
+} from '@testing-library/react';
 import * as React from 'react';
 import { ContactForm } from '../ContactForm';
 
@@ -71,6 +77,24 @@ describe('ContactForm', () => {
     ).toBeTruthy();
     expect(
       await screen.findByText(/message must be at least 20 characters/i)
+    ).toBeTruthy();
+  });
+
+  test('shows validation error for invalid email', async () => {
+    render(<ContactForm />);
+    const screen = within(document.body);
+
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText(/email/i), {
+        target: { value: 'invalid-email' },
+      });
+      fireEvent.blur(screen.getByLabelText(/email/i));
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+
+    expect(
+      await screen.findByText(/please enter a valid email address/i)
     ).toBeTruthy();
   });
 });

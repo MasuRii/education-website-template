@@ -1,12 +1,18 @@
-import { Metadata } from 'next';
+'use client';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | EduPlatform',
-  description:
-    'Our policy regarding the collection and use of your personal data.',
-};
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 export default function PrivacyPage() {
+  const { toast } = useToast();
+
+  const handleAccept = () => {
+    toast({
+      title: 'Privacy Policy Accepted',
+      description: 'You have accepted our Privacy Policy. This is a demo.',
+    });
+  };
+
   return (
     <div className="container max-w-4xl space-y-10 py-10">
       <section className="space-y-4">
@@ -61,6 +67,12 @@ export default function PrivacyPage() {
             through your browser.
           </p>
         </section>
+      </div>
+
+      <div className="border-t pt-8">
+        <Button onClick={handleAccept} size="lg">
+          I Accept the Privacy Policy
+        </Button>
       </div>
     </div>
   );

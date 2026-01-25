@@ -9,6 +9,7 @@ mock.module('@/lib/link-utils', () => ({
 }));
 
 const EXTERNAL_URL = 'https://example.com';
+const EXTERNAL_LINK_TEXT = 'External Link';
 
 afterEach(() => {
   cleanup();
@@ -26,7 +27,7 @@ describe('ExternalLinkHandler', () => {
     const screen = within(document.body);
     const anchor = document.createElement('a');
     anchor.href = EXTERNAL_URL;
-    anchor.textContent = 'External Link';
+    anchor.textContent = EXTERNAL_LINK_TEXT;
     document.body.appendChild(anchor);
 
     fireEvent.click(anchor);
@@ -76,6 +77,66 @@ describe('ExternalLinkHandler', () => {
 
     // Modal should NOT appear
     expect(screen.queryByText(/External Link Intercepted/i)).toBeNull();
+
+    document.body.removeChild(anchor);
+  });
+
+  test('proceed anyway button opens the link', async () => {
+    const windowOpenSpy = mock(() => {});
+    global.window.open = windowOpenSpy as any;
+
+    render(
+      <DemoProvider>
+        <ExternalLinkHandler />
+      </DemoProvider>
+    );
+
+    const screen = within(document.body);
+    const anchor = document.createElement('a');
+    anchor.href = EXTERNAL_URL;
+    anchor.textContent = EXTERNAL_LINK_TEXT;
+    document.body.appendChild(anchor);
+
+    fireEvent.click(anchor);
+
+    const proceedButton = await screen.findByRole('button', {
+      name: /proceed anyway/i,
+    });
+    fireEvent.click(proceedButton);
+
+    expect(windowOpenSpy).toHaveBeenCalledWith(
+      EXTERNAL_URL,
+      '_blank',
+      'noopener,noreferrer'
+    );
+
+    document.body.removeChild(anchor);
+  });
+
+  test('cancel button closes the modal without opening the link', async () => {
+    const windowOpenSpy = mock(() => {});
+    global.window.open = windowOpenSpy as any;
+
+    render(
+      <DemoProvider>
+        <ExternalLinkHandler />
+      </DemoProvider>
+    );
+
+    const screen = within(document.body);
+    const anchor = document.createElement('a');
+    anchor.href = EXTERNAL_URL;
+    anchor.textContent = EXTERNAL_LINK_TEXT;
+    document.body.appendChild(anchor);
+
+    fireEvent.click(anchor);
+
+    const cancelButton = await screen.findByRole('button', { name: /cancel/i });
+    fireEvent.click(cancelButton);
+
+    // Modal should disappear (or at least the button should be gone)
+    expect(screen.queryByText(/External Link Intercepted/i)).toBeNull();
+    expect(windowOpenSpy).not.toHaveBeenCalled();
 
     document.body.removeChild(anchor);
   });

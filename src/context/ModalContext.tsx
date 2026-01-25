@@ -12,6 +12,8 @@ interface ModalContextType {
   currentModalContent: React.ReactNode;
   /** Current trigger type for the demo modal */
   triggerType: DemoTriggerType;
+  /** Current URL for external link handling */
+  url?: string;
   /** Optional title override */
   title?: string;
   /** Optional description override */
@@ -19,6 +21,7 @@ interface ModalContextType {
   /** Function to show the modal with specific configuration */
   showModal: (config: {
     triggerType: DemoTriggerType;
+    url?: string;
     title?: string;
     description?: string;
     content?: React.ReactNode;
@@ -43,6 +46,7 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({
   const [isOpen, setIsOpen] = React.useState(false);
   const [triggerType, setTriggerType] =
     React.useState<DemoTriggerType>('feature');
+  const [url, setUrl] = React.useState<string | undefined>(undefined);
   const [title, setTitle] = React.useState<string | undefined>(undefined);
   const [description, setDescription] = React.useState<string | undefined>(
     undefined
@@ -53,16 +57,19 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({
   const showModal = React.useCallback(
     ({
       triggerType: type,
+      url: u,
       title: t,
       description: d,
       content: c,
     }: {
       triggerType: DemoTriggerType;
+      url?: string;
       title?: string;
       description?: string;
       content?: React.ReactNode;
     }) => {
       setTriggerType(type);
+      setUrl(u);
       setTitle(t);
       setDescription(d);
       setCurrentModalContent(c);
@@ -86,6 +93,7 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({
         onOpenChange,
         currentModalContent,
         triggerType,
+        url,
         title,
         description,
         showModal,

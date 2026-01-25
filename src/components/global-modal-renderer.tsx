@@ -15,6 +15,7 @@ export function GlobalModalRenderer() {
     isOpen,
     hideModal,
     triggerType,
+    url,
     title,
     description,
     currentModalContent,
@@ -25,6 +26,7 @@ export function GlobalModalRenderer() {
       isOpen={isOpen}
       onClose={hideModal}
       triggerType={triggerType}
+      url={url}
       title={title}
       description={description}
       customContent={currentModalContent}

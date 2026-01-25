@@ -5,6 +5,8 @@ import { Modal } from '@/components/ui/Modal';
 import { Badge } from '@/components/ui/badge';
 import { Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 
 /**
  * Trigger types for the demo modal
@@ -59,6 +61,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
   customContent,
   children,
 }) => {
+  const [skipNextTime, setSkipNextTime] = React.useState(false);
   const content = customContent || children;
 
   const getTriggerDescription = () => {
@@ -130,6 +133,23 @@ export const DemoModal: React.FC<DemoModalProps> = ({
           </div>
         )}
 
+        {/* Skip Preference */}
+        {triggerType === 'external' && (
+          <div className="flex items-center space-x-2 px-1 py-2">
+            <Checkbox
+              id="skip-external"
+              checked={skipNextTime}
+              onCheckedChange={(checked) => setSkipNextTime(!!checked)}
+            />
+            <Label
+              htmlFor="skip-external"
+              className="text-xs font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Don&apos;t show this again for this session
+            </Label>
+          </div>
+        )}
+
         {/* Footer Actions */}
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
           <Button
@@ -143,6 +163,9 @@ export const DemoModal: React.FC<DemoModalProps> = ({
           <Button
             onClick={() => {
               if (triggerType === 'external' && url) {
+                if (skipNextTime) {
+                  sessionStorage.setItem('skip-external-modal', 'true');
+                }
                 window.open(url, '_blank', 'noopener,noreferrer');
               }
               onClose();

@@ -3,7 +3,7 @@ export const siteConfig = {
   description:
     'A comprehensive education platform template for courses, faculty, and blog.',
   url: 'https://eduplatform.example.com',
-  ogImage: 'https://eduplatform.example.com/og.jpg',
+  ogImage: 'https://eduplatform.example.com/og-image.jpg',
   mainNav: [
     {
       title: 'Courses',

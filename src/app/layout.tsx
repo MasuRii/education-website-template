@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/context/AuthContext';
 import { DemoProvider } from '@/components/demo-provider';
+import { ExternalLinkHandler } from '@/components/external-link-handler';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { Toaster } from '@/components/ui/toaster';
@@ -30,7 +31,8 @@ export const metadata: Metadata = {
   description:
     'A comprehensive academic platform for modern learning, faculty expertise, and educational insights.',
   icons: {
-    icon: '/favicon.ico',
+    icon: '/logo.svg',
+    apple: '/logo.svg',
   },
   openGraph: {
     title: 'EduPlatform | Academy',
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
     siteName: 'EduPlatform',
     images: [
       {
-        url: '/images/og-image.webp',
+        url: '/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'EduPlatform',
@@ -48,6 +50,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'website',
   },
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({
@@ -73,6 +76,7 @@ export default function RootLayout({
         >
           <AuthProvider>
             <DemoProvider>
+              <ExternalLinkHandler />
               <div className="relative flex min-h-screen flex-col">
                 <SiteHeader />
                 <main className="flex-1">{children}</main>

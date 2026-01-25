@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Course } from '@/types';
@@ -11,6 +12,7 @@ import {
   CardHeader,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { PLACEHOLDER_IMAGES } from '@/lib/placeholder-images';
 
 interface CourseCardProps {
   course: Course;
@@ -23,17 +25,20 @@ export function CourseCard({
   layout = 'grid',
   priority = false,
 }: CourseCardProps) {
+  const [imgSrc, setImgSrc] = useState(course.image);
+
   if (layout === 'list') {
     return (
       <Card className="group flex flex-col overflow-hidden transition-all hover:shadow-lg sm:flex-row">
         <div className="relative aspect-video w-full overflow-hidden sm:w-72">
           <Image
-            src={course.image}
+            src={imgSrc}
             alt={course.title}
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-110"
             sizes="(max-width: 640px) 100vw, 288px"
             priority={priority}
+            onError={() => setImgSrc(PLACEHOLDER_IMAGES.courses.default)}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent transition-opacity group-hover:from-black/40" />
         </div>
@@ -81,12 +86,13 @@ export function CourseCard({
       <CardHeader className="p-0">
         <div className="relative aspect-video overflow-hidden">
           <Image
-            src={course.image}
+            src={imgSrc}
             alt={course.title}
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-110"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             priority={priority}
+            onError={() => setImgSrc(PLACEHOLDER_IMAGES.courses.default)}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent transition-opacity group-hover:from-black/40" />
         </div>

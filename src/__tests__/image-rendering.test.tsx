@@ -1,5 +1,5 @@
 import { expect, test, describe, mock, beforeAll, afterEach } from 'bun:test';
-import { render, cleanup, within } from '@testing-library/react';
+import { render, cleanup, within, fireEvent } from '@testing-library/react';
 import * as React from 'react';
 import { CourseCard } from '../components/course-card';
 import { BlogCard } from '../components/blog-card';
@@ -7,6 +7,7 @@ import { FacultyCard } from '../components/faculty-card';
 import { DemoProvider } from '../components/demo-provider';
 import { Course, Instructor } from '@/types';
 import { Window } from 'happy-dom';
+import { PLACEHOLDER_IMAGES } from '@/lib/placeholder-images';
 
 // Setup happy-dom
 beforeAll(() => {
@@ -33,8 +34,14 @@ const TEST_ID = 'next-image';
 
 // Mock Next.js components
 mock.module('next/image', () => ({
-  default: ({ src, alt, className }: any) => (
-    <img src={src} alt={alt} className={className} data-testid={TEST_ID} />
+  default: ({ src, alt, className, onError }: any) => (
+    <img
+      src={src}
+      alt={alt}
+      className={className}
+      data-testid={TEST_ID}
+      onError={onError}
+    />
   ),
 }));
 
@@ -100,6 +107,18 @@ describe('Image Rendering', () => {
     expect(img.getAttribute('alt')).toBe(mockCourse.title);
   });
 
+  test('CourseCard uses fallback image on error', () => {
+    const { container } = render(
+      <DemoProvider>
+        <CourseCard course={{ ...mockCourse, image: '/non-existent.jpg' }} />
+      </DemoProvider>
+    );
+
+    const img = within(container).getByTestId(TEST_ID);
+    fireEvent.error(img);
+    expect(img.getAttribute('src')).toBe(PLACEHOLDER_IMAGES.courses.default);
+  });
+
   test('BlogCard renders cover and author images correctly', () => {
     const { container } = render(
       <DemoProvider>
@@ -118,5 +137,19 @@ describe('Image Rendering', () => {
     const img = within(container).getByTestId(TEST_ID);
     expect(img.getAttribute('src')).toBe(mockInstructor.image);
     expect(img.getAttribute('alt')).toBe(mockInstructor.name);
+  });
+
+  test('FacultyCard uses fallback image on error', () => {
+    const { container } = render(
+      <FacultyCard
+        instructor={{ ...mockInstructor, image: '/non-existent.jpg' }}
+      />
+    );
+
+    const img = within(container).getByTestId(TEST_ID);
+    fireEvent.error(img);
+    expect(img.getAttribute('src')).toBe(
+      PLACEHOLDER_IMAGES.profiles.fallback.faculty
+    );
   });
 });

@@ -1,13 +1,17 @@
+import { useState } from 'react';
 import Image from 'next/image';
 import { Instructor } from '@/types';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Icons } from '@/components/ui/Icons';
+import { PLACEHOLDER_IMAGES } from '@/lib/placeholder-images';
 
 interface FacultyCardProps {
   instructor: Instructor;
 }
 
 export function FacultyCard({ instructor }: FacultyCardProps) {
+  const [imgSrc, setImgSrc] = useState(instructor.image);
+
   const getSocialLink = (platform: string, value: string) => {
     if (value.startsWith('http')) return value;
     switch (platform) {
@@ -27,11 +31,14 @@ export function FacultyCard({ instructor }: FacultyCardProps) {
       <CardHeader className="pt-8">
         <div className="relative mx-auto h-48 w-48 overflow-hidden rounded-full border-4 border-background shadow-xl transition-all duration-300 group-hover:border-primary/20 group-hover:shadow-2xl">
           <Image
-            src={instructor.image}
+            src={imgSrc}
             alt={instructor.name}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-110"
             sizes="192px"
+            onError={() =>
+              setImgSrc(PLACEHOLDER_IMAGES.profiles.fallback.faculty)
+            }
           />
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-primary/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
             <span className="px-4 text-center text-xs font-bold uppercase tracking-widest text-white">

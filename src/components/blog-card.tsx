@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Post, Author } from 'content';
@@ -9,6 +10,7 @@ import {
   CardHeader,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { PLACEHOLDER_IMAGES } from '@/lib/placeholder-images';
 
 interface BlogCardProps {
   post: Post & { author?: Author };
@@ -17,6 +19,9 @@ interface BlogCardProps {
 }
 
 export function BlogCard({ post, className, priority = false }: BlogCardProps) {
+  const [imgSrc, setImgSrc] = useState(post.image);
+  const [authorImgSrc, setAuthorImgSrc] = useState(post.author?.image);
+
   return (
     <Card
       className={cn(
@@ -28,12 +33,13 @@ export function BlogCard({ post, className, priority = false }: BlogCardProps) {
         <CardHeader className="p-0">
           <div className="relative aspect-video overflow-hidden">
             <Image
-              src={post.image}
+              src={imgSrc}
               alt={post.title}
               fill
               className="object-cover transition-transform duration-300 group-hover:scale-110"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               priority={priority}
+              onError={() => setImgSrc(PLACEHOLDER_IMAGES.courses.default)}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent transition-opacity group-hover:from-black/40" />
           </div>
@@ -63,10 +69,15 @@ export function BlogCard({ post, className, priority = false }: BlogCardProps) {
           <div className="flex items-center gap-2">
             <div className="relative h-8 w-8 overflow-hidden rounded-full">
               <Image
-                src={post.author.image}
+                src={
+                  authorImgSrc || PLACEHOLDER_IMAGES.profiles.fallback.faculty
+                }
                 alt={post.author.name}
                 fill
                 className="object-cover"
+                onError={() =>
+                  setAuthorImgSrc(PLACEHOLDER_IMAGES.profiles.fallback.faculty)
+                }
               />
             </div>
             <div className="flex flex-col">

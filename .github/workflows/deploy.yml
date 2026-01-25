@@ -35,6 +35,8 @@ jobs:
         env:
           BUILD_OUTPUT: export
           BASE_PATH: /education-website-template
+          NEXT_PUBLIC_BASE_PATH: /education-website-template
+          NEXT_PUBLIC_APP_URL: https://masurii.github.io/education-website-template
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

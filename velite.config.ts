@@ -60,7 +60,7 @@ export default defineConfig({
           ),
           content: s.mdx(),
         })
-        .transform((data) => ({ ...data, slug: data.id })),
+        .transform((data) => ({ ...data, slug: data.id.toLowerCase() })),
     },
     reviews: {
       name: 'Review',

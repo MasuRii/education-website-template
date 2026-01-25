@@ -4,7 +4,7 @@ name: Prof. David Chen
 role: Associate Professor of Cybersecurity
 department: Computer Science
 bio: Expert in Cybersecurity and Network Systems. Former lead architect at a major tech firm.
-image: /images/faculty/fac002.webp
+image: /images/faculty/faculty-5.jpg
 socials:
   github: 'dchen-security'
 ---

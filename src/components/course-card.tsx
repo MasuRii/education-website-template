@@ -25,16 +25,17 @@ export function CourseCard({
 }: CourseCardProps) {
   if (layout === 'list') {
     return (
-      <Card className="group flex flex-col overflow-hidden transition-all hover:shadow-md sm:flex-row">
+      <Card className="group flex flex-col overflow-hidden transition-all hover:shadow-lg sm:flex-row">
         <div className="relative aspect-video w-full overflow-hidden sm:w-72">
           <Image
             src={course.image}
             alt={course.title}
             fill
-            className="object-cover transition-transform group-hover:scale-105"
+            className="object-cover transition-transform duration-300 group-hover:scale-110"
             sizes="(max-width: 640px) 100vw, 288px"
             priority={priority}
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent transition-opacity group-hover:from-black/40" />
         </div>
         <div className="flex flex-1 flex-col">
           <CardContent className="flex-1 p-4">
@@ -76,17 +77,18 @@ export function CourseCard({
   }
 
   return (
-    <Card className="group overflow-hidden transition-all hover:shadow-md">
+    <Card className="group overflow-hidden transition-all hover:shadow-lg">
       <CardHeader className="p-0">
         <div className="relative aspect-video overflow-hidden">
           <Image
             src={course.image}
             alt={course.title}
             fill
-            className="object-cover transition-transform group-hover:scale-105"
+            className="object-cover transition-transform duration-300 group-hover:scale-110"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             priority={priority}
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent transition-opacity group-hover:from-black/40" />
         </div>
       </CardHeader>
       <CardContent className="p-4">

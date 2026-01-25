@@ -23,16 +23,21 @@ export function FacultyCard({ instructor }: FacultyCardProps) {
   };
 
   return (
-    <Card className="overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lg">
-      <CardHeader className="p-0">
-        <div className="relative aspect-square">
+    <Card className="group overflow-hidden transition-all hover:shadow-lg">
+      <CardHeader className="pt-8">
+        <div className="relative mx-auto h-48 w-48 overflow-hidden rounded-full border-4 border-background shadow-xl transition-all duration-300 group-hover:border-primary/20 group-hover:shadow-2xl">
           <Image
             src={instructor.image}
             alt={instructor.name}
             fill
-            className="object-cover transition-transform hover:scale-105"
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-110"
+            sizes="192px"
           />
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-primary/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <span className="px-4 text-center text-xs font-bold uppercase tracking-widest text-white">
+              {instructor.department}
+            </span>
+          </div>
         </div>
       </CardHeader>
       <CardContent className="p-6 text-center">

@@ -4,7 +4,7 @@ name: Emily Carter, MFA
 role: Visual Communications Lecturer
 department: Arts
 bio: Professional graphic designer and illustrator. Teaches Visual Communication and Typography.
-image: /images/faculty/fac009.webp
+image: /images/faculty/faculty-3.jpg
 socials:
   website: 'https://emilycarter.design'
 ---

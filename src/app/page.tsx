@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { buttonVariants } from '@/components/ui/button';
@@ -8,22 +9,30 @@ import { FeaturedCourses } from '@/components/featured-courses';
 export default function Home() {
   return (
     <div className="flex flex-col gap-20 pb-8">
-      <section className="space-y-6 pb-8 pt-6 animate-in fade-in md:pb-12 md:pt-10 lg:py-32">
-        <div className="container flex max-w-[64rem] flex-col items-center gap-4 text-center">
+      <section className="relative h-[600px] w-full overflow-hidden">
+        <Image
+          src="/images/hero-home.jpg"
+          alt="Education Platform Hero"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="container relative flex h-full flex-col items-center justify-center gap-4 text-center text-white">
           <Link
             href={siteConfig.links.twitter}
-            className="rounded-2xl bg-muted px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted/80"
+            className="rounded-2xl bg-white/10 px-4 py-1.5 text-sm font-medium backdrop-blur-sm transition-colors hover:bg-white/20"
             target="_blank"
           >
             Follow along on Twitter
           </Link>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
             {siteConfig.name}
           </h1>
-          <p className="max-w-[42rem] leading-normal text-muted-foreground sm:text-xl sm:leading-8">
+          <p className="max-w-[42rem] leading-normal text-slate-200 sm:text-xl sm:leading-8">
             {siteConfig.description}
           </p>
-          <div className="space-x-4">
+          <div className="mt-4 space-x-4">
             <Link
               href="/courses"
               className={cn(
@@ -39,7 +48,7 @@ export default function Home() {
               rel="noreferrer"
               className={cn(
                 buttonVariants({ variant: 'outline', size: 'lg' }),
-                'transition-transform hover:scale-105'
+                'border-white/20 bg-white/10 text-white backdrop-blur-sm transition-transform hover:scale-105 hover:bg-white/20'
               )}
             >
               GitHub

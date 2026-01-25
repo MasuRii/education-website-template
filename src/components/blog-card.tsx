@@ -20,7 +20,7 @@ export function BlogCard({ post, className, priority = false }: BlogCardProps) {
   return (
     <Card
       className={cn(
-        'group overflow-hidden transition-all hover:shadow-md',
+        'group overflow-hidden transition-all hover:shadow-lg',
         className
       )}
     >
@@ -31,10 +31,11 @@ export function BlogCard({ post, className, priority = false }: BlogCardProps) {
               src={post.image}
               alt={post.title}
               fill
-              className="object-cover transition-transform group-hover:scale-105"
+              className="object-cover transition-transform duration-300 group-hover:scale-110"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               priority={priority}
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent transition-opacity group-hover:from-black/40" />
           </div>
         </CardHeader>
         <CardContent className="p-4">

@@ -11,25 +11,25 @@ const features = [
     title: 'Expert Instructors',
     description:
       'Learn from industry professionals with years of experience in their respective fields.',
-    icon: 'user',
+    icon: 'userCheck',
   },
   {
     title: 'Flexible Learning',
     description:
       'Study at your own pace with lifetime access to all course materials and resources.',
-    icon: 'clock',
+    icon: 'calendarClock',
   },
   {
     title: 'Recognized Certificates',
     description:
       'Earn certificates that are recognized by top employers and institutions worldwide.',
-    icon: 'award',
+    icon: 'fileBadge',
   },
   {
     title: 'Global Community',
     description:
       'Connect with students from all over the world and share your learning journey.',
-    icon: 'globe',
+    icon: 'globe2',
   },
 ];
 

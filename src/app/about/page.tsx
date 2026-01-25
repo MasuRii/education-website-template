@@ -23,25 +23,25 @@ const values = [
     title: 'Academic Excellence',
     description:
       'We strive for the highest standards in teaching and learning, ensuring our students receive a top-tier education.',
-    icon: 'award',
+    icon: 'trophy',
   },
   {
     title: 'Innovation',
     description:
       'We embrace new technologies and teaching methodologies to keep our curriculum relevant and engaging.',
-    icon: 'clock',
+    icon: 'lightbulb',
   },
   {
     title: 'Inclusivity',
     description:
       'We believe education should be accessible to everyone, regardless of their background or location.',
-    icon: 'globe',
+    icon: 'handshake',
   },
   {
     title: 'Community',
     description:
       'We foster a supportive environment where students can collaborate, share ideas, and grow together.',
-    icon: 'user',
+    icon: 'usersRound',
   },
 ];
 

@@ -67,7 +67,7 @@ export function NewsletterForm() {
             control={form.control}
             name="email"
             render={({ field }) => (
-              <FormItem className="flex-1">
+              <FormItem className="flex-1 space-y-0">
                 <FormLabel className="sr-only">Email</FormLabel>
                 <FormControl>
                   <Input

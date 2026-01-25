@@ -1,27 +1,47 @@
 'use client';
 
 import * as React from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/ui/Icons';
-import { useDemoModal } from '@/hooks/useDemoModal';
+import { useAuth } from '@/context/AuthContext';
+import { useToast } from '@/hooks/use-toast';
 
 interface SocialButtonsProps {
   isLoading?: boolean;
 }
 
 export const SocialButtons: React.FC<SocialButtonsProps> = ({ isLoading }) => {
-  const { showModal } = useDemoModal();
+  const { loginWithSocial } = useAuth();
+  const { toast } = useToast();
+  const router = useRouter();
+  const [isSocialLoading, setIsSocialLoading] = React.useState<
+    'google' | 'apple' | null
+  >(null);
 
-  const handleSocialClick = (
+  const handleSocialClick = async (
     e: React.MouseEvent<HTMLButtonElement>,
     provider: 'google' | 'apple'
   ) => {
     e.preventDefault();
-    showModal({
-      triggerType: 'social',
-      title: `Sign in with ${provider === 'google' ? 'Google' : 'Apple'}`,
-      description: `This would normally redirect you to ${provider === 'google' ? "Google's" : "Apple's"} OAuth login page. Since this is a demo, we've intercepted the request.`,
-    });
+    setIsSocialLoading(provider);
+
+    try {
+      await loginWithSocial(provider);
+      toast({
+        title: `Signed in with ${provider === 'google' ? 'Google' : 'Apple'}`,
+        description: 'Welcome back!',
+      });
+      router.push('/profile');
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Login failed',
+        description: 'Could not authenticate with social provider.',
+      });
+    } finally {
+      setIsSocialLoading(null);
+    }
   };
 
   return (
@@ -29,21 +49,29 @@ export const SocialButtons: React.FC<SocialButtonsProps> = ({ isLoading }) => {
       <Button
         variant="outline"
         type="button"
-        disabled={isLoading}
+        disabled={isLoading || !!isSocialLoading}
         onClick={(e) => handleSocialClick(e, 'google')}
         className="w-full"
       >
-        <Icons.google className="mr-2 h-4 w-4" />
+        {isSocialLoading === 'google' ? (
+          <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
+        ) : (
+          <Icons.google className="mr-2 h-4 w-4" />
+        )}
         Google
       </Button>
       <Button
         variant="outline"
         type="button"
-        disabled={isLoading}
+        disabled={isLoading || !!isSocialLoading}
         onClick={(e) => handleSocialClick(e, 'apple')}
         className="w-full"
       >
-        <Icons.apple className="mr-2 h-4 w-4" />
+        {isSocialLoading === 'apple' ? (
+          <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
+        ) : (
+          <Icons.apple className="mr-2 h-4 w-4" />
+        )}
         Apple
       </Button>
     </div>

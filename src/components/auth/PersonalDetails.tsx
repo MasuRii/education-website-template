@@ -10,6 +10,20 @@ interface PersonalDetailsProps {
 }
 
 export const PersonalDetails: React.FC<PersonalDetailsProps> = ({ user }) => {
+  // Try to find the 'welcome' achievement to determine member since date
+  const joinedDate = React.useMemo(() => {
+    const welcomeAchievement = user.achievements?.find(
+      (a) => a.id === 'welcome'
+    );
+    if (welcomeAchievement) {
+      return new Date(welcomeAchievement.earnedAt).toLocaleDateString('en-US', {
+        month: 'long',
+        year: 'numeric',
+      });
+    }
+    return 'January 2024'; // Fallback
+  }, [user.achievements]);
+
   const details = [
     {
       label: 'Email Address',
@@ -23,7 +37,7 @@ export const PersonalDetails: React.FC<PersonalDetailsProps> = ({ user }) => {
     },
     {
       label: 'Member Since',
-      value: 'January 2024', // Mock data
+      value: joinedDate,
       icon: Icons.calendar,
     },
     {

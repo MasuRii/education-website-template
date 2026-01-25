@@ -17,6 +17,8 @@ interface AuthContextType extends AuthState {
   logout: () => Promise<void>;
   /** Updates the current user's profile */
   updateProfile: (data: Partial<User>) => Promise<void>;
+  /** Logs in via social provider */
+  loginWithSocial: (provider: 'google' | 'apple') => Promise<void>;
 }
 
 const AuthContext = React.createContext<AuthContextType | undefined>(undefined);
@@ -141,6 +143,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, []);
 
+  const loginWithSocial = React.useCallback(
+    async (provider: 'google' | 'apple') => {
+      setState((prev) => ({ ...prev, isLoading: true }));
+      try {
+        const user = await authService.socialLogin(provider);
+
+        // Persist session
+        if (typeof window !== 'undefined') {
+          const AUTH_STORAGE_KEY = 'eduplatform_auth_user';
+          sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+        }
+
+        setState({
+          user,
+          isAuthenticated: true,
+          isLoading: false,
+        });
+      } catch (error) {
+        setState((prev) => ({ ...prev, isLoading: false }));
+        throw error;
+      }
+    },
+    []
+  );
+
   return (
     <AuthContext.Provider
       value={{
@@ -149,6 +176,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         signup,
         logout,
         updateProfile,
+        loginWithSocial,
       }}
     >
       {children}

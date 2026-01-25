@@ -91,6 +91,40 @@ export const authService = {
   },
 
   /**
+   * Simulates a social login request (Google/Apple)
+   */
+  async socialLogin(provider: 'google' | 'apple'): Promise<User> {
+    await sleep(800);
+
+    const providerName = provider.charAt(0).toUpperCase() + provider.slice(1);
+    const mockUser: User = {
+      id: `${provider}-${Math.random().toString(36).substring(2, 11)}`,
+      name: `${providerName} User`,
+      email: `user@${provider}.com`,
+      role: 'student', // Default to student for social login
+      image: `https://api.dicebear.com/7.x/avataaars/svg?seed=${provider}`,
+      bio: `Signed up via ${providerName}`,
+      enrolledCourses: [],
+      courseProgress: [],
+      achievements: [
+        {
+          id: 'welcome',
+          title: 'Welcome Aboard',
+          description: 'Joined the EduPlatform community.',
+          icon: 'Award',
+          earnedAt: new Date().toISOString(),
+        },
+      ],
+    };
+
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(mockUser));
+    }
+
+    return mockUser;
+  },
+
+  /**
    * Simulates a logout request
    */
   async logout(): Promise<void> {

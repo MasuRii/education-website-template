@@ -1,4 +1,6 @@
-import { Metadata } from 'next';
+'use client';
+
+import { useState } from 'react';
 import { Icons } from '@/components/ui/Icons';
 import {
   Card,
@@ -9,11 +11,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-
-export const metadata: Metadata = {
-  title: 'Support | EduPlatform',
-  description: 'Get help with EduPlatform courses and platform.',
-};
+import { useToast } from '@/hooks/use-toast';
 
 const supportCategories = [
   {
@@ -43,19 +41,34 @@ const supportCategories = [
 ];
 
 export default function SupportPage() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const { toast } = useToast();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      toast({
+        title: 'Searching...',
+        description: `We're looking for articles related to "${searchQuery}". This is a demo feature.`,
+      });
+    }
+  };
+
   return (
     <div className="container space-y-16 py-10">
       <section className="mx-auto max-w-3xl space-y-6 text-center">
         <h1 className="font-serif text-4xl font-bold tracking-tight lg:text-6xl">
           How can we help?
         </h1>
-        <div className="relative mx-auto max-w-xl">
+        <form onSubmit={handleSearch} className="relative mx-auto max-w-xl">
           <Icons.search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Search for help..."
             className="h-12 pl-10 text-lg"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
           />
-        </div>
+        </form>
       </section>
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">

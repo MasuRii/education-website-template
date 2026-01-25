@@ -30,6 +30,11 @@ export const DEMO_MODAL_CONTENT: Record<DemoTriggerType, DemoContent> = {
     description:
       'This exciting new feature is currently under development and will be available soon.',
   },
+  external: {
+    title: 'External Link Intercepted',
+    description:
+      'This link leads to an external website and has been intercepted for this demo.',
+  },
 };
 
 /**

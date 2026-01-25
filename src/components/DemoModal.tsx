@@ -9,7 +9,12 @@ import { Button } from '@/components/ui/button';
 /**
  * Trigger types for the demo modal
  */
-export type DemoTriggerType = 'social' | 'navigation' | 'form' | 'feature';
+export type DemoTriggerType =
+  | 'social'
+  | 'navigation'
+  | 'form'
+  | 'feature'
+  | 'external';
 
 export interface DemoModalProps {
   /** Whether the modal is open */
@@ -22,6 +27,8 @@ export interface DemoModalProps {
   title?: string;
   /** Optional override for the modal description */
   description?: string;
+  /** The URL for external link handling */
+  url?: string;
   /** Custom content to display in the modal */
   customContent?: React.ReactNode;
   /** Children as an alternative to customContent */
@@ -48,15 +55,47 @@ export const DemoModal: React.FC<DemoModalProps> = ({
   triggerType,
   title = 'Demo Feature',
   description = 'This feature is currently in development or part of a demo simulation.',
+  url,
   customContent,
   children,
 }) => {
   const content = customContent || children;
 
+  const getTriggerDescription = () => {
+    if (triggerType === 'external') {
+      return (
+        <>
+          You are about to visit an{' '}
+          <span className="font-medium text-destructive text-foreground">
+            external link
+          </span>
+          : <span className="break-all font-mono text-[10px]">{url}</span>. In
+          this demo, all external links are intercepted for safety.
+        </>
+      );
+    }
+
+    return (
+      <>
+        You clicked a{' '}
+        <span className="font-medium text-foreground">{triggerType}</span>{' '}
+        trigger. In the production environment, this would perform the actual
+        action.
+      </>
+    );
+  };
+
+  const modalTitle =
+    triggerType === 'external' ? 'External Link Intercepted' : title;
+  const modalDescription =
+    triggerType === 'external'
+      ? 'The link you clicked leads to an external website.'
+      : description;
+
   return (
     <Modal
-      title={title}
-      description={description}
+      title={modalTitle}
+      description={modalDescription}
       isOpen={isOpen}
       onClose={onClose}
     >
@@ -79,10 +118,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
               </Badge>
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              You clicked a{' '}
-              <span className="font-medium text-foreground">{triggerType}</span>{' '}
-              trigger. In the production environment, this would perform the
-              actual action.
+              {getTriggerDescription()}
             </p>
           </div>
         </div>
@@ -95,14 +131,27 @@ export const DemoModal: React.FC<DemoModalProps> = ({
         )}
 
         {/* Footer Actions */}
-        <div className="mt-4 flex justify-end">
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
           <Button
             onClick={onClose}
+            variant="outline"
+            size="sm"
+            className="sm:px-6"
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={() => {
+              if (triggerType === 'external' && url) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+              }
+              onClose();
+            }}
             variant="default"
             size="sm"
-            className="px-6"
+            className="sm:px-6"
           >
-            Got it
+            {triggerType === 'external' ? 'Proceed Anyway' : 'Got it'}
           </Button>
         </div>
       </div>

@@ -4,6 +4,7 @@ import withBundleAnalyzer from '@next/bundle-analyzer';
 const nextConfig = {
   output: process.env.BUILD_OUTPUT || 'standalone',
   basePath: process.env.BASE_PATH || '',
+  trailingSlash: true,
   env: {
     NEXT_PUBLIC_BASE_PATH: process.env.BASE_PATH || '',
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL || '',

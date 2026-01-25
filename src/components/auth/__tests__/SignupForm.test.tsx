@@ -1,20 +1,36 @@
 import { expect, test, describe, afterEach, mock } from 'bun:test';
-import { render, cleanup, fireEvent } from '@testing-library/react';
+import { render, cleanup, fireEvent, act } from '@testing-library/react';
 import * as React from 'react';
 import { SignupForm } from '../SignupForm';
 import { DemoProvider } from '@/components/demo-provider';
 
-// Mocks
+const signupMock = mock(() => Promise.resolve());
+const toastMock = mock(() => {});
+
 mock.module('@/context/AuthContext', () => ({
   useAuth: () => ({
-    signup: mock(() => Promise.resolve()),
+    signup: signupMock,
     login: mock(() => Promise.resolve()),
   }),
 }));
 
+mock.module('@/hooks/use-toast', () => ({
+  useToast: () => ({
+    toast: toastMock,
+  }),
+}));
+
 describe('SignupForm', () => {
+  const MOCK_NAME = 'John';
+  const MOCK_LAST_NAME = 'Doe';
+  const MOCK_EMAIL = 'john.doe@example.com';
+  const MOCK_PASSWORD = 'Password123!';
+
   afterEach(() => {
     cleanup();
+    signupMock.mockClear();
+    toastMock.mockClear();
+    signupMock.mockImplementation(() => Promise.resolve());
   });
 
   test('renders all signup fields', () => {
@@ -41,7 +57,9 @@ describe('SignupForm', () => {
       </DemoProvider>
     );
 
-    fireEvent.click(getByRole('button', { name: /create account/i }));
+    await act(async () => {
+      fireEvent.click(getByRole('button', { name: /create account/i }));
+    });
 
     expect(
       await findByText(/first name must be at least 2 characters/i)
@@ -58,5 +76,128 @@ describe('SignupForm', () => {
     expect(
       await findByText(/you must accept the terms and conditions/i)
     ).toBeTruthy();
+  });
+
+  test('calls signup with valid credentials and shows success toast', async () => {
+    const { getByLabelText, getByRole } = render(
+      <DemoProvider>
+        <SignupForm />
+      </DemoProvider>
+    );
+
+    await act(async () => {
+      fireEvent.change(getByLabelText(/first name/i), {
+        target: { value: MOCK_NAME },
+      });
+      fireEvent.change(getByLabelText(/last name/i), {
+        target: { value: MOCK_LAST_NAME },
+      });
+      fireEvent.change(getByLabelText(/email/i), {
+        target: { value: MOCK_EMAIL },
+      });
+      fireEvent.change(getByLabelText(/^password$/i), {
+        target: { value: MOCK_PASSWORD },
+      });
+      fireEvent.change(getByLabelText(/confirm password/i), {
+        target: { value: MOCK_PASSWORD },
+      });
+      fireEvent.click(getByLabelText(/i agree to the terms of service/i));
+    });
+
+    await act(async () => {
+      fireEvent.click(getByRole('button', { name: /create account/i }));
+    });
+
+    expect(signupMock).toHaveBeenCalled();
+  });
+
+  test('shows error toast on signup failure', async () => {
+    signupMock.mockImplementation(() =>
+      Promise.reject(new Error('Email already exists'))
+    );
+
+    const { getByLabelText, getByRole } = render(
+      <DemoProvider>
+        <SignupForm />
+      </DemoProvider>
+    );
+
+    await act(async () => {
+      fireEvent.change(getByLabelText(/first name/i), {
+        target: { value: MOCK_NAME },
+      });
+      fireEvent.change(getByLabelText(/last name/i), {
+        target: { value: MOCK_LAST_NAME },
+      });
+      fireEvent.change(getByLabelText(/email/i), {
+        target: { value: 'existing@example.com' },
+      });
+      fireEvent.change(getByLabelText(/^password$/i), {
+        target: { value: MOCK_PASSWORD },
+      });
+      fireEvent.change(getByLabelText(/confirm password/i), {
+        target: { value: MOCK_PASSWORD },
+      });
+      fireEvent.click(getByLabelText(/i agree to the terms of service/i));
+    });
+
+    await act(async () => {
+      fireEvent.click(getByRole('button', { name: /create account/i }));
+    });
+
+    expect(toastMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        variant: 'destructive',
+        description: 'Email already exists',
+      })
+    );
+  });
+
+  test('prevents multiple submissions while loading', async () => {
+    let resolveSignup: (value: void | PromiseLike<void>) => void;
+    const signupPromise = new Promise<void>((resolve) => {
+      resolveSignup = resolve;
+    });
+    signupMock.mockImplementation(() => signupPromise);
+
+    const { getByLabelText, getByRole } = render(
+      <DemoProvider>
+        <SignupForm />
+      </DemoProvider>
+    );
+
+    await act(async () => {
+      fireEvent.change(getByLabelText(/first name/i), {
+        target: { value: MOCK_NAME },
+      });
+      fireEvent.change(getByLabelText(/last name/i), {
+        target: { value: MOCK_LAST_NAME },
+      });
+      fireEvent.change(getByLabelText(/email/i), {
+        target: { value: MOCK_EMAIL },
+      });
+      fireEvent.change(getByLabelText(/^password$/i), {
+        target: { value: MOCK_PASSWORD },
+      });
+      fireEvent.change(getByLabelText(/confirm password/i), {
+        target: { value: MOCK_PASSWORD },
+      });
+      fireEvent.click(getByLabelText(/i agree to the terms of service/i));
+    });
+
+    await act(async () => {
+      fireEvent.click(getByRole('button', { name: /create account/i }));
+    });
+
+    const submitButton = getByRole('button', { name: /create account/i });
+    expect(submitButton.hasAttribute('disabled')).toBe(true);
+
+    // Try clicking again
+    fireEvent.click(submitButton);
+    expect(signupMock).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      resolveSignup!();
+    });
   });
 });

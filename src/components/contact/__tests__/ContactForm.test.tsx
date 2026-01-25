@@ -9,15 +9,11 @@ import {
 import * as React from 'react';
 import { ContactForm } from '../ContactForm';
 
-afterEach(() => {
-  cleanup();
-});
-
-const mockToast = mock(() => {});
+const toastMock = mock(() => {});
 
 mock.module('@/hooks/use-toast', () => ({
   useToast: () => ({
-    toast: mockToast,
+    toast: toastMock,
   }),
 }));
 
@@ -45,6 +41,11 @@ mock.module('../DepartmentSelect', () => ({
 }));
 
 describe('ContactForm', () => {
+  afterEach(() => {
+    cleanup();
+    toastMock.mockClear();
+  });
+
   test('renders all form fields', () => {
     render(<ContactForm />);
     const screen = within(document.body);
@@ -63,7 +64,9 @@ describe('ContactForm', () => {
     render(<ContactForm />);
     const screen = within(document.body);
 
-    fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+    });
 
     expect(await screen.findByText(/please select a department/i)).toBeTruthy();
     expect(
@@ -91,10 +94,49 @@ describe('ContactForm', () => {
       fireEvent.blur(screen.getByLabelText(/email/i));
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+    });
 
     expect(
       await screen.findByText(/please enter a valid email address/i)
     ).toBeTruthy();
+  });
+
+  test('successfully submits contact form and shows toast', async () => {
+    render(<ContactForm />);
+    const screen = within(document.body);
+
+    await act(async () => {
+      // Use fireEvent for Select/DepartmentSelect
+      fireEvent.change(screen.getByLabelText(/department/i), {
+        target: { value: 'admissions:Undergraduate' },
+      });
+      fireEvent.change(screen.getByLabelText(/first name/i), {
+        target: { value: 'Jane' },
+      });
+      fireEvent.change(screen.getByLabelText(/last name/i), {
+        target: { value: 'Smith' },
+      });
+      fireEvent.change(screen.getByLabelText(/email/i), {
+        target: { value: 'jane.smith@example.com' },
+      });
+      fireEvent.change(screen.getByLabelText(/message/i), {
+        target: {
+          value:
+            'This is a test message that is long enough to pass validation.',
+        },
+      });
+    });
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+    });
+
+    expect(toastMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: 'Message sent!',
+      })
+    );
   });
 });

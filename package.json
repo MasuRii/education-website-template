@@ -10,14 +10,17 @@
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
+    "test:e2e": "playwright test --config=infra/config/playwright.config.ts",
+    "docker:build": "docker build -f infra/docker/Dockerfile -t education-website-template .",
+    "docker:up": "docker-compose -f infra/docker/docker-compose.yml up",
     "analyze": "cross-env ANALYZE=true bun run build",
-    "check-secrets": "secretlint \"**/*\"",
-    "lhci": "lhci autorun",
+    "check-secrets": "secretlint --secretlintrc infra/config/.secretlintrc.json \"**/*\"",
+    "lhci": "lhci autorun --config=infra/config/.lighthouserc.js",
     "prepare": "husky"
   },
   "lint-staged": {
     "**/*": [
-      "secretlint"
+      "secretlint --secretlintrc infra/config/.secretlintrc.json"
     ],
     "*.{js,jsx,ts,tsx}": [
       "eslint --fix",

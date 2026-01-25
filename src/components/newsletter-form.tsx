@@ -37,7 +37,7 @@ export function NewsletterForm() {
     },
   });
 
-  async function onSubmit(data: NewsletterFormValues) {
+  async function onSubmit(_data: NewsletterFormValues) {
     setIsLoading(true);
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -47,7 +47,6 @@ export function NewsletterForm() {
       title: 'Subscribed!',
       description: 'You have successfully subscribed to our newsletter.',
     });
-    console.log(data);
     form.reset();
   }
 

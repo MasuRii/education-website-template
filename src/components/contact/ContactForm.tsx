@@ -62,13 +62,12 @@ export function ContactForm() {
     },
   });
 
-  function onSubmit(data: ContactFormValues) {
+  function onSubmit(_data: ContactFormValues) {
     toast({
       title: 'Message sent!',
       description:
         'Your inquiry has been received. We will get back to you shortly.',
     });
-    console.log('Contact form submitted:', data);
     form.reset();
   }
 

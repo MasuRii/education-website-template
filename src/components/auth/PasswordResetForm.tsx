@@ -36,13 +36,12 @@ export const PasswordResetForm = () => {
     },
   });
 
-  const onSubmit = async (data: ResetFormValues) => {
+  const onSubmit = async (_data: ResetFormValues) => {
     setIsLoading(true);
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1500));
     setIsLoading(false);
     setIsSubmitted(true);
-    console.log('Password reset requested for:', data.email);
   };
 
   if (isSubmitted) {

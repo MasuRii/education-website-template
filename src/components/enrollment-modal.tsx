@@ -52,8 +52,7 @@ export function EnrollmentModal({ course, trigger }: EnrollmentModalProps) {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+  function onSubmit(_values: z.infer<typeof formSchema>) {
     setStep(2);
     // Simulate payment process
     setTimeout(() => {

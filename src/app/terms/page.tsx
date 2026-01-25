@@ -1,11 +1,18 @@
-import { Metadata } from 'next';
+'use client';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service | EduPlatform',
-  description: 'Legal terms and conditions for using the EduPlatform website.',
-};
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 export default function TermsPage() {
+  const { toast } = useToast();
+
+  const handleAccept = () => {
+    toast({
+      title: 'Terms Accepted',
+      description: 'You have accepted our Terms of Service. This is a demo.',
+    });
+  };
+
   return (
     <div className="container max-w-4xl space-y-10 py-10">
       <section className="space-y-4">
@@ -61,6 +68,12 @@ export default function TermsPage() {
             platform or any content provided therein.
           </p>
         </section>
+      </div>
+
+      <div className="border-t pt-8">
+        <Button onClick={handleAccept} size="lg">
+          I Accept the Terms of Service
+        </Button>
       </div>
     </div>
   );

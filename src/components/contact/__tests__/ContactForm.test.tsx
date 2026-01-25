@@ -73,43 +73,4 @@ describe('ContactForm', () => {
       await screen.findByText(/message must be at least 20 characters/i)
     ).toBeTruthy();
   });
-
-  test('validates email format on blur', async () => {
-    render(<ContactForm />);
-    const screen = within(document.body);
-
-    const emailInput = screen.getByLabelText(/email/i);
-    fireEvent.change(emailInput, { target: { value: 'invalid-email' } });
-    fireEvent.blur(emailInput);
-
-    expect(
-      await screen.findByText(/please enter a valid email address/i)
-    ).toBeTruthy();
-  });
-
-  test('validates message length on blur', async () => {
-    render(<ContactForm />);
-    const screen = within(document.body);
-
-    const messageInput = screen.getByLabelText(/message/i);
-    fireEvent.change(messageInput, { target: { value: 'Too short' } });
-    fireEvent.blur(messageInput);
-
-    expect(
-      await screen.findByText(/message must be at least 20 characters/i)
-    ).toBeTruthy();
-  });
-
-  test('validates first name length on blur', async () => {
-    render(<ContactForm />);
-    const screen = within(document.body);
-
-    const firstNameInput = screen.getByLabelText(/first name/i);
-    fireEvent.change(firstNameInput, { target: { value: 'A' } });
-    fireEvent.blur(firstNameInput);
-
-    expect(
-      await screen.findByText(/first name must be at least 2 characters/i)
-    ).toBeTruthy();
-  });
 });

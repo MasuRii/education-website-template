@@ -1,4 +1,6 @@
-import { Metadata } from 'next';
+'use client';
+
+import { useState } from 'react';
 import { Icons } from '@/components/ui/Icons';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,16 +12,14 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-
-export const metadata: Metadata = {
-  title: 'Pricing | EduPlatform',
-  description: 'Choose the right plan for your learning journey.',
-};
+import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const tiers = [
   {
     name: 'Free',
-    price: '$0',
+    monthlyPrice: '$0',
+    yearlyPrice: '$0',
     description: 'Perfect for getting started.',
     features: [
       'Access to 5 free courses',
@@ -32,7 +32,8 @@ const tiers = [
   },
   {
     name: 'Pro',
-    price: '$19',
+    monthlyPrice: '$19',
+    yearlyPrice: '$15',
     description: 'Most popular for serious learners.',
     features: [
       'Unlimited access to all courses',
@@ -47,7 +48,8 @@ const tiers = [
   },
   {
     name: 'Enterprise',
-    price: 'Custom',
+    monthlyPrice: 'Custom',
+    yearlyPrice: 'Custom',
     description: 'For teams and organizations.',
     features: [
       'Everything in Pro',
@@ -62,6 +64,8 @@ const tiers = [
 ];
 
 export default function PricingPage() {
+  const [isYearly, setIsYearly] = useState(false);
+
   return (
     <div className="container space-y-16 py-10">
       <section className="mx-auto max-w-3xl space-y-4 text-center">
@@ -72,6 +76,28 @@ export default function PricingPage() {
           Invest in your future with our flexible plans. No hidden fees.
         </p>
       </section>
+
+      <div className="flex items-center justify-center space-x-4">
+        <Label
+          htmlFor="billing-toggle"
+          className={!isYearly ? 'font-bold' : 'text-muted-foreground'}
+        >
+          Monthly
+        </Label>
+        <Checkbox
+          id="billing-toggle"
+          checked={isYearly}
+          onCheckedChange={(checked) => setIsYearly(checked as boolean)}
+          className="h-6 w-11 rounded-full border-2 border-primary ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input"
+        />
+        <Label
+          htmlFor="billing-toggle"
+          className={isYearly ? 'font-bold' : 'text-muted-foreground'}
+        >
+          Yearly{' '}
+          <span className="text-xs font-normal text-primary">(Save 20%)</span>
+        </Label>
+      </div>
 
       <div className="grid gap-8 lg:grid-cols-3">
         {tiers.map((tier) => (
@@ -97,8 +123,10 @@ export default function PricingPage() {
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="flex items-baseline gap-1">
-                <span className="text-4xl font-bold">{tier.price}</span>
-                {tier.price !== 'Custom' && (
+                <span className="text-4xl font-bold">
+                  {isYearly ? tier.yearlyPrice : tier.monthlyPrice}
+                </span>
+                {tier.monthlyPrice !== 'Custom' && (
                   <span className="text-muted-foreground">/month</span>
                 )}
               </div>

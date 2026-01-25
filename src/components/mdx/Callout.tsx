@@ -1,11 +1,5 @@
 import { cn } from '@/lib/utils';
-import {
-  AlertCircle,
-  AlertTriangle,
-  CheckCircle,
-  Info,
-  XCircle,
-} from 'lucide-react';
+import { AlertTriangle, CheckCircle, Info, XCircle } from 'lucide-react';
 
 interface CalloutProps {
   type?: 'default' | 'warning' | 'danger' | 'success' | 'info';

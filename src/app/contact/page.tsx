@@ -5,6 +5,7 @@ import { ContactCards } from '@/components/contact/ContactCards';
 import { EmergencyContact } from '@/components/contact/EmergencyContact';
 import { OfficeHours } from '@/components/contact/OfficeHours';
 import { FAQAccordion } from '@/components/contact/FAQAccordion';
+import { LiveChatWidget } from '@/components/chat/LiveChatWidget';
 
 export const metadata: Metadata = {
   title: 'Contact Us | EduPlatform',
@@ -59,6 +60,8 @@ export default function ContactPage() {
       <section className="mx-auto max-w-4xl">
         <FAQAccordion />
       </section>
+
+      <LiveChatWidget />
     </div>
   );
 }

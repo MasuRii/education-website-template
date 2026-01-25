@@ -1,9 +1,11 @@
+'use client';
+
 import Link from 'next/link';
+import { useAuth } from '@/context/AuthContext';
 
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
 import { Icons } from '@/components/ui/Icons';
-import { DemoLink } from '@/components/ui/demo-link';
 import { CommandMenu } from '@/components/command-menu';
 import { MainNav } from '@/components/main-nav';
 import { MobileNav } from '@/components/mobile-nav';
@@ -11,6 +13,8 @@ import { ModeToggle } from '@/components/mode-toggle';
 import { buttonVariants } from '@/components/ui/button';
 
 export function SiteHeader() {
+  const { isAuthenticated } = useAuth();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
@@ -55,15 +59,38 @@ export function SiteHeader() {
                 <span className="sr-only">Twitter</span>
               </div>
             </Link>
-            <DemoLink
-              href="/login"
-              className={cn(
-                buttonVariants({ variant: 'ghost', size: 'sm' }),
-                'px-4'
-              )}
-            >
-              Login
-            </DemoLink>
+            {isAuthenticated ? (
+              <Link
+                href="/profile"
+                className={cn(
+                  buttonVariants({ variant: 'ghost', size: 'sm' }),
+                  'px-4'
+                )}
+              >
+                Profile
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className={cn(
+                    buttonVariants({ variant: 'ghost', size: 'sm' }),
+                    'px-4'
+                  )}
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/signup"
+                  className={cn(
+                    buttonVariants({ variant: 'default', size: 'sm' }),
+                    'px-4'
+                  )}
+                >
+                  Sign Up
+                </Link>
+              </>
+            )}
             <ModeToggle />
           </nav>
         </div>

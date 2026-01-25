@@ -39,7 +39,7 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
             </Link>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:col-span-1 lg:col-span-1">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           <div className="grid gap-2">
             <h4 className="text-sm font-medium">Resources</h4>
             <Link
@@ -87,12 +87,12 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
             >
               About
             </Link>
-            <DemoLink
+            <Link
               href="/contact"
               className="text-sm text-muted-foreground hover:underline"
             >
               Contact
-            </DemoLink>
+            </Link>
           </div>
           <div className="grid gap-2">
             <h4 className="text-sm font-medium">Legal</h4>

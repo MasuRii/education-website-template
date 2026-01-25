@@ -6,8 +6,8 @@ export interface Category {
   slug: string;
 }
 
-export interface BlogPost {
-  id: string;
+export interface Post {
+  id?: string; // Optional because Velite might not generate IDs for posts in the same way as courses
   slug: string;
   title: string;
   description: string;
@@ -19,4 +19,7 @@ export interface BlogPost {
   categoryId: string;
   category?: Category;
   tags?: string[];
+  published?: boolean;
 }
+
+export type BlogPost = Post;

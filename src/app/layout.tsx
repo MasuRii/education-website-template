@@ -1,6 +1,6 @@
-import type { Metadata } from 'next';
+import { Metadata } from 'next';
 import { Inter, Merriweather } from 'next/font/google';
-import { cn } from '@/lib/utils';
+import { cn, getAssetPath } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/context/AuthContext';
 import { DemoProvider } from '@/components/demo-provider';
@@ -23,35 +23,37 @@ const fontSerif = Merriweather({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-  ),
-  title: 'EduPlatform | Academy',
-  description:
-    'A comprehensive academic platform for modern learning, faculty expertise, and educational insights.',
-  icons: {
-    icon: '/logo.svg',
-    apple: '/logo.svg',
-  },
-  openGraph: {
+export function generateMetadata(): Metadata {
+  return {
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+    ),
     title: 'EduPlatform | Academy',
-    description: 'A comprehensive academic platform for modern learning.',
-    url: '/',
-    siteName: 'EduPlatform',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'EduPlatform',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  manifest: '/manifest.json',
-};
+    description:
+      'A comprehensive academic platform for modern learning, faculty expertise, and educational insights.',
+    icons: {
+      icon: getAssetPath('/logo.svg'),
+      apple: getAssetPath('/logo.svg'),
+    },
+    openGraph: {
+      title: 'EduPlatform | Academy',
+      description: 'A comprehensive academic platform for modern learning.',
+      url: '/',
+      siteName: 'EduPlatform',
+      images: [
+        {
+          url: getAssetPath('/og-image.jpg'),
+          width: 1200,
+          height: 630,
+          alt: 'EduPlatform',
+        },
+      ],
+      locale: 'en_US',
+      type: 'website',
+    },
+    manifest: getAssetPath('/manifest.json'),
+  };
+}
 
 export default function RootLayout({
   children,

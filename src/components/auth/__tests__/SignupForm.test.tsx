@@ -2,6 +2,7 @@ import { expect, test, describe, afterEach, mock } from 'bun:test';
 import { render, cleanup, within, fireEvent } from '@testing-library/react';
 import * as React from 'react';
 import { SignupForm } from '../SignupForm';
+import { DemoProvider } from '@/components/demo-provider';
 
 // Mocks
 mock.module('@/context/AuthContext', () => ({
@@ -11,19 +12,17 @@ mock.module('@/context/AuthContext', () => ({
   }),
 }));
 
-mock.module('@/hooks/use-toast', () => ({
-  useToast: () => ({
-    toast: mock(() => {}),
-  }),
-}));
-
-afterEach(() => {
-  cleanup();
-});
-
 describe('SignupForm', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
   test('renders all signup fields', () => {
-    render(<SignupForm />);
+    render(
+      <DemoProvider>
+        <SignupForm />
+      </DemoProvider>
+    );
     const screen = within(document.body);
 
     expect(screen.getByLabelText(/first name/i)).toBeTruthy();
@@ -38,7 +37,11 @@ describe('SignupForm', () => {
   });
 
   test('shows validation errors for empty fields on submit', async () => {
-    render(<SignupForm />);
+    render(
+      <DemoProvider>
+        <SignupForm />
+      </DemoProvider>
+    );
     const screen = within(document.body);
 
     fireEvent.click(screen.getByRole('button', { name: /create account/i }));

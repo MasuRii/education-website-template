@@ -2,6 +2,7 @@ import { expect, test, describe, afterEach, mock } from 'bun:test';
 import { render, cleanup, within, fireEvent } from '@testing-library/react';
 import * as React from 'react';
 import { LoginForm } from '../LoginForm';
+import { DemoProvider } from '@/components/demo-provider';
 
 // Mocks
 mock.module('@/context/AuthContext', () => ({
@@ -10,25 +11,17 @@ mock.module('@/context/AuthContext', () => ({
   }),
 }));
 
-mock.module('@/hooks/use-toast', () => ({
-  useToast: () => ({
-    toast: mock(() => {}),
-  }),
-}));
-
-mock.module('@/hooks/useDemoModal', () => ({
-  useDemoModal: () => ({
-    showModal: mock(() => {}),
-  }),
-}));
-
-afterEach(() => {
-  cleanup();
-});
-
 describe('LoginForm', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
   test('renders login fields', () => {
-    render(<LoginForm />);
+    render(
+      <DemoProvider>
+        <LoginForm />
+      </DemoProvider>
+    );
     const screen = within(document.body);
 
     expect(screen.getByLabelText(/email/i)).toBeTruthy();
@@ -37,7 +30,11 @@ describe('LoginForm', () => {
   });
 
   test('shows validation errors for empty fields', async () => {
-    render(<LoginForm />);
+    render(
+      <DemoProvider>
+        <LoginForm />
+      </DemoProvider>
+    );
     const screen = within(document.body);
 
     fireEvent.click(screen.getByRole('button', { name: /sign in/i }));

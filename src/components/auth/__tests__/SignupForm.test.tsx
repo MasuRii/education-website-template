@@ -30,6 +30,7 @@ describe('SignupForm', () => {
     expect(getByLabelText(/i am a/i)).toBeTruthy();
     expect(getByLabelText(/^password$/i)).toBeTruthy();
     expect(getByLabelText(/confirm password/i)).toBeTruthy();
+    expect(getByLabelText(/i agree to the terms of service/i)).toBeTruthy();
     expect(getByRole('button', { name: /create account/i })).toBeTruthy();
   });
 
@@ -52,7 +53,10 @@ describe('SignupForm', () => {
       await findByText(/please enter a valid email address/i)
     ).toBeTruthy();
     expect(
-      await findByText(/password must be at least 6 characters/i)
+      await findByText(/password must be at least 8 characters/i)
+    ).toBeTruthy();
+    expect(
+      await findByText(/you must accept the terms and conditions/i)
     ).toBeTruthy();
   });
 });

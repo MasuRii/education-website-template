@@ -59,14 +59,24 @@ export default function SignupPage() {
             </div>
             <SignupForm />
           </CardContent>
-          <CardFooter className="flex flex-wrap items-center justify-center gap-1 text-sm text-muted-foreground">
-            <span>Already have an account?</span>
-            <Link
-              href="/login"
-              className="font-medium text-primary underline-offset-4 hover:underline"
-            >
-              Log in
-            </Link>
+          <CardFooter className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-1 text-sm text-muted-foreground">
+              <span>Already have an account?</span>
+              <Link
+                href="/login"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Log in
+              </Link>
+            </div>
+            <div className="rounded-md border border-yellow-200 bg-yellow-50 p-3 text-xs text-yellow-800 dark:border-yellow-900/50 dark:bg-yellow-900/20 dark:text-yellow-500">
+              <p className="font-semibold">Demo Account Disclaimer</p>
+              <p>
+                This is a mock authentication system. No real account will be
+                created, and your data is stored only in your browser&apos;s
+                local storage for this demonstration.
+              </p>
+            </div>
           </CardFooter>
         </Card>
 

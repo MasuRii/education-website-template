@@ -49,7 +49,38 @@ export const authService = {
         `https://api.dicebear.com/7.x/avataaars/svg?seed=${data.name || 'default'}`,
       bio: data.bio || '',
       enrolledCourses: [],
-      teachingCourses: data.role === 'instructor' ? [] : undefined,
+      teachingCourses:
+        data.role === 'instructor'
+          ? ['art110-history', 'cs101-programming']
+          : undefined,
+      courseProgress:
+        data.role === 'student'
+          ? [
+              {
+                courseId: 'art110',
+                courseTitle: 'Introduction to Art History',
+                progress: 25,
+                lastAccessed: new Date().toISOString(),
+              },
+              {
+                courseId: 'cs101',
+                courseTitle: 'Introduction to Computer Science',
+                progress: 10,
+                lastAccessed: new Date().toISOString(),
+              },
+            ]
+          : [],
+      achievements: [
+        {
+          id: 'welcome',
+          title: 'Welcome Aboard',
+          description: 'Joined the EduPlatform community.',
+          icon: 'Award',
+          earnedAt: new Date().toISOString(),
+        },
+      ],
+      studentCount: data.role === 'instructor' ? 0 : undefined,
+      rating: data.role === 'instructor' ? 5.0 : undefined,
     };
 
     if (typeof window !== 'undefined') {

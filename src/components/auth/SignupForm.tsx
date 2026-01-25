@@ -17,6 +17,8 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Progress } from '@/components/ui/progress';
 import {
   Select,
   SelectContent,
@@ -26,6 +28,7 @@ import {
 } from '@/components/ui/select';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 const signupSchema = z
   .object({
@@ -38,11 +41,22 @@ const signupSchema = z
     email: z.string().email({
       message: 'Please enter a valid email address.',
     }),
-    password: z.string().min(6, {
-      message: 'Password must be at least 6 characters.',
-    }),
+    password: z
+      .string()
+      .min(8, {
+        message: 'Password must be at least 8 characters.',
+      })
+      .regex(/[0-9]/, {
+        message: 'Password must contain at least one number.',
+      })
+      .regex(/[!@#$%^&*(),.?":{}|<>]/, {
+        message: 'Password must contain at least one special character.',
+      }),
     confirmPassword: z.string(),
     role: z.enum(['student', 'instructor']),
+    acceptTerms: z.boolean().refine((val) => val === true, {
+      message: 'You must accept the terms and conditions.',
+    }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",
@@ -66,8 +80,25 @@ export const SignupForm: React.FC = () => {
       password: '',
       confirmPassword: '',
       role: 'student',
+      acceptTerms: false,
     },
   });
+
+  const passwordValue = form.watch('password');
+  const [strength, setStrength] = React.useState(0);
+
+  React.useEffect(() => {
+    let score = 0;
+    if (!passwordValue) {
+      setStrength(0);
+      return;
+    }
+    if (passwordValue.length >= 8) score += 25;
+    if (/[0-9]/.test(passwordValue)) score += 25;
+    if (/[!@#$%^&*(),.?":{}|<>]/.test(passwordValue)) score += 25;
+    if (/[A-Z]/.test(passwordValue)) score += 25;
+    setStrength(score);
+  }, [passwordValue]);
 
   async function onSubmit(data: SignupFormValues) {
     setIsLoading(true);
@@ -82,10 +113,11 @@ export const SignupForm: React.FC = () => {
 
       toast({
         title: 'Account created!',
-        description: "Welcome to EduPlatform. You've successfully signed up.",
+        description:
+          'Welcome to EduPlatform. You can now log in to your account.',
       });
 
-      router.push('/profile');
+      router.push('/login');
     } catch (error) {
       toast({
         variant: 'destructive',
@@ -186,6 +218,25 @@ export const SignupForm: React.FC = () => {
                   {...field}
                 />
               </FormControl>
+              <div className="space-y-1.5">
+                <Progress
+                  value={strength}
+                  className={cn(
+                    'h-1',
+                    strength <= 25 && 'bg-muted [&>div]:bg-red-500',
+                    strength > 25 &&
+                      strength <= 50 &&
+                      'bg-muted [&>div]:bg-orange-500',
+                    strength > 50 &&
+                      strength <= 75 &&
+                      'bg-muted [&>div]:bg-yellow-500',
+                    strength > 75 && 'bg-muted [&>div]:bg-green-500'
+                  )}
+                />
+                <p className="text-[10px] text-muted-foreground">
+                  Use 8+ characters with a mix of letters, numbers & symbols.
+                </p>
+              </div>
               <FormMessage />
             </FormItem>
           )}
@@ -205,6 +256,27 @@ export const SignupForm: React.FC = () => {
                 />
               </FormControl>
               <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="acceptTerms"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start space-x-3 space-y-0 py-2">
+              <FormControl>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                  disabled={isLoading}
+                />
+              </FormControl>
+              <div className="grid gap-1.5 leading-none">
+                <FormLabel className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                  I agree to the terms of service and privacy policy
+                </FormLabel>
+                <FormMessage />
+              </div>
             </FormItem>
           )}
         />

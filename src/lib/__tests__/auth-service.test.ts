@@ -73,7 +73,10 @@ describe('authService', () => {
       const user = await authService.signup(signupData);
 
       expect(user.role).toBe(ROLE_INSTRUCTOR);
-      expect(user.teachingCourses).toEqual([]);
+      expect(user.teachingCourses).toEqual([
+        'art110-history',
+        'cs101-programming',
+      ]);
       expect(authService.isAuthenticated()).toBe(true);
     });
   });

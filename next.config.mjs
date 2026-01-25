@@ -3,6 +3,7 @@ import withBundleAnalyzer from '@next/bundle-analyzer';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: process.env.BUILD_OUTPUT || 'standalone',
+  basePath: process.env.BASE_PATH || '',
   images: {
     unoptimized: process.env.BUILD_OUTPUT === 'export',
     dangerouslyAllowSVG: true,

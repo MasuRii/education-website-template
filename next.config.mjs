@@ -2,8 +2,9 @@ import withBundleAnalyzer from '@next/bundle-analyzer';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone',
+  output: process.env.BUILD_OUTPUT || 'standalone',
   images: {
+    unoptimized: process.env.BUILD_OUTPUT === 'export',
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none';",
     remotePatterns: [
